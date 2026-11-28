@@ -6,6 +6,8 @@
 let ctx: AudioContext | null = null;
 let master: GainNode | null = null;
 let enabled = true;
+// Ganancia general: los osciladores puros salen muy bajos en bocinas de teléfono, así que se compensa aquí.
+const GAIN = 2.6;
 export const setSfxEnabled = (v: boolean) => {
   enabled = v;
 };
@@ -18,7 +20,7 @@ function out() {
     lp.type = "lowpass";
     lp.frequency.value = 5200;
     master = ctx.createGain();
-    master.gain.value = 0.9;
+    master.gain.value = 1;
     master.connect(lp).connect(ctx.destination);
   }
   return master;
@@ -35,7 +37,7 @@ function tone(freq: number, start: number, dur: number, type: OscillatorType = "
   o.frequency.setValueAtTime(freq, t);
   if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
   g.gain.setValueAtTime(0.0001, t);
-  g.gain.exponentialRampToValueAtTime(vol, t + 0.012);
+  g.gain.exponentialRampToValueAtTime(Math.min(0.5, vol * GAIN), t + 0.012);
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
   o.connect(g).connect(dest);
   o.start(t);
@@ -60,7 +62,7 @@ function noise(start: number, dur: number, from: number, to: number, vol = 0.05,
   f.frequency.exponentialRampToValueAtTime(to, t + dur);
   const g = ctx.createGain();
   g.gain.setValueAtTime(0.0001, t);
-  g.gain.exponentialRampToValueAtTime(vol, t + dur * 0.25);
+  g.gain.exponentialRampToValueAtTime(Math.min(0.4, vol * GAIN), t + dur * 0.25);
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
   src.connect(f).connect(g).connect(dest);
   src.start(t);
@@ -87,18 +89,29 @@ export function playSfx(kind: Sfx) {
   if (!enabled || typeof window === "undefined") return;
   try {
     ctx ??= new AudioContext();
-    if (ctx.state === "suspended") void ctx.resume();
+    // El audio del navegador arranca «suspendido» hasta el primer toque: se reanuda antes de programar las notas,
+    // si no, el primer sonido se programa en un reloj parado y se pierde.
+    if (ctx.state !== "running") {
+      void ctx.resume().then(() => play(kind)).catch(() => {});
+      return;
+    }
+    play(kind);
+  } catch {}
+}
+
+function play(kind: Sfx) {
+  try {
     switch (kind) {
       case "tap":
-        tone(420, 0, 0.05, "sine", 0.022, 300);
+        tone(520, 0, 0.06, "sine", 0.026, 360);
         break;
       case "ok":
         tone(659, 0, 0.16, "sine", 0.075);
         tone(988, 0.08, 0.26, "sine", 0.07);
         break;
       case "bad":
-        tone(233, 0, 0.2, "sine", 0.07, 196);
-        tone(175, 0.11, 0.28, "sine", 0.06, 156);
+        tone(311, 0, 0.2, "sine", 0.07, 262);
+        tone(233, 0.11, 0.3, "sine", 0.06, 208);
         break;
       case "streak":
         [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.07, 0.22, "sine", 0.07));

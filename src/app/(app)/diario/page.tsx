@@ -7,7 +7,8 @@ import { localDay } from "@/lib/game";
 import { entryOf, monthOf } from "@/lib/journal";
 import { promptsForDay } from "@/lib/journal-prompts";
 import { quoteOfDay } from "@/lib/quotes";
-import { JournalToday, MOOD_FACE } from "@/components/journal/JournalToday";
+import { JournalToday } from "@/components/journal/JournalToday";
+import { MoodFace } from "@/components/journal/MoodFace";
 
 export const metadata = { title: "Diario" };
 
@@ -101,7 +102,7 @@ export default async function JournalPage({ searchParams }: PageProps<"/diario">
                   <span className="grid aspect-square place-items-center rounded-[var(--r-sm)] text-muted/50">{i + 1}</span>
                 ) : (
                   <Link href={`/diario?dia=${dd}&mes=${month}`} aria-label={`${i + 1}${info?.mood ? `, ánimo ${info.mood} de 5` : ""}${info?.photos ? `, ${info.photos} fotos` : ""}`} className={`relative grid aspect-square place-items-center rounded-[var(--r-sm)] ${dd === day ? "ring-2 ring-brand" : ""} ${info ? "bg-brand-soft" : "bg-surface-2"}`}>
-                    {info?.mood ? <span className="text-lg" aria-hidden>{MOOD_FACE[info.mood]}</span> : <span>{i + 1}</span>}
+                    {info?.mood ? <MoodFace mood={info.mood} size={28} /> : <span>{i + 1}</span>}
                     {info?.photos ? <span className="absolute bottom-0.5 right-1 text-[9px]" aria-hidden>📷</span> : null}
                   </Link>
                 )}

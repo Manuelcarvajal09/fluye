@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { asc, eq } from "drizzle-orm";
 import { Settings, ShieldCheck, ChevronRight, Download, Shirt, Users } from "lucide-react";
-import { IcoGem, IcoHeart, IcoIce, IcoTrophy } from "@/components/Icons";
+import { IcoGem, IcoHeart, IcoIce } from "@/components/Icons";
 import { UserButton } from "@clerk/nextjs";
 import { requireProfile, settingsOf } from "@/lib/user";
 import { isOwner } from "@/lib/access";
@@ -11,6 +11,7 @@ import { bgImage } from "@/lib/themes";
 import { FREEZE } from "@/lib/wardrobe";
 import { LEAGUES } from "@/lib/league-rules";
 import { LEAGUE_TINT } from "@/components/amigos/LeaguePanel";
+import { LeagueBadge } from "@/components/amigos/LeagueBadge";
 import { levelFromXp, levelTitle, localDay, visibleStreak } from "@/lib/game";
 import { MyMascot } from "@/components/Coach";
 import { AREA_LABEL } from "@/lib/areas";
@@ -67,8 +68,8 @@ export default async function ProfilePage() {
           {/* Tres datos del mismo tamaño y forma: liga, nivel de inglés y monedero. */}
           <div className="mt-4 grid grid-cols-3 gap-2 sm:gap-3">
             <Link href="/amigos" className="profile-stat" aria-label={`Liga ${LEAGUES[league.tier]}, ${league.tier + 1} de ${LEAGUES.length}. Ver la tabla`}>
-              <span className="profile-stat-ico" style={{ color: LEAGUE_TINT[league.tier], background: `color-mix(in oklab, ${LEAGUE_TINT[league.tier]} 16%, var(--surface))` }}>
-                <IcoTrophy size={22} />
+              <span className="profile-stat-ico" style={{ background: `color-mix(in oklab, ${LEAGUE_TINT[league.tier]} 16%, var(--surface))` }}>
+                <LeagueBadge tier={league.tier} size={38} />
               </span>
               <b className="profile-stat-val">{LEAGUES[league.tier]}</b>
               <span className="profile-stat-lbl">

@@ -30,6 +30,7 @@ import { todayNews } from "@/lib/news";
 import { quoteOfDay } from "@/lib/quotes";
 import { ThemeCorner } from "@/components/theme/ThemeDecor";
 import { LEAGUES, PROMOTE_GEMS, addWeeks } from "@/lib/league-rules";
+import { LeagueBadge } from "@/components/amigos/LeagueBadge";
 
 export const metadata = { title: "Hoy" };
 
@@ -293,7 +294,7 @@ async function HoyAside({ extra, profile, mods, week, goal, today, streak, seed,
         <aside className="flex min-w-0 flex-col gap-5 lg:col-span-4 3xl:col-span-3">
           {leagueNews && (
             <Link href="/amigos" className={`module flex items-center gap-3 p-4 ${leagueNews.result === "up" ? "ring-2 ring-good/40" : ""}`}>
-              <IcoTrophy size={32} />
+              <LeagueBadge tier={leagueNews.now} size={42} />
               <span className="min-w-0 flex-1">
                 <b className="block">{leagueNews.result === "up" ? `¡Subiste a la liga ${LEAGUES[leagueNews.now]}!` : leagueNews.result === "down" ? `Bajaste a la liga ${LEAGUES[leagueNews.now]}` : `Sigues en la liga ${LEAGUES[leagueNews.now]}`}</b>
                 <span className="text-sm text-muted">{leagueNews.result === "up" ? `+${PROMOTE_GEMS[leagueNews.now]} gemas. Mira la nueva tabla.` : "Esta semana es otra oportunidad. Ver la tabla."}</span>

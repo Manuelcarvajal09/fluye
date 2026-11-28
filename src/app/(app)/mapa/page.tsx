@@ -1,20 +1,34 @@
 import Link from "next/link";
-import { BookOpen, Briefcase, Check, ChevronDown, Flag, MessagesSquare, Newspaper, RotateCcw } from "lucide-react";
+import Image from "next/image";
+import { Check, ChevronDown } from "lucide-react";
 import { requireProfile } from "@/lib/user";
 import { mapOf } from "@/lib/map";
-import { MAP_LEVELS, nextStop, pct, type ContentStop, type Island } from "@/lib/map-rules";
+import { MAP_LEVELS, nextStop, pct, type ContentStop, type Island, type MapLevel } from "@/lib/map-rules";
 import { Bar } from "@/components/ui";
 import { MapChest, MapTrophy } from "@/components/map/MapGifts";
 
 export const metadata = { title: "Tu viaje" };
 
 const KIND = {
-  lesson: { Icon: BookOpen, label: "Lección" },
-  mission: { Icon: Flag, label: "Misión" },
-  interview: { Icon: Briefcase, label: "Entrevista" },
-  roleplay: { Icon: MessagesSquare, label: "Conversación" },
-  reading: { Icon: Newspaper, label: "Lectura" },
+  lesson: { icon: "leccion", label: "Lección" },
+  mission: { icon: "mision", label: "Misión" },
+  interview: { icon: "entrevista", label: "Entrevista" },
+  roleplay: { icon: "conversacion", label: "Conversación" },
+  reading: { icon: "lectura", label: "Lectura" },
 } as const;
+
+const ISLAND_ART_ALT: Record<MapLevel, string> = {
+  A1: "Un muelle de madera se adentra en el agua turquesa de una playa al amanecer.",
+  A2: "Puestos de frutas y verduras con toldos de colores flanquean una plaza empedrada.",
+  B1: "Un café con terraza ocupa la esquina de una calle arbolada entre edificios de oficinas.",
+  B2: "Montañas rocosas y laderas de pinos rodean un lago azul verdoso.",
+  C1: "Una aurora verde y violeta ilumina un claro del bosque boreal.",
+  C2: "Una bandera anaranjada ondea en una cumbre nevada al amanecer.",
+};
+
+function StopArt({ icon }: { icon: (typeof KIND)[ContentStop["kind"]]["icon"] | "repaso" }) {
+  return <Image src={`/mapa/parada-${icon}.svg`} alt="" width={52} height={52} unoptimized />;
+}
 /**
  * Geometría del camino (en rem): cada fila mide ROW; la fila de «sigue aquí» suma espacio arriba para su globito.
  * El zigzag (WAVE) desplaza el centro de cada parada; el SVG traza una curva continua de centro a centro.
@@ -70,13 +84,13 @@ function SectionPath({ rows }: { rows: Row[] }) {
 }
 
 function StopRow({ s, row }: { s: ContentStop; row: Row }) {
-  const { Icon, label } = KIND[s.kind];
+  const { icon, label } = KIND[s.kind];
   return (
     <li className="map-row" style={{ height: `${row.h}rem`, paddingTop: `${row.extra}rem`, paddingLeft: `${row.x}rem` }}>
       <Link href={s.href} className="group flex h-full items-center gap-4" aria-label={`${label}: ${s.title}${s.done ? " (hecha)" : row.here ? " (sigue aquí)" : ""}`}>
         <span className={`map-node k-${s.kind} ${s.done ? "is-done" : row.here ? "is-here" : ""}`} aria-hidden>
           {row.here && <span className="map-bubble">Empieza aquí</span>}
-          <Icon size={row.here ? 26 : 23} strokeWidth={2.2} />
+          <StopArt icon={icon} />
           {s.done && (
             <span className="map-done">
               <Check size={12} strokeWidth={4} />
@@ -123,10 +137,7 @@ export default async function MapPage() {
       {next && (
         <Link href={next.stop.href} className="hero-card flex items-center gap-4 p-5">
           <span className={`map-node k-${next.stop.kind} is-here shrink-0`} aria-hidden>
-            {(() => {
-              const I = KIND[next.stop.kind].Icon;
-              return <I size={22} />;
-            })()}
+            <StopArt icon={KIND[next.stop.kind].icon} />
           </span>
           <span className="min-w-0">
             <span className="eyebrow">Sigue aquí · {next.island}</span>
@@ -141,20 +152,23 @@ export default async function MapPage() {
         const isMine = MAP_LEVELS.indexOf(isl.level) === mine;
         return (
           <details key={isl.level} id={`isla-${isl.level}`} className={`map-island module overflow-hidden`} open={isMine || undefined}>
-            <summary className="flex cursor-pointer list-none flex-col gap-2.5 p-5">
-              <span className="flex flex-wrap items-center gap-2">
-                <b className="font-display text-3xl font-extrabold">{isl.level}</b>
-                <span className="text-lg font-black">{isl.name}</span>
-                <ChevronDown size={20} className="map-chev ml-auto text-muted" aria-hidden />
-              </span>
-              <span className={`chip w-fit text-xs ${st.cls}`}>{st.text}</span>
-              <Bar value={isl.done} max={isl.total || 1} label={`Paradas hechas en ${isl.level}`} />
-              <span className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
-                <span>
-                  <b className="text-text">{isl.done}</b> de {isl.total} paradas ({pct(isl.done, isl.total)} %)
+            <summary className="flex cursor-pointer list-none flex-col focus-visible:-outline-offset-2">
+              <Image src={`/mapa/isla-${isl.level.toLowerCase()}.webp`} alt={ISLAND_ART_ALT[isl.level]} width={1500} height={500} unoptimized className="block h-auto w-full" />
+              <span className="flex flex-col gap-2.5 p-5">
+                <span className="flex flex-wrap items-center gap-2">
+                  <b className="font-display text-3xl font-extrabold">{isl.level}</b>
+                  <span className="text-lg font-black">{isl.name}</span>
+                  <ChevronDown size={20} className="map-chev ml-auto text-muted" aria-hidden />
                 </span>
-                <span>
-                  <b className="text-text">{isl.words.known}</b> de {isl.words.total} expresiones {isl.level} en tus tarjetas
+                <span className={`chip w-fit text-xs ${st.cls}`}>{st.text}</span>
+                <Bar value={isl.done} max={isl.total || 1} label={`Paradas hechas en ${isl.level}`} />
+                <span className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
+                  <span>
+                    <b className="text-text">{isl.done}</b> de {isl.total} paradas ({pct(isl.done, isl.total)} %)
+                  </span>
+                  <span>
+                    <b className="text-text">{isl.words.known}</b> de {isl.words.total} expresiones {isl.level} en tus tarjetas
+                  </span>
                 </span>
               </span>
             </summary>
@@ -185,7 +199,7 @@ export default async function MapPage() {
                           <li className="map-row" style={{ height: `${ROW}rem`, paddingLeft: `${rows[nStops].x}rem` }}>
                             <Link href="/repaso" className="group flex h-full items-center gap-4">
                               <span className={`map-node map-review ${s.chest.ready ? "is-done" : ""}`} aria-hidden>
-                                <RotateCcw size={24} strokeWidth={2.3} />
+                                <StopArt icon="repaso" />
                               </span>
                               <span>
                                 <b className="block leading-snug group-hover:underline">Repaso</b>

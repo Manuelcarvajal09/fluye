@@ -14,7 +14,7 @@ import type { SeasonId, SeasonPrefs } from "@/lib/seasons";
 import { bgImage } from "@/lib/themes";
 import { LivesPanel } from "./LivesPanel";
 import { playSfx } from "@/lib/audio/sfx";
-import { AWARDS, FREEZE, PETS, PIECES, SLOT_LABEL, SLOTS, TIERS, combine, ownsPet, ownsPiece, petPrice, type Piece, type Slot } from "@/lib/wardrobe";
+import { AWARDS, BARE_PETS, FREEZE, PETS, PIECES, SLOT_LABEL, SLOTS, TIERS, combine, ownsPet, ownsPiece, petPrice, type Piece, type Slot } from "@/lib/wardrobe";
 import type { Look } from "@/lib/look";
 
 type Tab = "armario" | "mascotas" | "temas" | "cofres" | "vidas" | "movimientos";
@@ -158,6 +158,7 @@ function Wardrobe({ look, setLook, owned, addOwned, gems, progress, background }
           </span>
         </div>
         <p className="font-display text-2xl font-extrabold">{look.name}</p>
+        {BARE_PETS.has(look.species) && <p className="rounded-[var(--r-md)] bg-surface-2 px-3 py-2 text-center text-sm font-bold text-muted">La ropa para esta mascota se está dibujando. Por ahora solo lleva pines; lo que le pongas se guarda y aparecerá cuando llegue.</p>}
         <ul className="grid w-full grid-cols-2 gap-1.5" aria-label="Piezas puestas por zona">
           {SLOTS.map((s) => {
             const k = trial.find((id) => PIECES.find((p) => p.id === id)?.slot === s);

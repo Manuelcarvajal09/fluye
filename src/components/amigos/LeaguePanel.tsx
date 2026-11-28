@@ -1,6 +1,7 @@
 import { ArrowDown, ArrowUp, Minus } from "lucide-react";
+import { LEAGUES } from "@/lib/league-rules";
 import { Mascot } from "../Mascot";
-import { IcoTrophy } from "../Icons";
+import { LeagueBadge } from "./LeagueBadge";
 
 export type LeagueEntry = { name: string; species: string; wear: string[]; xp: number; me: boolean; friend: boolean; zone: "up" | "stay" | "down" };
 export type LeagueData = {
@@ -12,8 +13,7 @@ export type LeagueData = {
   last: { tier: number; result: "up" | "stay" | "down"; rank: number | null; size: number | null; gems: number; seen: boolean; week: string } | null;
 };
 
-export const LEAGUE_NAMES = ["Semilla", "Brote", "Hoja", "Arce", "Pino", "Glaciar", "Aurora", "Cumbre"];
-/** Color de cada liga (de madera clara a cristal y oro) mientras llegan las insignias de Codex. */
+/** Tinte del fondo que acompaña la insignia de cada liga. */
 export const LEAGUE_TINT = ["#b08a5a", "#6aa84f", "#3d9a5b", "#c8541f", "#2f6f5e", "#5aa9d6", "#8a6cf0", "#d4a017"];
 
 const ZONE = {
@@ -35,8 +35,8 @@ export function LeaguePanel({ league }: { league: LeagueData }) {
   return (
     <div className="module flex flex-col gap-3 p-5">
       <div className="flex items-center gap-3">
-        <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl" style={{ background: `color-mix(in oklab, ${LEAGUE_TINT[league.tier]} 22%, transparent)`, color: LEAGUE_TINT[league.tier] }}>
-          <IcoTrophy size={30} />
+        <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl" style={{ background: `color-mix(in oklab, ${LEAGUE_TINT[league.tier]} 22%, transparent)` }}>
+          <LeagueBadge tier={league.tier} size={54} />
         </span>
         <div className="min-w-0 flex-1">
           <h2 className="font-display text-2xl font-black">Liga {league.name}</h2>
@@ -47,7 +47,7 @@ export function LeaguePanel({ league }: { league: LeagueData }) {
       </div>
       {last && (
         <p className={`rounded-[var(--r-md)] px-3 py-2 text-sm font-bold ${last.result === "up" ? "bg-good-soft text-good" : last.result === "down" ? "bg-bad-soft text-bad" : "bg-surface-2"}`}>
-          La semana pasada {last.result === "up" ? `subiste de ${LEAGUE_NAMES[last.tier]} a ${league.name} (+${last.gems} gemas)` : last.result === "down" ? `bajaste de ${LEAGUE_NAMES[last.tier]} a ${league.name}` : `te mantuviste en ${league.name}`}
+          La semana pasada {last.result === "up" ? `subiste de ${LEAGUES[last.tier]} a ${league.name} (+${last.gems} gemas)` : last.result === "down" ? `bajaste de ${LEAGUES[last.tier]} a ${league.name}` : `te mantuviste en ${league.name}`}
           {last.rank && last.size ? ` · quedaste ${last.rank}.º de ${last.size}` : ""}.
         </p>
       )}

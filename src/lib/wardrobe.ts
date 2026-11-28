@@ -32,13 +32,15 @@ const ALL_PETS = [
   { id: "unicornio", label: "Unicornio", defaultName: "Luna", tier: 3, free: false, x: 52.8 },
 ] as const satisfies readonly { id: string; label: string; defaultName: string; tier: Tier; free: boolean; x: number }[];
 /**
- * Arte en regeneración (docs/ux/CODEX-FASE3-REGENERACION.md): las prendas venían pegadas sobre la mascota.
- * Mientras llega el arte nuevo, las cuatro especies de la Fase 3 y la colección navideña nueva no se muestran,
- * no se venden y no salen en cofres ni regalos. Pon `true` cuando se integre la entrega corregida.
+ * Arte en regeneración (docs/ux/CODEX-FASE3-REGENERACION.md): las prendas de la entrega anterior venían pegadas.
+ * - Las cuatro especies de la Fase 3 ya se venden. Las que aún no tienen su tanda redibujada (BARE_PETS) se muestran
+ *   sin ropa: solo llevan pines (capa compartida). Al integrar su tanda con import-regen.mjs, se quitan de aquí.
+ * - La colección navideña nueva sigue oculta hasta que esté redibujada en las 12 originales (tanda 6): pon
+ *   XMAS_ART_READY en `true` entonces.
  */
-export const FASE3_ART_READY = false;
-const PENDING_PETS = new Set(["tlacuache", "mapache", "dragon", "unicornio"]);
-export const PETS = ALL_PETS.filter((p) => FASE3_ART_READY || !PENDING_PETS.has(p.id));
+export const XMAS_ART_READY = false;
+export const BARE_PETS = new Set<string>(["tlacuache", "mapache", "unicornio"]);
+export const PETS = ALL_PETS;
 export type PetId = (typeof PETS)[number]["id"];
 export const PET_IDS = PETS.map((p) => p.id) as PetId[];
 export const petOf = (id: string) => PETS.find((p) => p.id === id);
@@ -80,7 +82,7 @@ const CLOTHES = ["chaleco", "poncho", "marinera", "delantal", "capa", "chaqueta"
 /** Colección navideña (Fase 3): rareza de cada pieza. Nombre y tipo vienen del arte (armario-data.json). */
 const XMAS: Record<string, Tier> = { "gorro-reno": 1, "bufanda-luces": 1, "pijama-navidad": 2, "lentes-estrella": 0, "mono-regalo": 0, "pin-baston": 0, "pin-galleta": 1, "diadema-copos": 2 };
 /** Piezas con el arte en revisión (se ven mal sobre las mascotas): no se venden ni salen en cofres hasta que llegue el arte corregido. */
-const ART_PENDING = new Set(FASE3_ART_READY ? [] : ["pijama-navidad", "bufanda-luces", "gorro-reno", "lentes-estrella", "mono-regalo", "pin-baston", "pin-galleta", "diadema-copos"]);
+const ART_PENDING = new Set(XMAS_ART_READY ? [] : ["pijama-navidad", "bufanda-luces", "gorro-reno", "lentes-estrella", "mono-regalo", "pin-baston", "pin-galleta", "diadema-copos"]);
 
 /** Logros que regalan una pieza (se entregan una sola vez). */
 export const AWARDS = [
@@ -136,14 +138,15 @@ export const sanitizeWear = (wear: unknown): string[] => (Array.isArray(wear) ? 
 // ---------- Composición por capas (port del probador de la entrega) ----------
 
 type Box = [number, number, number, number];
-type PetData = { whole: string[]; lower: Record<string, Box>; top: Record<string, Box>; fabric: Record<string, Box>; front: Record<string, Box>; ink: Record<string, Box>; badges: Record<string, [number, number, number]>; inkWithHat?: Record<string, Record<string, Box>> };
+type PetData = { whole: string[]; lower: Record<string, Box>; top: Record<string, Box>; fabric: Record<string, Box>; front: Record<string, Box>; ink: Record<string, Box>; badges: Record<string, [number, number, number]>; inkWithHat?: Record<string, Record<string, Box>>; inkPet?: Record<string, Box> };
 const D = data as unknown as { feet: Record<string, Record<string, number>>; groups: { body: string[]; neck: string[]; head: string[] }; pets: Record<string, PetData>; boxes: Record<string, Record<string, Box>>; fit?: Record<string, { s: number; dx: number; dy: number }>; pieceFit?: Record<string, Record<string, number>> };
 
 /**
  * Para las demás poses (celebra, piensa…) solo se ponen las piezas de cabeza, cara y cabello, con la caja medida
  * para cada especie. La ropa del cuerpo está dibujada para la pose feliz y no se fuerza sobre otras.
  */
-export function poseLayers(pet: string, wear: string[]): Layer[] {
+export function poseLayers(pet: string, wear0: string[]): Layer[] {
+  const wear = wearable(pet, wear0);
   const boxes = D.boxes[pet];
   if (!boxes) return [];
   const head = wear.find((k) => pieceOf(k)?.slot === "head");
@@ -157,6 +160,9 @@ export function poseLayers(pet: string, wear: string[]): Layer[] {
       return { src: `/armario/layers/${k}.webp`, x: x / 10.24, y: y / 10.24, w: w / 10.24, h: h / 10.24, ...(hat && (s === "face" || s === "hair") ? { mask: hat } : {}) };
     });
 }
+
+/** Lo que se dibuja de verdad: en una especie sin arte de vestuario todavía, solo los pines. */
+export const wearable = (pet: string, wear: string[]) => (BARE_PETS.has(pet) ? wear.filter((k) => pieceOf(k)?.kind === "badge") : wear);
 
 /** Capa: imagen y caja en % del lienzo. `mask` = silueta que la tapa (p. ej. el ala del sombrero sobre los lentes). */
 export type Layer = { src: string; x: number; y: number; w: number; h: number; mask?: Omit<Layer, "mask"> };
@@ -179,7 +185,8 @@ type PoseData = PetData & { feet: Record<string, number>; fit: { s: number; dx: 
 const POSES = posesData as unknown as Record<string, Partial<Record<string, PoseData>>>;
 
 /** ¿Hay capas dibujadas para esta pose que cubran todas las piezas de cuerpo y cuello del conjunto? */
-export function poseCovers(pet: string, mood: string, wear: string[]) {
+export function poseCovers(pet: string, mood: string, wear0: string[]) {
+  const wear = wearable(pet, wear0);
   if (mood === "happy") return true;
   const p = POSES[pet]?.[mood];
   if (!p) return false;
@@ -190,7 +197,8 @@ export function poseCovers(pet: string, mood: string, wear: string[]) {
 }
 
 /** Capas (en % del lienzo cuadrado) para dibujar la mascota con su conjunto en la pose pedida (feliz si no hay otra). */
-export function dressLayers(pet: string, wear: string[], mood = "happy"): Layer[] {
+export function dressLayers(pet: string, wear0: string[], mood = "happy"): Layer[] {
+  const wear = wearable(pet, wear0);
   const pose = mood !== "happy" ? POSES[pet]?.[mood] : undefined;
   const m = pose ?? D.pets[pet];
   if (!m) return [];
@@ -213,19 +221,24 @@ export function dressLayers(pet: string, wear: string[], mood = "happy"): Layer[
     raw.push([k && m.whole.includes(k) ? `${dir}/whole-${k}.webp` : `${dir}/base.webp`, full]);
   }
   if (body && neck && m.fabric[neck]) raw.push([`${dir}/fabric-${neck}.webp`, m.fabric[neck]]);
-  const small = sel.filter((k) => m.ink[k]);
+  // Cara y cabello: si la mascota trae su propia capa dibujada (ink-<pieza>, regeneración), se usa esa; si no, la compartida.
+  const small = sel.filter((k) => m.ink[k] || m.inkPet?.[k]);
   // Pines: un mismo punto del pecho para todos (el de racha-5). Si hay pieza de cuello, se corren a un lado para no taparla.
   const anchor = m.ink["racha-5"];
   // Pines sobre la pijama navideña: el arte trae su punto en la tela visible (con o sin bufanda).
   const pinSpot = body ? m.badges?.[`${body}:${neck ?? ""}`] ?? m.badges?.[`${body}:`] : undefined;
   const fitted = new Set<string>();
+  const own = (k: string) => (m.inkPet?.[k] ? `${dir}/ink-${k}.webp` : `/armario/layers/${k}.webp`);
+  // Orden: cara y cabello, luego el ala del gorro (front-) y al final los pines, que van siempre encima.
+  const badges: [string, Box][] = [];
   for (const k of small) {
-    let b = m.ink[k];
+    let b = m.inkPet?.[k] ?? m.ink[k];
+    const src = own(k);
     // Adorno de cabello con sombrero: caja medida por el arte para ese sombrero (no se corta con la máscara).
     const withHat = head ? m.inkWithHat?.[head]?.[k] : undefined;
     if (withHat) {
       b = withHat;
-      fitted.add(`/armario/layers/${k}.webp`);
+      fitted.add(src);
     } else if (pieceOf(k)?.kind === "badge" && pinSpot) {
       const [cx, cy, size] = pinSpot;
       const sc = Math.min(1, size / Math.max(b[2], b[3]));
@@ -235,9 +248,11 @@ export function dressLayers(pet: string, wear: string[], mood = "happy"): Layer[
       const cy = anchor[1] + anchor[3] / 2 + (neck ? anchor[3] * 0.2 : 0);
       b = [Math.round(cx - b[2] / 2), Math.round(cy - b[3] / 2), b[2], b[3]];
     }
-    raw.push([`/armario/layers/${k}.webp`, b]);
+    if (m.inkPet?.[k]) fitted.add(src); // dibujada para esta mascota: ni máscara genérica ni escala de pieza suelta
+    (pieceOf(k)?.kind === "badge" ? badges : raw).push([src, b]);
   }
   if (head && small.some((k) => pieceOf(k)?.kind === "glasses") && m.front[head]) raw.push([`${dir}/front-${head}.webp`, m.front[head]]);
+  raw.push(...badges);
   const scale = 880 / 1024;
   const base = (pose?.feet ?? D.feet[pet])?.[low ?? head ?? "base"] ?? 964;
   // Calibración (scripts/armario/calibrar.mjs): la composición del probador queda más pequeña que las ilustraciones
@@ -259,7 +274,7 @@ export function dressLayers(pet: string, wear: string[], mood = "happy"): Layer[
       const ink = looseInk && src.startsWith("/armario/layers/") && !fitted.has(src);
       const rr = ink ? 1 : r;
       const [X, Y] = ink ? at(x, y, 1, baseFeet) : at(x, y);
-      const kind = src.startsWith("/armario/layers/") ? pieceOf(src.slice(16, -5))?.slot : undefined;
+      const kind = src.startsWith("/armario/layers/") ? pieceOf(src.slice(16, -5))?.slot : /\/ink-[^/]+\.webp$/.test(src) ? pieceOf(src.split("/ink-")[1].slice(0, -5))?.slot : undefined;
       // Lentes y adornos de cabello quedan bajo el ala del sombrero (máscara con la silueta del sombrero).
       // Si hay capa front- del sombrero, ella ya tapa lo justo (el ala): los lentes no llevan máscara (la caja genérica cortaba el lente).
       const masked = hat && !pose && !fitted.has(src) && (kind === "hair" || (kind === "face" && !(headPiece && m.front[headPiece])));

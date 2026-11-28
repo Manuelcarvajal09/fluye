@@ -1,9 +1,11 @@
 import Link from "next/link";
+import Image from "next/image";
 import { and, eq, inArray } from "drizzle-orm";
 import { Check, Users } from "lucide-react";
 import { db, schema } from "@/db";
 import { requireProfile, settingsOf } from "@/lib/user";
 import { READINGS, clubReading } from "@/lib/readings";
+import { getReadingCover } from "@/lib/reading-covers";
 import { leagueWeek } from "@/lib/league-rules";
 import { friendsOf } from "@/lib/social";
 import { lookOf, wearOf } from "@/lib/look";
@@ -92,17 +94,26 @@ export default async function ReadingsPage() {
           <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {READINGS.filter((r) => r.level === l).map((r) => {
               const d = doneMap.get(r.id);
+              const cover = getReadingCover(r.id);
               return (
                 <li key={r.id}>
-                  <Link href={`/lecturas/${r.id}`} className="module flex h-full flex-col gap-1 p-4">
-                    <span className="flex items-center justify-between gap-2 text-xs font-bold text-muted">
-                      {r.minutes} min · {r.words} palabras {d && <Check size={16} className="text-good" aria-label="leída" />}
+                  <Link href={`/lecturas/${r.id}`} className="module flex h-full flex-col overflow-hidden focus-visible:-outline-offset-2">
+                    {cover && (
+                      <span className="relative block">
+                        <Image src={cover.src} alt="" width={1200} height={750} unoptimized className="block h-auto w-full" />
+                        <span className="absolute inset-x-0 bottom-0 bg-black/75 px-4 py-2 font-black text-white">{r.title_es}</span>
+                      </span>
+                    )}
+                    <span className="flex flex-col gap-1 p-4">
+                      <span className="flex items-center justify-between gap-2 text-xs font-bold text-muted">
+                        {r.minutes} min · {r.words} palabras {d && <Check size={16} className="text-good" aria-label="leída" />}
+                      </span>
+                      {!cover && <span className="font-black">{r.title_es}</span>}
+                      <span className="text-sm text-muted" lang="en">
+                        {r.title}
+                      </span>
+                      {d && <span className="text-xs font-bold text-good">{d.score} de {d.total}</span>}
                     </span>
-                    <span className="font-black">{r.title_es}</span>
-                    <span className="text-sm text-muted" lang="en">
-                      {r.title}
-                    </span>
-                    {d && <span className="text-xs font-bold text-good">{d.score} de {d.total}</span>}
                   </Link>
                 </li>
               );

@@ -1,11 +1,13 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Camera, Check, Loader2, Trash2 } from "lucide-react";
 import { ACTIVITIES, MOODS, type Prompt } from "@/lib/journal-prompts";
+import { MoodFace } from "./MoodFace";
+import { MyMascot } from "../Coach";
 
 type Entry = { day: string; mood: number | null; activities: string[]; answers: Record<string, string>; englishLine: string; learned: string; photos: { id: string; w: number; h: number }[] };
-export const MOOD_FACE = ["", "😞", "🙁", "😐", "🙂", "😄"];
 
 /** Comprime en el navegador: WebP de 1280 px como máximo y ≤ 400 KB (baja la calidad si hace falta). */
 async function compress(file: File): Promise<{ data: string; w: number; h: number; mime: "image/webp" }> {
@@ -40,6 +42,8 @@ export function JournalToday({ initial, prompts, studied, readOnly = false }: { 
   const first = useRef(true);
   const fileRef = useRef<HTMLInputElement>(null);
   const set = (p: Partial<Entry>) => setE((x) => ({ ...x, ...p }));
+  const isEmpty = e.mood === null && e.activities.length === 0 && e.photos.length === 0 &&
+    !e.englishLine.trim() && !e.learned.trim() && !Object.values(e.answers).some((answer) => answer.trim());
 
   async function persist() {
     setStatus("saving");
@@ -89,10 +93,8 @@ export function JournalToday({ initial, prompts, studied, readOnly = false }: { 
         <h2 id="animo" className="text-lg font-black">¿Cómo estuvo tu día?</h2>
         <div className="flex justify-between gap-1" role="radiogroup" aria-label="Ánimo">
           {MOODS.map((m) => (
-            <button key={m.id} type="button" role="radio" aria-checked={e.mood === m.id} disabled={readOnly} onClick={() => set({ mood: e.mood === m.id ? null : m.id })} className={`flex flex-1 flex-col items-center gap-1 rounded-[var(--r-md)] p-2 text-xs font-bold transition-transform active:scale-95 ${e.mood === m.id ? "bg-brand-soft text-brand-ink ring-2 ring-brand" : "bg-surface-2 text-muted"}`}>
-              <span className="text-3xl" aria-hidden>
-                {MOOD_FACE[m.id]}
-              </span>
+            <button key={m.id} type="button" role="radio" aria-checked={e.mood === m.id} disabled={readOnly} onClick={() => set({ mood: e.mood === m.id ? null : m.id })} className={`flex min-w-0 flex-1 flex-col items-center gap-1 rounded-[var(--r-md)] px-1 py-2 text-center text-xs font-bold transition-transform active:scale-95 ${e.mood === m.id ? "bg-brand-soft text-brand-ink ring-2 ring-brand" : "bg-surface-2 text-muted"}`}>
+              <MoodFace mood={m.id} size={36} />
               {m.es}
             </button>
           ))}
@@ -108,6 +110,18 @@ export function JournalToday({ initial, prompts, studied, readOnly = false }: { 
           })}
         </div>
       </section>
+
+      {isEmpty && (
+        <div className="module flex flex-col items-center gap-2 px-4 py-2 sm:flex-row sm:justify-center sm:gap-4">
+          <div className="relative w-full max-w-[18rem]">
+            <Image src="/diario/diario-vacio.webp" alt="" width={960} height={720} unoptimized className="h-auto w-full" />
+            <span className="absolute right-[2%] top-[38%]" aria-hidden>
+              <MyMascot size={80} animate="none" />
+            </span>
+          </div>
+          <p className="pb-3 text-center text-sm font-bold text-muted sm:pb-0 sm:text-left">Todavía no hay una entrada para este día.</p>
+        </div>
+      )}
 
       <section className="module flex flex-col gap-3 p-5" aria-labelledby="ingles">
         <h2 id="ingles" className="text-lg font-black">Tu inglés de hoy</h2>

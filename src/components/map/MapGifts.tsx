@@ -1,8 +1,8 @@
 "use client";
 import { useState } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { Trophy } from "lucide-react";
-import { ChestArt, ChestScene, type Outcome } from "../armario/Chests";
+import { ChestScene, type Outcome } from "../armario/Chests";
 import { centerOf, post } from "../armario/api";
 import { useLook } from "../Coach";
 import { IcoGem } from "../Icons";
@@ -17,7 +17,8 @@ export function MapChest({ section, chestId, ready, claimed, n }: { section: str
   const [scene, setScene] = useState<Outcome | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
-  const [open, setOpen] = useState(claimed);
+  const [opened, setOpened] = useState(false);
+  const open = claimed || opened;
 
   async function claim(el: HTMLElement) {
     setBusy(true);
@@ -25,7 +26,7 @@ export function MapChest({ section, chestId, ready, claimed, n }: { section: str
     const j = await post("/api/map", { action: "chest", section }, { reason: `Cofre de la sección ${n}`, from: centerOf(el) });
     setBusy(false);
     if (!j.ok) return setErr(j.error ?? "No se pudo abrir.");
-    setOpen(true);
+    setOpened(true);
     setScene(j as unknown as Outcome);
   }
 
@@ -33,7 +34,7 @@ export function MapChest({ section, chestId, ready, claimed, n }: { section: str
     <div className="flex flex-col items-start gap-1">
       <div className="flex items-center gap-3">
         <span className={`map-node map-chest ${open ? "is-done" : ready ? "is-ready" : ""}`} aria-hidden>
-          <ChestArt i={i} size={44} open={open} />
+          <Image src={open ? "/mapa/cofre-mapa-abierto.webp" : "/mapa/cofre-mapa-cerrado.webp"} alt="" width={56} height={56} unoptimized />
         </span>
         <span className="min-w-0">
           <b className="block text-sm">Cofre de la sección</b>
@@ -90,7 +91,7 @@ export function MapTrophy({ level, gems, ready, claimed, name }: { level: string
   return (
     <div className={`map-trophy ${got ? "is-done" : ready ? "is-ready" : ""}`}>
       <span className="map-trophy-cup" aria-hidden>
-        <Trophy size={34} />
+        <Image src="/mapa/trofeo-isla.webp" alt="" width={56} height={56} unoptimized />
       </span>
       <div className="min-w-0 flex-1">
         <b className="block">Trofeo de la isla {level}</b>
@@ -102,7 +103,10 @@ export function MapTrophy({ level, gems, ready, claimed, name }: { level: string
           </button>
         ) : (
           <span className="block text-sm text-muted">
-            Completa todas las paradas para ganar <IcoGem size={12} /> {gems}.
+            Completa todas las paradas para ganar{" "}
+            <span className="inline-flex items-center gap-1 whitespace-nowrap">
+              <IcoGem size={12} /> {gems} gemas
+            </span>.
           </span>
         )}
         {msg && (

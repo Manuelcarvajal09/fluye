@@ -1,10 +1,12 @@
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { and, eq } from "drizzle-orm";
 import { ArrowLeft } from "lucide-react";
 import { db, schema } from "@/db";
 import { requireProfile } from "@/lib/user";
 import { clubReading, getReading } from "@/lib/readings";
+import { getReadingCover } from "@/lib/reading-covers";
 import { leagueWeek } from "@/lib/league-rules";
 import { Reader } from "@/components/reading/Reader";
 import { ReadingQuiz } from "@/components/reading/ReadingClient";
@@ -19,6 +21,7 @@ export default async function ReadingPage({ params }: PageProps<"/lecturas/[id]"
   if (!r) notFound();
   const [done] = await db().select().from(schema.readingProgress).where(and(eq(schema.readingProgress.userId, profile.userId), eq(schema.readingProgress.readingId, r.id)));
   const isClub = clubReading(leagueWeek())?.id === r.id;
+  const cover = getReadingCover(r.id);
 
   return (
     <article className="mx-auto flex max-w-2xl flex-col gap-5">
@@ -34,6 +37,7 @@ export default async function ReadingPage({ params }: PageProps<"/lecturas/[id]"
         </h1>
         <p className="text-muted">{r.intro_es}</p>
       </header>
+      {cover && <Image src={cover.src} alt={cover.alt} width={1200} height={750} loading="eager" unoptimized className="h-auto w-full rounded-[var(--r-lg)]" />}
       <Reader paragraphs={r.paragraphs} glossary={r.glossary} />
       <details className="module p-4">
         <summary className="cursor-pointer font-black">Glosario ({r.glossary.length})</summary>
