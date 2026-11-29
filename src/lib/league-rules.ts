@@ -1,5 +1,5 @@
 // Ligas de Fluye: reglas puras (sin base de datos), para poder probarlas.
-// Cada semana (lunes a domingo, hora de Edmonton) compiten todas las cuentas del mismo nivel de liga.
+// Cada semana (lunes a domingo, hora de Edmonton) se compite en grupos de hasta GROUP_SIZE cuentas del mismo nivel.
 
 export const LEAGUES = ["Semilla", "Brote", "Hoja", "Arce", "Pino", "Glaciar", "Aurora", "Cumbre"] as const;
 export const TOP = LEAGUES.length - 1;
@@ -11,6 +11,30 @@ export const STAY_XP = [0, 50, 80, 120, 160, 200, 250, 300] as const;
 /** Premio en gemas al subir A ese nivel (índice = nivel nuevo). */
 export const PROMOTE_GEMS = [0, 30, 45, 60, 75, 90, 105, 120] as const;
 export const BIG_GROUP = 5;
+/**
+ * Tamaño de cada grupo de liga. Con 10, 100 o 1000 cuentas en un nivel, nadie compite contra cientos: el nivel se reparte
+ * en grupos de 30 por orden de llegada a la semana (estable: entrar después no cambia tu grupo). El último grupo puede ser
+ * más pequeño; ahí se usan los umbrales de XP (ver decide()).
+ */
+export const GROUP_SIZE = 30;
+
+/** Reparte las cuentas de un nivel en grupos por orden de entrada (joinedAt y, si empatan, id). */
+export function cohorts<T extends { userId: string; joinedAt: Date | string }>(members: T[]): T[][] {
+  const sorted = [...members].sort((a, b) => new Date(a.joinedAt).getTime() - new Date(b.joinedAt).getTime() || a.userId.localeCompare(b.userId));
+  const out: T[][] = [];
+  for (let i = 0; i < sorted.length; i += GROUP_SIZE) out.push(sorted.slice(i, i + GROUP_SIZE));
+  return out;
+}
+
+/** Resumen por nivel del historial de una cuenta: semanas jugadas, primeros puestos, ascensos y mejor puesto. */
+export type TierHistory = { tier: number; weeks: number; wins: number; ups: number; best: number | null };
+export function historyByTier(rows: { tier: number; rank: number | null; result: string | null }[]): TierHistory[] {
+  return LEAGUES.map((_, tier) => {
+    const mine = rows.filter((r) => r.tier === tier && r.result);
+    const ranks = mine.map((r) => r.rank).filter((x): x is number => x != null);
+    return { tier, weeks: mine.length, wins: mine.filter((r) => r.rank === 1).length, ups: mine.filter((r) => r.result === "up").length, best: ranks.length ? Math.min(...ranks) : null };
+  });
+}
 
 export type Result = "up" | "stay" | "down";
 export type Standing = { userId: string; xp: number };

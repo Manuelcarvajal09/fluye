@@ -311,6 +311,15 @@ export function SessionRunner({ initial, lessonId, streak: initialStreak, goal, 
             <IcoHeart size={24} className={hearts === 0 ? "opacity-40 grayscale" : ""} />
           </span>
           {unlimited ? "∞" : hearts}
+          {/* Aviso de vida pegado al contador (antes flotaba sobre la pregunta y tapaba la respuesta). */}
+          {lifeNote && (
+            <span aria-live="polite" className="pointer-events-none absolute right-0 top-full z-50 mt-2">
+              <span key={lifeNote.id} className={`life-toast w-max max-w-[15rem] shadow-card ${lifeNote.kind === "shielded" ? "bg-[var(--sky-soft)] text-text" : lifeNote.kind === "gained" ? "bg-good-soft text-good" : "bg-bad-soft text-bad"}`}>
+                {lifeNote.kind === "shielded" ? <IcoShield size={18} /> : <IcoHeart size={18} />}
+                {lifeNote.text}
+              </span>
+            </span>
+          )}
           {shieldOn && (
             <span className="absolute -right-2 -top-2" aria-hidden>
               <IcoShield size={15} />
@@ -327,14 +336,6 @@ export function SessionRunner({ initial, lessonId, streak: initialStreak, goal, 
         </span>
       </header>
 
-      {lifeNote && (
-        <div aria-live="polite" className="pointer-events-none fixed inset-x-0 top-16 z-50 flex justify-center px-4">
-          <span key={lifeNote.id} className={`life-toast shadow-card ${lifeNote.kind === "shielded" ? "bg-[var(--sky-soft)] text-text" : lifeNote.kind === "gained" ? "bg-good-soft text-good" : "bg-bad-soft text-bad"}`}>
-            {lifeNote.kind === "shielded" ? <IcoShield size={20} /> : <IcoHeart size={20} />}
-            {lifeNote.text}
-          </span>
-        </div>
-      )}
       {milestone && (
         <div aria-live="polite" className="banner-in pointer-events-none fixed left-1/2 top-20 z-50">
           <div className="relative flex items-center gap-2 rounded-3xl bg-fire px-5 py-3 text-xl font-black text-white shadow-card">

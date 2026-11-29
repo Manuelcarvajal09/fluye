@@ -115,7 +115,7 @@ export default async function Today({ searchParams }: PageProps<"/hoy">) {
                   <IcoFlame size={18} /> {streak} {streak === 1 ? "día" : "días"} de racha
                 </Link>
                 <Link href="/repaso" className="flex items-center gap-1 rounded-full bg-surface px-3 py-1 text-text">
-                  <IcoCards size={18} /> {due} {due === 1 ? "repaso" : "repasos"}
+                  <IcoCards size={18} /> {due === 0 ? "Repasos al día" : `${due} ${due === 1 ? "repaso pendiente" : "repasos pendientes"} ahora`}
                 </Link>
                 {profile.freezes > 0 && (
                   <span className="flex items-center gap-1 rounded-full bg-surface px-3 py-1 text-muted">
@@ -463,7 +463,7 @@ async function HoyMore({ extra, profile, mods, cols, themed, season }: { extra: 
                     <div key={d.day} className="flex flex-1 flex-col items-center gap-1">
                       <span className="text-[10px] font-bold text-muted">{d.n || ""}</span>
                       <div className="w-full rounded-t-md bg-accent" style={{ height: `${Math.max(3, (d.n / max) * 52)}px`, opacity: i === 0 ? 1 : 0.5 }} />
-                      <span className="text-[10px] font-bold text-muted">{i === 0 ? "hoy" : DAYS[new Date(d.day + "T12:00:00Z").getUTCDay()]}</span>
+                      <span className="text-[10px] font-bold text-muted">{i === 0 ? "resto de hoy" : DAYS[new Date(d.day + "T12:00:00Z").getUTCDay()]}</span>
                     </div>
                   );
                 })}

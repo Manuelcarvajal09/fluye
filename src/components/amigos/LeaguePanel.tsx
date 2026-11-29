@@ -1,4 +1,5 @@
-import { ArrowDown, ArrowUp, Minus } from "lucide-react";
+import Link from "next/link";
+import { ArrowDown, ArrowUp, ChevronRight, Minus } from "lucide-react";
 import { LEAGUES } from "@/lib/league-rules";
 import { Mascot } from "../Mascot";
 import { LeagueBadge } from "./LeagueBadge";
@@ -10,6 +11,8 @@ export type LeagueData = {
   week: string;
   endsAt: string;
   entries: LeagueEntry[];
+  groupNo?: number;
+  groupsInTier?: number;
   last: { tier: number; result: "up" | "stay" | "down"; rank: number | null; size: number | null; gems: number; seen: boolean; week: string } | null;
 };
 
@@ -41,7 +44,7 @@ export function LeaguePanel({ league }: { league: LeagueData }) {
         <div className="min-w-0 flex-1">
           <h2 className="font-display text-2xl font-black">Liga {league.name}</h2>
           <p className="text-xs font-bold text-muted">
-            {daysLeft(league.endsAt)} · Compites con todas las cuentas de tu liga
+            {daysLeft(league.endsAt)} · {league.groupsInTier && league.groupsInTier > 1 ? `Grupo ${league.groupNo} de ${league.groupsInTier} (hasta 30 cuentas)` : "Tu grupo de esta semana"}
           </p>
         </div>
       </div>
@@ -79,6 +82,9 @@ export function LeaguePanel({ league }: { league: LeagueData }) {
           );
         })}
       </ol>
+      <Link href="/ligas" className="flex items-center justify-between gap-2 rounded-[var(--r-md)] px-1 py-1 text-sm font-black text-brand-ink hover:underline">
+        Ver todas las ligas y tu historial <ChevronRight size={18} aria-hidden />
+      </Link>
       {league.entries.length === 1 && <p className="rounded-[var(--r-md)] bg-surface-2 px-3 py-2 text-sm font-bold text-muted">Por ahora no hay nadie más en esta liga. Comparte tu código de amistad (arriba) para competir con alguien.</p>}
       <p className="text-xs text-muted">
         Cada domingo se cierra la semana. Con 5 o más activos sube el 30 % de arriba y baja el 20 % de abajo; con menos, sube quien pase el mínimo de XP de la liga. Sin estudiar en toda la semana, bajas. Subir da gemas.

@@ -12,6 +12,8 @@ import { ERROR_LABEL, type ErrorCategory } from "@/lib/grading";
 import { activeTimeStats, areaProgress, consistency, errorStats, friendChallenge, observedRetention, oralStats, PERIODS, periodStart, sessionStats, SMALL_SAMPLE, vocabStates, type Period } from "@/lib/insights";
 import { Bar } from "@/components/ui";
 import { SectionHeader } from "@/components/ux/SectionHeader";
+import { mapOf } from "@/lib/map";
+import { nextStop } from "@/lib/map-rules";
 
 export const metadata = { title: "Progreso" };
 
@@ -22,6 +24,7 @@ const ICONS = { star: Star, flame: Flame, book: BookOpen, trophy: Trophy, mic: M
 
 export default async function Progress({ searchParams }: PageProps<"/progreso">) {
   const profile = await requireProfile();
+  const islandsP = mapOf(profile.userId);
   const s = settingsOf(profile);
   const p = (["7", "30", "90", "all"].includes(String((await searchParams).p)) ? (await searchParams).p : "30") as Period;
   const from = periodStart(profile, p);
@@ -93,6 +96,8 @@ export default async function Progress({ searchParams }: PageProps<"/progreso">)
         </section>
       )}
 
+      <CanDo islands={await islandsP} level={profile.level} />
+
       <section className="grid grid-cols-2 gap-3 md:grid-cols-4" aria-label="Resumen del periodo">
         <Kpi label="Tiempo activo" value={knownSince ? fmtMin(act.total) : "Sin datos"} hint={knownSince ? `Medido desde ${knownSince}; antes, desconocido` : "Se empieza a medir desde esta versión"} />
         <Kpi label="Sesiones" value={sess.started} hint={sess.started ? `${sess.finished} terminadas · ${sess.missions} misiones` : "Ninguna en este periodo"} />
@@ -143,7 +148,7 @@ export default async function Progress({ searchParams }: PageProps<"/progreso">)
                 <p className="mb-2 text-sm font-black">
                   {k === "words" ? "Palabras" : "Expresiones (phrasal verbs, frases, idioms…)"} · {total}
                 </p>
-                <ul className="grid grid-cols-5 gap-2 text-center">
+                <ul className="grid grid-cols-3 gap-2 text-center sm:grid-cols-5">
                   {(
                     [
                       ["explored", "Explorada"],
@@ -153,9 +158,9 @@ export default async function Progress({ searchParams }: PageProps<"/progreso">)
                       ["consolidated", "Consolidada"],
                     ] as const
                   ).map(([key, label]) => (
-                    <li key={key} className="rounded-[var(--r-sm)] bg-surface-2 p-2">
+                    <li key={key} className="min-w-0 rounded-[var(--r-sm)] bg-surface-2 p-2">
                       <p className="text-xl font-black">{v[key]}</p>
-                      <p className="text-xs font-bold leading-tight text-muted">{label}</p>
+                      <p className="break-words text-[0.7rem] font-bold leading-tight text-muted">{label}</p>
                     </li>
                   ))}
                 </ul>
@@ -382,5 +387,55 @@ function Kpi({ label, value, hint }: { label: string; value: number | string; hi
       <p className="text-sm font-bold text-muted">{label}</p>
       {hint && <p className="mt-1 text-xs text-muted">{hint}</p>}
     </div>
+  );
+}
+
+const CAN_KIND: Record<string, string> = { lesson: "Lección", mission: "Situación", interview: "Entrevista", roleplay: "Conversación", reading: "Lectura" };
+
+/**
+ * Lo que ya puedes hacer en inglés: las situaciones reales completadas por nivel (no puntos). Responde a lo más criticado
+ * de las apps de idiomas: mucho XP y poca idea de qué sabes hacer de verdad.
+ */
+function CanDo({ islands, level }: { islands: Awaited<ReturnType<typeof mapOf>>; level: string }) {
+  const done = islands.map((isl) => ({ level: isl.level, stops: isl.sections.flatMap((s) => s.stops.filter((x) => x.done)), total: isl.total })).filter((x) => x.stops.length);
+  const next = nextStop(islands, level);
+  return (
+    <section className="module flex flex-col gap-3 p-5" aria-labelledby="puedes">
+      <div>
+        <h2 id="puedes" className="font-black">
+          Lo que ya puedes hacer en inglés
+        </h2>
+        <p className="text-sm text-muted">Situaciones reales que ya practicaste, por nivel. Esto mide más que los puntos.</p>
+      </div>
+      {done.length === 0 ? (
+        <p className="rounded-[var(--r-md)] bg-surface-2 p-3 text-sm font-bold text-muted">Todavía nada: completa tu primera lección o misión y aparecerá aquí.</p>
+      ) : (
+        <ul className="flex flex-col gap-3">
+          {done.map((g) => (
+            <li key={g.level}>
+              <p className="mb-1.5 text-xs font-black uppercase tracking-wide text-muted">
+                {g.level} · {g.stops.length} de {g.total}
+              </p>
+              <ul className="flex flex-wrap gap-1.5">
+                {g.stops.slice(0, 12).map((x) => (
+                  <li key={x.id} className="chip text-xs" title={CAN_KIND[x.kind]}>
+                    ✓ {x.title}
+                  </li>
+                ))}
+                {g.stops.length > 12 && <li className="chip text-xs">+{g.stops.length - 12} más</li>}
+              </ul>
+            </li>
+          ))}
+        </ul>
+      )}
+      {next && (
+        <Link href={next.stop.href} className="flex items-center justify-between gap-3 rounded-[var(--r-md)] bg-brand-soft px-3 py-2 text-sm font-black text-brand-ink">
+          <span>
+            Siguiente: {CAN_KIND[next.stop.kind]} «{next.stop.title}» ({next.island})
+          </span>
+          <span aria-hidden>→</span>
+        </Link>
+      )}
+    </section>
   );
 }

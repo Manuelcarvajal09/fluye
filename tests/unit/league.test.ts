@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addWeeks, decide, leagueWeek, nextTier, weekEnd } from "@/lib/league-rules";
+import { addWeeks, decide, leagueWeek, nextTier, weekEnd, cohorts, historyByTier, GROUP_SIZE } from "@/lib/league-rules";
 
 const g = (...xp: number[]) => xp.map((x, i) => ({ userId: `u${i}`, xp: x }));
 
@@ -30,5 +30,32 @@ describe("Ligas", () => {
     expect(decide(7, g(5000)).get("u0")?.result).toBe("stay");
     expect(nextTier(7, "up")).toBe(7);
     expect(nextTier(0, "down")).toBe(0);
+  });
+});
+
+describe("grupos de liga (escala)", () => {
+  const mk = (n: number) => Array.from({ length: n }, (_, i) => ({ userId: `u${String(i).padStart(4, "0")}`, joinedAt: new Date(2026, 0, 1, 0, 0, i) }));
+  it("reparte en grupos de 30 por orden de llegada", () => {
+    expect(cohorts(mk(10)).map((g) => g.length)).toEqual([10]);
+    expect(cohorts(mk(100)).map((g) => g.length)).toEqual([30, 30, 30, 10]);
+    expect(cohorts(mk(1000)).length).toBe(34);
+    expect(Math.max(...cohorts(mk(1000)).map((g) => g.length))).toBe(GROUP_SIZE);
+  });
+  it("entrar después no cambia el grupo de quien ya estaba", () => {
+    const a = cohorts(mk(45));
+    const b = cohorts([...mk(45), { userId: "nuevo", joinedAt: new Date(2026, 0, 2) }]);
+    expect(b[0].map((m) => m.userId)).toEqual(a[0].map((m) => m.userId));
+    expect(b[1].at(-1)!.userId).toBe("nuevo");
+  });
+  it("el historial cuenta semanas, primeros puestos, ascensos y mejor puesto por nivel", () => {
+    const h = historyByTier([
+      { tier: 0, rank: 1, result: "up" },
+      { tier: 1, rank: 3, result: "stay" },
+      { tier: 1, rank: 1, result: "up" },
+      { tier: 2, rank: null, result: null },
+    ]);
+    expect(h[0]).toEqual({ tier: 0, weeks: 1, wins: 1, ups: 1, best: 1 });
+    expect(h[1]).toEqual({ tier: 1, weeks: 2, wins: 1, ups: 1, best: 1 });
+    expect(h[2].weeks).toBe(0);
   });
 });

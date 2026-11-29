@@ -1,10 +1,10 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Bell, BookOpen, Flame, Gift, Heart, NotebookPen, Trophy, UserPlus, X } from "lucide-react";
+import { Bell, BookOpen, Flame, Gift, Heart, Info, Layers, NotebookPen, Trophy, UserPlus, X } from "lucide-react";
 import type { Notice } from "@/lib/notifications";
 
-const ICON = { gift: Gift, friend: UserPlus, league: Trophy, journal: NotebookPen, reading: BookOpen, reaction: Heart, streak: Flame } as const;
+const ICON = { gift: Gift, friend: UserPlus, league: Trophy, journal: NotebookPen, reading: BookOpen, reaction: Heart, streak: Flame, review: Layers, info: Info } as const;
 const KEY = "fluye-notices-seen";
 
 /**

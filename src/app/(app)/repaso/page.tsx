@@ -87,7 +87,7 @@ export default async function Review({ searchParams }: PageProps<"/repaso">) {
     return (
       <div className="flex flex-col gap-6">
         <SectionHeader art="repaso" title="Repaso" />
-        {filters}
+        {/* Primero el mensaje y la acción; los filtros quedan debajo (con todo al día no son lo importante). */}
         <div className="empty-state">
           <EmptyArt kind={col && !col.items.length ? "vacio-colecciones" : "vacio-repasos"} mood={col && !col.items.length ? "think" : "cheer"} />
           <h2 className="font-display text-2xl font-extrabold">{col && !col.items.length ? "Esta colección está vacía" : "Aquí estás al día"}</h2>
@@ -95,6 +95,11 @@ export default async function Review({ searchParams }: PageProps<"/repaso">) {
             {next ? `La siguiente tarjeta de este filtro vence en ${fmtInterval(next.due.getTime() - now.getTime())}. Si quieres practicar ya, usa «Adelantar».` : col ? "Aún no activas entradas de esta colección. Estúdiala para crear sus tarjetas." : "Todavía no tienes tarjetas con este filtro."}
           </p>
           <div className="flex flex-wrap justify-center gap-3">
+            {next && !early && (
+              <Link href={link({ adelantar: "1" })} className="btn btn-primary">
+                Adelantar repasos
+              </Link>
+            )}
             {col && (
               <Link href={`/sesion?coleccion=${col.id}`} className="btn btn-primary">
                 Estudiar «{col.name}»
@@ -105,6 +110,7 @@ export default async function Review({ searchParams }: PageProps<"/repaso">) {
             </Link>
           </div>
         </div>
+        {filters}
       </div>
     );
   }

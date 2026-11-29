@@ -5,7 +5,7 @@ import type { Profile } from "./user";
 import { settingsOf } from "./user";
 import { lookOf, wearOf } from "./look";
 import { awardGems } from "./rewards";
-import { LEAGUES, PROMOTE_GEMS, addWeeks, decide, leagueWeek, nextTier, weekEnd, type Result } from "./league-rules";
+import { LEAGUES, PROMOTE_GEMS, addWeeks, cohorts, decide, historyByTier, leagueWeek, nextTier, weekEnd, type Result, type TierHistory } from "./league-rules";
 
 const L = schema.leagueMembers;
 
@@ -42,7 +42,8 @@ async function closeWeek(week: string) {
   const xp = await weekXp(members.map((m) => m.userId), week);
   const byTier = new Map<number, typeof members>();
   for (const m of members) byTier.set(m.tier, [...(byTier.get(m.tier) ?? []), m]);
-  for (const [tier, group] of byTier) {
+  const groups = [...byTier].flatMap(([tier, all]) => cohorts(all).map((group) => [tier, group] as const));
+  for (const [tier, group] of groups) {
     const res = decide(tier, group.map((m) => ({ userId: m.userId, xp: xp.get(m.userId) ?? 0 })));
     for (const m of group) {
       const r = res.get(m.userId)!;
@@ -93,6 +94,8 @@ export type LeagueView = {
   week: string;
   endsAt: string;
   entries: LeagueEntry[];
+  groupNo: number;
+  groupsInTier: number;
   last: { tier: number; result: Result; rank: number | null; size: number | null; gems: number; seen: boolean; week: string } | null;
 };
 
@@ -100,7 +103,11 @@ export type LeagueView = {
 export async function leagueView(profile: Profile, friendIds: Set<string>): Promise<LeagueView> {
   const me = await ensureLeague(profile);
   const d = db();
-  const group = await d.select().from(L).where(and(eq(L.week, me.week), eq(L.tier, me.tier)));
+  const all = await d.select().from(L).where(and(eq(L.week, me.week), eq(L.tier, me.tier)));
+  // Solo tu grupo (hasta 30 cuentas), no todo el nivel.
+  const groups = cohorts(all);
+  const gi = Math.max(0, groups.findIndex((g) => g.some((m) => m.userId === profile.userId)));
+  const group = groups[gi] ?? [];
   const ids = group.map((g) => g.userId);
   const [xp, people] = await Promise.all([weekXp(ids, me.week), ids.length ? d.select().from(schema.profiles).where(inArray(schema.profiles.userId, ids)) : Promise.resolve([])]);
   const standings = ids.map((id) => ({ userId: id, xp: xp.get(id) ?? 0 }));
@@ -123,6 +130,8 @@ export async function leagueView(profile: Profile, friendIds: Set<string>): Prom
   return {
     tier: me.tier,
     name: LEAGUES[me.tier],
+    groupNo: gi + 1,
+    groupsInTier: groups.length,
     week: me.week,
     endsAt: weekEnd(me.week),
     entries,
@@ -133,4 +142,15 @@ export async function leagueView(profile: Profile, friendIds: Set<string>): Prom
 /** Marca como visto el aviso del resultado de una semana. */
 export async function markLeagueSeen(userId: string, week: string) {
   await db().update(L).set({ seen: true }).where(and(eq(L.userId, userId), eq(L.week, week)));
+}
+
+/** Para la página de ligas: cuántas cuentas hay en cada nivel esta semana y tu historial por nivel. */
+export async function leaguesOverview(profile: Profile): Promise<{ week: string; tier: number; counts: number[]; history: TierHistory[]; weeks: number }> {
+  const me = await ensureLeague(profile);
+  const d = db();
+  const [counts, mine] = await Promise.all([
+    d.select({ tier: L.tier, n: sql<number>`count(*)::int` }).from(L).where(eq(L.week, me.week)).groupBy(L.tier),
+    d.select({ tier: L.tier, rank: L.rank, result: L.result }).from(L).where(eq(L.userId, profile.userId)),
+  ]);
+  return { week: me.week, tier: me.tier, counts: LEAGUES.map((_, t) => counts.find((c) => c.tier === t)?.n ?? 0), history: historyByTier(mine), weeks: mine.filter((r) => r.result).length };
 }
