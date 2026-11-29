@@ -1,0 +1,4748 @@
+[
+  {
+    "id": "phr-is-there-a-pharmacy-near-here",
+    "type": "phrase",
+    "term": "is there a pharmacy near here?",
+    "level": "A1",
+    "topic": "travel",
+    "freq": 5,
+    "ipa": "/ɪz ðɛr ə ˈfɑrməsi ˌnɪr ˈhɪr/",
+    "es": "¿hay una farmacia por aquí?",
+    "def": "asking if a certain place is close to where you are",
+    "note": "Cambia el lugar: is there a gas station / an ATM near here? También se dice around here.",
+    "areas": [
+      "viajes",
+      "salud"
+    ],
+    "ex": [
+      {
+        "en": "Sorry to bother you. [Is there a pharmacy near here]?",
+        "es": "Perdón la molestia. ¿Hay una farmacia por aquí?"
+      },
+      {
+        "en": "Hi, [is there a pharmacy near here]? My son is sick.",
+        "es": "Hola, ¿hay una farmacia por aquí? Mi hijo está enfermo."
+      }
+    ]
+  },
+  {
+    "id": "col-two-blocks-down",
+    "type": "collocation",
+    "term": "two blocks down",
+    "level": "A2",
+    "topic": "travel",
+    "freq": 4,
+    "ipa": "/ˈtu blɑks ˈdaʊn/",
+    "es": "dos cuadras más adelante",
+    "def": "a short distance further along the same street",
+    "note": "En Canadá las distancias en la ciudad se cuentan en blocks (cuadras).",
+    "areas": [
+      "viajes",
+      "transporte"
+    ],
+    "ex": [
+      {
+        "en": "The clinic is [two blocks down] on the right.",
+        "es": "La clínica está dos cuadras más adelante, a la derecha."
+      },
+      {
+        "en": "Keep walking; it's [two blocks down] from here.",
+        "es": "Siga caminando; está a dos cuadras de aquí."
+      }
+    ]
+  },
+  {
+    "id": "col-on-the-corner-of",
+    "type": "collocation",
+    "term": "on the corner of",
+    "level": "A2",
+    "topic": "travel",
+    "freq": 4,
+    "ipa": "/ɑn ðə ˈkɔrnər əv/",
+    "es": "en la esquina de",
+    "def": "at the place where two named streets meet",
+    "note": "Con on, no in: on the corner of Jasper Avenue and 109 Street.",
+    "areas": [
+      "viajes",
+      "transporte"
+    ],
+    "ex": [
+      {
+        "en": "The bank is [on the corner of] Main and First.",
+        "es": "El banco está en la esquina de Main y First."
+      },
+      {
+        "en": "We live [on the corner of] 82nd Avenue and 104th Street.",
+        "es": "Vivimos en la esquina de la avenida 82 y la calle 104."
+      }
+    ]
+  },
+  {
+    "id": "phr-its-within-walking-distance",
+    "type": "phrase",
+    "term": "it's within walking distance",
+    "level": "B1",
+    "topic": "travel",
+    "freq": 4,
+    "ipa": "/ɪts wɪˈðɪn ˈwɔkɪŋ ˌdɪstəns/",
+    "es": "se puede ir caminando",
+    "def": "it is close enough to go there on foot",
+    "note": "Pregunta: Is it within walking distance? En invierno, lo cerca se siente lejos a -30.",
+    "areas": [
+      "viajes",
+      "transporte"
+    ],
+    "ex": [
+      {
+        "en": "Don't take a cab; [it's within walking distance].",
+        "es": "No tomes taxi; se puede ir caminando."
+      },
+      {
+        "en": "The hotel is great, and [it's within walking distance] of everything.",
+        "es": "El hotel es muy bueno y queda cerca de todo a pie."
+      }
+    ]
+  },
+  {
+    "id": "phr-could-you-show-me-on-the-map",
+    "type": "phrase",
+    "term": "could you show me on the map?",
+    "level": "A2",
+    "topic": "travel",
+    "freq": 5,
+    "ipa": "/kʊd ju ˈʃoʊ mi ɑn ðə ˈmæp/",
+    "es": "¿me lo puede mostrar en el mapa?",
+    "def": "asking someone to point to a place on a map or phone",
+    "note": "Muy útil si no entiendes las indicaciones: enseña el mapa de tu teléfono.",
+    "areas": [
+      "viajes",
+      "transporte"
+    ],
+    "ex": [
+      {
+        "en": "Sorry, I'm new here. [Could you show me on the map]?",
+        "es": "Perdón, soy nuevo aquí. ¿Me lo puede mostrar en el mapa?"
+      },
+      {
+        "en": "I'm a bit confused. [Could you show me on the map], please?",
+        "es": "Estoy algo confundida. ¿Me lo puede mostrar en el mapa, por favor?"
+      }
+    ]
+  },
+  {
+    "id": "phr-keep-going-until",
+    "type": "phrase",
+    "term": "keep going until…",
+    "level": "A2",
+    "topic": "travel",
+    "freq": 4,
+    "ipa": "/ˈkip ˈɡoʊɪŋ ənˈtɪl/",
+    "es": "siga hasta…",
+    "def": "continue in the same direction until you reach a place",
+    "areas": [
+      "viajes",
+      "transporte"
+    ],
+    "ex": [
+      {
+        "en": "[Keep going until] you see a big church.",
+        "es": "Siga hasta que vea una iglesia grande."
+      },
+      {
+        "en": "[Keep going until] the end of the road, then turn left.",
+        "es": "Siga hasta el final del camino y luego dé vuelta a la izquierda."
+      }
+    ]
+  },
+  {
+    "id": "phr-its-on-your-left",
+    "type": "phrase",
+    "term": "it's on your left",
+    "level": "A1",
+    "topic": "travel",
+    "freq": 5,
+    "ipa": "/ɪts ɑn jʊr ˈlɛft/",
+    "es": "está a su izquierda",
+    "def": "the place will be on the left side as you walk or drive",
+    "note": "Igual con right: it's on your right. No digas «at your left».",
+    "areas": [
+      "viajes",
+      "transporte"
+    ],
+    "ex": [
+      {
+        "en": "Walk past the bank. [It's on your left].",
+        "es": "Pase el banco. Está a su izquierda."
+      },
+      {
+        "en": "The pharmacy? [It's on your left], next to the café.",
+        "es": "¿La farmacia? Está a su izquierda, junto al café."
+      }
+    ]
+  },
+  {
+    "id": "phr-you-cant-miss-it",
+    "type": "phrase",
+    "term": "you can't miss it",
+    "level": "A2",
+    "topic": "travel",
+    "freq": 4,
+    "ipa": "/ju ˈkænt ˈmɪs ɪt/",
+    "es": "no tiene pérdida",
+    "def": "said when a place is very easy to see or find",
+    "areas": [
+      "viajes",
+      "transporte"
+    ],
+    "ex": [
+      {
+        "en": "It's a huge red building. [You can't miss it].",
+        "es": "Es un edificio rojo enorme. No tiene pérdida."
+      },
+      {
+        "en": "Go up the hill and the hospital is right there. [You can't miss it].",
+        "es": "Suba la colina y ahí está el hospital. No tiene pérdida."
+      }
+    ]
+  },
+  {
+    "id": "phr-take-the-second-left",
+    "type": "phrase",
+    "term": "take the second left",
+    "level": "A2",
+    "topic": "travel",
+    "freq": 4,
+    "ipa": "/ˈteɪk ðə ˈsɛkənd ˈlɛft/",
+    "es": "tome la segunda a la izquierda",
+    "def": "turn left at the second street you come to",
+    "note": "También: take the first right, take the next left.",
+    "areas": [
+      "viajes",
+      "transporte"
+    ],
+    "ex": [
+      {
+        "en": "[Take the second left] after the gas station.",
+        "es": "Tome la segunda a la izquierda después de la gasolinera."
+      },
+      {
+        "en": "Go straight for a bit, then [take the second left].",
+        "es": "Siga derecho un poco y luego tome la segunda a la izquierda."
+      }
+    ]
+  },
+  {
+    "id": "col-at-the-lights",
+    "type": "collocation",
+    "term": "at the lights",
+    "level": "A2",
+    "topic": "travel",
+    "freq": 4,
+    "ipa": "/æt ðə ˈlaɪts/",
+    "es": "en el semáforo",
+    "def": "at the traffic lights where cars must stop",
+    "note": "En Canadá se dice mucho the lights para el semáforo: turn right at the lights.",
+    "syn": [
+      "traffic light"
+    ],
+    "areas": [
+      "viajes",
+      "transporte"
+    ],
+    "tags": [
+      "ca"
+    ],
+    "ex": [
+      {
+        "en": "Turn right [at the lights] and park behind the store.",
+        "es": "Dé vuelta a la derecha en el semáforo y estaciónese detrás de la tienda."
+      },
+      {
+        "en": "The bus stop is just past the café, [at the lights].",
+        "es": "La parada está justo después del café, en el semáforo."
+      }
+    ]
+  },
+  {
+    "id": "voc-traffic-light",
+    "type": "vocab",
+    "term": "traffic light",
+    "level": "A1",
+    "topic": "travel",
+    "freq": 4,
+    "ipa": "/ˈtræfɪk ˌlaɪt/",
+    "es": "semáforo",
+    "def": "the red, yellow and green lights that control traffic",
+    "syn": [
+      "at the lights"
+    ],
+    "areas": [
+      "viajes",
+      "transporte"
+    ],
+    "ex": [
+      {
+        "en": "Go straight until the next [traffic light].",
+        "es": "Siga derecho hasta el siguiente semáforo."
+      },
+      {
+        "en": "The [traffic light] is broken, so drive carefully.",
+        "es": "El semáforo no sirve, así que maneje con cuidado."
+      }
+    ]
+  },
+  {
+    "id": "pv-go-past",
+    "type": "phrasal",
+    "term": "go past",
+    "level": "A2",
+    "topic": "travel",
+    "freq": 4,
+    "ipa": "/ɡoʊ ˈpæst/",
+    "es": "pasar (de largo) por",
+    "def": "to move beyond a place without stopping there",
+    "note": "Inseparable: go past the school. En indicaciones también: walk past, drive past.",
+    "sep": false,
+    "areas": [
+      "viajes",
+      "transporte"
+    ],
+    "ex": [
+      {
+        "en": "[Go past] the school and turn right.",
+        "es": "Pase la escuela y dé vuelta a la derecha."
+      },
+      {
+        "en": "We [went past] the hotel without seeing it.",
+        "es": "Pasamos el hotel sin verlo."
+      }
+    ]
+  },
+  {
+    "id": "voc-landmark",
+    "type": "vocab",
+    "term": "landmark",
+    "level": "B1",
+    "topic": "travel",
+    "freq": 3,
+    "ipa": "/ˈlændˌmɑrk/",
+    "es": "punto de referencia",
+    "def": "a building or place that is easy to see and helps you find your way",
+    "note": "Pide una referencia: Is there a landmark near it?",
+    "areas": [
+      "viajes",
+      "transporte"
+    ],
+    "ex": [
+      {
+        "en": "Is there a [landmark] near the address?",
+        "es": "¿Hay algún punto de referencia cerca de la dirección?"
+      },
+      {
+        "en": "The tall clock tower is a good [landmark].",
+        "es": "La torre del reloj es un buen punto de referencia."
+      }
+    ]
+  },
+  {
+    "id": "phr-im-looking-for",
+    "type": "phrase",
+    "term": "I'm looking for…",
+    "level": "A1",
+    "topic": "travel",
+    "freq": 5,
+    "ipa": "/aɪm ˈlʊkɪŋ fɔr/",
+    "es": "estoy buscando…",
+    "def": "a polite way to say what place or thing you want to find",
+    "note": "Más natural que «I search». Con lugares: I'm looking for the train station.",
+    "areas": [
+      "viajes",
+      "conversacion"
+    ],
+    "ex": [
+      {
+        "en": "Excuse me, [I'm looking for] the post office.",
+        "es": "Disculpe, estoy buscando la oficina de correos."
+      },
+      {
+        "en": "[I'm looking for] Gate 5. Is it this way?",
+        "es": "Estoy buscando la puerta 5. ¿Es por aquí?"
+      }
+    ]
+  },
+  {
+    "id": "phr-am-i-going-the-right-way",
+    "type": "phrase",
+    "term": "am I going the right way?",
+    "level": "A2",
+    "topic": "travel",
+    "freq": 4,
+    "ipa": "/æm aɪ ˈɡoʊɪŋ ðə ˈraɪt ˈweɪ/",
+    "es": "¿voy bien por aquí?",
+    "def": "asking if you are walking or driving in the correct direction",
+    "note": "Añade el destino: Am I going the right way for the hospital?",
+    "areas": [
+      "viajes",
+      "transporte"
+    ],
+    "ex": [
+      {
+        "en": "Sorry, [am I going the right way] to the university?",
+        "es": "Perdón, ¿voy bien para la universidad?"
+      },
+      {
+        "en": "[Am I going the right way] for the hospital?",
+        "es": "¿Voy bien por aquí para el hospital?"
+      }
+    ]
+  },
+  {
+    "id": "col-take-a-wrong-turn",
+    "type": "collocation",
+    "term": "take a wrong turn",
+    "level": "B1",
+    "topic": "travel",
+    "freq": 3,
+    "ipa": "/ˈteɪk ə ˈrɔŋ ˈtɜrn/",
+    "es": "equivocarse de vuelta (y perderse)",
+    "def": "to go the wrong way by turning onto the wrong street",
+    "areas": [
+      "viajes",
+      "transporte"
+    ],
+    "ex": [
+      {
+        "en": "I think we [took a wrong turn] somewhere.",
+        "es": "Creo que nos equivocamos de vuelta en algún lado."
+      },
+      {
+        "en": "If you [take a wrong turn], the map will find a new route.",
+        "es": "Si te equivocas de vuelta, el mapa busca otra ruta."
+      }
+    ]
+  },
+  {
+    "id": "col-a-ten-minute-walk",
+    "type": "collocation",
+    "term": "a ten-minute walk",
+    "level": "A2",
+    "topic": "travel",
+    "freq": 4,
+    "ipa": "/ə ˈtɛn ˌmɪnɪt ˈwɔk/",
+    "es": "a diez minutos caminando",
+    "def": "a distance you can walk in about ten minutes",
+    "note": "Con guion y minute en singular: a five-minute walk, a twenty-minute drive.",
+    "areas": [
+      "viajes",
+      "transporte"
+    ],
+    "ex": [
+      {
+        "en": "The clinic is [a ten-minute walk] from here.",
+        "es": "La clínica está a diez minutos caminando de aquí."
+      },
+      {
+        "en": "It's only [a ten-minute walk], so let's go on foot.",
+        "es": "Solo son diez minutos caminando; vámonos a pie."
+      }
+    ]
+  },
+  {
+    "id": "voc-northbound",
+    "type": "vocab",
+    "term": "northbound",
+    "level": "B1",
+    "topic": "travel",
+    "freq": 3,
+    "ipa": "/ˈnɔrθbaʊnd/",
+    "es": "con dirección al norte",
+    "def": "going toward the north; used for buses, trains and roads",
+    "note": "También southbound, eastbound, westbound. Revisa el letrero del andén o de la parada.",
+    "areas": [
+      "transporte",
+      "viajes"
+    ],
+    "ex": [
+      {
+        "en": "Take the [northbound] train to the university.",
+        "es": "Toma el tren con dirección norte hacia la universidad."
+      },
+      {
+        "en": "The [northbound] lanes are closed after a crash.",
+        "es": "Los carriles hacia el norte están cerrados por un choque."
+      }
+    ]
+  },
+  {
+    "id": "voc-pedestrian",
+    "type": "vocab",
+    "term": "pedestrian",
+    "level": "B1",
+    "topic": "travel",
+    "freq": 3,
+    "ipa": "/pəˈdɛstriən/",
+    "es": "peatón",
+    "def": "a person who is walking, not driving",
+    "areas": [
+      "viajes",
+      "transporte"
+    ],
+    "ex": [
+      {
+        "en": "Drivers must stop for a [pedestrian] at the crosswalk.",
+        "es": "Los conductores deben detenerse ante un peatón en el cruce."
+      },
+      {
+        "en": "A [pedestrian] was hit at this corner last year.",
+        "es": "Atropellaron a un peatón en esta esquina el año pasado."
+      }
+    ]
+  },
+  {
+    "id": "col-head-north",
+    "type": "collocation",
+    "term": "head north",
+    "level": "B1",
+    "topic": "travel",
+    "freq": 3,
+    "ipa": "/ˈhɛd ˈnɔrθ/",
+    "es": "ir hacia el norte",
+    "def": "to go in the direction of north",
+    "note": "Head + dirección o lugar: head south, head downtown, head west on this street.",
+    "areas": [
+      "viajes",
+      "transporte"
+    ],
+    "ex": [
+      {
+        "en": "[Head north] on this street for three blocks.",
+        "es": "Vaya hacia el norte por esta calle tres cuadras."
+      },
+      {
+        "en": "We [headed north] after lunch.",
+        "es": "Nos fuimos hacia el norte después de comer."
+      }
+    ]
+  },
+  {
+    "id": "voc-traffic-circle",
+    "type": "vocab",
+    "term": "traffic circle",
+    "level": "B1",
+    "topic": "travel",
+    "freq": 3,
+    "ipa": "/ˈtræfɪk ˌsɜrkəl/",
+    "es": "glorieta",
+    "def": "a round place where several roads meet and cars drive around it",
+    "note": "En Alberta se dice traffic circle; en otros lugares, roundabout. Cede el paso a quien ya va dentro.",
+    "syn": [
+      "roundabout"
+    ],
+    "areas": [
+      "viajes",
+      "transporte"
+    ],
+    "tags": [
+      "ca"
+    ],
+    "ex": [
+      {
+        "en": "Take the second exit at the [traffic circle].",
+        "es": "Toma la segunda salida en la glorieta."
+      },
+      {
+        "en": "The [traffic circle] gets busy at rush hour.",
+        "es": "La glorieta se llena en hora pico."
+      }
+    ]
+  },
+  {
+    "id": "phr-whats-the-address",
+    "type": "phrase",
+    "term": "what's the address?",
+    "level": "A1",
+    "topic": "travel",
+    "freq": 5,
+    "ipa": "/wʌts ði ˈædrɛs/",
+    "es": "¿cuál es la dirección?",
+    "def": "asking for the street and number of a place",
+    "areas": [
+      "viajes",
+      "emergencias"
+    ],
+    "ex": [
+      {
+        "en": "[What's the address]? I'll put it in my phone.",
+        "es": "¿Cuál es la dirección? La pongo en mi teléfono."
+      },
+      {
+        "en": "I'm coming by cab. [What's the address]?",
+        "es": "Voy en taxi. ¿Cuál es la dirección?"
+      }
+    ]
+  },
+  {
+    "id": "phr-where-can-i-buy-a-ticket",
+    "type": "phrase",
+    "term": "where can I buy a ticket?",
+    "level": "A1",
+    "topic": "travel",
+    "freq": 5,
+    "ipa": "/ˈwɛr kən aɪ ˈbaɪ ə ˈtɪkɪt/",
+    "es": "¿dónde compro un boleto?",
+    "def": "asking where to pay for a ride on a bus or train",
+    "areas": [
+      "transporte",
+      "viajes"
+    ],
+    "ex": [
+      {
+        "en": "Excuse me, [where can I buy a ticket]?",
+        "es": "Disculpe, ¿dónde compro un boleto?"
+      },
+      {
+        "en": "[Where can I buy a ticket] for the train to the airport?",
+        "es": "¿Dónde compro un boleto para el tren al aeropuerto?"
+      }
+    ]
+  },
+  {
+    "id": "col-monthly-pass",
+    "type": "collocation",
+    "term": "monthly pass",
+    "level": "A2",
+    "topic": "travel",
+    "freq": 4,
+    "ipa": "/ˈmʌnθli ˈpæs/",
+    "es": "pase mensual",
+    "def": "a ticket you can use as many times as you want for one month",
+    "note": "Pregunta por descuentos: Is there a discount for students or low-income riders?",
+    "areas": [
+      "transporte",
+      "viajes"
+    ],
+    "ex": [
+      {
+        "en": "A [monthly pass] is cheaper if you ride every day.",
+        "es": "El pase mensual sale más barato si viajas diario."
+      },
+      {
+        "en": "I bought a [monthly pass] for March.",
+        "es": "Compré un pase mensual para marzo."
+      }
+    ]
+  },
+  {
+    "id": "phr-do-i-need-exact-change",
+    "type": "phrase",
+    "term": "do I need exact change?",
+    "level": "A2",
+    "topic": "travel",
+    "freq": 3,
+    "ipa": "/du aɪ ˈnid ɪɡˈzækt ˈtʃeɪndʒ/",
+    "es": "¿necesito el cambio exacto?",
+    "def": "asking if you must pay with the precise amount in coins",
+    "note": "En muchos autobuses el chofer no da cambio; paga con tarjeta o con monedas exactas.",
+    "areas": [
+      "transporte",
+      "viajes"
+    ],
+    "ex": [
+      {
+        "en": "[Do I need exact change] for the bus?",
+        "es": "¿Necesito el cambio exacto para el autobús?"
+      },
+      {
+        "en": "Hi, [do I need exact change], or can I pay by card?",
+        "es": "Hola, ¿necesito el cambio exacto o puedo pagar con tarjeta?"
+      }
+    ]
+  },
+  {
+    "id": "voc-platform",
+    "type": "vocab",
+    "term": "platform",
+    "level": "A2",
+    "topic": "travel",
+    "freq": 4,
+    "ipa": "/ˈplætfɔrm/",
+    "es": "andén",
+    "def": "the place next to the tracks where you wait for a train",
+    "areas": [
+      "transporte",
+      "viajes"
+    ],
+    "ex": [
+      {
+        "en": "The train downtown leaves from [platform] two.",
+        "es": "El tren al centro sale del andén dos."
+      },
+      {
+        "en": "Please stand back from the edge of the [platform].",
+        "es": "Por favor, aléjese de la orilla del andén."
+      }
+    ]
+  },
+  {
+    "id": "phr-this-is-my-stop",
+    "type": "phrase",
+    "term": "this is my stop",
+    "level": "A2",
+    "topic": "travel",
+    "freq": 4,
+    "ipa": "/ðɪs ɪz maɪ ˈstɑp/",
+    "es": "aquí me bajo",
+    "def": "said when you need to get off the bus or train here",
+    "note": "Si hay mucha gente: Excuse me, this is my stop.",
+    "areas": [
+      "transporte",
+      "viajes"
+    ],
+    "ex": [
+      {
+        "en": "Excuse me, [this is my stop].",
+        "es": "Con permiso, aquí me bajo."
+      },
+      {
+        "en": "Oh! [This is my stop]. See you tomorrow!",
+        "es": "¡Ay! Aquí me bajo. ¡Nos vemos mañana!"
+      }
+    ]
+  },
+  {
+    "id": "col-miss-my-stop",
+    "type": "collocation",
+    "term": "miss my stop",
+    "level": "B1",
+    "topic": "travel",
+    "freq": 3,
+    "ipa": "/ˈmɪs maɪ ˈstɑp/",
+    "es": "pasarme de mi parada",
+    "def": "to not get off the bus or train at the right place",
+    "areas": [
+      "transporte",
+      "viajes"
+    ],
+    "ex": [
+      {
+        "en": "I fell asleep and [missed my stop].",
+        "es": "Me quedé dormido y me pasé de mi parada."
+      },
+      {
+        "en": "Tell me when we arrive so I don't [miss my stop].",
+        "es": "Avísame cuando lleguemos para no pasarme de mi parada."
+      }
+    ]
+  },
+  {
+    "id": "phr-could-you-tell-me-when-we-get-to",
+    "type": "phrase",
+    "term": "could you tell me when we get to…?",
+    "level": "A2",
+    "topic": "travel",
+    "freq": 4,
+    "ipa": "/kʊd ju ˈtɛl mi wɛn wi ˈɡɛt tu/",
+    "es": "¿me avisa cuando lleguemos a…?",
+    "def": "asking the driver or a passenger to tell you when to get off",
+    "note": "Siéntate cerca del chofer para que te pueda avisar.",
+    "areas": [
+      "transporte",
+      "viajes"
+    ],
+    "ex": [
+      {
+        "en": "[Could you tell me when we get to] the hospital?",
+        "es": "¿Me avisa cuando lleguemos al hospital?"
+      },
+      {
+        "en": "Sorry, [could you tell me when we get to] Main Street?",
+        "es": "Perdón, ¿me avisa cuando lleguemos a Main Street?"
+      }
+    ]
+  },
+  {
+    "id": "col-taxi-stand",
+    "type": "collocation",
+    "term": "taxi stand",
+    "level": "A2",
+    "topic": "travel",
+    "freq": 3,
+    "ipa": "/ˈtæksi ˌstænd/",
+    "es": "sitio de taxis",
+    "def": "a place where taxis wait for passengers",
+    "areas": [
+      "transporte",
+      "viajes"
+    ],
+    "ex": [
+      {
+        "en": "There's a [taxi stand] outside the hotel.",
+        "es": "Hay un sitio de taxis afuera del hotel."
+      },
+      {
+        "en": "Go to the [taxi stand] by door seven.",
+        "es": "Vaya al sitio de taxis junto a la puerta siete."
+      }
+    ]
+  },
+  {
+    "id": "phr-could-you-call-me-a-cab",
+    "type": "phrase",
+    "term": "could you call me a cab?",
+    "level": "A2",
+    "topic": "travel",
+    "freq": 4,
+    "ipa": "/kʊd ju ˈkɔl mi ə ˈkæb/",
+    "es": "¿me puede pedir un taxi?",
+    "def": "asking someone to phone for a taxi for you",
+    "note": "Cab = taxi. Útil en hoteles, restaurantes y hospitales.",
+    "areas": [
+      "transporte",
+      "viajes"
+    ],
+    "ex": [
+      {
+        "en": "It's late. [Could you call me a cab]?",
+        "es": "Ya es tarde. ¿Me puede pedir un taxi?"
+      },
+      {
+        "en": "Hi, [could you call me a cab] to the airport?",
+        "es": "Hola, ¿me puede pedir un taxi al aeropuerto?"
+      }
+    ]
+  },
+  {
+    "id": "phr-please-take-me-to-this-address",
+    "type": "phrase",
+    "term": "please take me to this address",
+    "level": "A1",
+    "topic": "travel",
+    "freq": 4,
+    "ipa": "/pliz ˈteɪk mi tə ðɪs ˈædrɛs/",
+    "es": "lléveme a esta dirección, por favor",
+    "def": "a simple way to tell a driver where you want to go",
+    "note": "Enseña la dirección escrita en tu teléfono; así evitas errores con los números.",
+    "areas": [
+      "transporte",
+      "viajes"
+    ],
+    "ex": [
+      {
+        "en": "Hi! [Please take me to this address].",
+        "es": "¡Hola! Lléveme a esta dirección, por favor."
+      },
+      {
+        "en": "[Please take me to this address]. It's near the hospital.",
+        "es": "Lléveme a esta dirección, por favor. Está cerca del hospital."
+      }
+    ]
+  },
+  {
+    "id": "col-rideshare-app",
+    "type": "collocation",
+    "term": "rideshare app",
+    "level": "B1",
+    "topic": "travel",
+    "freq": 4,
+    "ipa": "/ˈraɪdʃɛr ˌæp/",
+    "es": "app de viajes en auto",
+    "def": "a phone app you use to ask a private driver to pick you up",
+    "note": "Antes de subir, revisa la placa y pregunta: Who are you here for?",
+    "areas": [
+      "transporte",
+      "viajes"
+    ],
+    "ex": [
+      {
+        "en": "I'll order a car on the [rideshare app].",
+        "es": "Voy a pedir un carro en la app de viajes."
+      },
+      {
+        "en": "The [rideshare app] says the driver is two minutes away.",
+        "es": "La app dice que el conductor está a dos minutos."
+      }
+    ]
+  },
+  {
+    "id": "phr-my-ride-is-here",
+    "type": "phrase",
+    "term": "my ride is here",
+    "level": "A2",
+    "topic": "travel",
+    "freq": 4,
+    "ipa": "/maɪ ˈraɪd ɪz ˈhɪr/",
+    "es": "ya llegó mi aventón",
+    "def": "the car that is picking you up has arrived",
+    "note": "Ride = el carro que te recoge (taxi, app o un amigo).",
+    "areas": [
+      "transporte",
+      "viajes"
+    ],
+    "ex": [
+      {
+        "en": "Gotta go, [my ride is here]!",
+        "es": "¡Me voy, ya llegó mi aventón!"
+      },
+      {
+        "en": "[My ride is here]. Thanks for dinner!",
+        "es": "Ya llegaron por mí. ¡Gracias por la cena!"
+      }
+    ]
+  },
+  {
+    "id": "col-main-entrance",
+    "type": "collocation",
+    "term": "main entrance",
+    "level": "A2",
+    "topic": "travel",
+    "freq": 4,
+    "ipa": "/ˈmeɪn ˈɛntrəns/",
+    "es": "entrada principal",
+    "def": "the biggest or most important door of a building",
+    "areas": [
+      "viajes",
+      "transporte",
+      "salud"
+    ],
+    "ex": [
+      {
+        "en": "I'm waiting at the [main entrance] of the hospital.",
+        "es": "Estoy esperando en la entrada principal del hospital."
+      },
+      {
+        "en": "Meet me by the [main entrance] at six.",
+        "es": "Nos vemos en la entrada principal a las seis."
+      }
+    ]
+  },
+  {
+    "id": "phr-right-here-is-fine",
+    "type": "phrase",
+    "term": "right here is fine",
+    "level": "A2",
+    "topic": "travel",
+    "freq": 4,
+    "ipa": "/ˈraɪt hɪr ɪz ˈfaɪn/",
+    "es": "aquí está bien",
+    "def": "telling a driver they can stop and let you out here",
+    "areas": [
+      "transporte",
+      "viajes"
+    ],
+    "ex": [
+      {
+        "en": "[Right here is fine], thanks.",
+        "es": "Aquí está bien, gracias."
+      },
+      {
+        "en": "You can stop by the corner. [Right here is fine].",
+        "es": "Puede parar en la esquina. Aquí está bien."
+      }
+    ]
+  },
+  {
+    "id": "voc-eta",
+    "type": "vocab",
+    "term": "ETA",
+    "level": "B1",
+    "topic": "travel",
+    "freq": 3,
+    "ipa": "/ˌi ti ˈeɪ/",
+    "es": "hora estimada de llegada",
+    "def": "short for estimated time of arrival",
+    "note": "Informal: What's your ETA? = ¿a qué hora llegas?",
+    "areas": [
+      "transporte",
+      "viajes"
+    ],
+    "ex": [
+      {
+        "en": "The driver's [ETA] is 7:15.",
+        "es": "El conductor llega aproximadamente a las 7:15."
+      },
+      {
+        "en": "What's your [ETA]? We're already here.",
+        "es": "¿A qué hora llegas? Nosotros ya estamos aquí."
+      }
+    ]
+  },
+  {
+    "id": "col-park-and-ride",
+    "type": "collocation",
+    "term": "park and ride",
+    "level": "B1",
+    "topic": "canada",
+    "freq": 3,
+    "ipa": "/ˈpɑrk ən ˈraɪd/",
+    "es": "estacionamiento para tomar el transporte",
+    "def": "a parking lot where you leave your car and take a bus or train",
+    "note": "Común en Edmonton y Calgary junto a estaciones del LRT.",
+    "areas": [
+      "transporte",
+      "viajes"
+    ],
+    "ex": [
+      {
+        "en": "I leave my car at the [park and ride] and take the train.",
+        "es": "Dejo mi carro en el estacionamiento de la estación y tomo el tren."
+      },
+      {
+        "en": "The [park and ride] fills up by eight a.m.",
+        "es": "El estacionamiento de la estación se llena antes de las ocho."
+      }
+    ]
+  },
+  {
+    "id": "col-out-of-service",
+    "type": "collocation",
+    "term": "out of service",
+    "level": "B1",
+    "topic": "travel",
+    "freq": 3,
+    "ipa": "/ˈaʊt əv ˈsɜrvɪs/",
+    "es": "fuera de servicio",
+    "def": "not working, or not taking passengers",
+    "areas": [
+      "transporte",
+      "viajes"
+    ],
+    "ex": [
+      {
+        "en": "The elevator is [out of service] today.",
+        "es": "El elevador está fuera de servicio hoy."
+      },
+      {
+        "en": "Sorry, this bus is [out of service].",
+        "es": "Perdón, este autobús está fuera de servicio."
+      }
+    ]
+  },
+  {
+    "id": "phr-im-here-on-vacation",
+    "type": "phrase",
+    "term": "I'm here on vacation",
+    "level": "A2",
+    "topic": "travel",
+    "freq": 4,
+    "ipa": "/aɪm ˈhɪr ɑn veɪˈkeɪʃən/",
+    "es": "vengo de vacaciones",
+    "def": "saying you are travelling for fun, not for work",
+    "note": "En Canadá también se oye on holiday. Es vacation, no «vacations».",
+    "areas": [
+      "viajes"
+    ],
+    "ex": [
+      {
+        "en": "[I'm here on vacation] for two weeks.",
+        "es": "Vengo de vacaciones dos semanas."
+      },
+      {
+        "en": "No, it's not for work. [I'm here on vacation].",
+        "es": "No, no es por trabajo. Vengo de vacaciones."
+      }
+    ]
+  },
+  {
+    "id": "phr-i-have-nothing-to-declare",
+    "type": "phrase",
+    "term": "I have nothing to declare",
+    "level": "A2",
+    "topic": "travel",
+    "freq": 4,
+    "ipa": "/aɪ hæv ˈnʌθɪŋ tə dɪˈklɛr/",
+    "es": "no tengo nada que declarar",
+    "def": "saying you are not bringing goods that customs must check",
+    "note": "Dilo solo si es cierto: comida, plantas y mucho efectivo suelen declararse.",
+    "areas": [
+      "viajes"
+    ],
+    "ex": [
+      {
+        "en": "No, [I have nothing to declare].",
+        "es": "No, no tengo nada que declarar."
+      },
+      {
+        "en": "[I have nothing to declare]; it's just clothes.",
+        "es": "No tengo nada que declarar; solo es ropa."
+      }
+    ]
+  },
+  {
+    "id": "phr-my-bag-didnt-arrive",
+    "type": "phrase",
+    "term": "my bag didn't arrive",
+    "level": "A2",
+    "topic": "travel",
+    "freq": 4,
+    "ipa": "/maɪ ˈbæɡ ˈdɪdənt əˈraɪv/",
+    "es": "mi maleta no llegó",
+    "def": "telling the airline your suitcase did not come out",
+    "note": "Ve al mostrador de equipaje antes de salir del aeropuerto y guarda tu etiqueta.",
+    "areas": [
+      "viajes"
+    ],
+    "ex": [
+      {
+        "en": "Excuse me, [my bag didn't arrive].",
+        "es": "Disculpe, mi maleta no llegó."
+      },
+      {
+        "en": "I waited an hour, but [my bag didn't arrive].",
+        "es": "Esperé una hora, pero mi maleta no llegó."
+      }
+    ]
+  },
+  {
+    "id": "phr-my-suitcase-is-damaged",
+    "type": "phrase",
+    "term": "my suitcase is damaged",
+    "level": "B1",
+    "topic": "travel",
+    "freq": 3,
+    "ipa": "/maɪ ˈsutkeɪs ɪz ˈdæmɪdʒd/",
+    "es": "mi maleta está dañada",
+    "def": "telling someone your suitcase is broken",
+    "note": "Repórtalo en el aeropuerto con fotos; después es más difícil reclamar.",
+    "areas": [
+      "viajes"
+    ],
+    "ex": [
+      {
+        "en": "[My suitcase is damaged]; one wheel is broken.",
+        "es": "Mi maleta está dañada; tiene una rueda rota."
+      },
+      {
+        "en": "I need to report that [my suitcase is damaged].",
+        "es": "Necesito reportar que mi maleta está dañada."
+      }
+    ]
+  },
+  {
+    "id": "voc-baggage-tag",
+    "type": "vocab",
+    "term": "baggage tag",
+    "level": "B1",
+    "topic": "travel",
+    "freq": 3,
+    "ipa": "/ˈbæɡɪdʒ ˌtæɡ/",
+    "es": "etiqueta de equipaje",
+    "def": "the sticker with a number that the airline puts on your bag",
+    "note": "El talón con el número suele ir pegado a tu pase de abordar; no lo tires.",
+    "areas": [
+      "viajes"
+    ],
+    "ex": [
+      {
+        "en": "Do you have your [baggage tag]?",
+        "es": "¿Tiene la etiqueta de su equipaje?"
+      },
+      {
+        "en": "The number is on the [baggage tag] they gave me.",
+        "es": "El número está en la etiqueta que me dieron."
+      }
+    ]
+  },
+  {
+    "id": "phr-my-flight-is-delayed",
+    "type": "phrase",
+    "term": "my flight is delayed",
+    "level": "A2",
+    "topic": "travel",
+    "freq": 4,
+    "ipa": "/maɪ ˈflaɪt ɪz dɪˈleɪd/",
+    "es": "mi vuelo está retrasado",
+    "def": "your plane will leave later than planned",
+    "areas": [
+      "viajes"
+    ],
+    "ex": [
+      {
+        "en": "[My flight is delayed] by two hours.",
+        "es": "Mi vuelo tiene dos horas de retraso."
+      },
+      {
+        "en": "I'll be late tonight; [my flight is delayed].",
+        "es": "Llegaré tarde hoy; mi vuelo está retrasado."
+      }
+    ]
+  },
+  {
+    "id": "col-transfer-desk",
+    "type": "collocation",
+    "term": "transfer desk",
+    "level": "B1",
+    "topic": "travel",
+    "freq": 2,
+    "ipa": "/ˈtrænsfɜr ˌdɛsk/",
+    "es": "mostrador de conexiones",
+    "def": "the counter that helps passengers with connecting flights",
+    "areas": [
+      "viajes"
+    ],
+    "ex": [
+      {
+        "en": "Go to the [transfer desk] for a new boarding pass.",
+        "es": "Vaya al mostrador de conexiones por un nuevo pase de abordar."
+      },
+      {
+        "en": "The [transfer desk] is right after security.",
+        "es": "El mostrador de conexiones está justo después de seguridad."
+      }
+    ]
+  },
+  {
+    "id": "phr-what-time-is-checkout",
+    "type": "phrase",
+    "term": "what time is checkout?",
+    "level": "A2",
+    "topic": "travel",
+    "freq": 4,
+    "ipa": "/wʌt ˈtaɪm ɪz ˈtʃɛkaʊt/",
+    "es": "¿a qué hora es la salida del hotel?",
+    "def": "asking when you must leave your hotel room",
+    "areas": [
+      "viajes"
+    ],
+    "ex": [
+      {
+        "en": "[What time is checkout] tomorrow?",
+        "es": "¿A qué hora es la salida mañana?"
+      },
+      {
+        "en": "Sorry, [what time is checkout]? Eleven?",
+        "es": "Perdón, ¿a qué hora hay que dejar el cuarto? ¿A las once?"
+      }
+    ]
+  },
+  {
+    "id": "phr-could-i-get-a-late-checkout",
+    "type": "phrase",
+    "term": "could I get a late checkout?",
+    "level": "B1",
+    "topic": "travel",
+    "freq": 3,
+    "ipa": "/kʊd aɪ ˈɡɛt ə ˈleɪt ˈtʃɛkaʊt/",
+    "es": "¿me podría dar salida tarde?",
+    "def": "asking to leave your hotel room later than normal",
+    "note": "Puede tener costo; pregunta: Is there a fee for that?",
+    "areas": [
+      "viajes"
+    ],
+    "ex": [
+      {
+        "en": "My flight is at night. [Could I get a late checkout]?",
+        "es": "Mi vuelo es en la noche. ¿Me podría dar salida tarde?"
+      },
+      {
+        "en": "[Could I get a late checkout], maybe at one?",
+        "es": "¿Me podría dar salida tarde, tal vez a la una?"
+      }
+    ]
+  },
+  {
+    "id": "col-a-hold-on-my-card",
+    "type": "collocation",
+    "term": "a hold on my card",
+    "level": "B1",
+    "topic": "money",
+    "freq": 3,
+    "ipa": "/ə ˈhoʊld ɑn maɪ ˈkɑrd/",
+    "es": "un cargo retenido en mi tarjeta",
+    "def": "money a hotel or rental company blocks on your card for a while",
+    "note": "Hoteles y rentadoras de autos retienen un depósito; se libera unos días después.",
+    "areas": [
+      "viajes",
+      "bancos"
+    ],
+    "ex": [
+      {
+        "en": "Why is there [a hold on my card]?",
+        "es": "¿Por qué hay un cargo retenido en mi tarjeta?"
+      },
+      {
+        "en": "They put [a hold on my card] for the deposit.",
+        "es": "Me retuvieron un monto en la tarjeta por el depósito."
+      }
+    ]
+  },
+  {
+    "id": "phr-could-i-get-some-extra-towels",
+    "type": "phrase",
+    "term": "could I get some extra towels?",
+    "level": "A2",
+    "topic": "travel",
+    "freq": 3,
+    "ipa": "/kʊd aɪ ˈɡɛt səm ˈɛkstrə ˈtaʊəlz/",
+    "es": "¿me podría dar más toallas?",
+    "def": "asking the hotel for more towels",
+    "areas": [
+      "viajes"
+    ],
+    "ex": [
+      {
+        "en": "Hi, [could I get some extra towels]?",
+        "es": "Hola, ¿me podría dar más toallas?"
+      },
+      {
+        "en": "Room 312. [Could I get some extra towels], please?",
+        "es": "Habitación 312. ¿Me podría dar más toallas, por favor?"
+      }
+    ]
+  },
+  {
+    "id": "phr-whats-the-wi-fi-password",
+    "type": "phrase",
+    "term": "what's the Wi-Fi password?",
+    "level": "A1",
+    "topic": "travel",
+    "freq": 5,
+    "ipa": "/wʌts ðə ˈwaɪfaɪ ˌpæswɜrd/",
+    "es": "¿cuál es la contraseña del wifi?",
+    "def": "asking for the code you need to use the internet",
+    "note": "Se pronuncia wai-fai.",
+    "areas": [
+      "viajes",
+      "conversacion"
+    ],
+    "ex": [
+      {
+        "en": "Sorry, [what's the Wi-Fi password]?",
+        "es": "Perdón, ¿cuál es la contraseña del wifi?"
+      },
+      {
+        "en": "[What's the Wi-Fi password] for guests?",
+        "es": "¿Cuál es la contraseña del wifi para huéspedes?"
+      }
+    ]
+  },
+  {
+    "id": "phr-is-insurance-included",
+    "type": "phrase",
+    "term": "is insurance included?",
+    "level": "B1",
+    "topic": "travel",
+    "freq": 4,
+    "ipa": "/ɪz ɪnˈʃʊrəns ɪnˈkludɪd/",
+    "es": "¿incluye seguro?",
+    "def": "asking if the price already covers insurance",
+    "note": "En renta de autos pregunta qué cubre y cuánto es el deductible (deducible).",
+    "areas": [
+      "viajes",
+      "transporte"
+    ],
+    "ex": [
+      {
+        "en": "Before I sign, [is insurance included]?",
+        "es": "Antes de firmar, ¿incluye seguro?"
+      },
+      {
+        "en": "The price looks good. [Is insurance included]?",
+        "es": "El precio se ve bien. ¿Incluye seguro?"
+      }
+    ]
+  },
+  {
+    "id": "voc-deductible",
+    "type": "vocab",
+    "term": "deductible",
+    "level": "B2",
+    "topic": "money",
+    "freq": 3,
+    "ipa": "/dɪˈdʌktəbəl/",
+    "es": "deducible",
+    "def": "the part of a cost you pay yourself before insurance pays the rest",
+    "areas": [
+      "transporte",
+      "bancos",
+      "salud"
+    ],
+    "ex": [
+      {
+        "en": "The [deductible] is five hundred dollars.",
+        "es": "El deducible es de quinientos dólares."
+      },
+      {
+        "en": "Is there an option with a lower [deductible]?",
+        "es": "¿Hay una opción con un deducible más bajo?"
+      }
+    ]
+  },
+  {
+    "id": "col-fill-up-the-tank",
+    "type": "collocation",
+    "term": "fill up the tank",
+    "level": "A2",
+    "topic": "travel",
+    "freq": 4,
+    "ipa": "/ˈfɪl ʌp ðə ˈtæŋk/",
+    "es": "llenar el tanque",
+    "def": "to put gas in a car until it is full",
+    "note": "En Canadá muchas gasolineras son de autoservicio: tú cargas la gasolina.",
+    "areas": [
+      "transporte"
+    ],
+    "ex": [
+      {
+        "en": "We need to [fill up the tank] before the highway.",
+        "es": "Tenemos que llenar el tanque antes de la carretera."
+      },
+      {
+        "en": "I [filled up the tank] last night.",
+        "es": "Llené el tanque anoche."
+      }
+    ]
+  },
+  {
+    "id": "phr-return-it-with-a-full-tank",
+    "type": "phrase",
+    "term": "return it with a full tank",
+    "level": "B1",
+    "topic": "travel",
+    "freq": 3,
+    "ipa": "/rɪˈtɜrn ɪt wɪð ə ˈfʊl ˈtæŋk/",
+    "es": "devuélvalo con el tanque lleno",
+    "def": "a rental rule: bring the car back with a full tank of gas",
+    "areas": [
+      "transporte",
+      "viajes"
+    ],
+    "ex": [
+      {
+        "en": "Please [return it with a full tank].",
+        "es": "Por favor, devuélvalo con el tanque lleno."
+      },
+      {
+        "en": "If you don't [return it with a full tank], there's a fee.",
+        "es": "Si no lo devuelve con el tanque lleno, hay un cargo."
+      }
+    ]
+  },
+  {
+    "id": "voc-gas-pump",
+    "type": "vocab",
+    "term": "gas pump",
+    "level": "A2",
+    "topic": "travel",
+    "freq": 3,
+    "ipa": "/ˈɡæs ˌpʌmp/",
+    "es": "bomba de gasolina",
+    "def": "the machine you use to put gas in a car",
+    "note": "Para pagar adentro di tu número: I'm on pump four.",
+    "areas": [
+      "transporte"
+    ],
+    "ex": [
+      {
+        "en": "Park next to the [gas pump] on the left.",
+        "es": "Estaciónate junto a la bomba de la izquierda."
+      },
+      {
+        "en": "This [gas pump] only takes cards.",
+        "es": "Esta bomba solo acepta tarjeta."
+      }
+    ]
+  },
+  {
+    "id": "phr-can-i-pay-at-the-pump",
+    "type": "phrase",
+    "term": "can I pay at the pump?",
+    "level": "A2",
+    "topic": "travel",
+    "freq": 3,
+    "ipa": "/kən aɪ ˈpeɪ æt ðə ˈpʌmp/",
+    "es": "¿puedo pagar en la bomba?",
+    "def": "asking if you can pay with a card at the gas machine",
+    "areas": [
+      "transporte"
+    ],
+    "ex": [
+      {
+        "en": "[Can I pay at the pump], or do I go inside?",
+        "es": "¿Puedo pagar en la bomba o entro a pagar?"
+      },
+      {
+        "en": "Excuse me, [can I pay at the pump] with a credit card?",
+        "es": "Disculpe, ¿puedo pagar en la bomba con tarjeta de crédito?"
+      }
+    ]
+  },
+  {
+    "id": "voc-spare-tire",
+    "type": "vocab",
+    "term": "spare tire",
+    "level": "B1",
+    "topic": "travel",
+    "freq": 3,
+    "ipa": "/ˈspɛr ˈtaɪər/",
+    "es": "llanta de refacción",
+    "def": "an extra wheel you keep in the car for emergencies",
+    "note": "En Canadá a veces se escribe tyre; suena igual.",
+    "areas": [
+      "transporte",
+      "viajes",
+      "emergencias"
+    ],
+    "ex": [
+      {
+        "en": "Is there a [spare tire] in the trunk?",
+        "es": "¿Hay una llanta de refacción en la cajuela?"
+      },
+      {
+        "en": "We put on the [spare tire] and drove slowly.",
+        "es": "Pusimos la llanta de refacción y manejamos despacio."
+      }
+    ]
+  },
+  {
+    "id": "col-roadside-assistance",
+    "type": "collocation",
+    "term": "roadside assistance",
+    "level": "B1",
+    "topic": "travel",
+    "freq": 4,
+    "ipa": "/ˈroʊdsaɪd əˈsɪstəns/",
+    "es": "asistencia vial",
+    "def": "a service that helps when your car breaks down on the road",
+    "note": "Revisa si tu seguro, tu tarjeta o la renta del auto la incluyen.",
+    "areas": [
+      "transporte",
+      "viajes",
+      "emergencias"
+    ],
+    "ex": [
+      {
+        "en": "I called [roadside assistance] for a tow.",
+        "es": "Llamé a la asistencia vial para una grúa."
+      },
+      {
+        "en": "Does the rental include [roadside assistance]?",
+        "es": "¿La renta incluye asistencia vial?"
+      }
+    ]
+  },
+  {
+    "id": "phr-my-car-broke-down",
+    "type": "phrase",
+    "term": "my car broke down",
+    "level": "A2",
+    "topic": "travel",
+    "freq": 5,
+    "ipa": "/maɪ ˈkɑr broʊk ˈdaʊn/",
+    "es": "se me descompuso el carro",
+    "def": "your car stopped working and you cannot drive it",
+    "areas": [
+      "transporte",
+      "viajes",
+      "emergencias"
+    ],
+    "ex": [
+      {
+        "en": "[My car broke down] on the highway.",
+        "es": "Se me descompuso el carro en la carretera."
+      },
+      {
+        "en": "Sorry I'm late. [My car broke down].",
+        "es": "Perdón por la tardanza. Se me descompuso el carro."
+      }
+    ]
+  },
+  {
+    "id": "phr-i-ran-out-of-gas",
+    "type": "phrase",
+    "term": "I ran out of gas",
+    "level": "A2",
+    "topic": "travel",
+    "freq": 4,
+    "ipa": "/aɪ ˈræn aʊt əv ˈɡæs/",
+    "es": "me quedé sin gasolina",
+    "def": "your car stopped because the tank is empty",
+    "areas": [
+      "transporte",
+      "viajes",
+      "emergencias"
+    ],
+    "ex": [
+      {
+        "en": "[I ran out of gas] near the exit.",
+        "es": "Me quedé sin gasolina cerca de la salida."
+      },
+      {
+        "en": "Can you help me? [I ran out of gas].",
+        "es": "¿Me puede ayudar? Me quedé sin gasolina."
+      }
+    ]
+  },
+  {
+    "id": "col-hazard-lights",
+    "type": "collocation",
+    "term": "hazard lights",
+    "level": "B1",
+    "topic": "travel",
+    "freq": 3,
+    "ipa": "/ˈhæzərd ˌlaɪts/",
+    "es": "luces intermitentes de emergencia",
+    "def": "car lights that flash to warn other drivers of danger",
+    "note": "Se dice también hazards: turn on your hazards.",
+    "areas": [
+      "transporte",
+      "viajes",
+      "emergencias"
+    ],
+    "ex": [
+      {
+        "en": "Turn on your [hazard lights] and stay in the car.",
+        "es": "Prende las intermitentes y quédate en el carro."
+      },
+      {
+        "en": "I saw a truck with its [hazard lights] on.",
+        "es": "Vi un camión con las intermitentes prendidas."
+      }
+    ]
+  },
+  {
+    "id": "voc-check-engine-light",
+    "type": "vocab",
+    "term": "check engine light",
+    "level": "B1",
+    "topic": "travel",
+    "freq": 3,
+    "ipa": "/ˈtʃɛk ˈɛndʒɪn ˌlaɪt/",
+    "es": "luz de revisar motor",
+    "def": "a warning light that shows the car may have a problem",
+    "areas": [
+      "transporte"
+    ],
+    "ex": [
+      {
+        "en": "The [check engine light] just came on.",
+        "es": "Se acaba de prender la luz de revisar motor."
+      },
+      {
+        "en": "Don't ignore the [check engine light].",
+        "es": "No ignores la luz de revisar motor."
+      }
+    ]
+  },
+  {
+    "id": "phr-wheres-the-nearest-gas-station",
+    "type": "phrase",
+    "term": "where's the nearest gas station?",
+    "level": "A2",
+    "topic": "travel",
+    "freq": 4,
+    "ipa": "/wɛrz ðə ˈnɪrəst ˈɡæs ˌsteɪʃən/",
+    "es": "¿dónde está la gasolinera más cercana?",
+    "def": "asking for the closest place to buy gas",
+    "areas": [
+      "transporte",
+      "viajes"
+    ],
+    "ex": [
+      {
+        "en": "Excuse me, [where's the nearest gas station]?",
+        "es": "Disculpe, ¿dónde está la gasolinera más cercana?"
+      },
+      {
+        "en": "We're almost empty. [Where's the nearest gas station]?",
+        "es": "Ya casi no traemos gasolina. ¿Dónde está la gasolinera más cercana?"
+      }
+    ]
+  },
+  {
+    "id": "voc-drivers-licence",
+    "type": "vocab",
+    "term": "driver's licence",
+    "level": "A2",
+    "topic": "canada",
+    "freq": 5,
+    "ipa": "/ˈdraɪvərz ˌlaɪsəns/",
+    "es": "licencia de manejo",
+    "def": "an official card that shows you are allowed to drive",
+    "note": "En Canadá se escribe licence (sustantivo); en EE. UU., license. Suena igual.",
+    "areas": [
+      "transporte",
+      "canada"
+    ],
+    "ex": [
+      {
+        "en": "Can I see your [driver's licence], please?",
+        "es": "¿Me muestra su licencia de manejo, por favor?"
+      },
+      {
+        "en": "My [driver's licence] is from Mexico.",
+        "es": "Mi licencia de manejo es de México."
+      }
+    ]
+  },
+  {
+    "id": "phr-whats-your-emergency",
+    "type": "phrase",
+    "term": "what's your emergency?",
+    "level": "A2",
+    "topic": "daily",
+    "freq": 5,
+    "ipa": "/wʌts jʊr ɪˈmɜrdʒənsi/",
+    "es": "¿cuál es su emergencia?",
+    "def": "the first question a 911 operator asks",
+    "note": "Responde lo más importante primero: qué pasó y dónde. En Canadá el 911 es gratis desde cualquier teléfono.",
+    "areas": [
+      "emergencias"
+    ],
+    "ex": [
+      {
+        "en": "\"911, [what's your emergency]?\"",
+        "es": "«911, ¿cuál es su emergencia?»"
+      },
+      {
+        "en": "The operator calmly asked, \"[What's your emergency]?\"",
+        "es": "La operadora preguntó con calma: «¿Cuál es su emergencia?»"
+      }
+    ]
+  },
+  {
+    "id": "phr-i-need-an-ambulance",
+    "type": "phrase",
+    "term": "I need an ambulance",
+    "level": "A1",
+    "topic": "daily",
+    "freq": 5,
+    "ipa": "/aɪ ˈnid ən ˈæmbjələns/",
+    "es": "necesito una ambulancia",
+    "def": "asking for medical help to come quickly",
+    "areas": [
+      "emergencias",
+      "salud"
+    ],
+    "ex": [
+      {
+        "en": "[I need an ambulance]. My dad fell down.",
+        "es": "Necesito una ambulancia. Mi papá se cayó."
+      },
+      {
+        "en": "Please hurry, [I need an ambulance]!",
+        "es": "¡Por favor, apúrense, necesito una ambulancia!"
+      }
+    ]
+  },
+  {
+    "id": "phr-police-fire-or-ambulance",
+    "type": "phrase",
+    "term": "police, fire or ambulance?",
+    "level": "A2",
+    "topic": "daily",
+    "freq": 4,
+    "ipa": "/pəˈlis ˈfaɪər ɔr ˈæmbjələns/",
+    "es": "¿policía, bomberos o ambulancia?",
+    "def": "a 911 question to know which service you need",
+    "note": "Contesta con una palabra: Ambulance. Luego da la dirección.",
+    "areas": [
+      "emergencias"
+    ],
+    "ex": [
+      {
+        "en": "\"[Police, fire or ambulance]?\" \"Ambulance, please.\"",
+        "es": "—¿Policía, bomberos o ambulancia? —Ambulancia, por favor."
+      },
+      {
+        "en": "They'll ask you, \"[Police, fire or ambulance]?\"",
+        "es": "Te van a preguntar: «¿Policía, bomberos o ambulancia?»"
+      }
+    ]
+  },
+  {
+    "id": "phr-whats-the-address-of-the-emergency",
+    "type": "phrase",
+    "term": "what's the address of the emergency?",
+    "level": "A2",
+    "topic": "daily",
+    "freq": 4,
+    "ipa": "/wʌts ði ˈædrɛs əv ði ɪˈmɜrdʒənsi/",
+    "es": "¿cuál es la dirección de la emergencia?",
+    "def": "asking exactly where help is needed",
+    "note": "Practica tu dirección en inglés y di los números uno por uno: one-oh-two-four.",
+    "areas": [
+      "emergencias"
+    ],
+    "ex": [
+      {
+        "en": "Okay, [what's the address of the emergency]?",
+        "es": "Bien, ¿cuál es la dirección de la emergencia?"
+      },
+      {
+        "en": "First, tell me: [what's the address of the emergency]?",
+        "es": "Primero dígame: ¿cuál es la dirección de la emergencia?"
+      }
+    ]
+  },
+  {
+    "id": "phr-stay-on-the-line",
+    "type": "phrase",
+    "term": "stay on the line",
+    "level": "A2",
+    "topic": "daily",
+    "freq": 4,
+    "ipa": "/ˈsteɪ ɑn ðə ˈlaɪn/",
+    "es": "no cuelgue",
+    "def": "do not end the phone call",
+    "note": "Si el operador lo pide, no cuelgues hasta que te diga.",
+    "areas": [
+      "emergencias"
+    ],
+    "ex": [
+      {
+        "en": "Help is coming. Please [stay on the line].",
+        "es": "La ayuda viene en camino. Por favor, no cuelgue."
+      },
+      {
+        "en": "I need you to [stay on the line] with me.",
+        "es": "Necesito que se quede en la línea conmigo."
+      }
+    ]
+  },
+  {
+    "id": "phr-help-is-on-the-way",
+    "type": "phrase",
+    "term": "help is on the way",
+    "level": "A2",
+    "topic": "daily",
+    "freq": 4,
+    "ipa": "/ˈhɛlp ɪz ɑn ðə ˈweɪ/",
+    "es": "la ayuda va en camino",
+    "def": "people are coming to help you now",
+    "areas": [
+      "emergencias"
+    ],
+    "ex": [
+      {
+        "en": "Stay calm, sir. [Help is on the way].",
+        "es": "Mantenga la calma, señor. La ayuda va en camino."
+      },
+      {
+        "en": "An ambulance is coming. [Help is on the way].",
+        "es": "Viene una ambulancia. La ayuda va en camino."
+      }
+    ]
+  },
+  {
+    "id": "phr-is-he-breathing",
+    "type": "phrase",
+    "term": "is he breathing?",
+    "level": "A2",
+    "topic": "health",
+    "freq": 4,
+    "ipa": "/ɪz hi ˈbriðɪŋ/",
+    "es": "¿está respirando?",
+    "def": "a question to check if someone is getting air",
+    "note": "Con mujer: Is she breathing? Mira si el pecho sube y baja.",
+    "areas": [
+      "emergencias",
+      "salud"
+    ],
+    "ex": [
+      {
+        "en": "[Is he breathing]? Look at his chest.",
+        "es": "¿Está respirando? Mírele el pecho."
+      },
+      {
+        "en": "Okay, [is he breathing] normally?",
+        "es": "Bien, ¿está respirando normal?"
+      }
+    ]
+  },
+  {
+    "id": "voc-unconscious",
+    "type": "vocab",
+    "term": "unconscious",
+    "level": "B1",
+    "topic": "health",
+    "freq": 4,
+    "ipa": "/ʌnˈkɑnʃəs/",
+    "es": "inconsciente",
+    "def": "not awake and not able to respond",
+    "areas": [
+      "emergencias",
+      "salud"
+    ],
+    "ex": [
+      {
+        "en": "She fell and now she's [unconscious].",
+        "es": "Se cayó y ahora está inconsciente."
+      },
+      {
+        "en": "Is the driver [unconscious]?",
+        "es": "¿El conductor está inconsciente?"
+      }
+    ]
+  },
+  {
+    "id": "phr-shes-bleeding-a-lot",
+    "type": "phrase",
+    "term": "she's bleeding a lot",
+    "level": "A2",
+    "topic": "health",
+    "freq": 4,
+    "ipa": "/ʃiz ˈblidɪŋ ə ˈlɑt/",
+    "es": "está sangrando mucho",
+    "def": "saying a lot of blood is coming from a wound",
+    "note": "Con hombre: he's bleeding a lot. Bleed = sangrar.",
+    "areas": [
+      "emergencias",
+      "salud"
+    ],
+    "ex": [
+      {
+        "en": "Please hurry, [she's bleeding a lot].",
+        "es": "Por favor, apúrense, está sangrando mucho."
+      },
+      {
+        "en": "My daughter fell, and [she's bleeding a lot].",
+        "es": "Mi hija se cayó y está sangrando mucho."
+      }
+    ]
+  },
+  {
+    "id": "phr-theres-a-fire-in-my-building",
+    "type": "phrase",
+    "term": "there's a fire in my building",
+    "level": "A1",
+    "topic": "daily",
+    "freq": 4,
+    "ipa": "/ðɛrz ə ˈfaɪər ɪn maɪ ˈbɪldɪŋ/",
+    "es": "hay un incendio en mi edificio",
+    "def": "telling 911 that something is burning where you live",
+    "areas": [
+      "emergencias",
+      "hogar"
+    ],
+    "ex": [
+      {
+        "en": "Hello? [There's a fire in my building]!",
+        "es": "¿Bueno? ¡Hay un incendio en mi edificio!"
+      },
+      {
+        "en": "[There's a fire in my building], on the third floor.",
+        "es": "Hay un incendio en mi edificio, en el tercer piso."
+      }
+    ]
+  },
+  {
+    "id": "col-get-out-of-the-building",
+    "type": "collocation",
+    "term": "get out of the building",
+    "level": "A2",
+    "topic": "daily",
+    "freq": 4,
+    "ipa": "/ˈɡɛt aʊt əv ðə ˈbɪldɪŋ/",
+    "es": "salir del edificio",
+    "def": "to leave the building quickly",
+    "areas": [
+      "emergencias",
+      "hogar"
+    ],
+    "ex": [
+      {
+        "en": "Leave everything and [get out of the building].",
+        "es": "Deje todo y salga del edificio."
+      },
+      {
+        "en": "We [got out of the building] when the alarm went off.",
+        "es": "Salimos del edificio cuando sonó la alarma."
+      }
+    ]
+  },
+  {
+    "id": "col-emergency-exit",
+    "type": "collocation",
+    "term": "emergency exit",
+    "level": "A2",
+    "topic": "daily",
+    "freq": 4,
+    "ipa": "/ɪˈmɜrdʒənsi ˈɛɡzɪt/",
+    "es": "salida de emergencia",
+    "def": "a door you use to leave a building or plane in danger",
+    "areas": [
+      "emergencias",
+      "viajes"
+    ],
+    "ex": [
+      {
+        "en": "Use the [emergency exit] at the end of the hall.",
+        "es": "Usa la salida de emergencia al final del pasillo."
+      },
+      {
+        "en": "Please don't block the [emergency exit].",
+        "es": "Por favor, no bloquee la salida de emergencia."
+      }
+    ]
+  },
+  {
+    "id": "phr-i-smell-gas",
+    "type": "phrase",
+    "term": "I smell gas",
+    "level": "A2",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/aɪ ˈsmɛl ˈɡæs/",
+    "es": "huele a gas",
+    "def": "saying you notice the smell of natural gas",
+    "note": "Sal primero y llama desde afuera. No prendas luces ni encendedores.",
+    "areas": [
+      "emergencias",
+      "hogar"
+    ],
+    "ex": [
+      {
+        "en": "[I smell gas] in the kitchen.",
+        "es": "Huele a gas en la cocina."
+      },
+      {
+        "en": "Everybody out! [I smell gas].",
+        "es": "¡Todos afuera! Huele a gas."
+      }
+    ]
+  },
+  {
+    "id": "voc-carbon-monoxide-detector",
+    "type": "vocab",
+    "term": "carbon monoxide detector",
+    "level": "B2",
+    "topic": "home",
+    "freq": 3,
+    "ipa": "/ˈkɑrbən məˈnɑksaɪd dɪˈtɛktər/",
+    "es": "detector de monóxido de carbono",
+    "def": "a device that beeps if a dangerous gas with no smell is in the air",
+    "note": "Muy importante en invierno con calefacción. Si suena, sal y llama al 911.",
+    "areas": [
+      "emergencias",
+      "hogar"
+    ],
+    "ex": [
+      {
+        "en": "Our [carbon monoxide detector] is beeping!",
+        "es": "¡Nuestro detector de monóxido de carbono está sonando!"
+      },
+      {
+        "en": "The landlord installed a [carbon monoxide detector].",
+        "es": "El casero instaló un detector de monóxido de carbono."
+      }
+    ]
+  },
+  {
+    "id": "col-car-accident",
+    "type": "collocation",
+    "term": "car accident",
+    "level": "A2",
+    "topic": "travel",
+    "freq": 5,
+    "ipa": "/ˈkɑr ˈæksɪdənt/",
+    "es": "accidente de carro",
+    "def": "a crash involving one or more cars",
+    "note": "También se dice crash o collision.",
+    "areas": [
+      "emergencias",
+      "transporte"
+    ],
+    "ex": [
+      {
+        "en": "I was in a [car accident] this morning.",
+        "es": "Tuve un accidente de carro esta mañana."
+      },
+      {
+        "en": "Nobody was hurt in the [car accident].",
+        "es": "Nadie salió herido en el accidente."
+      }
+    ]
+  },
+  {
+    "id": "phr-is-anyone-hurt",
+    "type": "phrase",
+    "term": "is anyone hurt?",
+    "level": "A2",
+    "topic": "daily",
+    "freq": 5,
+    "ipa": "/ɪz ˈɛniwʌn ˈhɜrt/",
+    "es": "¿hay alguien herido?",
+    "def": "asking if any person has an injury",
+    "areas": [
+      "emergencias",
+      "transporte"
+    ],
+    "ex": [
+      {
+        "en": "[Is anyone hurt]? Can everyone move?",
+        "es": "¿Hay alguien herido? ¿Todos se pueden mover?"
+      },
+      {
+        "en": "After the crash, I asked, \"[Is anyone hurt]?\"",
+        "es": "Después del choque pregunté: «¿Hay alguien herido?»"
+      }
+    ]
+  },
+  {
+    "id": "phr-nobody-is-hurt",
+    "type": "phrase",
+    "term": "nobody is hurt",
+    "level": "A2",
+    "topic": "daily",
+    "freq": 4,
+    "ipa": "/ˈnoʊbədi ɪz ˈhɜrt/",
+    "es": "nadie está herido",
+    "def": "saying no person has an injury",
+    "note": "Hablado se contrae: nobody's hurt.",
+    "areas": [
+      "emergencias",
+      "transporte"
+    ],
+    "ex": [
+      {
+        "en": "We're okay; [nobody is hurt].",
+        "es": "Estamos bien; nadie está herido."
+      },
+      {
+        "en": "It was a small crash, and [nobody is hurt].",
+        "es": "Fue un choque pequeño y nadie está herido."
+      }
+    ]
+  },
+  {
+    "id": "col-exchange-insurance-information",
+    "type": "collocation",
+    "term": "exchange insurance information",
+    "level": "B1",
+    "topic": "travel",
+    "freq": 4,
+    "ipa": "/ɪksˈtʃeɪndʒ ɪnˈʃʊrəns ˌɪnfərˈmeɪʃən/",
+    "es": "intercambiar datos del seguro",
+    "def": "to give your insurance and contact details to the other driver",
+    "note": "Toma fotos de los carros, la placa y la póliza del otro conductor.",
+    "areas": [
+      "emergencias",
+      "transporte"
+    ],
+    "ex": [
+      {
+        "en": "We need to [exchange insurance information].",
+        "es": "Tenemos que intercambiar los datos del seguro."
+      },
+      {
+        "en": "We [exchanged insurance information] and took photos.",
+        "es": "Intercambiamos datos del seguro y tomamos fotos."
+      }
+    ]
+  },
+  {
+    "id": "voc-licence-plate",
+    "type": "vocab",
+    "term": "licence plate",
+    "level": "A2",
+    "topic": "canada",
+    "freq": 4,
+    "ipa": "/ˈlaɪsəns ˌpleɪt/",
+    "es": "placa (del carro)",
+    "def": "the sign with numbers and letters on the front or back of a car",
+    "note": "Canadá: licence plate; EE. UU.: license plate. También: plate number.",
+    "areas": [
+      "transporte",
+      "emergencias",
+      "canada"
+    ],
+    "ex": [
+      {
+        "en": "Did you see the [licence plate]?",
+        "es": "¿Viste la placa?"
+      },
+      {
+        "en": "I wrote down the [licence plate] number.",
+        "es": "Anoté el número de la placa."
+      }
+    ]
+  },
+  {
+    "id": "voc-rear-end",
+    "type": "vocab",
+    "term": "rear-end",
+    "level": "B1",
+    "topic": "travel",
+    "freq": 3,
+    "ipa": "/ˌrɪrˈɛnd/",
+    "es": "chocar por detrás",
+    "def": "to hit the back of another car with your car",
+    "note": "Se usa mucho en pasiva: I got rear-ended (me chocaron por detrás).",
+    "areas": [
+      "emergencias",
+      "transporte"
+    ],
+    "ex": [
+      {
+        "en": "A truck [rear-ended] me at the lights.",
+        "es": "Un camión me chocó por detrás en el semáforo."
+      },
+      {
+        "en": "Leave space so you don't [rear-end] anyone.",
+        "es": "Deja espacio para no chocar a nadie por detrás."
+      }
+    ]
+  },
+  {
+    "id": "col-hit-and-run",
+    "type": "collocation",
+    "term": "hit and run",
+    "level": "B1",
+    "topic": "travel",
+    "freq": 3,
+    "ipa": "/ˈhɪt ən ˈrʌn/",
+    "es": "choque con fuga",
+    "def": "an accident where the driver leaves without stopping",
+    "areas": [
+      "emergencias",
+      "transporte"
+    ],
+    "ex": [
+      {
+        "en": "It was a [hit and run]; the car just drove off.",
+        "es": "Fue un choque con fuga; el carro simplemente se fue."
+      },
+      {
+        "en": "Police are looking for the [hit and run] driver.",
+        "es": "La policía busca al conductor que chocó y huyó."
+      }
+    ]
+  },
+  {
+    "id": "voc-witness",
+    "type": "vocab",
+    "term": "witness",
+    "level": "B1",
+    "topic": "daily",
+    "freq": 4,
+    "ipa": "/ˈwɪtnəs/",
+    "es": "testigo",
+    "def": "a person who saw something happen",
+    "areas": [
+      "emergencias"
+    ],
+    "ex": [
+      {
+        "en": "Was there a [witness] to the accident?",
+        "es": "¿Hubo algún testigo del accidente?"
+      },
+      {
+        "en": "I'm a [witness]; I saw the whole thing.",
+        "es": "Soy testigo; vi todo."
+      }
+    ]
+  },
+  {
+    "id": "col-collision-reporting-centre",
+    "type": "collocation",
+    "term": "collision reporting centre",
+    "level": "B2",
+    "topic": "canada",
+    "freq": 3,
+    "ipa": "/kəˈlɪʒən rɪˈpɔrtɪŋ ˌsɛntər/",
+    "es": "centro de reporte de choques",
+    "def": "an office where you report a small car crash with no injuries",
+    "note": "Existen en ciudades de Alberta para choques sin heridos. Si hay heridos, llama al 911.",
+    "areas": [
+      "emergencias",
+      "transporte",
+      "canada"
+    ],
+    "ex": [
+      {
+        "en": "Take the car to the [collision reporting centre].",
+        "es": "Lleva el carro al centro de reporte de choques."
+      },
+      {
+        "en": "We went to the [collision reporting centre] the next day.",
+        "es": "Fuimos al centro de reporte de choques al día siguiente."
+      }
+    ]
+  },
+  {
+    "id": "phr-i-was-robbed",
+    "type": "phrase",
+    "term": "I was robbed",
+    "level": "A2",
+    "topic": "daily",
+    "freq": 5,
+    "ipa": "/aɪ wəz ˈrɑbd/",
+    "es": "me robaron (me asaltaron)",
+    "def": "someone took your things, often by force or threat",
+    "note": "Rob a una persona o un lugar; steal una cosa: they stole my phone. Nunca «they robbed my phone».",
+    "areas": [
+      "emergencias"
+    ],
+    "ex": [
+      {
+        "en": "Help! [I was robbed] at the bus stop.",
+        "es": "¡Auxilio! Me asaltaron en la parada."
+      },
+      {
+        "en": "[I was robbed] last night near my building.",
+        "es": "Me robaron anoche cerca de mi edificio."
+      }
+    ]
+  },
+  {
+    "id": "phr-my-phone-was-stolen",
+    "type": "phrase",
+    "term": "my phone was stolen",
+    "level": "A2",
+    "topic": "daily",
+    "freq": 5,
+    "ipa": "/maɪ ˈfoʊn wəz ˈstoʊlən/",
+    "es": "me robaron el celular",
+    "def": "saying someone took your phone",
+    "note": "Mismo patrón: my wallet / my bike / my purse was stolen.",
+    "areas": [
+      "emergencias"
+    ],
+    "ex": [
+      {
+        "en": "[My phone was stolen] on the train.",
+        "es": "Me robaron el celular en el tren."
+      },
+      {
+        "en": "I think [my phone was stolen] from my bag.",
+        "es": "Creo que me sacaron el celular de la bolsa."
+      }
+    ]
+  },
+  {
+    "id": "phr-id-like-to-report-a-theft",
+    "type": "phrase",
+    "term": "I'd like to report a theft",
+    "level": "B1",
+    "topic": "daily",
+    "freq": 4,
+    "ipa": "/aɪd ˈlaɪk tə rɪˈpɔrt ə ˈθɛft/",
+    "es": "quiero denunciar un robo",
+    "def": "a polite way to tell the police something was stolen",
+    "note": "Theft = robo sin violencia; robbery = asalto con amenaza o fuerza.",
+    "areas": [
+      "emergencias"
+    ],
+    "ex": [
+      {
+        "en": "Hello, [I'd like to report a theft].",
+        "es": "Hola, quiero denunciar un robo."
+      },
+      {
+        "en": "[I'd like to report a theft]. My bike is gone.",
+        "es": "Quiero denunciar un robo. Mi bici ya no está."
+      }
+    ]
+  },
+  {
+    "id": "col-file-a-police-report",
+    "type": "collocation",
+    "term": "file a police report",
+    "level": "B1",
+    "topic": "daily",
+    "freq": 4,
+    "ipa": "/ˈfaɪl ə pəˈlis rɪˈpɔrt/",
+    "es": "levantar una denuncia",
+    "def": "to officially tell the police about a crime",
+    "note": "Muchos robos menores se reportan en línea o por la línea de no emergencias. Guarda el número.",
+    "syn": [
+      "police report"
+    ],
+    "areas": [
+      "emergencias"
+    ],
+    "ex": [
+      {
+        "en": "You need to [file a police report] for insurance.",
+        "es": "Necesitas levantar una denuncia para el seguro."
+      },
+      {
+        "en": "I [filed a police report] online.",
+        "es": "Levanté la denuncia en línea."
+      }
+    ]
+  },
+  {
+    "id": "col-file-number",
+    "type": "collocation",
+    "term": "file number",
+    "level": "B1",
+    "topic": "daily",
+    "freq": 3,
+    "ipa": "/ˈfaɪl ˌnʌmbər/",
+    "es": "número de expediente",
+    "def": "the number the police give you to follow your report",
+    "note": "Pídelo siempre: Could I get the file number? Lo piden el banco y el seguro.",
+    "areas": [
+      "emergencias",
+      "bancos"
+    ],
+    "ex": [
+      {
+        "en": "Here is your [file number]. Keep it safe.",
+        "es": "Este es su número de expediente. Guárdelo bien."
+      },
+      {
+        "en": "The bank asked me for the police [file number].",
+        "es": "El banco me pidió el número de expediente de la policía."
+      }
+    ]
+  },
+  {
+    "id": "phr-can-you-describe-the-suspect",
+    "type": "phrase",
+    "term": "can you describe the suspect?",
+    "level": "B1",
+    "topic": "daily",
+    "freq": 3,
+    "ipa": "/kən ju dɪˈskraɪb ðə ˈsʌspɛkt/",
+    "es": "¿puede describir al sospechoso?",
+    "def": "a police question about what the person looked like",
+    "note": "Responde con estatura, edad aproximada, pelo y ropa.",
+    "areas": [
+      "emergencias"
+    ],
+    "ex": [
+      {
+        "en": "[Can you describe the suspect]? Height, hair, clothes?",
+        "es": "¿Puede describir al sospechoso? ¿Estatura, pelo, ropa?"
+      },
+      {
+        "en": "Okay, ma'am. [Can you describe the suspect]?",
+        "es": "Bien, señora. ¿Puede describir al sospechoso?"
+      }
+    ]
+  },
+  {
+    "id": "voc-suspect",
+    "type": "vocab",
+    "term": "suspect",
+    "level": "B1",
+    "topic": "daily",
+    "freq": 3,
+    "ipa": "/ˈsʌspɛkt/",
+    "es": "sospechoso",
+    "def": "a person the police think did a crime",
+    "note": "Sustantivo con acento al inicio: SUS-pect. Verbo: sus-PECT (sospechar).",
+    "areas": [
+      "emergencias"
+    ],
+    "ex": [
+      {
+        "en": "The [suspect] ran toward the river.",
+        "es": "El sospechoso corrió hacia el río."
+      },
+      {
+        "en": "Police arrested a [suspect] this morning.",
+        "es": "La policía arrestó a un sospechoso esta mañana."
+      }
+    ]
+  },
+  {
+    "id": "phr-he-was-wearing",
+    "type": "phrase",
+    "term": "he was wearing…",
+    "level": "A2",
+    "topic": "daily",
+    "freq": 4,
+    "ipa": "/hi wəz ˈwɛrɪŋ/",
+    "es": "llevaba puesto…",
+    "def": "a way to describe someone's clothes",
+    "note": "Con mujer: she was wearing… Usa colores y prendas: a black jacket, jeans, a cap.",
+    "areas": [
+      "emergencias",
+      "conversacion"
+    ],
+    "ex": [
+      {
+        "en": "[He was wearing] a black jacket and jeans.",
+        "es": "Llevaba una chamarra negra y jeans."
+      },
+      {
+        "en": "I think [he was wearing] a grey cap.",
+        "es": "Creo que llevaba una gorra gris."
+      }
+    ]
+  },
+  {
+    "id": "phr-he-was-about-my-height",
+    "type": "phrase",
+    "term": "he was about my height",
+    "level": "B1",
+    "topic": "daily",
+    "freq": 3,
+    "ipa": "/hi wəz əˈbaʊt maɪ ˈhaɪt/",
+    "es": "era más o menos de mi estatura",
+    "def": "describing someone's height compared to yours",
+    "note": "También: he was tall / short / about six feet. En Canadá la estatura se dice en pies y pulgadas.",
+    "areas": [
+      "emergencias"
+    ],
+    "ex": [
+      {
+        "en": "[He was about my height], maybe a bit thinner.",
+        "es": "Era más o menos de mi estatura, quizá un poco más delgado."
+      },
+      {
+        "en": "I'm not sure. [He was about my height].",
+        "es": "No estoy seguro. Era más o menos de mi estatura."
+      }
+    ]
+  },
+  {
+    "id": "phr-it-happened-around",
+    "type": "phrase",
+    "term": "it happened around…",
+    "level": "A2",
+    "topic": "daily",
+    "freq": 4,
+    "ipa": "/ɪt ˈhæpənd əˈraʊnd/",
+    "es": "pasó como a las…",
+    "def": "giving the approximate time something happened",
+    "areas": [
+      "emergencias",
+      "conversacion"
+    ],
+    "ex": [
+      {
+        "en": "[It happened around] eight last night.",
+        "es": "Pasó como a las ocho anoche."
+      },
+      {
+        "en": "[It happened around] noon, near the mall.",
+        "es": "Pasó como al mediodía, cerca del centro comercial."
+      }
+    ]
+  },
+  {
+    "id": "voc-pickpocket",
+    "type": "vocab",
+    "term": "pickpocket",
+    "level": "B1",
+    "topic": "daily",
+    "freq": 3,
+    "ipa": "/ˈpɪkˌpɑkɪt/",
+    "es": "carterista",
+    "def": "a thief who steals from bags or pockets in crowded places",
+    "areas": [
+      "emergencias",
+      "viajes"
+    ],
+    "ex": [
+      {
+        "en": "Watch out for a [pickpocket] on crowded buses.",
+        "es": "Cuidado con los carteristas en los autobuses llenos."
+      },
+      {
+        "en": "A [pickpocket] took my wallet at the festival.",
+        "es": "Un carterista me sacó la cartera en el festival."
+      }
+    ]
+  },
+  {
+    "id": "phr-my-car-was-broken-into",
+    "type": "phrase",
+    "term": "my car was broken into",
+    "level": "B1",
+    "topic": "daily",
+    "freq": 4,
+    "ipa": "/maɪ ˈkɑr wəz ˈbroʊkən ˌɪntu/",
+    "es": "se metieron a robar a mi carro",
+    "def": "someone opened your car by force to steal things",
+    "areas": [
+      "emergencias",
+      "transporte"
+    ],
+    "ex": [
+      {
+        "en": "[My car was broken into] last night.",
+        "es": "Anoche se metieron a robar a mi carro."
+      },
+      {
+        "en": "I think [my car was broken into]; the window is smashed.",
+        "es": "Creo que se metieron a mi carro; el vidrio está roto."
+      }
+    ]
+  },
+  {
+    "id": "col-non-emergency-line",
+    "type": "collocation",
+    "term": "non-emergency line",
+    "level": "B1",
+    "topic": "canada",
+    "freq": 4,
+    "ipa": "/ˌnɑnɪˈmɜrdʒənsi ˌlaɪn/",
+    "es": "línea de no emergencias",
+    "def": "a police phone number for problems that are not urgent",
+    "note": "Para robos ya ocurridos sin peligro, ruido o daños menores. Si hay peligro ahora, 911.",
+    "areas": [
+      "emergencias",
+      "canada"
+    ],
+    "ex": [
+      {
+        "en": "Call the [non-emergency line] to report the theft.",
+        "es": "Llama a la línea de no emergencias para reportar el robo."
+      },
+      {
+        "en": "Is there a [non-emergency line] I can call?",
+        "es": "¿Hay una línea de no emergencias a la que pueda llamar?"
+      }
+    ]
+  },
+  {
+    "id": "phr-i-dont-feel-safe",
+    "type": "phrase",
+    "term": "I don't feel safe",
+    "level": "A2",
+    "topic": "daily",
+    "freq": 4,
+    "ipa": "/aɪ ˈdoʊnt ˌfil ˈseɪf/",
+    "es": "no me siento seguro",
+    "def": "saying you feel in danger",
+    "areas": [
+      "emergencias",
+      "conversacion"
+    ],
+    "ex": [
+      {
+        "en": "[I don't feel safe] walking home alone.",
+        "es": "No me siento segura caminando sola a casa."
+      },
+      {
+        "en": "Please stay with me. [I don't feel safe].",
+        "es": "Por favor, quédese conmigo. No me siento seguro."
+      }
+    ]
+  },
+  {
+    "id": "phr-leave-me-alone",
+    "type": "phrase",
+    "term": "leave me alone",
+    "level": "A1",
+    "topic": "daily",
+    "freq": 4,
+    "ipa": "/ˈliv mi əˈloʊn/",
+    "es": "déjame en paz",
+    "def": "a strong way to tell someone to go away",
+    "note": "Dilo fuerte y claro si alguien te molesta, y busca un lugar con gente.",
+    "areas": [
+      "emergencias",
+      "conversacion"
+    ],
+    "ex": [
+      {
+        "en": "[Leave me alone], or I'll call the police!",
+        "es": "¡Déjeme en paz o llamo a la policía!"
+      },
+      {
+        "en": "I told him twice to [leave me alone].",
+        "es": "Le dije dos veces que me dejara en paz."
+      }
+    ]
+  },
+  {
+    "id": "phr-call-the-police",
+    "type": "phrase",
+    "term": "call the police!",
+    "level": "A1",
+    "topic": "daily",
+    "freq": 5,
+    "ipa": "/ˈkɔl ðə pəˈlis/",
+    "es": "¡llamen a la policía!",
+    "def": "shouting for someone to phone the police now",
+    "areas": [
+      "emergencias"
+    ],
+    "ex": [
+      {
+        "en": "Someone [call the police]!",
+        "es": "¡Alguien llame a la policía!"
+      },
+      {
+        "en": "[Call the police]! He took my bag!",
+        "es": "¡Llamen a la policía! ¡Se llevó mi bolsa!"
+      }
+    ]
+  },
+  {
+    "id": "voc-police-station",
+    "type": "vocab",
+    "term": "police station",
+    "level": "A1",
+    "topic": "daily",
+    "freq": 4,
+    "ipa": "/pəˈlis ˌsteɪʃən/",
+    "es": "estación de policía",
+    "def": "a building where police officers work",
+    "areas": [
+      "emergencias"
+    ],
+    "ex": [
+      {
+        "en": "Where is the nearest [police station]?",
+        "es": "¿Dónde está la estación de policía más cercana?"
+      },
+      {
+        "en": "I went to the [police station] to make a report.",
+        "es": "Fui a la estación de policía a hacer un reporte."
+      }
+    ]
+  },
+  {
+    "id": "voc-police-officer",
+    "type": "vocab",
+    "term": "police officer",
+    "level": "A2",
+    "topic": "daily",
+    "freq": 4,
+    "ipa": "/pəˈlis ˌɔfɪsər/",
+    "es": "agente de policía",
+    "def": "a person who works for the police",
+    "note": "Para dirigirte a un agente: Officer, excuse me…",
+    "areas": [
+      "emergencias"
+    ],
+    "ex": [
+      {
+        "en": "Ask a [police officer] for help.",
+        "es": "Pídele ayuda a un policía."
+      },
+      {
+        "en": "A [police officer] came to our door.",
+        "es": "Un policía vino a nuestra puerta."
+      }
+    ]
+  },
+  {
+    "id": "col-give-a-statement",
+    "type": "collocation",
+    "term": "give a statement",
+    "level": "B1",
+    "topic": "daily",
+    "freq": 3,
+    "ipa": "/ˈɡɪv ə ˈsteɪtmənt/",
+    "es": "dar una declaración",
+    "def": "to tell the police officially what you saw or what happened",
+    "areas": [
+      "emergencias"
+    ],
+    "ex": [
+      {
+        "en": "You'll need to [give a statement] at the station.",
+        "es": "Tendrá que dar una declaración en la estación."
+      },
+      {
+        "en": "I [gave a statement] to the officer.",
+        "es": "Le di mi declaración al agente."
+      }
+    ]
+  },
+  {
+    "id": "phr-someone-is-following-me",
+    "type": "phrase",
+    "term": "someone is following me",
+    "level": "B1",
+    "topic": "daily",
+    "freq": 4,
+    "ipa": "/ˈsʌmwʌn ɪz ˈfɑloʊɪŋ mi/",
+    "es": "alguien me está siguiendo",
+    "def": "saying a person is walking behind you on purpose",
+    "note": "Entra a una tienda o lugar con gente y llama al 911 si te sientes en peligro.",
+    "areas": [
+      "emergencias",
+      "conversacion"
+    ],
+    "ex": [
+      {
+        "en": "I'm scared. [Someone is following me].",
+        "es": "Tengo miedo. Alguien me está siguiendo."
+      },
+      {
+        "en": "Please help, I think [someone is following me].",
+        "es": "Por favor, ayúdeme, creo que alguien me está siguiendo."
+      }
+    ]
+  },
+  {
+    "id": "phr-i-need-to-cancel-my-card",
+    "type": "phrase",
+    "term": "I need to cancel my card",
+    "level": "A2",
+    "topic": "money",
+    "freq": 5,
+    "ipa": "/aɪ ˈnid tə ˈkænsəl maɪ ˈkɑrd/",
+    "es": "necesito cancelar mi tarjeta",
+    "def": "asking the bank to stop a lost or stolen card",
+    "note": "Llama al número de atrás de la tarjeta o usa la app del banco; muchas la bloquean al instante.",
+    "areas": [
+      "bancos",
+      "emergencias"
+    ],
+    "ex": [
+      {
+        "en": "My wallet is gone. [I need to cancel my card].",
+        "es": "Se me perdió la cartera. Necesito cancelar mi tarjeta."
+      },
+      {
+        "en": "Hi, [I need to cancel my card] right away.",
+        "es": "Hola, necesito cancelar mi tarjeta de inmediato."
+      }
+    ]
+  },
+  {
+    "id": "phr-id-like-to-report-my-card-stolen",
+    "type": "phrase",
+    "term": "I'd like to report my card stolen",
+    "level": "B1",
+    "topic": "money",
+    "freq": 4,
+    "ipa": "/aɪd ˈlaɪk tə rɪˈpɔrt maɪ ˈkɑrd ˈstoʊlən/",
+    "es": "quiero reportar mi tarjeta como robada",
+    "def": "telling the bank that someone took your card",
+    "note": "Con pérdida: report my card lost.",
+    "areas": [
+      "bancos",
+      "emergencias"
+    ],
+    "ex": [
+      {
+        "en": "Hello, [I'd like to report my card stolen].",
+        "es": "Hola, quiero reportar mi tarjeta como robada."
+      },
+      {
+        "en": "[I'd like to report my card stolen]; it was in my wallet.",
+        "es": "Quiero reportar mi tarjeta como robada; estaba en mi cartera."
+      }
+    ]
+  },
+  {
+    "id": "col-lock-my-card",
+    "type": "collocation",
+    "term": "lock my card",
+    "level": "B1",
+    "topic": "money",
+    "freq": 3,
+    "ipa": "/ˈlɑk maɪ ˈkɑrd/",
+    "es": "bloquear mi tarjeta",
+    "def": "to stop a card from working for a while, often in the bank app",
+    "note": "Lock es temporal (por si la encuentras); cancel es definitivo.",
+    "areas": [
+      "bancos",
+      "emergencias"
+    ],
+    "ex": [
+      {
+        "en": "I [locked my card] in the app.",
+        "es": "Bloqueé mi tarjeta en la app."
+      },
+      {
+        "en": "Can you [lock my card] until I find it?",
+        "es": "¿Puede bloquear mi tarjeta hasta que la encuentre?"
+      }
+    ]
+  },
+  {
+    "id": "col-unauthorized-charge",
+    "type": "collocation",
+    "term": "unauthorized charge",
+    "level": "B1",
+    "topic": "money",
+    "freq": 3,
+    "ipa": "/ʌnˈɔθəraɪzd ˈtʃɑrdʒ/",
+    "es": "cargo no autorizado",
+    "def": "a payment on your card that you did not make",
+    "areas": [
+      "bancos",
+      "emergencias"
+    ],
+    "ex": [
+      {
+        "en": "There's an [unauthorized charge] on my statement.",
+        "es": "Hay un cargo no autorizado en mi estado de cuenta."
+      },
+      {
+        "en": "I want to dispute an [unauthorized charge].",
+        "es": "Quiero reclamar un cargo no autorizado."
+      }
+    ]
+  },
+  {
+    "id": "phr-i-didnt-make-this-purchase",
+    "type": "phrase",
+    "term": "I didn't make this purchase",
+    "level": "B1",
+    "topic": "money",
+    "freq": 4,
+    "ipa": "/aɪ ˈdɪdənt ˈmeɪk ðɪs ˈpɜrtʃəs/",
+    "es": "yo no hice esta compra",
+    "def": "telling the bank a charge on your card is not yours",
+    "areas": [
+      "bancos",
+      "emergencias"
+    ],
+    "ex": [
+      {
+        "en": "[I didn't make this purchase]. I think it's fraud.",
+        "es": "Yo no hice esta compra. Creo que es fraude."
+      },
+      {
+        "en": "Sorry, but [I didn't make this purchase] in Toronto.",
+        "es": "Perdón, pero yo no hice esta compra en Toronto."
+      }
+    ]
+  },
+  {
+    "id": "col-replacement-card",
+    "type": "collocation",
+    "term": "replacement card",
+    "level": "B1",
+    "topic": "money",
+    "freq": 3,
+    "ipa": "/rɪˈpleɪsmənt ˈkɑrd/",
+    "es": "tarjeta de reposición",
+    "def": "a new card the bank sends to replace an old or lost one",
+    "areas": [
+      "bancos",
+      "emergencias"
+    ],
+    "ex": [
+      {
+        "en": "Your [replacement card] will arrive in five days.",
+        "es": "Su tarjeta de reposición llegará en cinco días."
+      },
+      {
+        "en": "Can I pick up a [replacement card] at the branch?",
+        "es": "¿Puedo recoger una tarjeta de reposición en la sucursal?"
+      }
+    ]
+  },
+  {
+    "id": "phr-i-lost-my-passport",
+    "type": "phrase",
+    "term": "I lost my passport",
+    "level": "A2",
+    "topic": "travel",
+    "freq": 5,
+    "ipa": "/aɪ ˈlɔst maɪ ˈpæspɔrt/",
+    "es": "perdí mi pasaporte",
+    "def": "saying you cannot find your passport",
+    "areas": [
+      "emergencias",
+      "viajes"
+    ],
+    "ex": [
+      {
+        "en": "[I lost my passport]. What should I do?",
+        "es": "Perdí mi pasaporte. ¿Qué hago?"
+      },
+      {
+        "en": "I think [I lost my passport] at the hotel.",
+        "es": "Creo que perdí mi pasaporte en el hotel."
+      }
+    ]
+  },
+  {
+    "id": "voc-consulate",
+    "type": "vocab",
+    "term": "consulate",
+    "level": "B1",
+    "topic": "travel",
+    "freq": 4,
+    "ipa": "/ˈkɑnsələt/",
+    "es": "consulado",
+    "def": "an office of your country's government in another country",
+    "note": "Para pasaporte perdido: reporta a la policía y contacta a tu consulado; pregunta qué documentos piden.",
+    "areas": [
+      "emergencias",
+      "viajes"
+    ],
+    "ex": [
+      {
+        "en": "Call your [consulate] to replace your passport.",
+        "es": "Llama a tu consulado para reponer tu pasaporte."
+      },
+      {
+        "en": "The [consulate] is open until two today.",
+        "es": "El consulado está abierto hasta las dos hoy."
+      }
+    ]
+  },
+  {
+    "id": "col-emergency-travel-document",
+    "type": "collocation",
+    "term": "emergency travel document",
+    "level": "B2",
+    "topic": "travel",
+    "freq": 2,
+    "ipa": "/ɪˈmɜrdʒənsi ˈtrævəl ˌdɑkjəmənt/",
+    "es": "documento de viaje de emergencia",
+    "def": "a temporary paper that lets you travel if you lost your passport",
+    "areas": [
+      "emergencias",
+      "viajes"
+    ],
+    "ex": [
+      {
+        "en": "They gave me an [emergency travel document] to fly home.",
+        "es": "Me dieron un documento de viaje de emergencia para volver."
+      },
+      {
+        "en": "How long does an [emergency travel document] take?",
+        "es": "¿Cuánto tarda un documento de viaje de emergencia?"
+      }
+    ]
+  },
+  {
+    "id": "col-a-copy-of-my-passport",
+    "type": "collocation",
+    "term": "a copy of my passport",
+    "level": "A2",
+    "topic": "travel",
+    "freq": 3,
+    "ipa": "/ə ˈkɑpi əv maɪ ˈpæspɔrt/",
+    "es": "una copia de mi pasaporte",
+    "def": "a photo or photocopy of your passport page",
+    "note": "Guarda una foto del pasaporte en tu correo o nube: ayuda mucho si lo pierdes.",
+    "areas": [
+      "emergencias",
+      "viajes"
+    ],
+    "ex": [
+      {
+        "en": "I keep [a copy of my passport] on my phone.",
+        "es": "Tengo una copia de mi pasaporte en el teléfono."
+      },
+      {
+        "en": "Do you need [a copy of my passport]?",
+        "es": "¿Necesita una copia de mi pasaporte?"
+      }
+    ]
+  },
+  {
+    "id": "voc-er",
+    "type": "vocab",
+    "term": "ER",
+    "level": "A2",
+    "topic": "health",
+    "freq": 5,
+    "ipa": "/ˌi ˈɑr/",
+    "es": "urgencias (sala de)",
+    "def": "short for emergency room, the hospital area for serious problems",
+    "note": "Se dice the ER. Es la forma que más oirás para emergency room.",
+    "syn": [
+      "emergency room"
+    ],
+    "areas": [
+      "salud",
+      "emergencias"
+    ],
+    "ex": [
+      {
+        "en": "We spent all night in the [ER].",
+        "es": "Pasamos toda la noche en urgencias."
+      },
+      {
+        "en": "Take him to the [ER] right now.",
+        "es": "Llévalo a urgencias ahora mismo."
+      }
+    ]
+  },
+  {
+    "id": "phr-should-i-go-to-the-er",
+    "type": "phrase",
+    "term": "should I go to the ER?",
+    "level": "A2",
+    "topic": "health",
+    "freq": 4,
+    "ipa": "/ʃʊd aɪ ˈɡoʊ tə ði ˌi ˈɑr/",
+    "es": "¿debo ir a urgencias?",
+    "def": "asking if your problem is serious enough for the hospital",
+    "note": "En Alberta puedes llamar al 811 para que una enfermera te oriente.",
+    "areas": [
+      "salud",
+      "emergencias"
+    ],
+    "ex": [
+      {
+        "en": "My fever is really high. [Should I go to the ER]?",
+        "es": "Tengo la fiebre muy alta. ¿Debo ir a urgencias?"
+      },
+      {
+        "en": "[Should I go to the ER], or to a walk-in clinic?",
+        "es": "¿Debo ir a urgencias o a una clínica sin cita?"
+      }
+    ]
+  },
+  {
+    "id": "col-call-811",
+    "type": "collocation",
+    "term": "call 811",
+    "level": "B1",
+    "topic": "canada",
+    "freq": 4,
+    "ipa": "/ˈkɔl ˈeɪt ˈwʌn ˈwʌn/",
+    "es": "llamar al 811 (línea de salud)",
+    "def": "to phone the free health advice line in Alberta",
+    "note": "En Alberta, el 811 conecta con enfermeras las 24 horas. Para emergencias, siempre 911.",
+    "areas": [
+      "salud",
+      "canada"
+    ],
+    "ex": [
+      {
+        "en": "If you're not sure, [call 811] first.",
+        "es": "Si no estás seguro, llama primero al 811."
+      },
+      {
+        "en": "I [called 811], and the nurse told me to see a doctor.",
+        "es": "Llamé al 811 y la enfermera me dijo que viera a un doctor."
+      }
+    ]
+  },
+  {
+    "id": "col-triage-nurse",
+    "type": "collocation",
+    "term": "triage nurse",
+    "level": "B1",
+    "topic": "health",
+    "freq": 3,
+    "ipa": "/triˈɑʒ ˌnɜrs/",
+    "es": "enfermera de triaje",
+    "def": "the nurse who decides which patients need help first",
+    "note": "En urgencias atienden por gravedad, no por orden de llegada.",
+    "areas": [
+      "salud",
+      "emergencias"
+    ],
+    "ex": [
+      {
+        "en": "The [triage nurse] checked my blood pressure.",
+        "es": "La enfermera de triaje me tomó la presión."
+      },
+      {
+        "en": "Tell the [triage nurse] all your symptoms.",
+        "es": "Dile a la enfermera de triaje todos tus síntomas."
+      }
+    ]
+  },
+  {
+    "id": "phr-i-have-chest-pain",
+    "type": "phrase",
+    "term": "I have chest pain",
+    "level": "A2",
+    "topic": "health",
+    "freq": 5,
+    "ipa": "/aɪ hæv ˈtʃɛst ˌpeɪn/",
+    "es": "tengo dolor en el pecho",
+    "def": "saying your chest hurts",
+    "note": "Es una emergencia: llama al 911 y no manejes tú.",
+    "areas": [
+      "salud",
+      "emergencias"
+    ],
+    "ex": [
+      {
+        "en": "[I have chest pain], and my arm feels weak.",
+        "es": "Tengo dolor en el pecho y siento el brazo débil."
+      },
+      {
+        "en": "Please help me. [I have chest pain].",
+        "es": "Por favor, ayúdeme. Tengo dolor en el pecho."
+      }
+    ]
+  },
+  {
+    "id": "phr-i-cant-breathe",
+    "type": "phrase",
+    "term": "I can't breathe",
+    "level": "A1",
+    "topic": "health",
+    "freq": 5,
+    "ipa": "/aɪ ˈkænt ˈbrið/",
+    "es": "no puedo respirar",
+    "def": "saying you cannot get enough air",
+    "note": "Breathe (verbo) /brið/; breath (sustantivo) /brɛθ/.",
+    "areas": [
+      "salud",
+      "emergencias"
+    ],
+    "ex": [
+      {
+        "en": "Help! [I can't breathe]!",
+        "es": "¡Auxilio! ¡No puedo respirar!"
+      },
+      {
+        "en": "My chest is tight and [I can't breathe] well.",
+        "es": "Siento el pecho apretado y no puedo respirar bien."
+      }
+    ]
+  },
+  {
+    "id": "phr-i-feel-dizzy",
+    "type": "phrase",
+    "term": "I feel dizzy",
+    "level": "A2",
+    "topic": "health",
+    "freq": 5,
+    "ipa": "/aɪ ˌfil ˈdɪzi/",
+    "es": "me siento mareado",
+    "def": "saying the room seems to move and you might fall",
+    "areas": [
+      "salud"
+    ],
+    "ex": [
+      {
+        "en": "Can I sit down? [I feel dizzy].",
+        "es": "¿Me puedo sentar? Me siento mareada."
+      },
+      {
+        "en": "[I feel dizzy] when I stand up.",
+        "es": "Me mareo cuando me levanto."
+      }
+    ]
+  },
+  {
+    "id": "col-sprained-ankle",
+    "type": "collocation",
+    "term": "sprained ankle",
+    "level": "B1",
+    "topic": "health",
+    "freq": 4,
+    "ipa": "/ˈspreɪnd ˈæŋkəl/",
+    "es": "esguince de tobillo",
+    "def": "an injury when you twist your ankle badly",
+    "areas": [
+      "salud"
+    ],
+    "ex": [
+      {
+        "en": "I slipped on the ice and got a [sprained ankle].",
+        "es": "Me resbalé en el hielo y me hice un esguince de tobillo."
+      },
+      {
+        "en": "It's not broken; it's a [sprained ankle].",
+        "es": "No está roto; es un esguince de tobillo."
+      }
+    ]
+  },
+  {
+    "id": "phr-i-have-a-fever",
+    "type": "phrase",
+    "term": "I have a fever",
+    "level": "A1",
+    "topic": "health",
+    "freq": 5,
+    "ipa": "/aɪ hæv ə ˈfivər/",
+    "es": "tengo fiebre",
+    "def": "saying your body temperature is too high",
+    "areas": [
+      "salud"
+    ],
+    "ex": [
+      {
+        "en": "[I have a fever] and a headache.",
+        "es": "Tengo fiebre y dolor de cabeza."
+      },
+      {
+        "en": "I can't go to work. [I have a fever].",
+        "es": "No puedo ir a trabajar. Tengo fiebre."
+      }
+    ]
+  },
+  {
+    "id": "col-high-fever",
+    "type": "collocation",
+    "term": "high fever",
+    "level": "A2",
+    "topic": "health",
+    "freq": 4,
+    "ipa": "/ˈhaɪ ˈfivər/",
+    "es": "fiebre alta",
+    "def": "a body temperature that is much higher than normal",
+    "areas": [
+      "salud",
+      "emergencias"
+    ],
+    "ex": [
+      {
+        "en": "My son has a [high fever].",
+        "es": "Mi hijo tiene fiebre alta."
+      },
+      {
+        "en": "She's had a [high fever] since last night.",
+        "es": "Tiene fiebre alta desde anoche."
+      }
+    ]
+  },
+  {
+    "id": "col-allergic-reaction",
+    "type": "collocation",
+    "term": "allergic reaction",
+    "level": "B1",
+    "topic": "health",
+    "freq": 4,
+    "ipa": "/əˈlɜrdʒɪk riˈækʃən/",
+    "es": "reacción alérgica",
+    "def": "a bad reaction of your body to food, medicine or something else",
+    "note": "Si hay hinchazón de cara o dificultad para respirar, es emergencia: 911.",
+    "areas": [
+      "salud",
+      "emergencias"
+    ],
+    "ex": [
+      {
+        "en": "I think I'm having an [allergic reaction].",
+        "es": "Creo que estoy teniendo una reacción alérgica."
+      },
+      {
+        "en": "She had an [allergic reaction] to peanuts.",
+        "es": "Tuvo una reacción alérgica al cacahuate."
+      }
+    ]
+  },
+  {
+    "id": "phr-im-pregnant",
+    "type": "phrase",
+    "term": "I'm pregnant",
+    "level": "A2",
+    "topic": "health",
+    "freq": 4,
+    "ipa": "/aɪm ˈprɛɡnənt/",
+    "es": "estoy embarazada",
+    "def": "saying you are going to have a baby",
+    "note": "Dilo antes de un estudio o una medicina: I'm pregnant, about five months.",
+    "areas": [
+      "salud"
+    ],
+    "ex": [
+      {
+        "en": "[I'm pregnant]. Is this medicine okay for me?",
+        "es": "Estoy embarazada. ¿Esta medicina está bien para mí?"
+      },
+      {
+        "en": "Before the X-ray, I told them, \"[I'm pregnant].\"",
+        "es": "Antes de la radiografía les dije: «Estoy embarazada»."
+      }
+    ]
+  },
+  {
+    "id": "phr-im-diabetic",
+    "type": "phrase",
+    "term": "I'm diabetic",
+    "level": "B1",
+    "topic": "health",
+    "freq": 4,
+    "ipa": "/aɪm ˌdaɪəˈbɛtɪk/",
+    "es": "soy diabético",
+    "def": "saying you have diabetes",
+    "note": "También: I have diabetes. I have type 2 diabetes.",
+    "areas": [
+      "salud"
+    ],
+    "ex": [
+      {
+        "en": "[I'm diabetic], and my sugar is low.",
+        "es": "Soy diabético y tengo el azúcar baja."
+      },
+      {
+        "en": "Please note that [I'm diabetic].",
+        "es": "Por favor, tome nota de que soy diabética."
+      }
+    ]
+  },
+  {
+    "id": "voc-asthma",
+    "type": "vocab",
+    "term": "asthma",
+    "level": "B1",
+    "topic": "health",
+    "freq": 3,
+    "ipa": "/ˈæzmə/",
+    "es": "asma",
+    "def": "an illness that makes it hard to breathe at times",
+    "note": "La th no suena: AZ-ma.",
+    "areas": [
+      "salud"
+    ],
+    "ex": [
+      {
+        "en": "My daughter has [asthma].",
+        "es": "Mi hija tiene asma."
+      },
+      {
+        "en": "Cold air makes my [asthma] worse.",
+        "es": "El aire frío me empeora el asma."
+      }
+    ]
+  },
+  {
+    "id": "voc-inhaler",
+    "type": "vocab",
+    "term": "inhaler",
+    "level": "B1",
+    "topic": "health",
+    "freq": 3,
+    "ipa": "/ɪnˈheɪlər/",
+    "es": "inhalador",
+    "def": "a small device you use to breathe in medicine",
+    "areas": [
+      "salud"
+    ],
+    "ex": [
+      {
+        "en": "I forgot my [inhaler] at home.",
+        "es": "Olvidé mi inhalador en casa."
+      },
+      {
+        "en": "Do you have your [inhaler] with you?",
+        "es": "¿Traes tu inhalador?"
+      }
+    ]
+  },
+  {
+    "id": "phr-i-take-medication-for",
+    "type": "phrase",
+    "term": "I take medication for…",
+    "level": "B1",
+    "topic": "health",
+    "freq": 4,
+    "ipa": "/aɪ ˈteɪk ˌmɛdɪˈkeɪʃən fɔr/",
+    "es": "tomo medicamento para…",
+    "def": "telling a doctor about medicine you take regularly",
+    "note": "Lleva los nombres escritos o una foto de las cajas.",
+    "areas": [
+      "salud"
+    ],
+    "ex": [
+      {
+        "en": "[I take medication for] high blood pressure.",
+        "es": "Tomo medicamento para la presión alta."
+      },
+      {
+        "en": "[I take medication for] my thyroid every morning.",
+        "es": "Tomo medicamento para la tiroides cada mañana."
+      }
+    ]
+  },
+  {
+    "id": "phr-i-hit-my-head",
+    "type": "phrase",
+    "term": "I hit my head",
+    "level": "A2",
+    "topic": "health",
+    "freq": 4,
+    "ipa": "/aɪ ˈhɪt maɪ ˈhɛd/",
+    "es": "me pegué en la cabeza",
+    "def": "saying your head struck something hard",
+    "areas": [
+      "salud",
+      "emergencias"
+    ],
+    "ex": [
+      {
+        "en": "I fell on the ice and [I hit my head].",
+        "es": "Me caí en el hielo y me pegué en la cabeza."
+      },
+      {
+        "en": "[I hit my head], and now I feel sick.",
+        "es": "Me pegué en la cabeza y ahora me siento mal."
+      }
+    ]
+  },
+  {
+    "id": "phr-i-think-its-broken",
+    "type": "phrase",
+    "term": "I think it's broken",
+    "level": "A2",
+    "topic": "health",
+    "freq": 4,
+    "ipa": "/aɪ ˈθɪŋk ɪts ˈbroʊkən/",
+    "es": "creo que está fracturado",
+    "def": "saying a bone may be broken",
+    "areas": [
+      "salud",
+      "emergencias"
+    ],
+    "ex": [
+      {
+        "en": "My wrist hurts a lot. [I think it's broken].",
+        "es": "Me duele mucho la muñeca. Creo que está fracturada."
+      },
+      {
+        "en": "I can't move my finger. [I think it's broken].",
+        "es": "No puedo mover el dedo. Creo que está roto."
+      }
+    ]
+  },
+  {
+    "id": "phr-ive-been-throwing-up-all-night",
+    "type": "phrase",
+    "term": "I've been throwing up all night",
+    "level": "B1",
+    "topic": "health",
+    "freq": 4,
+    "ipa": "/aɪv bɪn ˈθroʊɪŋ ˌʌp ɔl ˈnaɪt/",
+    "es": "he estado vomitando toda la noche",
+    "def": "saying you vomited many times during the night",
+    "note": "Throw up = vomitar (común); vomit es más médico.",
+    "areas": [
+      "salud"
+    ],
+    "ex": [
+      {
+        "en": "Doctor, [I've been throwing up all night].",
+        "es": "Doctor, he estado vomitando toda la noche."
+      },
+      {
+        "en": "I can't eat anything. [I've been throwing up all night].",
+        "es": "No puedo comer nada. He estado vomitando toda la noche."
+      }
+    ]
+  },
+  {
+    "id": "voc-rash",
+    "type": "vocab",
+    "term": "rash",
+    "level": "B1",
+    "topic": "health",
+    "freq": 3,
+    "ipa": "/ræʃ/",
+    "es": "sarpullido; ronchas",
+    "def": "red spots on your skin, sometimes itchy",
+    "areas": [
+      "salud"
+    ],
+    "ex": [
+      {
+        "en": "I have a red [rash] on my arm.",
+        "es": "Tengo un sarpullido rojo en el brazo."
+      },
+      {
+        "en": "The [rash] started after I took the pills.",
+        "es": "Las ronchas empezaron después de tomar las pastillas."
+      }
+    ]
+  },
+  {
+    "id": "phr-it-hurts-right-here",
+    "type": "phrase",
+    "term": "it hurts right here",
+    "level": "A1",
+    "topic": "health",
+    "freq": 5,
+    "ipa": "/ɪt ˈhɜrts ˈraɪt ˈhɪr/",
+    "es": "me duele aquí",
+    "def": "showing the exact place where you feel pain",
+    "note": "Señala con el dedo. Para movimientos: it hurts when I…",
+    "areas": [
+      "salud"
+    ],
+    "ex": [
+      {
+        "en": "Doctor, [it hurts right here].",
+        "es": "Doctor, me duele justo aquí."
+      },
+      {
+        "en": "[It hurts right here], under my ribs.",
+        "es": "Me duele aquí, debajo de las costillas."
+      }
+    ]
+  },
+  {
+    "id": "col-sharp-pain",
+    "type": "collocation",
+    "term": "sharp pain",
+    "level": "B1",
+    "topic": "health",
+    "freq": 4,
+    "ipa": "/ˈʃɑrp ˈpeɪn/",
+    "es": "dolor punzante",
+    "def": "a sudden, strong pain, like a knife",
+    "note": "Sharp = punzante; dull = sordo y constante; throbbing = pulsante.",
+    "areas": [
+      "salud"
+    ],
+    "ex": [
+      {
+        "en": "I feel a [sharp pain] when I walk.",
+        "es": "Siento un dolor punzante cuando camino."
+      },
+      {
+        "en": "There's a [sharp pain] in my side.",
+        "es": "Tengo un dolor punzante en el costado."
+      }
+    ]
+  },
+  {
+    "id": "col-dull-pain",
+    "type": "collocation",
+    "term": "dull pain",
+    "level": "B2",
+    "topic": "health",
+    "freq": 3,
+    "ipa": "/ˈdʌl ˈpeɪn/",
+    "es": "dolor sordo",
+    "def": "a pain that is not strong but does not stop",
+    "areas": [
+      "salud"
+    ],
+    "ex": [
+      {
+        "en": "It's a [dull pain] that never really stops.",
+        "es": "Es un dolor sordo que nunca se quita."
+      },
+      {
+        "en": "I've had a [dull pain] in my back all week.",
+        "es": "He tenido un dolor sordo en la espalda toda la semana."
+      }
+    ]
+  },
+  {
+    "id": "phr-on-a-scale-of-one-to-ten",
+    "type": "phrase",
+    "term": "on a scale of one to ten",
+    "level": "B1",
+    "topic": "health",
+    "freq": 4,
+    "ipa": "/ɑn ə ˈskeɪl əv ˈwʌn tə ˈtɛn/",
+    "es": "en una escala del uno al diez",
+    "def": "a way to ask or say how strong something is, like pain",
+    "note": "Te preguntarán cuánto te duele; contesta: about a seven.",
+    "areas": [
+      "salud"
+    ],
+    "ex": [
+      {
+        "en": "[On a scale of one to ten], how bad is the pain?",
+        "es": "En una escala del uno al diez, ¿qué tanto le duele?"
+      },
+      {
+        "en": "[On a scale of one to ten], it's an eight.",
+        "es": "En una escala del uno al diez, es un ocho."
+      }
+    ]
+  },
+  {
+    "id": "voc-swollen",
+    "type": "vocab",
+    "term": "swollen",
+    "level": "B1",
+    "topic": "health",
+    "freq": 4,
+    "ipa": "/ˈswoʊlən/",
+    "es": "hinchado",
+    "def": "bigger than normal because of an injury or illness",
+    "areas": [
+      "salud"
+    ],
+    "ex": [
+      {
+        "en": "My ankle is really [swollen].",
+        "es": "Tengo el tobillo muy hinchado."
+      },
+      {
+        "en": "Her eyes were red and [swollen].",
+        "es": "Tenía los ojos rojos e hinchados."
+      }
+    ]
+  },
+  {
+    "id": "voc-itchy",
+    "type": "vocab",
+    "term": "itchy",
+    "level": "A2",
+    "topic": "health",
+    "freq": 3,
+    "ipa": "/ˈɪtʃi/",
+    "es": "que da comezón",
+    "def": "making you want to scratch your skin",
+    "areas": [
+      "salud"
+    ],
+    "ex": [
+      {
+        "en": "My skin is red and [itchy].",
+        "es": "Tengo la piel roja y me da comezón."
+      },
+      {
+        "en": "These bug bites are so [itchy].",
+        "es": "Estos piquetes dan muchísima comezón."
+      }
+    ]
+  },
+  {
+    "id": "phr-i-cut-myself",
+    "type": "phrase",
+    "term": "I cut myself",
+    "level": "A2",
+    "topic": "health",
+    "freq": 4,
+    "ipa": "/aɪ ˈkʌt maɪˈsɛlf/",
+    "es": "me corté",
+    "def": "saying you hurt your skin with something sharp",
+    "areas": [
+      "salud"
+    ],
+    "ex": [
+      {
+        "en": "[I cut myself] while I was cooking.",
+        "es": "Me corté mientras cocinaba."
+      },
+      {
+        "en": "Ouch! [I cut myself] on the glass.",
+        "es": "¡Au! Me corté con el vidrio."
+      }
+    ]
+  },
+  {
+    "id": "voc-stitches",
+    "type": "vocab",
+    "term": "stitches",
+    "level": "B1",
+    "topic": "health",
+    "freq": 3,
+    "ipa": "/ˈstɪtʃɪz/",
+    "es": "puntos (de sutura)",
+    "def": "the threads a doctor uses to close a deep cut",
+    "note": "Get stitches = que te pongan puntos.",
+    "areas": [
+      "salud"
+    ],
+    "ex": [
+      {
+        "en": "I needed six [stitches] on my hand.",
+        "es": "Me pusieron seis puntos en la mano."
+      },
+      {
+        "en": "Will this cut need [stitches]?",
+        "es": "¿Esta cortada va a necesitar puntos?"
+      }
+    ]
+  },
+  {
+    "id": "phr-i-burned-my-hand",
+    "type": "phrase",
+    "term": "I burned my hand",
+    "level": "A2",
+    "topic": "health",
+    "freq": 3,
+    "ipa": "/aɪ ˈbɜrnd maɪ ˈhænd/",
+    "es": "me quemé la mano",
+    "def": "saying you hurt your hand with something hot",
+    "note": "En inglés canadiense también se oye burnt.",
+    "areas": [
+      "salud"
+    ],
+    "ex": [
+      {
+        "en": "[I burned my hand] on the stove.",
+        "es": "Me quemé la mano con la estufa."
+      },
+      {
+        "en": "I touched the pan and [I burned my hand].",
+        "es": "Toqué el sartén y me quemé la mano."
+      }
+    ]
+  },
+  {
+    "id": "col-shortness-of-breath",
+    "type": "collocation",
+    "term": "shortness of breath",
+    "level": "B2",
+    "topic": "health",
+    "freq": 3,
+    "ipa": "/ˈʃɔrtnəs əv ˈbrɛθ/",
+    "es": "falta de aire",
+    "def": "difficulty breathing; a medical term",
+    "note": "Lo usan médicos y formularios; tú también puedes decir I can't catch my breath.",
+    "areas": [
+      "salud",
+      "emergencias"
+    ],
+    "ex": [
+      {
+        "en": "Any chest pain or [shortness of breath]?",
+        "es": "¿Algún dolor de pecho o falta de aire?"
+      },
+      {
+        "en": "He has a cough and [shortness of breath].",
+        "es": "Tiene tos y le falta el aire."
+      }
+    ]
+  },
+  {
+    "id": "voc-x-ray",
+    "type": "vocab",
+    "term": "X-ray",
+    "level": "A2",
+    "topic": "health",
+    "freq": 4,
+    "ipa": "/ˈɛksˌreɪ/",
+    "es": "radiografía",
+    "def": "a picture of the inside of your body, often of bones",
+    "areas": [
+      "salud"
+    ],
+    "ex": [
+      {
+        "en": "The doctor wants an [X-ray] of your wrist.",
+        "es": "El doctor quiere una radiografía de tu muñeca."
+      },
+      {
+        "en": "The [X-ray] showed no fracture.",
+        "es": "La radiografía no mostró fractura."
+      }
+    ]
+  },
+  {
+    "id": "voc-painkiller",
+    "type": "vocab",
+    "term": "painkiller",
+    "level": "A2",
+    "topic": "health",
+    "freq": 4,
+    "ipa": "/ˈpeɪnˌkɪlər/",
+    "es": "analgésico",
+    "def": "a medicine that makes pain less strong",
+    "areas": [
+      "salud",
+      "compras"
+    ],
+    "ex": [
+      {
+        "en": "I took a [painkiller] an hour ago.",
+        "es": "Me tomé un analgésico hace una hora."
+      },
+      {
+        "en": "Can I buy a [painkiller] here?",
+        "es": "¿Puedo comprar un analgésico aquí?"
+      }
+    ]
+  },
+  {
+    "id": "phr-can-i-get-this-without-a-prescription",
+    "type": "phrase",
+    "term": "can I get this without a prescription?",
+    "level": "B1",
+    "topic": "health",
+    "freq": 4,
+    "ipa": "/kən aɪ ˈɡɛt ðɪs wɪˈðaʊt ə prɪˈskrɪpʃən/",
+    "es": "¿puedo comprarlo sin receta?",
+    "def": "asking if you can buy a medicine without a doctor's paper",
+    "areas": [
+      "salud",
+      "compras"
+    ],
+    "ex": [
+      {
+        "en": "Excuse me, [can I get this without a prescription]?",
+        "es": "Disculpe, ¿puedo comprar esto sin receta?"
+      },
+      {
+        "en": "[Can I get this without a prescription], or do I need a doctor?",
+        "es": "¿Puedo comprarlo sin receta o necesito un doctor?"
+      }
+    ]
+  },
+  {
+    "id": "phr-are-there-any-side-effects",
+    "type": "phrase",
+    "term": "are there any side effects?",
+    "level": "A2",
+    "topic": "health",
+    "freq": 4,
+    "ipa": "/ɑr ðɛr ˈɛni ˈsaɪd ɪˌfɛkts/",
+    "es": "¿tiene efectos secundarios?",
+    "def": "asking about unwanted effects of a medicine",
+    "areas": [
+      "salud",
+      "compras"
+    ],
+    "ex": [
+      {
+        "en": "Before I start, [are there any side effects]?",
+        "es": "Antes de empezar, ¿tiene efectos secundarios?"
+      },
+      {
+        "en": "[Are there any side effects] I should know about?",
+        "es": "¿Hay efectos secundarios que deba conocer?"
+      }
+    ]
+  },
+  {
+    "id": "phr-can-i-take-this-with-my-other-medication",
+    "type": "phrase",
+    "term": "can I take this with my other medication?",
+    "level": "B1",
+    "topic": "health",
+    "freq": 4,
+    "ipa": "/kən aɪ ˈteɪk ðɪs wɪð maɪ ˈʌðər ˌmɛdɪˈkeɪʃən/",
+    "es": "¿puedo tomarlo con mi otro medicamento?",
+    "def": "asking if two medicines are safe together",
+    "note": "Lleva una lista o una foto de tus medicinas a la farmacia.",
+    "areas": [
+      "salud",
+      "compras"
+    ],
+    "ex": [
+      {
+        "en": "One more thing: [can I take this with my other medication]?",
+        "es": "Una cosa más: ¿puedo tomarlo con mi otro medicamento?"
+      },
+      {
+        "en": "[Can I take this with my other medication]? It's for my heart.",
+        "es": "¿Puedo tomarlo con mi otro medicamento? Es para el corazón."
+      }
+    ]
+  },
+  {
+    "id": "voc-drowsy",
+    "type": "vocab",
+    "term": "drowsy",
+    "level": "B1",
+    "topic": "health",
+    "freq": 3,
+    "ipa": "/ˈdraʊzi/",
+    "es": "somnoliento",
+    "def": "feeling sleepy, often because of medicine",
+    "note": "En cajas: may cause drowsiness (puede causar somnolencia).",
+    "areas": [
+      "salud",
+      "compras"
+    ],
+    "ex": [
+      {
+        "en": "This medicine may make you [drowsy].",
+        "es": "Esta medicina te puede dar sueño."
+      },
+      {
+        "en": "I feel [drowsy] after the pills.",
+        "es": "Me da sueño después de las pastillas."
+      }
+    ]
+  },
+  {
+    "id": "col-twice-a-day",
+    "type": "collocation",
+    "term": "twice a day",
+    "level": "A2",
+    "topic": "health",
+    "freq": 5,
+    "ipa": "/ˈtwaɪs ə ˈdeɪ/",
+    "es": "dos veces al día",
+    "def": "two times every day",
+    "note": "También once a day, three times a day, every eight hours.",
+    "areas": [
+      "salud",
+      "compras"
+    ],
+    "ex": [
+      {
+        "en": "Take one pill [twice a day].",
+        "es": "Tome una pastilla dos veces al día."
+      },
+      {
+        "en": "I use the cream [twice a day].",
+        "es": "Me pongo la crema dos veces al día."
+      }
+    ]
+  },
+  {
+    "id": "voc-cough-syrup",
+    "type": "vocab",
+    "term": "cough syrup",
+    "level": "A2",
+    "topic": "health",
+    "freq": 3,
+    "ipa": "/ˈkɔf ˌsɪrəp/",
+    "es": "jarabe para la tos",
+    "def": "a liquid medicine for a cough",
+    "areas": [
+      "salud",
+      "compras"
+    ],
+    "ex": [
+      {
+        "en": "Do you have [cough syrup] for kids?",
+        "es": "¿Tiene jarabe para la tos para niños?"
+      },
+      {
+        "en": "This [cough syrup] tastes terrible.",
+        "es": "Este jarabe para la tos sabe horrible."
+      }
+    ]
+  },
+  {
+    "id": "voc-antibiotics",
+    "type": "vocab",
+    "term": "antibiotics",
+    "level": "B1",
+    "topic": "health",
+    "freq": 3,
+    "ipa": "/ˌæntibaɪˈɑtɪks/",
+    "es": "antibióticos",
+    "def": "medicine that kills bacteria",
+    "note": "En Canadá los antibióticos siempre necesitan receta.",
+    "areas": [
+      "salud",
+      "compras"
+    ],
+    "ex": [
+      {
+        "en": "The doctor gave me [antibiotics] for the infection.",
+        "es": "El doctor me dio antibióticos para la infección."
+      },
+      {
+        "en": "Do I need [antibiotics] for this?",
+        "es": "¿Necesito antibióticos para esto?"
+      }
+    ]
+  },
+  {
+    "id": "phr-do-you-have-your-health-card",
+    "type": "phrase",
+    "term": "do you have your health card?",
+    "level": "A2",
+    "topic": "health",
+    "freq": 4,
+    "ipa": "/du ju ˈhæv jʊr ˈhɛlθ ˌkɑrd/",
+    "es": "¿trae su tarjeta de salud?",
+    "def": "a clinic question asking for your provincial health card",
+    "note": "En Alberta es la Alberta Health Care card.",
+    "areas": [
+      "salud",
+      "canada"
+    ],
+    "ex": [
+      {
+        "en": "Hi there. [Do you have your health card]?",
+        "es": "Hola. ¿Trae su tarjeta de salud?"
+      },
+      {
+        "en": "[Do you have your health card] with you today?",
+        "es": "¿Trae su tarjeta de salud hoy?"
+      }
+    ]
+  },
+  {
+    "id": "phr-i-dont-have-coverage-yet",
+    "type": "phrase",
+    "term": "I don't have coverage yet",
+    "level": "B1",
+    "topic": "health",
+    "freq": 3,
+    "ipa": "/aɪ ˈdoʊnt hæv ˈkʌvərɪdʒ ˈjɛt/",
+    "es": "todavía no tengo cobertura",
+    "def": "saying your health insurance has not started",
+    "note": "Si acabas de llegar, pregunta antes cuánto cuesta la consulta.",
+    "areas": [
+      "salud",
+      "canada"
+    ],
+    "ex": [
+      {
+        "en": "I just moved here, so [I don't have coverage yet].",
+        "es": "Me acabo de mudar, así que todavía no tengo cobertura."
+      },
+      {
+        "en": "[I don't have coverage yet]. Can I still see a doctor?",
+        "es": "Todavía no tengo cobertura. ¿Aun así puedo ver a un doctor?"
+      }
+    ]
+  },
+  {
+    "id": "voc-toothache",
+    "type": "vocab",
+    "term": "toothache",
+    "level": "A2",
+    "topic": "health",
+    "freq": 4,
+    "ipa": "/ˈtuθˌeɪk/",
+    "es": "dolor de muelas",
+    "def": "a pain in a tooth",
+    "areas": [
+      "salud"
+    ],
+    "ex": [
+      {
+        "en": "I have a terrible [toothache].",
+        "es": "Tengo un dolor de muelas terrible."
+      },
+      {
+        "en": "My [toothache] kept me up all night.",
+        "es": "El dolor de muela no me dejó dormir."
+      }
+    ]
+  },
+  {
+    "id": "phr-i-chipped-a-tooth",
+    "type": "phrase",
+    "term": "I chipped a tooth",
+    "level": "B1",
+    "topic": "health",
+    "freq": 3,
+    "ipa": "/aɪ ˈtʃɪpt ə ˈtuθ/",
+    "es": "se me rompió un pedacito de diente",
+    "def": "a small piece of your tooth broke off",
+    "areas": [
+      "salud"
+    ],
+    "ex": [
+      {
+        "en": "[I chipped a tooth] on a hard candy.",
+        "es": "Se me rompió un pedacito de diente con un dulce duro."
+      },
+      {
+        "en": "I fell on the ice and [I chipped a tooth].",
+        "es": "Me caí en el hielo y se me rompió un diente."
+      }
+    ]
+  },
+  {
+    "id": "col-emergency-dentist",
+    "type": "collocation",
+    "term": "emergency dentist",
+    "level": "B1",
+    "topic": "health",
+    "freq": 3,
+    "ipa": "/ɪˈmɜrdʒənsi ˈdɛntɪst/",
+    "es": "dentista de urgencia",
+    "def": "a dentist who sees urgent problems the same day",
+    "areas": [
+      "salud",
+      "emergencias"
+    ],
+    "ex": [
+      {
+        "en": "Is there an [emergency dentist] open on Sunday?",
+        "es": "¿Hay un dentista de urgencia abierto el domingo?"
+      },
+      {
+        "en": "I found an [emergency dentist] downtown.",
+        "es": "Encontré un dentista de urgencia en el centro."
+      }
+    ]
+  },
+  {
+    "id": "phr-my-filling-fell-out",
+    "type": "phrase",
+    "term": "my filling fell out",
+    "level": "B1",
+    "topic": "health",
+    "freq": 3,
+    "ipa": "/maɪ ˈfɪlɪŋ ˌfɛl ˈaʊt/",
+    "es": "se me cayó una resina (empaste)",
+    "def": "the material that fixed a hole in your tooth came out",
+    "areas": [
+      "salud"
+    ],
+    "ex": [
+      {
+        "en": "[My filling fell out] while I was eating.",
+        "es": "Se me cayó una resina mientras comía."
+      },
+      {
+        "en": "I think [my filling fell out]; it feels sharp.",
+        "es": "Creo que se me cayó la resina; se siente filoso."
+      }
+    ]
+  },
+  {
+    "id": "voc-paramedic",
+    "type": "vocab",
+    "term": "paramedic",
+    "level": "B1",
+    "topic": "health",
+    "freq": 3,
+    "ipa": "/ˌpærəˈmɛdɪk/",
+    "es": "paramédico",
+    "def": "a person who gives emergency medical help, often in an ambulance",
+    "areas": [
+      "salud",
+      "emergencias"
+    ],
+    "ex": [
+      {
+        "en": "The [paramedic] checked his heart.",
+        "es": "El paramédico le revisó el corazón."
+      },
+      {
+        "en": "A [paramedic] asked me a few questions.",
+        "es": "Un paramédico me hizo unas preguntas."
+      }
+    ]
+  },
+  {
+    "id": "phr-where-is-the-nearest-hospital",
+    "type": "phrase",
+    "term": "where is the nearest hospital?",
+    "level": "A1",
+    "topic": "health",
+    "freq": 5,
+    "ipa": "/wɛr ɪz ðə ˈnɪrəst ˈhɑspɪtəl/",
+    "es": "¿dónde está el hospital más cercano?",
+    "def": "asking for the closest hospital",
+    "areas": [
+      "salud",
+      "emergencias"
+    ],
+    "ex": [
+      {
+        "en": "Excuse me, [where is the nearest hospital]?",
+        "es": "Disculpe, ¿dónde está el hospital más cercano?"
+      },
+      {
+        "en": "[Where is the nearest hospital]? It's urgent.",
+        "es": "¿Dónde está el hospital más cercano? Es urgente."
+      }
+    ]
+  },
+  {
+    "id": "phr-i-need-to-see-a-doctor-today",
+    "type": "phrase",
+    "term": "I need to see a doctor today",
+    "level": "A2",
+    "topic": "health",
+    "freq": 4,
+    "ipa": "/aɪ ˈnid tə ˈsi ə ˈdɑktər təˈdeɪ/",
+    "es": "necesito ver a un doctor hoy",
+    "def": "asking for a same-day medical visit",
+    "areas": [
+      "salud"
+    ],
+    "ex": [
+      {
+        "en": "[I need to see a doctor today]. It's urgent.",
+        "es": "Necesito ver a un doctor hoy. Es urgente."
+      },
+      {
+        "en": "Hi, [I need to see a doctor today] if possible.",
+        "es": "Hola, necesito ver a un doctor hoy, si se puede."
+      }
+    ]
+  },
+  {
+    "id": "phr-the-road-is-closed",
+    "type": "phrase",
+    "term": "the road is closed",
+    "level": "A2",
+    "topic": "travel",
+    "freq": 4,
+    "ipa": "/ðə ˈroʊd ɪz ˈkloʊzd/",
+    "es": "la carretera está cerrada",
+    "def": "saying cars cannot use the road now",
+    "areas": [
+      "transporte",
+      "emergencias"
+    ],
+    "ex": [
+      {
+        "en": "Turn around; [the road is closed].",
+        "es": "Dese la vuelta; la carretera está cerrada."
+      },
+      {
+        "en": "[The road is closed] because of the snow.",
+        "es": "La carretera está cerrada por la nieve."
+      }
+    ]
+  },
+  {
+    "id": "phr-i-cant-feel-my-fingers",
+    "type": "phrase",
+    "term": "I can't feel my fingers",
+    "level": "A2",
+    "topic": "canada",
+    "freq": 3,
+    "ipa": "/aɪ ˈkænt ˈfil maɪ ˈfɪŋɡərz/",
+    "es": "ya no siento los dedos",
+    "def": "saying your fingers are numb from cold",
+    "note": "Señal de frío peligroso: entra a un lugar cálido. Fingers = dedos de las manos; toes = de los pies.",
+    "areas": [
+      "transporte",
+      "emergencias",
+      "canada"
+    ],
+    "ex": [
+      {
+        "en": "It's so cold, [I can't feel my fingers].",
+        "es": "Hace tanto frío que ya no siento los dedos."
+      },
+      {
+        "en": "Let's go inside. [I can't feel my fingers].",
+        "es": "Vamos adentro. Ya no siento los dedos."
+      }
+    ]
+  },
+  {
+    "id": "col-boost-my-car",
+    "type": "collocation",
+    "term": "boost my car",
+    "level": "B1",
+    "topic": "canada",
+    "freq": 4,
+    "ipa": "/ˈbust maɪ ˈkɑr/",
+    "es": "pasarle corriente a mi carro",
+    "def": "to start a car with a dead battery using another car",
+    "note": "En Canadá se dice boost; en EE. UU., jump o jump-start. Pide: Could you give me a boost?",
+    "syn": [
+      "jump-start"
+    ],
+    "areas": [
+      "transporte",
+      "emergencias",
+      "canada"
+    ],
+    "ex": [
+      {
+        "en": "Can you help me [boost my car]?",
+        "es": "¿Me ayuda a pasarle corriente a mi carro?"
+      },
+      {
+        "en": "A neighbour [boosted my car] this morning.",
+        "es": "Un vecino le pasó corriente a mi carro esta mañana."
+      }
+    ]
+  },
+  {
+    "id": "voc-booster-cables",
+    "type": "vocab",
+    "term": "booster cables",
+    "level": "B1",
+    "topic": "canada",
+    "freq": 3,
+    "ipa": "/ˈbustər ˌkeɪbəlz/",
+    "es": "cables pasacorriente",
+    "def": "two thick cables used to start a car from another car's battery",
+    "note": "En EE. UU.: jumper cables. En invierno conviene traerlos en la cajuela.",
+    "areas": [
+      "transporte",
+      "emergencias",
+      "canada"
+    ],
+    "ex": [
+      {
+        "en": "Do you have [booster cables]?",
+        "es": "¿Tiene cables pasacorriente?"
+      },
+      {
+        "en": "I keep [booster cables] in my trunk.",
+        "es": "Traigo cables pasacorriente en la cajuela."
+      }
+    ]
+  },
+  {
+    "id": "phr-im-stuck-in-the-snow",
+    "type": "phrase",
+    "term": "I'm stuck in the snow",
+    "level": "A2",
+    "topic": "canada",
+    "freq": 4,
+    "ipa": "/aɪm ˈstʌk ɪn ðə ˈsnoʊ/",
+    "es": "me quedé atorado en la nieve",
+    "def": "your car cannot move because of deep snow",
+    "areas": [
+      "transporte",
+      "emergencias",
+      "canada"
+    ],
+    "ex": [
+      {
+        "en": "Can you help me push? [I'm stuck in the snow].",
+        "es": "¿Me ayuda a empujar? Me quedé atorado en la nieve."
+      },
+      {
+        "en": "I can't move the car; [I'm stuck in the snow].",
+        "es": "No puedo mover el carro; me quedé atorado en la nieve."
+      }
+    ]
+  },
+  {
+    "id": "col-whiteout-conditions",
+    "type": "collocation",
+    "term": "whiteout conditions",
+    "level": "B2",
+    "topic": "canada",
+    "freq": 3,
+    "ipa": "/ˈwaɪtˌaʊt kənˈdɪʃənz/",
+    "es": "visibilidad nula por nieve",
+    "def": "weather where snow and wind make it impossible to see",
+    "areas": [
+      "transporte",
+      "emergencias",
+      "canada"
+    ],
+    "ex": [
+      {
+        "en": "Avoid the highway; there are [whiteout conditions].",
+        "es": "Evita la carretera; no hay visibilidad por la nieve."
+      },
+      {
+        "en": "Driving in [whiteout conditions] is really dangerous.",
+        "es": "Manejar sin visibilidad por la nieve es muy peligroso."
+      }
+    ]
+  },
+  {
+    "id": "col-blowing-snow",
+    "type": "collocation",
+    "term": "blowing snow",
+    "level": "B2",
+    "topic": "canada",
+    "freq": 3,
+    "ipa": "/ˈbloʊɪŋ ˈsnoʊ/",
+    "es": "nieve arrastrada por el viento",
+    "def": "snow that the wind lifts and moves, making it hard to see",
+    "note": "Aparece en avisos del clima: blowing snow advisory.",
+    "areas": [
+      "transporte",
+      "emergencias",
+      "canada"
+    ],
+    "ex": [
+      {
+        "en": "The forecast says [blowing snow] tonight.",
+        "es": "El pronóstico dice que habrá nieve con viento esta noche."
+      },
+      {
+        "en": "The [blowing snow] made the road hard to see.",
+        "es": "La nieve con viento no dejaba ver la carretera."
+      }
+    ]
+  },
+  {
+    "id": "col-winter-survival-kit",
+    "type": "collocation",
+    "term": "winter survival kit",
+    "level": "B1",
+    "topic": "canada",
+    "freq": 3,
+    "ipa": "/ˈwɪntər sərˈvaɪvəl ˌkɪt/",
+    "es": "kit de emergencia para invierno",
+    "def": "emergency supplies you keep in your car in winter",
+    "note": "Suele llevar cobija, linterna, cargador, pala, agua y botanas.",
+    "areas": [
+      "transporte",
+      "emergencias",
+      "canada"
+    ],
+    "ex": [
+      {
+        "en": "Keep a [winter survival kit] in your car.",
+        "es": "Ten un kit de emergencia de invierno en tu carro."
+      },
+      {
+        "en": "My [winter survival kit] has a blanket and a flashlight.",
+        "es": "Mi kit de invierno tiene una cobija y una linterna."
+      }
+    ]
+  },
+  {
+    "id": "col-freezing-rain",
+    "type": "collocation",
+    "term": "freezing rain",
+    "level": "B1",
+    "topic": "canada",
+    "freq": 3,
+    "ipa": "/ˈfrizɪŋ ˈreɪn/",
+    "es": "lluvia helada",
+    "def": "rain that turns to ice when it touches the ground",
+    "areas": [
+      "transporte",
+      "emergencias",
+      "canada"
+    ],
+    "ex": [
+      {
+        "en": "[Freezing rain] turned the roads into ice.",
+        "es": "La lluvia helada convirtió las calles en hielo."
+      },
+      {
+        "en": "There's a warning for [freezing rain] tonight.",
+        "es": "Hay alerta de lluvia helada esta noche."
+      }
+    ]
+  },
+  {
+    "id": "voc-snowplow",
+    "type": "vocab",
+    "term": "snowplow",
+    "level": "B1",
+    "topic": "canada",
+    "freq": 3,
+    "ipa": "/ˈsnoʊˌplaʊ/",
+    "es": "quitanieves",
+    "def": "a big truck that pushes snow off the road",
+    "note": "En Canadá también se escribe snowplough.",
+    "areas": [
+      "transporte",
+      "canada"
+    ],
+    "ex": [
+      {
+        "en": "The [snowplow] cleared our street at five a.m.",
+        "es": "El quitanieves limpió nuestra calle a las cinco."
+      },
+      {
+        "en": "Don't park there; the [snowplow] is coming.",
+        "es": "No te estaciones ahí; viene el quitanieves."
+      }
+    ]
+  },
+  {
+    "id": "phr-is-it-safe-to-drive",
+    "type": "phrase",
+    "term": "is it safe to drive?",
+    "level": "A2",
+    "topic": "travel",
+    "freq": 4,
+    "ipa": "/ɪz ɪt ˈseɪf tə ˈdraɪv/",
+    "es": "¿es seguro manejar?",
+    "def": "asking if road and weather conditions are okay for driving",
+    "areas": [
+      "transporte",
+      "emergencias"
+    ],
+    "ex": [
+      {
+        "en": "With this storm, [is it safe to drive]?",
+        "es": "Con esta tormenta, ¿es seguro manejar?"
+      },
+      {
+        "en": "[Is it safe to drive] to Calgary today?",
+        "es": "¿Es seguro manejar a Calgary hoy?"
+      }
+    ]
+  },
+  {
+    "id": "col-stay-indoors",
+    "type": "collocation",
+    "term": "stay indoors",
+    "level": "A2",
+    "topic": "canada",
+    "freq": 3,
+    "ipa": "/ˈsteɪ ˌɪnˈdɔrz/",
+    "es": "quedarse adentro",
+    "def": "to stay inside a building",
+    "areas": [
+      "transporte",
+      "emergencias",
+      "canada"
+    ],
+    "ex": [
+      {
+        "en": "It's minus forty; [stay indoors] if you can.",
+        "es": "Está a menos cuarenta; quédate adentro si puedes."
+      },
+      {
+        "en": "We [stayed indoors] all weekend.",
+        "es": "Nos quedamos adentro todo el fin de semana."
+      }
+    ]
+  },
+  {
+    "id": "phr-my-car-slid-into-the-ditch",
+    "type": "phrase",
+    "term": "my car slid into the ditch",
+    "level": "B1",
+    "topic": "canada",
+    "freq": 3,
+    "ipa": "/maɪ ˈkɑr ˈslɪd ˌɪntu ðə ˈdɪtʃ/",
+    "es": "mi carro se derrapó a la cuneta",
+    "def": "your car moved off the road on ice and into the low ground",
+    "areas": [
+      "transporte",
+      "emergencias",
+      "canada"
+    ],
+    "ex": [
+      {
+        "en": "I hit some ice and [my car slid into the ditch].",
+        "es": "Pisé hielo y mi carro se derrapó a la cuneta."
+      },
+      {
+        "en": "Help! [My car slid into the ditch].",
+        "es": "¡Auxilio! Mi carro se fue a la cuneta."
+      }
+    ]
+  },
+  {
+    "id": "phr-its-an-emergency",
+    "type": "phrase",
+    "term": "it's an emergency",
+    "level": "A1",
+    "topic": "daily",
+    "freq": 5,
+    "ipa": "/ɪts ən ɪˈmɜrdʒənsi/",
+    "es": "es una emergencia",
+    "def": "saying the situation is serious and urgent",
+    "areas": [
+      "emergencias",
+      "conversacion"
+    ],
+    "ex": [
+      {
+        "en": "Please let me through; [it's an emergency]!",
+        "es": "¡Déjenme pasar, por favor; es una emergencia!"
+      },
+      {
+        "en": "I need help fast. [It's an emergency].",
+        "es": "Necesito ayuda rápido. Es una emergencia."
+      }
+    ]
+  },
+  {
+    "id": "phr-please-hurry",
+    "type": "phrase",
+    "term": "please hurry",
+    "level": "A1",
+    "topic": "daily",
+    "freq": 5,
+    "ipa": "/ˈpliz ˈhɜri/",
+    "es": "apúrense, por favor",
+    "def": "asking someone to come or act fast",
+    "areas": [
+      "emergencias",
+      "conversacion"
+    ],
+    "ex": [
+      {
+        "en": "My friend is hurt. [Please hurry]!",
+        "es": "Mi amigo está herido. ¡Apúrense, por favor!"
+      },
+      {
+        "en": "[Please hurry]; he's not breathing!",
+        "es": "¡Apúrense, por favor; no está respirando!"
+      }
+    ]
+  },
+  {
+    "id": "phr-i-need-a-spanish-interpreter",
+    "type": "phrase",
+    "term": "I need a Spanish interpreter",
+    "level": "A2",
+    "topic": "daily",
+    "freq": 5,
+    "ipa": "/aɪ ˈnid ə ˈspænɪʃ ɪnˈtɜrprətər/",
+    "es": "necesito un intérprete de español",
+    "def": "asking for a person who translates what people say",
+    "note": "En hospitales y en el 911 en Canadá suelen poder conectar un intérprete por teléfono. Pídelo sin pena.",
+    "areas": [
+      "emergencias",
+      "salud",
+      "canada"
+    ],
+    "ex": [
+      {
+        "en": "Sorry, my English is basic. [I need a Spanish interpreter].",
+        "es": "Perdón, mi inglés es básico. Necesito un intérprete de español."
+      },
+      {
+        "en": "Hello, [I need a Spanish interpreter], please.",
+        "es": "Hola, necesito un intérprete de español, por favor."
+      }
+    ]
+  },
+  {
+    "id": "phr-can-i-use-your-phone",
+    "type": "phrase",
+    "term": "can I use your phone?",
+    "level": "A1",
+    "topic": "daily",
+    "freq": 4,
+    "ipa": "/kən aɪ ˈjuz jʊr ˈfoʊn/",
+    "es": "¿puedo usar su teléfono?",
+    "def": "asking to make a call with someone else's phone",
+    "areas": [
+      "emergencias",
+      "conversacion"
+    ],
+    "ex": [
+      {
+        "en": "My phone died. [Can I use your phone]?",
+        "es": "Se me murió el teléfono. ¿Puedo usar el suyo?"
+      },
+      {
+        "en": "Sorry, [can I use your phone]? It's urgent.",
+        "es": "Perdón, ¿puedo usar su teléfono? Es urgente."
+      }
+    ]
+  },
+  {
+    "id": "phr-my-phone-is-dead",
+    "type": "phrase",
+    "term": "my phone is dead",
+    "level": "A2",
+    "topic": "daily",
+    "freq": 5,
+    "ipa": "/maɪ ˈfoʊn ɪz ˈdɛd/",
+    "es": "se me descargó el celular",
+    "def": "your phone has no battery left",
+    "note": "Dead = sin batería. Pregunta: Is there somewhere I can charge it?",
+    "areas": [
+      "emergencias",
+      "conversacion"
+    ],
+    "ex": [
+      {
+        "en": "I can't call anyone; [my phone is dead].",
+        "es": "No puedo llamar a nadie; se me descargó el celular."
+      },
+      {
+        "en": "[My phone is dead]. Can I charge it here?",
+        "es": "Se me descargó el celular. ¿Lo puedo cargar aquí?"
+      }
+    ]
+  },
+  {
+    "id": "phr-could-you-write-it-down",
+    "type": "phrase",
+    "term": "could you write it down?",
+    "level": "A2",
+    "topic": "daily",
+    "freq": 5,
+    "ipa": "/kʊd ju ˈraɪt ɪt ˈdaʊn/",
+    "es": "¿me lo puede escribir?",
+    "def": "asking someone to write words or numbers so you understand",
+    "note": "Salvavidas para direcciones, números de reporte y nombres de medicinas.",
+    "areas": [
+      "conversacion",
+      "emergencias"
+    ],
+    "ex": [
+      {
+        "en": "Sorry, I didn't catch that. [Could you write it down]?",
+        "es": "Perdón, no le entendí. ¿Me lo puede escribir?"
+      },
+      {
+        "en": "[Could you write it down] for me, please?",
+        "es": "¿Me lo puede escribir, por favor?"
+      }
+    ]
+  },
+  {
+    "id": "phr-do-you-speak-spanish",
+    "type": "phrase",
+    "term": "do you speak Spanish?",
+    "level": "A1",
+    "topic": "daily",
+    "freq": 5,
+    "ipa": "/du ju ˈspik ˈspænɪʃ/",
+    "es": "¿habla español?",
+    "def": "asking if someone can talk in Spanish",
+    "areas": [
+      "conversacion",
+      "emergencias"
+    ],
+    "ex": [
+      {
+        "en": "Excuse me, [do you speak Spanish]?",
+        "es": "Disculpe, ¿habla español?"
+      },
+      {
+        "en": "[Do you speak Spanish]? My English isn't very good.",
+        "es": "¿Habla español? Mi inglés no es muy bueno."
+      }
+    ]
+  }
+]

@@ -114,7 +114,7 @@ export default async function Today({ searchParams }: PageProps<"/hoy">) {
                 <Link href="/progreso" className="flex items-center gap-1 rounded-full bg-fire-soft px-3 py-1 text-fire">
                   <IcoFlame size={18} /> {streak} {streak === 1 ? "día" : "días"} de racha
                 </Link>
-                <Link href="/repaso" className="flex items-center gap-1 rounded-full bg-surface px-3 py-1 text-text">
+                <Link href={due === 0 ? "/repaso?ver=nuevas" : "/repaso"} className="flex items-center gap-1 rounded-full bg-surface px-3 py-1 text-text">
                   <IcoCards size={18} /> {due === 0 ? "Repasos al día" : `${due} ${due === 1 ? "repaso pendiente" : "repasos pendientes"} ahora`}
                 </Link>
                 {profile.freezes > 0 && (

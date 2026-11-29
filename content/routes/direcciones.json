@@ -1,0 +1,1230 @@
+{
+  "id": "direcciones",
+  "title_es": "Pedir direcciones y moverte por la ciudad",
+  "icon": "map",
+  "scene": null,
+  "areas": [
+    "transporte",
+    "viajes"
+  ],
+  "season": null,
+  "objective_es": "Pedir y entender indicaciones, usar el tren y el autobús, y llegar en taxi o app sin perderte.",
+  "tracks": [
+    {
+      "id": "direcciones-a",
+      "band": "A1-A2",
+      "level": "A2",
+      "minutes": 11,
+      "skills": [
+        "listen",
+        "read",
+        "speak",
+        "write"
+      ],
+      "objective_es": "Preguntar por un lugar cercano, entender indicaciones sencillas y confirmarlas.",
+      "items": [
+        "phr-im-lost",
+        "phr-is-there-a-pharmacy-near-here",
+        "col-two-blocks-down",
+        "phr-could-you-show-me-on-the-map",
+        "col-at-the-lights",
+        "phr-turn-left",
+        "phr-its-on-your-left",
+        "phr-you-cant-miss-it",
+        "col-a-ten-minute-walk",
+        "phr-take-the-second-left"
+      ],
+      "lesson": {
+        "id": "ls-direcciones-a",
+        "level": "A2",
+        "topic": "travel",
+        "order": 1020,
+        "title": "Where is the pharmacy?",
+        "title_es": "¿Dónde está la farmacia?",
+        "intro_es": "Lucía camina por el centro de Edmonton. Su hijo tiene fiebre y necesita encontrar una farmacia.",
+        "lines": [
+          {
+            "who": "Lucía",
+            "en": "Excuse me. Sorry, [I'm lost].",
+            "es": "Disculpe. Perdón, estoy perdida.",
+            "item": "phr-im-lost"
+          },
+          {
+            "who": "Ben",
+            "en": "No problem. Where are you trying to go?",
+            "es": "No hay problema. ¿A dónde quiere ir?"
+          },
+          {
+            "who": "Lucía",
+            "en": "My son has a fever. [Is there a pharmacy near here]?",
+            "es": "Mi hijo tiene fiebre. ¿Hay una farmacia por aquí?",
+            "item": "phr-is-there-a-pharmacy-near-here"
+          },
+          {
+            "who": "Ben",
+            "en": "Yes, it's close. Go [two blocks down] this street.",
+            "es": "Sí, está cerca. Siga dos cuadras por esta calle.",
+            "item": "col-two-blocks-down"
+          },
+          {
+            "who": "Lucía",
+            "en": "Sorry, [could you show me on the map]?",
+            "es": "Perdón, ¿me lo puede mostrar en el mapa?",
+            "item": "phr-could-you-show-me-on-the-map"
+          },
+          {
+            "who": "Ben",
+            "en": "Sure. We're here. At the second corner, there are traffic lights.",
+            "es": "Claro. Estamos aquí. En la segunda esquina hay un semáforo."
+          },
+          {
+            "who": "Ben",
+            "en": "Wait [at the lights] and cross the street.",
+            "es": "Espere en el semáforo y cruce la calle.",
+            "item": "col-at-the-lights"
+          },
+          {
+            "who": "Ben",
+            "en": "Then [turn left]. Walk a little more.",
+            "es": "Luego dé vuelta a la izquierda. Camine un poco más.",
+            "item": "phr-turn-left"
+          },
+          {
+            "who": "Ben",
+            "en": "[It's on your left], next to a bakery.",
+            "es": "Está a su izquierda, junto a una panadería.",
+            "item": "phr-its-on-your-left"
+          },
+          {
+            "who": "Lucía",
+            "en": "Next to a bakery. Is it far?",
+            "es": "Junto a una panadería. ¿Está lejos?"
+          },
+          {
+            "who": "Ben",
+            "en": "No, about five minutes. It has a big green sign. [You can't miss it].",
+            "es": "No, como cinco minutos. Tiene un letrero verde grande. No tiene pérdida.",
+            "item": "phr-you-cant-miss-it"
+          },
+          {
+            "who": "Lucía",
+            "en": "Thank you so much!",
+            "es": "¡Muchísimas gracias!"
+          },
+          {
+            "who": "Ben",
+            "en": "You're welcome. I hope your son feels better.",
+            "es": "De nada. Que se mejore su hijo."
+          }
+        ],
+        "items": [
+          "phr-im-lost",
+          "phr-is-there-a-pharmacy-near-here",
+          "col-two-blocks-down",
+          "phr-could-you-show-me-on-the-map",
+          "col-at-the-lights",
+          "phr-turn-left",
+          "phr-its-on-your-left",
+          "phr-you-cant-miss-it"
+        ],
+        "questions": [
+          {
+            "q": "Why does Lucía need a pharmacy?",
+            "options": [
+              "Her son has a fever",
+              "She has a headache",
+              "She needs a map"
+            ],
+            "answer": 0,
+            "why_es": "Dice: My son has a fever."
+          },
+          {
+            "q": "What should she do at the lights?",
+            "options": [
+              "Turn right",
+              "Cross the street",
+              "Take a bus"
+            ],
+            "answer": 1,
+            "why_es": "Ben dice: Wait at the lights and cross the street."
+          },
+          {
+            "q": "Where is the pharmacy?",
+            "options": [
+              "Across from a bank",
+              "Next to a bakery",
+              "Inside a mall"
+            ],
+            "answer": 1,
+            "why_es": "Está next to a bakery, a la izquierda."
+          },
+          {
+            "q": "How long is the walk?",
+            "options": [
+              "About twenty minutes",
+              "About one hour",
+              "About five minutes"
+            ],
+            "answer": 2,
+            "why_es": "Ben dice: about five minutes."
+          }
+        ]
+      },
+      "production": [
+        {
+          "prompt_es": "Di que estás perdido y pregunta si hay una farmacia cerca.",
+          "model": [
+            "Excuse me, I'm lost. Is there a pharmacy near here?",
+            "Sorry, I'm lost. Is there a pharmacy around here?"
+          ],
+          "expect": [
+            [
+              "lost"
+            ],
+            [
+              "pharmacy"
+            ],
+            [
+              "near",
+              "around",
+              "close"
+            ]
+          ]
+        },
+        {
+          "prompt_es": "Pide que te lo muestren en el mapa.",
+          "model": [
+            "Could you show me on the map?",
+            "Can you show me on my phone, please?"
+          ],
+          "expect": [
+            [
+              "show"
+            ],
+            [
+              "map",
+              "phone"
+            ]
+          ]
+        },
+        {
+          "prompt_es": "Repite las indicaciones: dos cuadras y a la izquierda en el semáforo.",
+          "model": [
+            "Two blocks down, then left at the lights?",
+            "So I go two blocks and turn left at the lights?"
+          ],
+          "expect": [
+            [
+              "two blocks"
+            ],
+            [
+              "left"
+            ],
+            [
+              "lights",
+              "light"
+            ]
+          ]
+        }
+      ],
+      "repair": [
+        {
+          "situation_es": "No entendiste si es a la izquierda o a la derecha.",
+          "en": "Sorry, left or right?",
+          "es": "Perdón, ¿a la izquierda o a la derecha?"
+        },
+        {
+          "situation_es": "Hablan muy rápido.",
+          "en": "Could you say that again more slowly?",
+          "es": "¿Lo puede repetir más despacio?"
+        },
+        {
+          "situation_es": "Quieres confirmar lo que entendiste.",
+          "en": "So it's two blocks down, on the left?",
+          "es": "Entonces, ¿son dos cuadras y queda a la izquierda?"
+        }
+      ],
+      "roleplay": {
+        "id": "rp-direcciones-a",
+        "area": "viajes",
+        "level": "A2",
+        "title": "Finding the clinic",
+        "title_es": "Buscar la clínica a pie",
+        "setting_es": "Estás en el centro de Edmonton. Buscas una clínica sin cita y le preguntas a una persona en la calle.",
+        "npc": "Local",
+        "turns": [
+          {
+            "npc": "Hi! You look a little lost. Can I help?",
+            "npc_es": "¡Hola! Te ves un poco perdido. ¿Te ayudo?",
+            "task_es": "Di que estás perdido y que buscas una clínica.",
+            "expect": [
+              [
+                "lost",
+                "looking for",
+                "find"
+              ],
+              [
+                "clinic"
+              ]
+            ],
+            "model": [
+              "Yes, I'm lost. I'm looking for a clinic.",
+              "Thanks! I'm looking for the walk-in clinic."
+            ]
+          },
+          {
+            "npc": "Which one? Do you have the address?",
+            "npc_es": "¿Cuál? ¿Tienes la dirección?",
+            "task_es": "Di la dirección o enséñala en tu teléfono.",
+            "expect": [
+              [
+                "street",
+                "avenue",
+                "address",
+                "here"
+              ]
+            ],
+            "model": [
+              "Yes, it's on 104 Street.",
+              "Here's the address on my phone."
+            ]
+          },
+          {
+            "npc": "Oh, that's close. Go straight two blocks, then turn right at the lights.",
+            "npc_es": "Ah, está cerca. Sigue derecho dos cuadras y luego da vuelta a la derecha en el semáforo.",
+            "task_es": "Repite las indicaciones para confirmar.",
+            "expect": [
+              [
+                "two",
+                "2"
+              ],
+              [
+                "right"
+              ]
+            ],
+            "model": [
+              "Two blocks, then right at the lights?",
+              "So, straight two blocks and turn right?"
+            ],
+            "tips": [
+              {
+                "wrong": "\\bat (your|the) right\\b",
+                "fix": "on the right / turn right",
+                "why_es": "«A la derecha» es *on the right* o *turn right*, no *at the right*."
+              }
+            ]
+          },
+          {
+            "npc": "Exactly. It's on your left, next to a coffee shop.",
+            "npc_es": "Exacto. Está a tu izquierda, junto a una cafetería.",
+            "task_es": "Pregunta si está lejos o cuánto se tarda caminando.",
+            "expect": [
+              [
+                "far",
+                "long",
+                "minutes",
+                "walk"
+              ]
+            ],
+            "model": [
+              "Is it far?",
+              "How long does it take to walk there?"
+            ]
+          },
+          {
+            "npc": "Not at all. It's about a five-minute walk. You can't miss it.",
+            "npc_es": "Para nada. Son como cinco minutos caminando. No tiene pérdida.",
+            "task_es": "Da las gracias.",
+            "expect": [
+              [
+                "thank",
+                "thanks"
+              ]
+            ],
+            "model": [
+              "Thank you so much!",
+              "Thanks a lot, have a good day!"
+            ]
+          }
+        ],
+        "useful": [
+          "I'm lost.",
+          "I'm looking for…",
+          "Could you show me on the map?",
+          "It's on your left.",
+          "You can't miss it."
+        ]
+      }
+    },
+    {
+      "id": "direcciones-b",
+      "band": "B1-B2",
+      "level": "B1",
+      "minutes": 13,
+      "skills": [
+        "listen",
+        "read",
+        "speak",
+        "write"
+      ],
+      "objective_es": "Usar el tren y el autobús con transbordos, no pasarte de tu parada y guiar a un conductor de app.",
+      "items": [
+        "phr-where-can-i-buy-a-ticket",
+        "col-tap-your-card",
+        "voc-northbound",
+        "voc-transfer",
+        "col-miss-my-stop",
+        "phr-its-within-walking-distance",
+        "phr-this-is-my-stop",
+        "col-rideshare-app",
+        "col-main-entrance",
+        "phr-right-here-is-fine",
+        "voc-platform",
+        "phr-could-you-tell-me-when-we-get-to"
+      ],
+      "lesson": {
+        "id": "ls-direcciones-b",
+        "level": "B1",
+        "topic": "travel",
+        "order": 1021,
+        "title": "Train, then a ride",
+        "title_es": "Primero el tren, luego un viaje en app",
+        "intro_es": "Diego va al hospital en tren para una cita. De regreso pide un carro por app para ir a un centro comercial.",
+        "lines": [
+          {
+            "who": "Diego",
+            "en": "Hi, [where can I buy a ticket]? This machine isn't taking my card.",
+            "es": "Hola, ¿dónde compro un boleto? Esta máquina no acepta mi tarjeta.",
+            "item": "phr-where-can-i-buy-a-ticket"
+          },
+          {
+            "who": "Nadia",
+            "en": "That one's been acting up all morning. You can just [tap your card] at the fare gate.",
+            "es": "Esa ha fallado toda la mañana. Puede simplemente pasar su tarjeta en el torniquete.",
+            "item": "col-tap-your-card"
+          },
+          {
+            "who": "Diego",
+            "en": "Great. I need to get to the hospital for an appointment at ten.",
+            "es": "Perfecto. Necesito llegar al hospital para una cita a las diez."
+          },
+          {
+            "who": "Nadia",
+            "en": "Take the [northbound] train from platform one.",
+            "es": "Tome el tren con dirección norte en el andén uno.",
+            "item": "voc-northbound"
+          },
+          {
+            "who": "Diego",
+            "en": "Platform one. Do I need a [transfer]?",
+            "es": "Andén uno. ¿Necesito hacer transbordo?",
+            "item": "voc-transfer"
+          },
+          {
+            "who": "Nadia",
+            "en": "No, it's direct. The hospital stop is the fourth one.",
+            "es": "No, es directo. La parada del hospital es la cuarta."
+          },
+          {
+            "who": "Diego",
+            "en": "Four stops. I always fall asleep on the train, so I hope I don't [miss my stop].",
+            "es": "Cuatro paradas. Siempre me duermo en el tren, ojalá no me pase de mi parada.",
+            "item": "col-miss-my-stop"
+          },
+          {
+            "who": "Nadia",
+            "en": "Ha! Set an alarm, then. From the station, [it's within walking distance].",
+            "es": "¡Ja! Pues ponga una alarma. Desde la estación se puede ir caminando.",
+            "item": "phr-its-within-walking-distance"
+          },
+          {
+            "who": "Diego",
+            "en": "Excuse me, sorry, [this is my stop]!",
+            "es": "¡Con permiso, perdón, aquí me bajo!",
+            "item": "phr-this-is-my-stop"
+          },
+          {
+            "who": "Diego",
+            "en": "Hi! Are you the driver from the [rideshare app]? I'm Diego.",
+            "es": "¡Hola! ¿Es usted el conductor de la app? Soy Diego.",
+            "item": "col-rideshare-app"
+          },
+          {
+            "who": "Sam",
+            "en": "That's me. Hop in. Heading to the mall on 82nd Avenue, right?",
+            "es": "Soy yo. Súbase. Vamos al centro comercial de la avenida 82, ¿verdad?"
+          },
+          {
+            "who": "Diego",
+            "en": "Yes. Could you drop me off at the [main entrance]?",
+            "es": "Sí. ¿Me puede dejar en la entrada principal?",
+            "item": "col-main-entrance"
+          },
+          {
+            "who": "Sam",
+            "en": "Sure thing. Traffic's light, so we'll be there in ten.",
+            "es": "Claro. Hay poco tráfico, llegamos en diez minutos."
+          },
+          {
+            "who": "Diego",
+            "en": "Perfect. Oh, [right here is fine], thanks!",
+            "es": "Perfecto. Ah, aquí está bien, ¡gracias!",
+            "item": "phr-right-here-is-fine"
+          }
+        ],
+        "items": [
+          "phr-where-can-i-buy-a-ticket",
+          "col-tap-your-card",
+          "voc-northbound",
+          "voc-transfer",
+          "col-miss-my-stop",
+          "phr-its-within-walking-distance",
+          "phr-this-is-my-stop",
+          "col-rideshare-app",
+          "col-main-entrance",
+          "phr-right-here-is-fine"
+        ],
+        "questions": [
+          {
+            "q": "Why can't Diego buy a ticket at first?",
+            "options": [
+              "The machine isn't taking his card",
+              "He has no money",
+              "The station is closed"
+            ],
+            "answer": 0,
+            "why_es": "Dice: This machine isn't taking my card."
+          },
+          {
+            "q": "Which train should he take?",
+            "options": [
+              "The southbound train",
+              "The northbound train",
+              "Any train"
+            ],
+            "answer": 1,
+            "why_es": "Nadia dice: Take the northbound train."
+          },
+          {
+            "q": "Why is Diego worried on the train?",
+            "options": [
+              "The train is late",
+              "He has no ticket",
+              "He might miss his stop"
+            ],
+            "answer": 2,
+            "why_es": "Siempre se duerme y no quiere pasarse de su parada."
+          },
+          {
+            "q": "Where does Diego ask the driver to drop him off?",
+            "options": [
+              "At the hospital",
+              "At the main entrance of the mall",
+              "At the station"
+            ],
+            "answer": 1,
+            "why_es": "Pide: Could you drop me off at the main entrance?"
+          }
+        ]
+      },
+      "production": [
+        {
+          "prompt_es": "Pregunta qué tren tomas para llegar al hospital y de qué andén sale.",
+          "model": [
+            "Which train do I take to the hospital, and which platform?",
+            "How do I get to the hospital by train? Which platform does it leave from?"
+          ],
+          "expect": [
+            [
+              "train"
+            ],
+            [
+              "hospital"
+            ],
+            [
+              "platform"
+            ]
+          ]
+        },
+        {
+          "prompt_es": "Pídele a alguien que te avise cuando llegues a tu parada.",
+          "model": [
+            "Could you tell me when we get to the hospital stop?",
+            "Can you let me know when we get to my stop?"
+          ],
+          "expect": [
+            [
+              "tell me",
+              "let me know"
+            ],
+            [
+              "when"
+            ],
+            [
+              "stop",
+              "get to"
+            ]
+          ]
+        },
+        {
+          "prompt_es": "Dile al conductor que aquí está bien.",
+          "model": [
+            "Right here is fine, thanks.",
+            "You can drop me off here, thank you."
+          ],
+          "expect": [
+            [
+              "here"
+            ]
+          ]
+        }
+      ],
+      "repair": [
+        {
+          "situation_es": "No entendiste el anuncio del tren.",
+          "en": "Sorry, what did they just say? Is the train delayed?",
+          "es": "Perdón, ¿qué acaban de decir? ¿El tren viene retrasado?"
+        },
+        {
+          "situation_es": "No sabes si estás en el andén correcto.",
+          "en": "Is this the northbound platform?",
+          "es": "¿Este es el andén con dirección norte?"
+        },
+        {
+          "situation_es": "El conductor no encuentra el lugar.",
+          "en": "It's the building with the blue sign, on the left.",
+          "es": "Es el edificio del letrero azul, a la izquierda."
+        }
+      ],
+      "roleplay": {
+        "id": "rp-direcciones-b",
+        "area": "transporte",
+        "level": "B1",
+        "title": "The wrong bus",
+        "title_es": "Me subí al autobús equivocado",
+        "setting_es": "Vas a una entrevista en el centro y te das cuenta de que tal vez tomaste el autobús equivocado. Hablas con el chofer.",
+        "npc": "Bus driver",
+        "turns": [
+          {
+            "npc": "Morning. Go ahead and tap your card.",
+            "npc_es": "Buenos días. Adelante, pase su tarjeta.",
+            "task_es": "Pregunta si este autobús va al centro (downtown).",
+            "expect": [
+              [
+                "downtown"
+              ],
+              [
+                "go",
+                "going",
+                "this bus"
+              ]
+            ],
+            "model": [
+              "Does this bus go downtown?",
+              "Is this bus going downtown?"
+            ]
+          },
+          {
+            "npc": "Nope, this one's southbound. You want the 9 going the other way.",
+            "npc_es": "No, este va al sur. Usted necesita el 9 en sentido contrario.",
+            "task_es": "Pregunta dónde lo tomas.",
+            "expect": [
+              [
+                "where"
+              ]
+            ],
+            "model": [
+              "Oh no. Where can I catch it?",
+              "Where do I get the 9, then?"
+            ]
+          },
+          {
+            "npc": "Get off at the next stop and cross the street. The stop is right across from the library.",
+            "npc_es": "Bájese en la siguiente parada y cruce la calle. La parada está justo enfrente de la biblioteca.",
+            "task_es": "Confirma: bajarte en la siguiente parada y cruzar la calle.",
+            "expect": [
+              [
+                "next stop"
+              ],
+              [
+                "cross"
+              ]
+            ],
+            "model": [
+              "So I get off at the next stop and cross the street?",
+              "Next stop, then cross the street, right?"
+            ]
+          },
+          {
+            "npc": "You got it. Do you need a transfer? It's good for ninety minutes.",
+            "npc_es": "Así es. ¿Necesita un transbordo? Sirve por noventa minutos.",
+            "task_es": "Di que sí y pregunta si tienes que pagar otra vez.",
+            "expect": [
+              [
+                "yes",
+                "please",
+                "sure"
+              ],
+              [
+                "pay",
+                "again",
+                "free"
+              ]
+            ],
+            "model": [
+              "Yes, please. Do I have to pay again?",
+              "Sure. Is it free, or do I pay again?"
+            ]
+          },
+          {
+            "npc": "No, the transfer covers it. Here's your stop!",
+            "npc_es": "No, el transbordo lo cubre. ¡Aquí es su parada!",
+            "task_es": "Da las gracias y despídete.",
+            "expect": [
+              [
+                "thank",
+                "thanks"
+              ]
+            ],
+            "model": [
+              "Thanks so much, have a good one!",
+              "Thank you, you saved me!"
+            ]
+          }
+        ],
+        "useful": [
+          "Does this bus go downtown?",
+          "Where can I catch it?",
+          "Do I need a transfer?",
+          "This is my stop."
+        ]
+      }
+    },
+    {
+      "id": "direcciones-c",
+      "band": "C1",
+      "level": "C1",
+      "minutes": 14,
+      "skills": [
+        "listen",
+        "read",
+        "speak",
+        "write"
+      ],
+      "objective_es": "Explicar que te desorientaste, orientarte con referencias y negociar con tacto una ruta con un conductor.",
+      "items": [
+        "phr-i-got-turned-around",
+        "voc-landmark",
+        "col-take-a-wrong-turn",
+        "phr-im-not-from-around-here",
+        "col-head-north",
+        "col-hang-a-left",
+        "phr-its-a-bit-of-a-trek",
+        "phr-youre-better-off",
+        "pv-cut-through",
+        "voc-traffic-circle"
+      ],
+      "lesson": {
+        "id": "ls-direcciones-c",
+        "level": "C1",
+        "topic": "travel",
+        "order": 1022,
+        "title": "Turned around in the cold",
+        "title_es": "Desorientado con el frío",
+        "intro_es": "Luc va tarde a una junta. Se desorientó después de una glorieta y llama a su compañera Priya, que conoce muy bien la zona.",
+        "lines": [
+          {
+            "who": "Luc",
+            "en": "Priya, I'm so sorry. [I got turned around] after the traffic circle, and now I'm running late.",
+            "es": "Priya, perdón. Me desorienté después de la glorieta y ya voy tarde.",
+            "item": "phr-i-got-turned-around"
+          },
+          {
+            "who": "Priya",
+            "en": "No worries. What can you see around you? Give me a [landmark].",
+            "es": "No te preocupes. ¿Qué ves a tu alrededor? Dame un punto de referencia.",
+            "item": "voc-landmark"
+          },
+          {
+            "who": "Luc",
+            "en": "There's a church with a copper roof, and a gas station across the road.",
+            "es": "Hay una iglesia con techo de cobre y una gasolinera enfrente."
+          },
+          {
+            "who": "Priya",
+            "en": "Okay, sounds like you [took a wrong turn] at the circle. Happens to everyone.",
+            "es": "Va, parece que te equivocaste de salida en la glorieta. Le pasa a todo el mundo.",
+            "item": "col-take-a-wrong-turn"
+          },
+          {
+            "who": "Luc",
+            "en": "Honestly, [I'm not from around here], so all these avenues look the same to me.",
+            "es": "La verdad, no soy de por aquí, y todas estas avenidas se me hacen iguales.",
+            "item": "phr-im-not-from-around-here"
+          },
+          {
+            "who": "Priya",
+            "en": "Fair enough. [Head north] on that road, so the church is on your right.",
+            "es": "Tiene sentido. Ve hacia el norte por esa calle, con la iglesia a tu derecha.",
+            "item": "col-head-north"
+          },
+          {
+            "who": "Priya",
+            "en": "Then [hang a left] at the second set of lights.",
+            "es": "Luego da vuelta a la izquierda en el segundo semáforo.",
+            "item": "col-hang-a-left"
+          },
+          {
+            "who": "Luc",
+            "en": "Can I walk from there, or is it far?",
+            "es": "¿Puedo caminar desde ahí o está lejos?"
+          },
+          {
+            "who": "Priya",
+            "en": "You could, but [it's a bit of a trek], especially at minus twenty-five.",
+            "es": "Podrías, pero queda algo lejos, sobre todo a menos veinticinco.",
+            "item": "phr-its-a-bit-of-a-trek"
+          },
+          {
+            "who": "Priya",
+            "en": "[You're better off] catching the 4 from right outside the church.",
+            "es": "Te conviene más tomar el 4 justo afuera de la iglesia.",
+            "item": "phr-youre-better-off"
+          },
+          {
+            "who": "Luc",
+            "en": "And from the stop? The map wants me to go all the way around the block.",
+            "es": "¿Y desde la parada? El mapa quiere que le dé toda la vuelta a la manzana."
+          },
+          {
+            "who": "Priya",
+            "en": "Just [cut through] the parking lot behind the pharmacy. It saves you five minutes.",
+            "es": "Atraviesa el estacionamiento detrás de la farmacia. Te ahorras cinco minutos.",
+            "item": "pv-cut-through"
+          },
+          {
+            "who": "Luc",
+            "en": "Perfect. Tell them I'm on my way, and I owe you a coffee.",
+            "es": "Perfecto. Diles que voy en camino; te debo un café."
+          },
+          {
+            "who": "Priya",
+            "en": "Deal. Next time, just take the ring road; it's much harder to get lost.",
+            "es": "Trato hecho. La próxima, toma el periférico; ahí es mucho más difícil perderse."
+          }
+        ],
+        "items": [
+          "phr-i-got-turned-around",
+          "voc-landmark",
+          "col-take-a-wrong-turn",
+          "phr-im-not-from-around-here",
+          "col-head-north",
+          "col-hang-a-left",
+          "phr-its-a-bit-of-a-trek",
+          "phr-youre-better-off",
+          "pv-cut-through"
+        ],
+        "questions": [
+          {
+            "q": "Why is Luc late?",
+            "options": [
+              "His car broke down",
+              "He took a wrong turn",
+              "He missed the bus"
+            ],
+            "answer": 1,
+            "why_es": "Se desorientó: took a wrong turn at the circle."
+          },
+          {
+            "q": "What does Priya ask him for first?",
+            "options": [
+              "A landmark",
+              "His address",
+              "A photo"
+            ],
+            "answer": 0,
+            "why_es": "Le pide: Give me a landmark."
+          },
+          {
+            "q": "Why does Priya suggest the bus?",
+            "options": [
+              "The road is closed",
+              "Luc has no car",
+              "The walk is long in the cold"
+            ],
+            "answer": 2,
+            "why_es": "Dice que es a bit of a trek a menos veinticinco."
+          },
+          {
+            "q": "What shortcut does Priya suggest?",
+            "options": [
+              "Through a park",
+              "Through a parking lot",
+              "Across the river"
+            ],
+            "answer": 1,
+            "why_es": "Cut through the parking lot behind the pharmacy."
+          }
+        ]
+      },
+      "production": [
+        {
+          "prompt_es": "Explica por teléfono que te desorientaste y que vas tarde, con naturalidad.",
+          "model": [
+            "Sorry, I got turned around and I'm running late.",
+            "I'm so sorry, I got a bit turned around, so I'll be about ten minutes late."
+          ],
+          "expect": [
+            [
+              "turned around",
+              "lost",
+              "wrong turn"
+            ],
+            [
+              "late"
+            ]
+          ]
+        },
+        {
+          "prompt_es": "Describe dónde estás usando un punto de referencia.",
+          "model": [
+            "I'm next to a church with a copper roof, across from a gas station.",
+            "There's a big church right in front of me and a gas station across the road."
+          ],
+          "expect": [
+            [
+              "church",
+              "gas station",
+              "next to",
+              "across from",
+              "in front of"
+            ]
+          ]
+        },
+        {
+          "prompt_es": "Recomienda a alguien que tome el autobús en vez de caminar, con «you're better off».",
+          "model": [
+            "You're better off taking the bus; it's a bit of a trek.",
+            "Honestly, you're better off catching the bus in this cold."
+          ],
+          "expect": [
+            [
+              "better off"
+            ],
+            [
+              "bus"
+            ]
+          ]
+        }
+      ],
+      "repair": [
+        {
+          "situation_es": "Te dan nombres de calles que no conoces.",
+          "en": "Sorry, I don't know the street names yet. Could you give me a landmark instead?",
+          "es": "Perdón, aún no me sé los nombres de las calles. ¿Me da mejor un punto de referencia?"
+        },
+        {
+          "situation_es": "Te dieron demasiadas indicaciones de golpe.",
+          "en": "Hang on, let me write this down. North, then left at the second lights?",
+          "es": "Espera, déjame anotarlo. ¿Al norte y luego a la izquierda en el segundo semáforo?"
+        },
+        {
+          "situation_es": "Quieres saber si conviene caminar.",
+          "en": "Realistically, how long would that take on foot?",
+          "es": "Siendo realistas, ¿cuánto sería a pie?"
+        }
+      ],
+      "roleplay": {
+        "id": "rp-direcciones-c",
+        "area": "transporte",
+        "level": "C1",
+        "title": "A rideshare detour",
+        "title_es": "El conductor tomó otra ruta",
+        "setting_es": "Vas en un viaje por app al aeropuerto y notas que el conductor tomó una ruta más larga. Lo hablas con tacto, sin acusarlo.",
+        "npc": "Driver",
+        "turns": [
+          {
+            "npc": "Traffic's a bit heavy tonight, eh? We should be there in about forty minutes.",
+            "npc_es": "Hay bastante tráfico hoy, ¿eh? Deberíamos llegar en unos cuarenta minutos.",
+            "task_es": "Comenta con tacto que la app decía 25 minutos y pregunta por la ruta.",
+            "expect": [
+              [
+                "app",
+                "map"
+              ],
+              [
+                "route",
+                "way",
+                "minutes"
+              ]
+            ],
+            "model": [
+              "Oh, the app said twenty-five minutes. Are we taking a different route?",
+              "Sorry, I thought the map said about twenty-five minutes. Is there a reason we're going this way?"
+            ]
+          },
+          {
+            "npc": "Yeah, the ring road's backed up, so I figured I'd go through the city instead.",
+            "npc_es": "Sí, el periférico está atascado, así que pensé ir por dentro de la ciudad.",
+            "task_es": "Di que entiendes, pero que tienes un vuelo y te preocupa el tiempo.",
+            "expect": [
+              [
+                "flight"
+              ],
+              [
+                "worried",
+                "concerned",
+                "tight",
+                "time",
+                "late",
+                "close"
+              ]
+            ],
+            "model": [
+              "I get it, but I have a flight at ten, so I'm a bit worried about time.",
+              "Makes sense, but my flight is at ten and I'm cutting it a little close."
+            ]
+          },
+          {
+            "npc": "Don't worry, this way's usually faster at night. You'll make it.",
+            "npc_es": "No se preocupe, por aquí suele ser más rápido de noche. Va a llegar.",
+            "task_es": "Pide amablemente que siga la ruta que sugiere la app.",
+            "expect": [
+              [
+                "app",
+                "app's",
+                "map",
+                "suggested",
+                "gps"
+              ],
+              [
+                "would you mind",
+                "could you",
+                "could we",
+                "can we",
+                "please"
+              ]
+            ],
+            "model": [
+              "Would you mind following the route on the app, just to be safe?",
+              "Could we stick to the app's route, please? I'd feel better."
+            ]
+          },
+          {
+            "npc": "Sure, no problem. I'll get back on the highway at the next exit.",
+            "npc_es": "Claro, no hay problema. Regreso a la autopista en la siguiente salida.",
+            "task_es": "Agradece y explica que no es nada personal.",
+            "expect": [
+              [
+                "thank",
+                "thanks",
+                "appreciate"
+              ]
+            ],
+            "model": [
+              "Thanks, I appreciate it. It's nothing personal, I'm just nervous about the flight.",
+              "Thank you, I really appreciate that. I'm just a nervous flyer."
+            ]
+          },
+          {
+            "npc": "Totally fine. Which terminal, by the way? Departures?",
+            "npc_es": "No pasa nada. ¿Qué terminal, por cierto? ¿Salidas?",
+            "task_es": "Di que salidas y que puede dejarte cerca de la entrada principal.",
+            "expect": [
+              [
+                "departures"
+              ],
+              [
+                "entrance",
+                "door",
+                "here"
+              ]
+            ],
+            "model": [
+              "Departures, please. The main entrance is perfect.",
+              "Departures. Anywhere near the main entrance is fine."
+            ]
+          }
+        ],
+        "useful": [
+          "Are we taking a different route?",
+          "I'm cutting it a little close.",
+          "Would you mind following the route on the app?",
+          "I appreciate it."
+        ]
+      }
+    }
+  ],
+  "new_items": [
+    {
+      "id": "col-hang-a-left",
+      "type": "collocation",
+      "term": "hang a left",
+      "level": "B2",
+      "topic": "informal",
+      "freq": 3,
+      "ipa": "/ˈhæŋ ə ˈlɛft/",
+      "es": "dar vuelta a la izquierda (informal)",
+      "def": "an informal way to say turn left",
+      "note": "Muy coloquial; también hang a right. En indicaciones formales usa turn left.",
+      "syn": [
+        "turn left"
+      ],
+      "areas": [
+        "transporte",
+        "viajes",
+        "conversacion"
+      ],
+      "tags": [
+        "informal"
+      ],
+      "ex": [
+        {
+          "en": "[Hang a left] at the second set of lights.",
+          "es": "Da vuelta a la izquierda en el segundo semáforo."
+        },
+        {
+          "en": "We [hung a left] by the school and got lost.",
+          "es": "Dimos vuelta a la izquierda en la escuela y nos perdimos."
+        }
+      ]
+    },
+    {
+      "id": "phr-its-a-bit-of-a-trek",
+      "type": "phrase",
+      "term": "it's a bit of a trek",
+      "level": "B2",
+      "topic": "informal",
+      "freq": 3,
+      "ipa": "/ɪts ə ˈbɪt əv ə ˈtrɛk/",
+      "es": "queda algo lejos (para ir a pie)",
+      "def": "it is a long or tiring way to walk",
+      "note": "Trek = caminata larga. Suave e informal; no suena a queja fuerte.",
+      "areas": [
+        "transporte",
+        "viajes"
+      ],
+      "tags": [
+        "informal"
+      ],
+      "ex": [
+        {
+          "en": "You can walk, but [it's a bit of a trek].",
+          "es": "Puedes caminar, pero queda algo lejos."
+        },
+        {
+          "en": "In winter, [it's a bit of a trek] to the station.",
+          "es": "En invierno, la estación queda algo lejos a pie."
+        }
+      ]
+    },
+    {
+      "id": "phr-i-got-turned-around",
+      "type": "phrase",
+      "term": "I got turned around",
+      "level": "B2",
+      "topic": "informal",
+      "freq": 3,
+      "ipa": "/aɪ ˈɡɑt ˈtɜrnd əˌraʊnd/",
+      "es": "me desorienté",
+      "def": "you lost your sense of direction and went the wrong way",
+      "note": "Más natural que «I got disoriented». Suena menos grave que I'm lost.",
+      "areas": [
+        "transporte",
+        "viajes"
+      ],
+      "tags": [
+        "informal"
+      ],
+      "ex": [
+        {
+          "en": "Sorry I'm late; [I got turned around] downtown.",
+          "es": "Perdón por llegar tarde; me desorienté en el centro."
+        },
+        {
+          "en": "The mall has so many exits that [I got turned around].",
+          "es": "El centro comercial tiene tantas salidas que me desorienté."
+        }
+      ]
+    },
+    {
+      "id": "phr-youre-better-off",
+      "type": "phrase",
+      "term": "you're better off…",
+      "level": "B2",
+      "topic": "daily",
+      "freq": 4,
+      "ipa": "/jʊr ˈbɛtər ˈɔf/",
+      "es": "más te conviene…",
+      "def": "a way to recommend the best option",
+      "note": "Va con -ing: you're better off taking the bus.",
+      "areas": [
+        "conversacion",
+        "transporte"
+      ],
+      "ex": [
+        {
+          "en": "[You're better off] taking the train at rush hour.",
+          "es": "En hora pico te conviene más tomar el tren."
+        },
+        {
+          "en": "Honestly, [you're better off] calling a cab tonight.",
+          "es": "La verdad, hoy te conviene más pedir un taxi."
+        }
+      ]
+    },
+    {
+      "id": "pv-cut-through",
+      "type": "phrasal",
+      "term": "cut through",
+      "level": "B2",
+      "topic": "travel",
+      "freq": 3,
+      "ipa": "/ˌkʌt ˈθru/",
+      "es": "atravesar (para acortar camino)",
+      "def": "to go across a place as a shortcut",
+      "note": "Inseparable: cut through the park.",
+      "sep": false,
+      "areas": [
+        "transporte",
+        "viajes"
+      ],
+      "ex": [
+        {
+          "en": "We can [cut through] the park to save time.",
+          "es": "Podemos atravesar el parque para ahorrar tiempo."
+        },
+        {
+          "en": "Don't [cut through] the parking lot at night.",
+          "es": "No atravieses el estacionamiento de noche."
+        }
+      ]
+    },
+    {
+      "id": "phr-im-not-from-around-here",
+      "type": "phrase",
+      "term": "I'm not from around here",
+      "level": "B1",
+      "topic": "travel",
+      "freq": 4,
+      "ipa": "/aɪm ˈnɑt frəm əˌraʊnd ˈhɪr/",
+      "es": "no soy de por aquí",
+      "def": "saying you do not know this area well",
+      "note": "Útil para pedir paciencia con indicaciones: I'm not from around here, so…",
+      "areas": [
+        "viajes",
+        "conversacion"
+      ],
+      "ex": [
+        {
+          "en": "Sorry, [I'm not from around here], so I can't help.",
+          "es": "Perdón, no soy de por aquí, así que no puedo ayudar."
+        },
+        {
+          "en": "[I'm not from around here]. Is the station far?",
+          "es": "No soy de por aquí. ¿Está lejos la estación?"
+        }
+      ]
+    }
+  ]
+}

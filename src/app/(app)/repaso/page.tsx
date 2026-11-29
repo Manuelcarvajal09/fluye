@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { and, asc, eq, gt, inArray, lte } from "drizzle-orm";
+import { and, asc, desc, eq, gt, gte, inArray, lte, sql } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { requireProfile, settingsOf } from "@/lib/user";
 import { getItem } from "@/lib/content";
@@ -26,7 +26,9 @@ export default async function Review({ searchParams }: PageProps<"/repaso">) {
   const sp = await searchParams;
   const str = (k: string) => (typeof sp[k] === "string" ? (sp[k] as string) : "");
   const mode = (["recog", "prod", "listen", "speak"].includes(str("modo")) ? str("modo") : "") as Mode | "";
-  const early = str("adelantar") === "1";
+  // Vista: pendientes (lo vencido), nuevas (lo aprendido en 7 días aunque aún no venza) o todo (lo más débil primero).
+  // «adelantar=1» (enlaces viejos) equivale a «todo».
+  const view = (["nuevas", "todo"].includes(str("ver")) ? str("ver") : str("adelantar") === "1" ? "todo" : "pendientes") as "pendientes" | "nuevas" | "todo";
   const [col, cols] = await Promise.all([str("coleccion") ? collectionOf(profile.userId, str("coleccion")) : null, collectionsOf(profile.userId)]);
   const now = new Date();
   const retention = settingsOf(profile).retention;
@@ -36,12 +38,17 @@ export default async function Review({ searchParams }: PageProps<"/repaso">) {
     ...(mode ? [eq(schema.cards.mode, mode)] : []),
     ...(col ? [inArray(schema.cards.itemId, col.items.length ? col.items : ["-"])] : []),
   );
-  const due = await db()
-    .select()
-    .from(schema.cards)
-    .where(early ? base : and(base, lte(schema.cards.due, now)))
-    .orderBy(asc(schema.cards.due))
-    .limit(60);
+  const weekAgo = new Date(now.getTime() - 7 * 86_400_000);
+  const where = view === "pendientes" ? and(base, lte(schema.cards.due, now)) : view === "nuevas" ? and(base, gte(schema.cards.createdAt, weekAgo)) : base;
+  const order = view === "pendientes" ? [asc(schema.cards.due)] : view === "nuevas" ? [desc(schema.cards.createdAt), asc(schema.cards.stability)] : [asc(schema.cards.stability), asc(schema.cards.due)];
+  const n = sql<number>`count(*)::int`;
+  const [due, [cDue], [cNew], [cAll]] = await Promise.all([
+    db().select().from(schema.cards).where(where).orderBy(...order).limit(60),
+    db().select({ n }).from(schema.cards).where(and(base, lte(schema.cards.due, now))),
+    db().select({ n }).from(schema.cards).where(and(base, gte(schema.cards.createdAt, weekAgo))),
+    db().select({ n }).from(schema.cards).where(base),
+  ]);
+  const counts = { pendientes: cDue?.n ?? 0, nuevas: cNew?.n ?? 0, todo: cAll?.n ?? 0 };
 
   const cards: Flash[] = [];
   for (const c of due) {
@@ -52,12 +59,25 @@ export default async function Review({ searchParams }: PageProps<"/repaso">) {
   }
   const link = (patch: Record<string, string>) => {
     const u = new URLSearchParams();
-    for (const [k, v] of Object.entries({ coleccion: col?.id ?? "", modo: mode, adelantar: early ? "1" : "", ...patch })) if (v) u.set(k, v);
+    for (const [k, v] of Object.entries({ coleccion: col?.id ?? "", modo: mode, ver: view === "pendientes" ? "" : view, ...patch })) if (v) u.set(k, v);
     return `/repaso${u.size ? `?${u}` : ""}`;
   };
 
+  const VIEWS = [
+    { id: "pendientes", label: "Pendientes", hint: "Lo que toca hoy según FSRS" },
+    { id: "nuevas", label: "Lo nuevo", hint: "Lo aprendido estos 7 días" },
+    { id: "todo", label: "Todo", hint: "Todo lo que has estudiado, lo más débil primero" },
+  ] as const;
   const filters = (
     <div className="flex flex-col gap-3">
+      <nav aria-label="Qué repasar" className="grid grid-cols-3 gap-2">
+        {VIEWS.map((v) => (
+          <Link key={v.id} href={link({ ver: v.id === "pendientes" ? "" : v.id })} aria-current={view === v.id ? "page" : undefined} title={v.hint} className={`chip-btn flex-col !items-center !gap-0 !py-2 text-center ${view === v.id ? "is-on" : ""}`}>
+            <b className="font-display text-xl">{counts[v.id]}</b>
+            <span className="text-xs">{v.label}</span>
+          </Link>
+        ))}
+      </nav>
       <nav aria-label="Modalidad" className="seg self-start">
         {MODES.map((m) => (
           <Link key={m.id} href={link({ modo: m.id })} aria-current={mode === m.id ? "page" : undefined} className="grid place-items-center">
@@ -75,9 +95,6 @@ export default async function Review({ searchParams }: PageProps<"/repaso">) {
             {c.due > 0 && <span className="count">{c.due}</span>}
           </Link>
         ))}
-        <Link href={link({ adelantar: early ? "" : "1" })} className={`chip-btn ${early ? "is-on" : ""}`} aria-current={early ? "true" : undefined}>
-          Adelantar las que aún no vencen
-        </Link>
       </div>
     </div>
   );
@@ -92,12 +109,17 @@ export default async function Review({ searchParams }: PageProps<"/repaso">) {
           <EmptyArt kind={col && !col.items.length ? "vacio-colecciones" : "vacio-repasos"} mood={col && !col.items.length ? "think" : "cheer"} />
           <h2 className="font-display text-2xl font-extrabold">{col && !col.items.length ? "Esta colección está vacía" : "Aquí estás al día"}</h2>
           <p className="max-w-sm text-muted">
-            {next ? `La siguiente tarjeta de este filtro vence en ${fmtInterval(next.due.getTime() - now.getTime())}. Si quieres practicar ya, usa «Adelantar».` : col ? "Aún no activas entradas de esta colección. Estúdiala para crear sus tarjetas." : "Todavía no tienes tarjetas con este filtro."}
+            {next ? `La siguiente tarjeta de este filtro vence en ${fmtInterval(next.due.getTime() - now.getTime())}. Mientras, puedes repasar lo nuevo o todo lo que ya estudiaste.` : col ? "Aún no activas entradas de esta colección. Estúdiala para crear sus tarjetas." : "Todavía no tienes tarjetas con este filtro."}
           </p>
           <div className="flex flex-wrap justify-center gap-3">
-            {next && !early && (
-              <Link href={link({ adelantar: "1" })} className="btn btn-primary">
-                Adelantar repasos
+            {view === "pendientes" && counts.nuevas > 0 && (
+              <Link href={link({ ver: "nuevas" })} className="btn btn-primary">
+                Repasar lo nuevo ({counts.nuevas})
+              </Link>
+            )}
+            {view !== "todo" && counts.todo > 0 && (
+              <Link href={link({ ver: "todo" })} className={counts.nuevas > 0 && view === "pendientes" ? "btn btn-ghost" : "btn btn-primary"}>
+                Repasar todo ({counts.todo})
               </Link>
             )}
             {col && (
@@ -120,7 +142,7 @@ export default async function Review({ searchParams }: PageProps<"/repaso">) {
       <SectionHeader art="repaso" title={`Repaso${col ? ` · ${col.name}` : ""}`}>
         <p className="text-muted">
           Intenta recordar, voltea y califica con honestidad. Cada botón muestra en cuánto volverá la tarjeta. {cards.length} {cards.length === 1 ? "tarjeta" : "tarjetas"}
-          {early ? " (incluye adelantadas)" : " pendientes"}.
+          {view === "nuevas" ? " de lo aprendido estos 7 días" : view === "todo" ? " (lo más débil primero; mostramos hasta 60)" : " pendientes"}.
         </p>
       </SectionHeader>
       {filters}

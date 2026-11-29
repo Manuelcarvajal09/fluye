@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-28",
+  "date": "2026-11-29",
   "voices": [
     {
       "id": "af_heart",
@@ -13,15 +13,15 @@
     }
   ],
   "total": {
-    "required": 43684,
-    "ok": 43684
+    "required": 44665,
+    "ok": 44665
   },
   "groups": [
     {
       "voice": "af_heart",
       "group": "catalog",
-      "required": 24943,
-      "ok": 24943,
+      "required": 24909,
+      "ok": 24909,
       "missing": 0,
       "invalid": 0
     },
@@ -44,8 +44,8 @@
     {
       "voice": "af_heart",
       "group": "item",
-      "required": 13103,
-      "ok": 13103,
+      "required": 13710,
+      "ok": 13710,
       "missing": 0,
       "invalid": 0
     },
@@ -84,40 +84,40 @@
     {
       "voice": "af_heart",
       "group": "roleplay-model",
-      "required": 400,
-      "ok": 400,
+      "required": 440,
+      "ok": 440,
       "missing": 0,
       "invalid": 0
     },
     {
       "voice": "af_heart",
       "group": "roleplay-useful",
-      "required": 170,
-      "ok": 170,
+      "required": 180,
+      "ok": 180,
       "missing": 0,
       "invalid": 0
     },
     {
       "voice": "af_heart",
       "group": "route",
-      "required": 482,
-      "ok": 482,
+      "required": 562,
+      "ok": 562,
       "missing": 0,
       "invalid": 0
     },
     {
       "voice": "af_heart",
       "group": "route-model",
-      "required": 1026,
-      "ok": 1026,
+      "required": 1170,
+      "ok": 1170,
       "missing": 0,
       "invalid": 0
     },
     {
       "voice": "af_heart",
       "group": "route-repair",
-      "required": 189,
-      "ok": 189,
+      "required": 215,
+      "ok": 215,
       "missing": 0,
       "invalid": 0
     },
@@ -172,24 +172,24 @@
     {
       "voice": "am_adam",
       "group": "roleplay",
-      "required": 200,
-      "ok": 200,
+      "required": 220,
+      "ok": 220,
       "missing": 0,
       "invalid": 0
     },
     {
       "voice": "am_adam",
       "group": "route",
-      "required": 377,
-      "ok": 377,
+      "required": 419,
+      "ok": 419,
       "missing": 0,
       "invalid": 0
     },
     {
       "voice": "am_adam",
       "group": "route-roleplay",
-      "required": 336,
-      "ok": 336,
+      "required": 382,
+      "ok": 382,
       "missing": 0,
       "invalid": 0
     },

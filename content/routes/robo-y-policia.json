@@ -1,0 +1,1229 @@
+{
+  "id": "robo-y-policia",
+  "title_es": "Robo, policía y documentos perdidos",
+  "icon": "shield",
+  "scene": null,
+  "areas": [
+    "emergencias",
+    "bancos"
+  ],
+  "season": null,
+  "objective_es": "Pedir ayuda, denunciar un robo, describir lo que pasó, cancelar tarjetas y resolver un pasaporte perdido.",
+  "tracks": [
+    {
+      "id": "robo-y-policia-a",
+      "band": "A1-A2",
+      "level": "A2",
+      "minutes": 11,
+      "skills": [
+        "listen",
+        "read",
+        "speak",
+        "write"
+      ],
+      "objective_es": "Contar que te robaron, cancelar tu tarjeta con el banco y pedir ayuda en la calle.",
+      "items": [
+        "voc-pickpocket",
+        "phr-i-need-to-cancel-my-card",
+        "col-lock-my-card",
+        "phr-i-didnt-make-this-purchase",
+        "col-unauthorized-charge",
+        "col-replacement-card",
+        "col-file-a-police-report",
+        "voc-stolen",
+        "phr-i-was-robbed",
+        "phr-call-the-police"
+      ],
+      "lesson": {
+        "id": "ls-robo-y-policia-a",
+        "level": "A2",
+        "topic": "money",
+        "order": 1026,
+        "title": "My wallet is gone",
+        "title_es": "Me robaron la cartera",
+        "intro_es": "Carmen baja del autobús con su amigo Tomás y se da cuenta de que su cartera ya no está.",
+        "lines": [
+          {
+            "who": "Carmen",
+            "en": "Oh no, my bag is open and my wallet is gone!",
+            "es": "¡Ay, no! ¡Mi bolsa está abierta y mi cartera ya no está!"
+          },
+          {
+            "who": "Tomás",
+            "en": "Are you sure? Maybe it fell out.",
+            "es": "¿Segura? A lo mejor se cayó."
+          },
+          {
+            "who": "Carmen",
+            "en": "No. There was a [pickpocket] on the bus. That man was too close to me.",
+            "es": "No. Había un carterista en el autobús. Ese señor estaba muy pegado a mí.",
+            "item": "voc-pickpocket"
+          },
+          {
+            "who": "Tomás",
+            "en": "Okay. First, call the bank about your cards.",
+            "es": "Bueno. Primero llama al banco por tus tarjetas."
+          },
+          {
+            "who": "Dave",
+            "en": "Thank you for calling. How can I help you today?",
+            "es": "Gracias por llamar. ¿En qué le puedo ayudar hoy?"
+          },
+          {
+            "who": "Carmen",
+            "en": "Hi. [I need to cancel my card]. My wallet was stolen.",
+            "es": "Hola. Necesito cancelar mi tarjeta. Me robaron la cartera.",
+            "item": "phr-i-need-to-cancel-my-card"
+          },
+          {
+            "who": "Carmen",
+            "en": "Can you [lock my card] right now, please?",
+            "es": "¿Puede bloquear mi tarjeta ahora mismo, por favor?",
+            "item": "col-lock-my-card"
+          },
+          {
+            "who": "Dave",
+            "en": "Done, it's locked. I see a charge for forty dollars at a gas station, ten minutes ago.",
+            "es": "Listo, está bloqueada. Veo un cargo de cuarenta dólares en una gasolinera hace diez minutos."
+          },
+          {
+            "who": "Carmen",
+            "en": "[I didn't make this purchase]!",
+            "es": "¡Yo no hice esa compra!",
+            "item": "phr-i-didnt-make-this-purchase"
+          },
+          {
+            "who": "Dave",
+            "en": "Okay. We'll remove that [unauthorized charge].",
+            "es": "Bien. Vamos a quitar ese cargo no autorizado.",
+            "item": "col-unauthorized-charge"
+          },
+          {
+            "who": "Dave",
+            "en": "Your [replacement card] will arrive in five to seven days.",
+            "es": "Su tarjeta de reposición llegará en cinco a siete días.",
+            "item": "col-replacement-card"
+          },
+          {
+            "who": "Tomás",
+            "en": "Now let's [file a police report]. The bank may need it.",
+            "es": "Ahora vamos a levantar una denuncia. El banco la puede necesitar.",
+            "item": "col-file-a-police-report"
+          },
+          {
+            "who": "Carmen",
+            "en": "Good idea. Thanks for your help.",
+            "es": "Buena idea. Gracias por tu ayuda."
+          }
+        ],
+        "items": [
+          "voc-pickpocket",
+          "phr-i-need-to-cancel-my-card",
+          "col-lock-my-card",
+          "phr-i-didnt-make-this-purchase",
+          "col-unauthorized-charge",
+          "col-replacement-card",
+          "col-file-a-police-report"
+        ],
+        "questions": [
+          {
+            "q": "What did Carmen lose?",
+            "options": [
+              "Her phone",
+              "Her wallet",
+              "Her passport"
+            ],
+            "answer": 1,
+            "why_es": "Dice: my wallet is gone."
+          },
+          {
+            "q": "Where did it happen?",
+            "options": [
+              "On the bus",
+              "At a café",
+              "At home"
+            ],
+            "answer": 0,
+            "why_es": "Había un carterista en el autobús."
+          },
+          {
+            "q": "What charge did the bank see?",
+            "options": [
+              "A coffee",
+              "A hotel room",
+              "Forty dollars at a gas station"
+            ],
+            "answer": 2,
+            "why_es": "Dave lo menciona."
+          },
+          {
+            "q": "When will the new card arrive?",
+            "options": [
+              "Tomorrow",
+              "In five to seven days",
+              "In a month"
+            ],
+            "answer": 1,
+            "why_es": "In five to seven days."
+          }
+        ]
+      },
+      "production": [
+        {
+          "prompt_es": "Llama al banco: di que necesitas cancelar tu tarjeta porque te robaron la cartera.",
+          "model": [
+            "I need to cancel my card. My wallet was stolen.",
+            "Hi, my wallet was stolen, so I need to cancel my card."
+          ],
+          "expect": [
+            [
+              "cancel"
+            ],
+            [
+              "card"
+            ],
+            [
+              "stolen"
+            ]
+          ]
+        },
+        {
+          "prompt_es": "Di que tú no hiciste esa compra.",
+          "model": [
+            "I didn't make this purchase.",
+            "That wasn't me. I didn't buy that."
+          ],
+          "expect": [
+            [
+              "didn't",
+              "wasn't",
+              "not me"
+            ]
+          ]
+        },
+        {
+          "prompt_es": "Pregunta cuándo llega la tarjeta nueva.",
+          "model": [
+            "When will my replacement card arrive?",
+            "How long until I get a new card?"
+          ],
+          "expect": [
+            [
+              "card"
+            ],
+            [
+              "when",
+              "how long"
+            ]
+          ]
+        }
+      ],
+      "repair": [
+        {
+          "situation_es": "No entendiste el número de días.",
+          "en": "Sorry, how many days?",
+          "es": "Perdón, ¿cuántos días?"
+        },
+        {
+          "situation_es": "Te piden un dato que no tienes.",
+          "en": "I don't have my card number. Can you find it with my name?",
+          "es": "No tengo el número de tarjeta. ¿Lo puede buscar con mi nombre?"
+        },
+        {
+          "situation_es": "Quieres confirmar que la tarjeta ya no sirve.",
+          "en": "So the card is cancelled now, right?",
+          "es": "Entonces la tarjeta ya está cancelada, ¿verdad?"
+        }
+      ],
+      "roleplay": {
+        "id": "rp-robo-y-policia-a",
+        "area": "emergencias",
+        "level": "A2",
+        "title": "Help after a theft",
+        "title_es": "Pedir ayuda después de un robo",
+        "setting_es": "Alguien te arrebató el celular en la calle. Un guardia de seguridad de una tienda se acerca a ayudarte.",
+        "npc": "Security guard",
+        "turns": [
+          {
+            "npc": "Hey, are you okay? What happened?",
+            "npc_es": "Oye, ¿estás bien? ¿Qué pasó?",
+            "task_es": "Di que te robaron el celular.",
+            "expect": [
+              [
+                "phone"
+              ],
+              [
+                "stolen",
+                "stole",
+                "took",
+                "robbed"
+              ]
+            ],
+            "model": [
+              "Someone stole my phone!",
+              "My phone was stolen. A man took it and ran."
+            ],
+            "tips": [
+              {
+                "wrong": "\\brobbed my (phone|cell)",
+                "fix": "stole my phone / my phone was stolen",
+                "why_es": "*Rob* va con personas o lugares; con objetos usa *steal*: he stole my phone."
+              }
+            ]
+          },
+          {
+            "npc": "Are you hurt?",
+            "npc_es": "¿Estás herido?",
+            "task_es": "Di que no estás herido, pero tienes miedo.",
+            "expect": [
+              [
+                "no",
+                "not",
+                "i'm okay",
+                "i'm fine"
+              ],
+              [
+                "scared",
+                "afraid",
+                "nervous",
+                "shaking"
+              ]
+            ],
+            "model": [
+              "No, I'm not hurt, but I'm scared.",
+              "I'm okay, just a little scared."
+            ]
+          },
+          {
+            "npc": "Which way did he go?",
+            "npc_es": "¿Para dónde se fue?",
+            "task_es": "Di que corrió hacia la estación.",
+            "expect": [
+              [
+                "station"
+              ]
+            ],
+            "model": [
+              "He ran toward the station.",
+              "That way, to the train station."
+            ]
+          },
+          {
+            "npc": "Okay. Do you want me to call the police?",
+            "npc_es": "Bien. ¿Quieres que llame a la policía?",
+            "task_es": "Di que sí, por favor.",
+            "expect": [
+              [
+                "yes",
+                "please",
+                "yeah"
+              ]
+            ],
+            "model": [
+              "Yes, please call the police.",
+              "Yes, please. Thank you."
+            ]
+          },
+          {
+            "npc": "They're on their way. Do you want to use my phone to call your family?",
+            "npc_es": "Ya vienen. ¿Quieres usar mi teléfono para llamar a tu familia?",
+            "task_es": "Agradece y di que sí.",
+            "expect": [
+              [
+                "thank",
+                "thanks"
+              ]
+            ],
+            "model": [
+              "Yes, thank you so much.",
+              "Thanks, that would really help."
+            ]
+          }
+        ],
+        "useful": [
+          "My phone was stolen.",
+          "I'm not hurt.",
+          "He ran toward the station.",
+          "Please call the police."
+        ]
+      }
+    },
+    {
+      "id": "robo-y-policia-b",
+      "band": "B1-B2",
+      "level": "B1",
+      "minutes": 13,
+      "skills": [
+        "listen",
+        "read",
+        "speak",
+        "write"
+      ],
+      "objective_es": "Denunciar un robo en la estación de policía o por la línea de no emergencias y describir al sospechoso.",
+      "items": [
+        "phr-id-like-to-report-a-theft",
+        "phr-my-car-was-broken-into",
+        "phr-it-happened-around",
+        "voc-witness",
+        "phr-can-you-describe-the-suspect",
+        "phr-he-was-wearing",
+        "phr-he-was-about-my-height",
+        "col-non-emergency-line",
+        "col-file-number",
+        "voc-hoodie",
+        "col-give-a-statement",
+        "voc-suspect"
+      ],
+      "lesson": {
+        "id": "ls-robo-y-policia-b",
+        "level": "B1",
+        "topic": "daily",
+        "order": 1027,
+        "title": "A break-in",
+        "title_es": "Se metieron a mi carro",
+        "intro_es": "Hassan va a la estación de policía porque anoche se metieron a robar a su carro frente a su edificio.",
+        "lines": [
+          {
+            "who": "Officer Reyes",
+            "en": "Good afternoon. What can I do for you?",
+            "es": "Buenas tardes. ¿En qué le puedo ayudar?"
+          },
+          {
+            "who": "Hassan",
+            "en": "Hi. [I'd like to report a theft].",
+            "es": "Hola. Quiero denunciar un robo.",
+            "item": "phr-id-like-to-report-a-theft"
+          },
+          {
+            "who": "Hassan",
+            "en": "[My car was broken into] last night, in front of my building.",
+            "es": "Anoche se metieron a mi carro, enfrente de mi edificio.",
+            "item": "phr-my-car-was-broken-into"
+          },
+          {
+            "who": "Officer Reyes",
+            "en": "I'm sorry. What was taken?",
+            "es": "Lo siento. ¿Qué se llevaron?"
+          },
+          {
+            "who": "Hassan",
+            "en": "My laptop and a backpack. The back window is smashed.",
+            "es": "Mi laptop y una mochila. El vidrio de atrás está roto."
+          },
+          {
+            "who": "Officer Reyes",
+            "en": "Do you know what time?",
+            "es": "¿Sabe a qué hora?"
+          },
+          {
+            "who": "Hassan",
+            "en": "I heard glass breaking and looked outside. [It happened around] two in the morning.",
+            "es": "Oí vidrios rompiéndose y me asomé. Pasó como a las dos de la mañana.",
+            "item": "phr-it-happened-around"
+          },
+          {
+            "who": "Officer Reyes",
+            "en": "So you're a [witness]. Did you see anyone?",
+            "es": "Entonces usted es testigo. ¿Vio a alguien?",
+            "item": "voc-witness"
+          },
+          {
+            "who": "Hassan",
+            "en": "Yes, a man ran to a white van.",
+            "es": "Sí, un hombre corrió hacia una camioneta blanca."
+          },
+          {
+            "who": "Officer Reyes",
+            "en": "[Can you describe the suspect]?",
+            "es": "¿Puede describir al sospechoso?",
+            "item": "phr-can-you-describe-the-suspect"
+          },
+          {
+            "who": "Hassan",
+            "en": "It was dark, but [he was wearing] a grey hoodie and black pants.",
+            "es": "Estaba oscuro, pero llevaba una sudadera gris y pantalón negro.",
+            "item": "phr-he-was-wearing"
+          },
+          {
+            "who": "Hassan",
+            "en": "[He was about my height], maybe a bit heavier.",
+            "es": "Era más o menos de mi estatura, quizá un poco más robusto.",
+            "item": "phr-he-was-about-my-height"
+          },
+          {
+            "who": "Officer Reyes",
+            "en": "That helps. For a theft with no danger, you can also call the [non-emergency line].",
+            "es": "Eso ayuda. Para un robo sin peligro, también puede llamar a la línea de no emergencias.",
+            "item": "col-non-emergency-line"
+          },
+          {
+            "who": "Officer Reyes",
+            "en": "Here's your [file number]. Your insurance company will ask for it.",
+            "es": "Aquí tiene su número de expediente. Su aseguradora se lo va a pedir.",
+            "item": "col-file-number"
+          }
+        ],
+        "items": [
+          "phr-id-like-to-report-a-theft",
+          "phr-my-car-was-broken-into",
+          "phr-it-happened-around",
+          "voc-witness",
+          "phr-can-you-describe-the-suspect",
+          "phr-he-was-wearing",
+          "phr-he-was-about-my-height",
+          "col-non-emergency-line",
+          "col-file-number"
+        ],
+        "questions": [
+          {
+            "q": "Why is Hassan at the police station?",
+            "options": [
+              "He lost his passport",
+              "His car was broken into",
+              "He had an accident"
+            ],
+            "answer": 1,
+            "why_es": "My car was broken into last night."
+          },
+          {
+            "q": "What was stolen?",
+            "options": [
+              "His car",
+              "His wallet",
+              "His laptop and a backpack"
+            ],
+            "answer": 2,
+            "why_es": "My laptop and a backpack."
+          },
+          {
+            "q": "What was the man wearing?",
+            "options": [
+              "A grey hoodie",
+              "A red jacket",
+              "A uniform"
+            ],
+            "answer": 0,
+            "why_es": "He was wearing a grey hoodie and black pants."
+          },
+          {
+            "q": "What does the officer give Hassan?",
+            "options": [
+              "A ticket",
+              "A file number",
+              "A new window"
+            ],
+            "answer": 1,
+            "why_es": "Here's your file number."
+          }
+        ]
+      },
+      "production": [
+        {
+          "prompt_es": "Di que quieres denunciar un robo y que se metieron a tu carro.",
+          "model": [
+            "I'd like to report a theft. My car was broken into.",
+            "Hi, my car was broken into last night, and I'd like to report it."
+          ],
+          "expect": [
+            [
+              "report"
+            ],
+            [
+              "car"
+            ],
+            [
+              "broken into",
+              "broke into",
+              "break in"
+            ]
+          ]
+        },
+        {
+          "prompt_es": "Describe a la persona: alto, chamarra negra, gorra roja.",
+          "model": [
+            "He was tall, and he was wearing a black jacket and a red cap.",
+            "A tall man wearing a black jacket and a red cap."
+          ],
+          "expect": [
+            [
+              "tall"
+            ],
+            [
+              "jacket"
+            ],
+            [
+              "cap",
+              "hat"
+            ]
+          ]
+        },
+        {
+          "prompt_es": "Pide el número de expediente.",
+          "model": [
+            "Could I get the file number, please?",
+            "What's the file number for my report?"
+          ],
+          "expect": [
+            [
+              "file number",
+              "report number",
+              "number"
+            ]
+          ]
+        }
+      ],
+      "repair": [
+        {
+          "situation_es": "No entiendes una pregunta del oficial.",
+          "en": "Sorry, could you rephrase that?",
+          "es": "Perdón, ¿me lo puede decir de otra forma?"
+        },
+        {
+          "situation_es": "No estás seguro de un detalle.",
+          "en": "I'm not a hundred percent sure, but I think he had a beard.",
+          "es": "No estoy cien por ciento seguro, pero creo que tenía barba."
+        },
+        {
+          "situation_es": "Necesitas el número por escrito.",
+          "en": "Could you write down the file number for me?",
+          "es": "¿Me puede escribir el número de expediente?"
+        }
+      ],
+      "roleplay": {
+        "id": "rp-robo-y-policia-b",
+        "area": "emergencias",
+        "level": "B1",
+        "title": "Calling the non-emergency line",
+        "title_es": "Llamar a la línea de no emergencias",
+        "setting_es": "Llegaste a casa y alguien se robó tu bicicleta del patio. No hay peligro, así que llamas a la línea de no emergencias de la policía.",
+        "npc": "Police call-taker",
+        "turns": [
+          {
+            "npc": "Police non-emergency line. Is anyone in danger right now?",
+            "npc_es": "Línea de no emergencias de la policía. ¿Alguien está en peligro ahora?",
+            "task_es": "Di que no, que nadie está en peligro y que quieres reportar un robo.",
+            "expect": [
+              [
+                "no"
+              ],
+              [
+                "report",
+                "stolen",
+                "theft"
+              ]
+            ],
+            "model": [
+              "No, nobody is in danger. I'd like to report a theft.",
+              "No, everyone is safe. I want to report a stolen bike."
+            ]
+          },
+          {
+            "npc": "Okay. What was stolen, and where from?",
+            "npc_es": "Bien. ¿Qué le robaron y de dónde?",
+            "task_es": "Di que tu bicicleta, del patio de atrás.",
+            "expect": [
+              [
+                "bike",
+                "bicycle"
+              ],
+              [
+                "backyard",
+                "yard",
+                "back"
+              ]
+            ],
+            "model": [
+              "My bike was stolen from my backyard.",
+              "Someone took my bicycle from the back yard."
+            ]
+          },
+          {
+            "npc": "When did you last see it?",
+            "npc_es": "¿Cuándo la vio por última vez?",
+            "task_es": "Di que ayer como a las seis de la tarde.",
+            "expect": [
+              [
+                "yesterday"
+              ],
+              [
+                "six",
+                "6"
+              ]
+            ],
+            "model": [
+              "Yesterday around six p.m.",
+              "I last saw it yesterday, around 6 in the evening."
+            ]
+          },
+          {
+            "npc": "Do you have the serial number or a photo of the bike?",
+            "npc_es": "¿Tiene el número de serie o una foto de la bici?",
+            "task_es": "Di que tienes una foto pero no el número de serie.",
+            "expect": [
+              [
+                "photo",
+                "picture"
+              ],
+              [
+                "serial"
+              ]
+            ],
+            "model": [
+              "I have a photo, but I don't have the serial number.",
+              "There's a picture on my phone, but no serial number."
+            ]
+          },
+          {
+            "npc": "That's fine. I'm creating a report now. Your file number is 24-118930.",
+            "npc_es": "Está bien. Estoy creando el reporte. Su número de expediente es 24-118930.",
+            "task_es": "Pide que te lo repita despacio.",
+            "expect": [
+              [
+                "repeat",
+                "again",
+                "slowly"
+              ]
+            ],
+            "model": [
+              "Sorry, could you repeat that slowly?",
+              "Could you say the number again, more slowly?"
+            ]
+          },
+          {
+            "npc": "Sure: two-four, one-one-eight, nine-three-zero.",
+            "npc_es": "Claro: dos-cuatro, uno-uno-ocho, nueve-tres-cero.",
+            "task_es": "Repite el número para confirmar y agradece.",
+            "expect": [
+              [
+                "24",
+                "two four"
+              ],
+              [
+                "thank",
+                "thanks"
+              ]
+            ],
+            "model": [
+              "24-118930. Thank you!",
+              "Two four, one one eight, nine three zero. Thanks."
+            ]
+          }
+        ],
+        "useful": [
+          "Nobody is in danger.",
+          "I'd like to report a theft.",
+          "Could you repeat that slowly?",
+          "What's my file number?"
+        ]
+      }
+    },
+    {
+      "id": "robo-y-policia-c",
+      "band": "C1",
+      "level": "C1",
+      "minutes": 15,
+      "skills": [
+        "listen",
+        "read",
+        "speak",
+        "write"
+      ],
+      "objective_es": "Contar un robo con matices, pedir pruebas, gestionar pasaporte, seguro y fraude con firmeza y cortesía.",
+      "items": [
+        "phr-it-all-happened-so-fast",
+        "phr-i-didnt-get-a-good-look",
+        "col-security-footage",
+        "voc-consulate",
+        "col-a-copy-of-my-passport",
+        "col-emergency-travel-document",
+        "col-proof-of-ownership",
+        "voc-serial-number",
+        "col-identity-theft",
+        "phr-i-lost-my-passport",
+        "col-file-a-police-report"
+      ],
+      "lesson": {
+        "id": "ls-robo-y-policia-c",
+        "level": "C1",
+        "topic": "travel",
+        "order": 1028,
+        "title": "A stolen purse and a passport",
+        "title_es": "Una bolsa robada y un pasaporte",
+        "intro_es": "Valeria está de viaje en Vancouver. En el desayuno del hotel le roban la bolsa con el pasaporte. Habla con el gerente y luego con su seguro de viaje.",
+        "lines": [
+          {
+            "who": "Jordan",
+            "en": "Ms. Ruiz, I'm so sorry. Can you walk me through what happened?",
+            "es": "Señora Ruiz, lo siento mucho. ¿Me puede contar qué pasó?"
+          },
+          {
+            "who": "Valeria",
+            "en": "I put my purse on the chair next to me, and a minute later it was gone. [It all happened so fast].",
+            "es": "Dejé mi bolsa en la silla de al lado y un minuto después ya no estaba. Todo pasó muy rápido.",
+            "item": "phr-it-all-happened-so-fast"
+          },
+          {
+            "who": "Jordan",
+            "en": "Did you see who took it?",
+            "es": "¿Vio quién se la llevó?"
+          },
+          {
+            "who": "Valeria",
+            "en": "A man bumped into me, but [I didn't get a good look] at his face.",
+            "es": "Un hombre chocó conmigo, pero no le alcancé a ver bien la cara.",
+            "item": "phr-i-didnt-get-a-good-look"
+          },
+          {
+            "who": "Jordan",
+            "en": "We have cameras in the restaurant. I'll ask security to pull the [security footage] for the police.",
+            "es": "Tenemos cámaras en el restaurante. Le pediré a seguridad el video para la policía.",
+            "item": "col-security-footage"
+          },
+          {
+            "who": "Valeria",
+            "en": "Thank you. The worst part is that my passport was in there, and I fly home on Friday.",
+            "es": "Gracias. Lo peor es que mi pasaporte estaba ahí y vuelo a casa el viernes."
+          },
+          {
+            "who": "Jordan",
+            "en": "Have you contacted your [consulate] yet?",
+            "es": "¿Ya contactó a su consulado?",
+            "item": "voc-consulate"
+          },
+          {
+            "who": "Valeria",
+            "en": "Not yet. Luckily, I have [a copy of my passport] on my phone.",
+            "es": "Todavía no. Por suerte tengo una copia de mi pasaporte en el teléfono.",
+            "item": "col-a-copy-of-my-passport"
+          },
+          {
+            "who": "Jordan",
+            "en": "That should speed things up. They may issue an [emergency travel document] if a new passport isn't ready in time.",
+            "es": "Eso debería agilizar todo. Le pueden dar un documento de viaje de emergencia si el pasaporte nuevo no está a tiempo.",
+            "item": "col-emergency-travel-document"
+          },
+          {
+            "who": "Valeria",
+            "en": "My travel insurance covers stolen items, right? My laptop was in the purse too.",
+            "es": "Mi seguro de viaje cubre objetos robados, ¿verdad? Mi laptop también iba en la bolsa."
+          },
+          {
+            "who": "Mei",
+            "en": "It should, but we'll need the police file number and some [proof of ownership], like a receipt.",
+            "es": "Debería, pero necesitaremos el número de expediente de la policía y un comprobante de propiedad, como un recibo.",
+            "item": "col-proof-of-ownership"
+          },
+          {
+            "who": "Valeria",
+            "en": "The receipt is in my email, and the [serial number] is on the box at home.",
+            "es": "El recibo está en mi correo y el número de serie está en la caja, en mi casa.",
+            "item": "voc-serial-number"
+          },
+          {
+            "who": "Mei",
+            "en": "Perfect. Also, since your ID was taken, keep an eye on your accounts. [Identity theft] often follows this kind of thing.",
+            "es": "Perfecto. Además, como se llevaron su identificación, vigile sus cuentas. El robo de identidad suele venir después de algo así.",
+            "item": "col-identity-theft"
+          },
+          {
+            "who": "Valeria",
+            "en": "Good point. I'll change my passwords tonight and call my bank first thing tomorrow.",
+            "es": "Buen punto. Hoy en la noche cambio mis contraseñas y mañana a primera hora llamo al banco."
+          }
+        ],
+        "items": [
+          "phr-it-all-happened-so-fast",
+          "phr-i-didnt-get-a-good-look",
+          "col-security-footage",
+          "voc-consulate",
+          "col-a-copy-of-my-passport",
+          "col-emergency-travel-document",
+          "col-proof-of-ownership",
+          "voc-serial-number",
+          "col-identity-theft"
+        ],
+        "questions": [
+          {
+            "q": "Where was Valeria's purse stolen?",
+            "options": [
+              "At the airport",
+              "In the hotel restaurant",
+              "On the bus"
+            ],
+            "answer": 1,
+            "why_es": "Fue en el desayuno del hotel; hay cámaras en el restaurante."
+          },
+          {
+            "q": "Why can't Valeria describe the thief?",
+            "options": [
+              "She didn't get a good look at him",
+              "She wasn't there",
+              "It was too dark"
+            ],
+            "answer": 0,
+            "why_es": "I didn't get a good look at his face."
+          },
+          {
+            "q": "What might the consulate give her?",
+            "options": [
+              "A new credit card",
+              "A plane ticket",
+              "An emergency travel document"
+            ],
+            "answer": 2,
+            "why_es": "Jordan lo menciona si el pasaporte no está a tiempo."
+          },
+          {
+            "q": "What does the insurance agent warn her about?",
+            "options": [
+              "Identity theft",
+              "Higher prices",
+              "A late flight"
+            ],
+            "answer": 0,
+            "why_es": "Mei le dice que vigile sus cuentas por robo de identidad."
+          }
+        ]
+      },
+      "production": [
+        {
+          "prompt_es": "Explica brevemente lo que pasó y que no viste bien al ladrón.",
+          "model": [
+            "It all happened so fast; I didn't get a good look at him.",
+            "Honestly, it happened so fast that I didn't get a good look at the guy."
+          ],
+          "expect": [
+            [
+              "so fast"
+            ],
+            [
+              "good look"
+            ]
+          ]
+        },
+        {
+          "prompt_es": "Pide que guarden el video de seguridad para la policía.",
+          "model": [
+            "Could you save the security footage for the police?",
+            "Would it be possible to keep the security footage? The police will want it."
+          ],
+          "expect": [
+            [
+              "security footage",
+              "video",
+              "camera"
+            ]
+          ]
+        },
+        {
+          "prompt_es": "Pregunta al seguro qué necesitas para la reclamación.",
+          "model": [
+            "What do you need from me to file the claim?",
+            "What documents do you need for the claim?"
+          ],
+          "expect": [
+            [
+              "claim"
+            ],
+            [
+              "need"
+            ]
+          ]
+        }
+      ],
+      "repair": [
+        {
+          "situation_es": "No entiendes un término de la póliza.",
+          "en": "Sorry, what exactly counts as proof of ownership?",
+          "es": "Perdón, ¿qué cuenta exactamente como comprobante de propiedad?"
+        },
+        {
+          "situation_es": "Quieres que quede registro de algo.",
+          "en": "Could you note that in my file, please?",
+          "es": "¿Podría anotarlo en mi expediente, por favor?"
+        },
+        {
+          "situation_es": "No estás segura de los plazos.",
+          "en": "Is there a deadline for submitting the claim?",
+          "es": "¿Hay una fecha límite para presentar la reclamación?"
+        }
+      ],
+      "roleplay": {
+        "id": "rp-robo-y-policia-c",
+        "area": "bancos",
+        "level": "C1",
+        "title": "Disputing fraudulent charges",
+        "title_es": "Disputar cargos por fraude",
+        "setting_es": "Días después del robo ves tres cargos que no hiciste en tu tarjeta de crédito. Llamas al banco y el agente al principio duda en reembolsarte.",
+        "npc": "Bank agent",
+        "turns": [
+          {
+            "npc": "Thanks for calling. How can I help you today?",
+            "npc_es": "Gracias por llamar. ¿En qué le puedo ayudar hoy?",
+            "task_es": "Explica que ves tres cargos que no reconoces después de que te robaron la cartera.",
+            "expect": [
+              [
+                "charges",
+                "charge",
+                "purchases"
+              ],
+              [
+                "stolen",
+                "theft",
+                "didn't",
+                "recognize"
+              ]
+            ],
+            "model": [
+              "Hi, my wallet was stolen on Monday, and now I see three charges I didn't make.",
+              "I'm calling because there are three charges on my card that I don't recognize. My wallet was stolen."
+            ]
+          },
+          {
+            "npc": "I see them. Two of them used the chip and PIN, so they look authorized on our end.",
+            "npc_es": "Ya los veo. Dos usaron chip y NIP, así que de nuestro lado parecen autorizados.",
+            "task_es": "Responde con firmeza y cortesía que no los autorizaste y que ya reportaste el robo.",
+            "expect": [
+              [
+                "didn't",
+                "not authorize",
+                "never"
+              ],
+              [
+                "report",
+                "police",
+                "reported"
+              ]
+            ],
+            "model": [
+              "I understand, but I didn't authorize them. I reported the theft to the police the same day.",
+              "With respect, I never made those purchases, and I have a police report."
+            ]
+          },
+          {
+            "npc": "Do you have a police file number?",
+            "npc_es": "¿Tiene número de expediente de la policía?",
+            "task_es": "Da el número: 24-0573.",
+            "expect": [
+              [
+                "24",
+                "0573",
+                "file number"
+              ]
+            ],
+            "model": [
+              "Yes, the file number is 24-0573.",
+              "Sure, it's 24-0573."
+            ]
+          },
+          {
+            "npc": "Okay. I can open an investigation, but it may take up to thirty days.",
+            "npc_es": "Bien. Puedo abrir una investigación, pero puede tardar hasta treinta días.",
+            "task_es": "Pide que mientras tanto te den un crédito temporal o congelen esos cargos.",
+            "expect": [
+              [
+                "meantime",
+                "meanwhile",
+                "while"
+              ],
+              [
+                "credit",
+                "freeze",
+                "hold",
+                "reverse"
+              ]
+            ],
+            "model": [
+              "Thank you. In the meantime, could you put a temporary credit on my account?",
+              "While you investigate, is it possible to freeze those charges?"
+            ]
+          },
+          {
+            "npc": "I can put a provisional credit on your account today.",
+            "npc_es": "Puedo poner un crédito provisional en su cuenta hoy.",
+            "task_es": "Agradece y pide confirmación por escrito.",
+            "expect": [
+              [
+                "thank",
+                "thanks",
+                "appreciate"
+              ],
+              [
+                "email",
+                "writing",
+                "written",
+                "confirmation"
+              ]
+            ],
+            "model": [
+              "Thank you, I appreciate it. Could you send me a confirmation by email?",
+              "Great, thanks. Can I get that in writing?"
+            ]
+          }
+        ],
+        "useful": [
+          "I didn't authorize these charges.",
+          "I have a police file number.",
+          "In the meantime, could you…?",
+          "Could I get that in writing?"
+        ]
+      }
+    }
+  ],
+  "new_items": [
+    {
+      "id": "phr-it-all-happened-so-fast",
+      "type": "phrase",
+      "term": "it all happened so fast",
+      "level": "B1",
+      "topic": "daily",
+      "freq": 4,
+      "ipa": "/ɪt ˈɔl ˈhæpənd soʊ ˈfæst/",
+      "es": "todo pasó muy rápido",
+      "def": "saying you could not see or react well because events were quick",
+      "note": "Natural para empezar a contar un robo o un choque.",
+      "areas": [
+        "emergencias",
+        "conversacion"
+      ],
+      "ex": [
+        {
+          "en": "Sorry, [it all happened so fast].",
+          "es": "Perdón, todo pasó muy rápido."
+        },
+        {
+          "en": "[It all happened so fast]; I didn't see his face.",
+          "es": "Todo pasó muy rápido; no le vi la cara."
+        }
+      ]
+    },
+    {
+      "id": "phr-i-didnt-get-a-good-look",
+      "type": "phrase",
+      "term": "I didn't get a good look",
+      "level": "B2",
+      "topic": "daily",
+      "freq": 3,
+      "ipa": "/aɪ ˈdɪdənt ˈɡɛt ə ˈɡʊd ˈlʊk/",
+      "es": "no lo alcancé a ver bien",
+      "def": "saying you did not see someone or something clearly",
+      "note": "Con a: I didn't get a good look at his face.",
+      "areas": [
+        "emergencias"
+      ],
+      "ex": [
+        {
+          "en": "It was dark, so [I didn't get a good look].",
+          "es": "Estaba oscuro, así que no lo alcancé a ver bien."
+        },
+        {
+          "en": "[I didn't get a good look] at the driver.",
+          "es": "No alcancé a ver bien al conductor."
+        }
+      ]
+    },
+    {
+      "id": "col-security-footage",
+      "type": "collocation",
+      "term": "security footage",
+      "level": "B2",
+      "topic": "daily",
+      "freq": 3,
+      "ipa": "/sɪˈkjʊrəti ˌfʊtɪdʒ/",
+      "es": "video de las cámaras de seguridad",
+      "def": "video recorded by security cameras",
+      "note": "Pide que lo guarden pronto: muchos sistemas borran el video en días.",
+      "areas": [
+        "emergencias"
+      ],
+      "ex": [
+        {
+          "en": "The store saved the [security footage] for the police.",
+          "es": "La tienda guardó el video de seguridad para la policía."
+        },
+        {
+          "en": "Can we check the [security footage] from last night?",
+          "es": "¿Podemos revisar el video de seguridad de anoche?"
+        }
+      ]
+    },
+    {
+      "id": "col-proof-of-ownership",
+      "type": "collocation",
+      "term": "proof of ownership",
+      "level": "C1",
+      "topic": "money",
+      "freq": 2,
+      "ipa": "/ˈpruf əv ˈoʊnərʃɪp/",
+      "es": "comprobante de propiedad",
+      "def": "a receipt or document that shows something belongs to you",
+      "note": "Para seguros: recibo, factura, foto con número de serie o caja original.",
+      "areas": [
+        "emergencias",
+        "bancos"
+      ],
+      "ex": [
+        {
+          "en": "The insurer asked for [proof of ownership].",
+          "es": "La aseguradora pidió un comprobante de propiedad."
+        },
+        {
+          "en": "A receipt is the best [proof of ownership].",
+          "es": "Un recibo es el mejor comprobante de propiedad."
+        }
+      ]
+    },
+    {
+      "id": "col-identity-theft",
+      "type": "collocation",
+      "term": "identity theft",
+      "level": "B2",
+      "topic": "money",
+      "freq": 3,
+      "ipa": "/aɪˈdɛntəti ˈθɛft/",
+      "es": "robo de identidad",
+      "def": "when someone uses your personal information to commit fraud",
+      "note": "Si te roban documentos, vigila tus cuentas y tu historial de crédito.",
+      "areas": [
+        "emergencias",
+        "bancos"
+      ],
+      "ex": [
+        {
+          "en": "[Identity theft] can start with a stolen wallet.",
+          "es": "El robo de identidad puede empezar con una cartera robada."
+        },
+        {
+          "en": "She was a victim of [identity theft] last year.",
+          "es": "Ella fue víctima de robo de identidad el año pasado."
+        }
+      ]
+    },
+    {
+      "id": "voc-serial-number",
+      "type": "vocab",
+      "term": "serial number",
+      "level": "B1",
+      "topic": "daily",
+      "freq": 3,
+      "ipa": "/ˈsɪriəl ˌnʌmbər/",
+      "es": "número de serie",
+      "def": "the unique number that identifies a phone, laptop or bike",
+      "note": "Toma foto del número de serie de tus aparatos y tu bici: ayuda a recuperarlos.",
+      "areas": [
+        "emergencias",
+        "compras"
+      ],
+      "ex": [
+        {
+          "en": "The [serial number] is on the back of the laptop.",
+          "es": "El número de serie está atrás de la laptop."
+        },
+        {
+          "en": "Police asked for the bike's [serial number].",
+          "es": "La policía pidió el número de serie de la bici."
+        }
+      ]
+    }
+  ]
+}

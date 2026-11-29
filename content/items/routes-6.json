@@ -1,0 +1,454 @@
+[
+  {
+    "id": "col-hang-a-left",
+    "type": "collocation",
+    "term": "hang a left",
+    "level": "B2",
+    "topic": "informal",
+    "freq": 3,
+    "ipa": "/ˈhæŋ ə ˈlɛft/",
+    "es": "dar vuelta a la izquierda (informal)",
+    "def": "an informal way to say turn left",
+    "note": "Muy coloquial; también hang a right. En indicaciones formales usa turn left.",
+    "syn": [
+      "turn left"
+    ],
+    "areas": [
+      "transporte",
+      "viajes",
+      "conversacion"
+    ],
+    "tags": [
+      "informal"
+    ],
+    "ex": [
+      {
+        "en": "[Hang a left] at the second set of lights.",
+        "es": "Da vuelta a la izquierda en el segundo semáforo."
+      },
+      {
+        "en": "We [hung a left] by the school and got lost.",
+        "es": "Dimos vuelta a la izquierda en la escuela y nos perdimos."
+      }
+    ]
+  },
+  {
+    "id": "phr-its-a-bit-of-a-trek",
+    "type": "phrase",
+    "term": "it's a bit of a trek",
+    "level": "B2",
+    "topic": "informal",
+    "freq": 3,
+    "ipa": "/ɪts ə ˈbɪt əv ə ˈtrɛk/",
+    "es": "queda algo lejos (para ir a pie)",
+    "def": "it is a long or tiring way to walk",
+    "note": "Trek = caminata larga. Suave e informal; no suena a queja fuerte.",
+    "areas": [
+      "transporte",
+      "viajes"
+    ],
+    "tags": [
+      "informal"
+    ],
+    "ex": [
+      {
+        "en": "You can walk, but [it's a bit of a trek].",
+        "es": "Puedes caminar, pero queda algo lejos."
+      },
+      {
+        "en": "In winter, [it's a bit of a trek] to the station.",
+        "es": "En invierno, la estación queda algo lejos a pie."
+      }
+    ]
+  },
+  {
+    "id": "phr-i-got-turned-around",
+    "type": "phrase",
+    "term": "I got turned around",
+    "level": "B2",
+    "topic": "informal",
+    "freq": 3,
+    "ipa": "/aɪ ˈɡɑt ˈtɜrnd əˌraʊnd/",
+    "es": "me desorienté",
+    "def": "you lost your sense of direction and went the wrong way",
+    "note": "Más natural que «I got disoriented». Suena menos grave que I'm lost.",
+    "areas": [
+      "transporte",
+      "viajes"
+    ],
+    "tags": [
+      "informal"
+    ],
+    "ex": [
+      {
+        "en": "Sorry I'm late; [I got turned around] downtown.",
+        "es": "Perdón por llegar tarde; me desorienté en el centro."
+      },
+      {
+        "en": "The mall has so many exits that [I got turned around].",
+        "es": "El centro comercial tiene tantas salidas que me desorienté."
+      }
+    ]
+  },
+  {
+    "id": "phr-youre-better-off",
+    "type": "phrase",
+    "term": "you're better off…",
+    "level": "B2",
+    "topic": "daily",
+    "freq": 4,
+    "ipa": "/jʊr ˈbɛtər ˈɔf/",
+    "es": "más te conviene…",
+    "def": "a way to recommend the best option",
+    "note": "Va con -ing: you're better off taking the bus.",
+    "areas": [
+      "conversacion",
+      "transporte"
+    ],
+    "ex": [
+      {
+        "en": "[You're better off] taking the train at rush hour.",
+        "es": "En hora pico te conviene más tomar el tren."
+      },
+      {
+        "en": "Honestly, [you're better off] calling a cab tonight.",
+        "es": "La verdad, hoy te conviene más pedir un taxi."
+      }
+    ]
+  },
+  {
+    "id": "pv-cut-through",
+    "type": "phrasal",
+    "term": "cut through",
+    "level": "B2",
+    "topic": "travel",
+    "freq": 3,
+    "ipa": "/ˌkʌt ˈθru/",
+    "es": "atravesar (para acortar camino)",
+    "def": "to go across a place as a shortcut",
+    "note": "Inseparable: cut through the park.",
+    "sep": false,
+    "areas": [
+      "transporte",
+      "viajes"
+    ],
+    "ex": [
+      {
+        "en": "We can [cut through] the park to save time.",
+        "es": "Podemos atravesar el parque para ahorrar tiempo."
+      },
+      {
+        "en": "Don't [cut through] the parking lot at night.",
+        "es": "No atravieses el estacionamiento de noche."
+      }
+    ]
+  },
+  {
+    "id": "phr-im-not-from-around-here",
+    "type": "phrase",
+    "term": "I'm not from around here",
+    "level": "B1",
+    "topic": "travel",
+    "freq": 4,
+    "ipa": "/aɪm ˈnɑt frəm əˌraʊnd ˈhɪr/",
+    "es": "no soy de por aquí",
+    "def": "saying you do not know this area well",
+    "note": "Útil para pedir paciencia con indicaciones: I'm not from around here, so…",
+    "areas": [
+      "viajes",
+      "conversacion"
+    ],
+    "ex": [
+      {
+        "en": "Sorry, [I'm not from around here], so I can't help.",
+        "es": "Perdón, no soy de por aquí, así que no puedo ayudar."
+      },
+      {
+        "en": "[I'm not from around here]. Is the station far?",
+        "es": "No soy de por aquí. ¿Está lejos la estación?"
+      }
+    ]
+  },
+  {
+    "id": "phr-it-came-on-suddenly",
+    "type": "phrase",
+    "term": "it came on suddenly",
+    "level": "B2",
+    "topic": "health",
+    "freq": 3,
+    "ipa": "/ɪt ˈkeɪm ɑn ˈsʌdənli/",
+    "es": "empezó de repente",
+    "def": "the symptom started very quickly, without warning",
+    "note": "Lo contrario: it came on gradually (empezó poco a poco). Los médicos preguntan esto mucho.",
+    "areas": [
+      "salud",
+      "emergencias"
+    ],
+    "ex": [
+      {
+        "en": "The headache wasn't there before; [it came on suddenly].",
+        "es": "El dolor de cabeza no estaba antes; empezó de repente."
+      },
+      {
+        "en": "[It came on suddenly] while I was at work.",
+        "es": "Empezó de repente mientras estaba en el trabajo."
+      }
+    ]
+  },
+  {
+    "id": "col-tightness-in-my-chest",
+    "type": "collocation",
+    "term": "tightness in my chest",
+    "level": "B2",
+    "topic": "health",
+    "freq": 3,
+    "ipa": "/ˈtaɪtnəs ɪn maɪ ˈtʃɛst/",
+    "es": "opresión en el pecho",
+    "def": "a feeling of pressure or squeezing in your chest",
+    "note": "Más preciso que pain cuando sientes presión. Con este síntoma, urgencias o 911.",
+    "areas": [
+      "salud",
+      "emergencias"
+    ],
+    "ex": [
+      {
+        "en": "I feel some [tightness in my chest] when I walk.",
+        "es": "Siento opresión en el pecho cuando camino."
+      },
+      {
+        "en": "The [tightness in my chest] started an hour ago.",
+        "es": "La opresión en el pecho empezó hace una hora."
+      }
+    ]
+  },
+  {
+    "id": "col-family-history",
+    "type": "collocation",
+    "term": "family history",
+    "level": "B2",
+    "topic": "health",
+    "freq": 4,
+    "ipa": "/ˈfæməli ˈhɪstəri/",
+    "es": "antecedentes familiares",
+    "def": "illnesses that your parents or relatives have had",
+    "note": "Pregunta típica: Any family history of diabetes or heart disease?",
+    "areas": [
+      "salud"
+    ],
+    "ex": [
+      {
+        "en": "Is there any [family history] of heart disease?",
+        "es": "¿Hay antecedentes familiares de enfermedades del corazón?"
+      },
+      {
+        "en": "I have a [family history] of diabetes.",
+        "es": "Tengo antecedentes familiares de diabetes."
+      }
+    ]
+  },
+  {
+    "id": "col-discharge-instructions",
+    "type": "collocation",
+    "term": "discharge instructions",
+    "level": "C1",
+    "topic": "health",
+    "freq": 3,
+    "ipa": "/ˈdɪstʃɑrdʒ ɪnˌstrʌkʃənz/",
+    "es": "indicaciones de alta",
+    "def": "what the hospital tells you to do when you go home",
+    "note": "Discharge = alta del hospital. Pide que te las den por escrito.",
+    "areas": [
+      "salud"
+    ],
+    "ex": [
+      {
+        "en": "The nurse will go over your [discharge instructions].",
+        "es": "La enfermera le explicará sus indicaciones de alta."
+      },
+      {
+        "en": "Read your [discharge instructions] before you leave.",
+        "es": "Lea sus indicaciones de alta antes de irse."
+      }
+    ]
+  },
+  {
+    "id": "phr-i-want-to-make-sure-i-understand",
+    "type": "phrase",
+    "term": "I want to make sure I understand",
+    "level": "B2",
+    "topic": "daily",
+    "freq": 4,
+    "ipa": "/aɪ ˈwɑnt tə ˈmeɪk ˈʃʊr aɪ ˌʌndərˈstænd/",
+    "es": "quiero asegurarme de que entendí",
+    "def": "a polite way to check information before you act on it",
+    "note": "Muy útil con médicos, policía o bancos; después repite lo que entendiste.",
+    "areas": [
+      "salud",
+      "conversacion"
+    ],
+    "ex": [
+      {
+        "en": "[I want to make sure I understand]: two pills a day?",
+        "es": "Quiero asegurarme de que entendí: ¿dos pastillas al día?"
+      },
+      {
+        "en": "Sorry, [I want to make sure I understand] the next steps.",
+        "es": "Perdón, quiero asegurarme de entender los siguientes pasos."
+      }
+    ]
+  },
+  {
+    "id": "phr-it-all-happened-so-fast",
+    "type": "phrase",
+    "term": "it all happened so fast",
+    "level": "B1",
+    "topic": "daily",
+    "freq": 4,
+    "ipa": "/ɪt ˈɔl ˈhæpənd soʊ ˈfæst/",
+    "es": "todo pasó muy rápido",
+    "def": "saying you could not see or react well because events were quick",
+    "note": "Natural para empezar a contar un robo o un choque.",
+    "areas": [
+      "emergencias",
+      "conversacion"
+    ],
+    "ex": [
+      {
+        "en": "Sorry, [it all happened so fast].",
+        "es": "Perdón, todo pasó muy rápido."
+      },
+      {
+        "en": "[It all happened so fast]; I didn't see his face.",
+        "es": "Todo pasó muy rápido; no le vi la cara."
+      }
+    ]
+  },
+  {
+    "id": "phr-i-didnt-get-a-good-look",
+    "type": "phrase",
+    "term": "I didn't get a good look",
+    "level": "B2",
+    "topic": "daily",
+    "freq": 3,
+    "ipa": "/aɪ ˈdɪdənt ˈɡɛt ə ˈɡʊd ˈlʊk/",
+    "es": "no lo alcancé a ver bien",
+    "def": "saying you did not see someone or something clearly",
+    "note": "Con a: I didn't get a good look at his face.",
+    "areas": [
+      "emergencias"
+    ],
+    "ex": [
+      {
+        "en": "It was dark, so [I didn't get a good look].",
+        "es": "Estaba oscuro, así que no lo alcancé a ver bien."
+      },
+      {
+        "en": "[I didn't get a good look] at the driver.",
+        "es": "No alcancé a ver bien al conductor."
+      }
+    ]
+  },
+  {
+    "id": "col-security-footage",
+    "type": "collocation",
+    "term": "security footage",
+    "level": "B2",
+    "topic": "daily",
+    "freq": 3,
+    "ipa": "/sɪˈkjʊrəti ˌfʊtɪdʒ/",
+    "es": "video de las cámaras de seguridad",
+    "def": "video recorded by security cameras",
+    "note": "Pide que lo guarden pronto: muchos sistemas borran el video en días.",
+    "areas": [
+      "emergencias"
+    ],
+    "ex": [
+      {
+        "en": "The store saved the [security footage] for the police.",
+        "es": "La tienda guardó el video de seguridad para la policía."
+      },
+      {
+        "en": "Can we check the [security footage] from last night?",
+        "es": "¿Podemos revisar el video de seguridad de anoche?"
+      }
+    ]
+  },
+  {
+    "id": "col-proof-of-ownership",
+    "type": "collocation",
+    "term": "proof of ownership",
+    "level": "C1",
+    "topic": "money",
+    "freq": 2,
+    "ipa": "/ˈpruf əv ˈoʊnərʃɪp/",
+    "es": "comprobante de propiedad",
+    "def": "a receipt or document that shows something belongs to you",
+    "note": "Para seguros: recibo, factura, foto con número de serie o caja original.",
+    "areas": [
+      "emergencias",
+      "bancos"
+    ],
+    "ex": [
+      {
+        "en": "The insurer asked for [proof of ownership].",
+        "es": "La aseguradora pidió un comprobante de propiedad."
+      },
+      {
+        "en": "A receipt is the best [proof of ownership].",
+        "es": "Un recibo es el mejor comprobante de propiedad."
+      }
+    ]
+  },
+  {
+    "id": "col-identity-theft",
+    "type": "collocation",
+    "term": "identity theft",
+    "level": "B2",
+    "topic": "money",
+    "freq": 3,
+    "ipa": "/aɪˈdɛntəti ˈθɛft/",
+    "es": "robo de identidad",
+    "def": "when someone uses your personal information to commit fraud",
+    "note": "Si te roban documentos, vigila tus cuentas y tu historial de crédito.",
+    "areas": [
+      "emergencias",
+      "bancos"
+    ],
+    "ex": [
+      {
+        "en": "[Identity theft] can start with a stolen wallet.",
+        "es": "El robo de identidad puede empezar con una cartera robada."
+      },
+      {
+        "en": "She was a victim of [identity theft] last year.",
+        "es": "Ella fue víctima de robo de identidad el año pasado."
+      }
+    ]
+  },
+  {
+    "id": "voc-serial-number",
+    "type": "vocab",
+    "term": "serial number",
+    "level": "B1",
+    "topic": "daily",
+    "freq": 3,
+    "ipa": "/ˈsɪriəl ˌnʌmbər/",
+    "es": "número de serie",
+    "def": "the unique number that identifies a phone, laptop or bike",
+    "note": "Toma foto del número de serie de tus aparatos y tu bici: ayuda a recuperarlos.",
+    "areas": [
+      "emergencias",
+      "compras"
+    ],
+    "ex": [
+      {
+        "en": "The [serial number] is on the back of the laptop.",
+        "es": "El número de serie está atrás de la laptop."
+      },
+      {
+        "en": "Police asked for the bike's [serial number].",
+        "es": "La policía pidió el número de serie de la bici."
+      }
+    ]
+  }
+]

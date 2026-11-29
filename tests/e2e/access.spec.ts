@@ -222,6 +222,10 @@ test.describe.serial("propietario, intentos y tienda", () => {
     // Repaso manual filtrado por colección y modalidad, adelantando las que no vencen.
     await page.goto(`/repaso?coleccion=${col.id}&modo=recog&adelantar=1`);
     await expect(page.getByRole("button", { name: "Mostrar respuesta" })).toBeVisible();
+    // «Lo nuevo»: lo recién aprendido se puede repasar aunque aún no venza.
+    await page.goto(`/repaso?coleccion=${col.id}&ver=nuevas`);
+    await expect(page.getByRole("link", { name: /Lo nuevo/ })).toHaveAttribute("aria-current", "page");
+    await expect(page.getByRole("button", { name: "Mostrar respuesta" })).toBeVisible();
     // Exportar e importar: solo nombre e ids, sin datos personales.
     const exp = await (await page.request.get(`/api/collections?export=${col.id}`)).json();
     expect(Object.keys(exp).sort()).toEqual(["app", "items", "name", "version"]);

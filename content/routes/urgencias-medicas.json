@@ -1,0 +1,1201 @@
+{
+  "id": "urgencias-medicas",
+  "title_es": "Urgencias médicas: 911, clínica y farmacia",
+  "icon": "heart-pulse",
+  "scene": null,
+  "areas": [
+    "salud",
+    "emergencias"
+  ],
+  "season": null,
+  "objective_es": "Llamar al 911, describir síntomas con claridad en urgencias o en una clínica sin cita, y entender a la farmacia.",
+  "tracks": [
+    {
+      "id": "urgencias-medicas-a",
+      "band": "A1-A2",
+      "level": "A2",
+      "minutes": 11,
+      "skills": [
+        "listen",
+        "read",
+        "speak",
+        "write"
+      ],
+      "objective_es": "Pedir medicina en la farmacia, entender la dosis y pedir consulta para el mismo día.",
+      "items": [
+        "col-high-fever",
+        "voc-cough-syrup",
+        "phr-can-i-get-this-without-a-prescription",
+        "col-twice-a-day",
+        "phr-are-there-any-side-effects",
+        "voc-drowsy",
+        "col-call-811",
+        "voc-pharmacist",
+        "phr-i-have-a-fever",
+        "phr-do-you-have-your-health-card"
+      ],
+      "lesson": {
+        "id": "ls-urgencias-medicas-a",
+        "level": "A2",
+        "topic": "health",
+        "order": 1023,
+        "title": "At the pharmacy",
+        "title_es": "En la farmacia",
+        "intro_es": "Rosa va a la farmacia porque su hija de seis años tiene fiebre y tos.",
+        "lines": [
+          {
+            "who": "Mei",
+            "en": "Hi there, how can I help you?",
+            "es": "Hola, ¿en qué le puedo ayudar?"
+          },
+          {
+            "who": "Rosa",
+            "en": "Hi. My daughter is sick. She has a [high fever].",
+            "es": "Hola. Mi hija está enferma. Tiene fiebre alta.",
+            "item": "col-high-fever"
+          },
+          {
+            "who": "Mei",
+            "en": "Oh no. How old is she?",
+            "es": "Ay, no. ¿Cuántos años tiene?"
+          },
+          {
+            "who": "Rosa",
+            "en": "She's six. She also has a cough.",
+            "es": "Seis. También tiene tos."
+          },
+          {
+            "who": "Mei",
+            "en": "This children's [cough syrup] is for her age.",
+            "es": "Este jarabe para la tos infantil es para su edad.",
+            "item": "voc-cough-syrup"
+          },
+          {
+            "who": "Rosa",
+            "en": "[Can I get this without a prescription]?",
+            "es": "¿Lo puedo comprar sin receta?",
+            "item": "phr-can-i-get-this-without-a-prescription"
+          },
+          {
+            "who": "Mei",
+            "en": "Yes, it's over the counter.",
+            "es": "Sí, es de venta libre."
+          },
+          {
+            "who": "Rosa",
+            "en": "How often does she take it?",
+            "es": "¿Cada cuándo se lo doy?"
+          },
+          {
+            "who": "Mei",
+            "en": "The box says one dose [twice a day], with food.",
+            "es": "La caja dice una dosis dos veces al día, con comida.",
+            "item": "col-twice-a-day"
+          },
+          {
+            "who": "Rosa",
+            "en": "[Are there any side effects]?",
+            "es": "¿Tiene efectos secundarios?",
+            "item": "phr-are-there-any-side-effects"
+          },
+          {
+            "who": "Mei",
+            "en": "It may make her a little [drowsy].",
+            "es": "Le puede dar un poco de sueño.",
+            "item": "voc-drowsy"
+          },
+          {
+            "who": "Mei",
+            "en": "If the fever gets very high or lasts three days, [call 811] or see a doctor.",
+            "es": "Si la fiebre sube mucho o dura tres días, llame al 811 o vea a un doctor.",
+            "item": "col-call-811"
+          },
+          {
+            "who": "Rosa",
+            "en": "Okay. Thank you so much.",
+            "es": "Está bien. Muchas gracias."
+          }
+        ],
+        "items": [
+          "col-high-fever",
+          "voc-cough-syrup",
+          "phr-can-i-get-this-without-a-prescription",
+          "col-twice-a-day",
+          "phr-are-there-any-side-effects",
+          "voc-drowsy",
+          "col-call-811"
+        ],
+        "questions": [
+          {
+            "q": "What's wrong with Rosa's daughter?",
+            "options": [
+              "She hurt her leg",
+              "She has a high fever and a cough",
+              "She can't sleep"
+            ],
+            "answer": 1,
+            "why_es": "Rosa dice: She has a high fever… She also has a cough."
+          },
+          {
+            "q": "Does Rosa need a prescription?",
+            "options": [
+              "Yes",
+              "No, it's over the counter",
+              "The pharmacist doesn't know"
+            ],
+            "answer": 1,
+            "why_es": "Mei dice: it's over the counter."
+          },
+          {
+            "q": "What is a possible side effect?",
+            "options": [
+              "She may feel sleepy",
+              "She may feel hungry",
+              "She may feel cold"
+            ],
+            "answer": 0,
+            "why_es": "Drowsy = con sueño."
+          },
+          {
+            "q": "When should Rosa call 811?",
+            "options": [
+              "Right now",
+              "Never",
+              "If the fever gets very high or lasts"
+            ],
+            "answer": 2,
+            "why_es": "Mei lo dice al final."
+          }
+        ]
+      },
+      "production": [
+        {
+          "prompt_es": "Di que tu hijo tiene fiebre alta y tos.",
+          "model": [
+            "My son has a high fever and a cough.",
+            "My son is sick; he has a high fever and he's coughing."
+          ],
+          "expect": [
+            [
+              "fever"
+            ],
+            [
+              "cough",
+              "coughing"
+            ]
+          ]
+        },
+        {
+          "prompt_es": "Pregunta si puedes comprarlo sin receta.",
+          "model": [
+            "Can I get this without a prescription?",
+            "Do I need a prescription for this?"
+          ],
+          "expect": [
+            [
+              "prescription"
+            ]
+          ]
+        },
+        {
+          "prompt_es": "Pregunta si tiene efectos secundarios.",
+          "model": [
+            "Are there any side effects?",
+            "Does it have any side effects?"
+          ],
+          "expect": [
+            [
+              "side effects"
+            ]
+          ]
+        }
+      ],
+      "repair": [
+        {
+          "situation_es": "No entendiste la dosis.",
+          "en": "Sorry, how much and how often?",
+          "es": "Perdón, ¿cuánto y cada cuándo?"
+        },
+        {
+          "situation_es": "Quieres confirmar lo que entendiste.",
+          "en": "So one dose twice a day, with food?",
+          "es": "Entonces, ¿una dosis dos veces al día, con comida?"
+        },
+        {
+          "situation_es": "Necesitas ayuda en español.",
+          "en": "Is there anyone here who speaks Spanish?",
+          "es": "¿Hay alguien aquí que hable español?"
+        }
+      ],
+      "roleplay": {
+        "id": "rp-urgencias-medicas-a",
+        "area": "salud",
+        "level": "A2",
+        "title": "A same-day visit",
+        "title_es": "Pedir consulta para hoy",
+        "setting_es": "Llamas a una clínica sin cita porque te sientes mal desde ayer.",
+        "npc": "Receptionist",
+        "turns": [
+          {
+            "npc": "Good morning, Riverside Clinic. How can I help you?",
+            "npc_es": "Buenos días, Clínica Riverside. ¿En qué le puedo ayudar?",
+            "task_es": "Di que necesitas ver a un doctor hoy.",
+            "expect": [
+              [
+                "doctor"
+              ],
+              [
+                "today"
+              ]
+            ],
+            "model": [
+              "Hi, I need to see a doctor today.",
+              "Good morning. Can I see a doctor today, please?"
+            ]
+          },
+          {
+            "npc": "Of course. What's the problem?",
+            "npc_es": "Claro. ¿Qué tiene?",
+            "task_es": "Di que tienes fiebre y te sientes mareado.",
+            "expect": [
+              [
+                "fever"
+              ],
+              [
+                "dizzy"
+              ]
+            ],
+            "model": [
+              "I have a fever, and I feel dizzy.",
+              "I've had a fever since yesterday and I feel dizzy."
+            ]
+          },
+          {
+            "npc": "I'm sorry to hear that. Do you have your health card?",
+            "npc_es": "Lamento oír eso. ¿Tiene su tarjeta de salud?",
+            "task_es": "Di que sí, que tienes tu tarjeta de Alberta.",
+            "expect": [
+              [
+                "yes",
+                "yeah",
+                "i do",
+                "i have"
+              ]
+            ],
+            "model": [
+              "Yes, I have my Alberta Health Care card.",
+              "Yes, I do. It's right here."
+            ]
+          },
+          {
+            "npc": "Great. We have an opening at 11:30. Does that work?",
+            "npc_es": "Muy bien. Tenemos un espacio a las 11:30. ¿Le funciona?",
+            "task_es": "Acepta la hora.",
+            "expect": [
+              [
+                "yes",
+                "sure",
+                "works",
+                "great",
+                "perfect",
+                "okay",
+                "ok"
+              ]
+            ],
+            "model": [
+              "Yes, 11:30 works. Thank you.",
+              "Perfect, I'll take it."
+            ]
+          },
+          {
+            "npc": "Okay. If you feel worse, like chest pain or trouble breathing, go to the ER or call 911.",
+            "npc_es": "Bien. Si se siente peor, con dolor de pecho o dificultad para respirar, vaya a urgencias o llame al 911.",
+            "task_es": "Agradece y confirma que entendiste.",
+            "expect": [
+              [
+                "thank",
+                "thanks",
+                "okay",
+                "understand",
+                "got it"
+              ]
+            ],
+            "model": [
+              "Okay, I understand. Thank you.",
+              "Got it, thanks for your help."
+            ]
+          }
+        ],
+        "useful": [
+          "I need to see a doctor today.",
+          "I have a fever.",
+          "I feel dizzy.",
+          "11:30 works for me."
+        ]
+      }
+    },
+    {
+      "id": "urgencias-medicas-b",
+      "band": "B1-B2",
+      "level": "B1",
+      "minutes": 13,
+      "skills": [
+        "listen",
+        "read",
+        "speak",
+        "write"
+      ],
+      "objective_es": "Llamar al 911, dar la dirección, describir el estado de la persona y seguir instrucciones.",
+      "items": [
+        "phr-whats-your-emergency",
+        "phr-police-fire-or-ambulance",
+        "phr-i-need-an-ambulance",
+        "phr-whats-the-address-of-the-emergency",
+        "phr-is-he-breathing",
+        "phr-i-hit-my-head",
+        "phr-help-is-on-the-way",
+        "phr-stay-on-the-line",
+        "voc-paramedic",
+        "voc-unconscious",
+        "phr-call-911"
+      ],
+      "lesson": {
+        "id": "ls-urgencias-medicas-b",
+        "level": "B1",
+        "topic": "health",
+        "order": 1024,
+        "title": "A fall at home",
+        "title_es": "Una caída en casa",
+        "intro_es": "El papá de Andrés se cayó por las escaleras. Andrés llama al 911.",
+        "lines": [
+          {
+            "who": "Kim",
+            "en": "911, [what's your emergency]?",
+            "es": "911, ¿cuál es su emergencia?",
+            "item": "phr-whats-your-emergency"
+          },
+          {
+            "who": "Andrés",
+            "en": "My father fell down the stairs. He's not moving much.",
+            "es": "Mi papá se cayó por las escaleras. Casi no se mueve."
+          },
+          {
+            "who": "Kim",
+            "en": "Okay, sir. [Police, fire or ambulance]?",
+            "es": "Bien, señor. ¿Policía, bomberos o ambulancia?",
+            "item": "phr-police-fire-or-ambulance"
+          },
+          {
+            "who": "Andrés",
+            "en": "[I need an ambulance], please. Quickly.",
+            "es": "Necesito una ambulancia, por favor. Rápido.",
+            "item": "phr-i-need-an-ambulance"
+          },
+          {
+            "who": "Kim",
+            "en": "[What's the address of the emergency]?",
+            "es": "¿Cuál es la dirección de la emergencia?",
+            "item": "phr-whats-the-address-of-the-emergency"
+          },
+          {
+            "who": "Andrés",
+            "en": "It's 4518 Maple Crescent, in the south end.",
+            "es": "Es 4518 Maple Crescent, en el sur de la ciudad."
+          },
+          {
+            "who": "Kim",
+            "en": "Is he awake? [Is he breathing]?",
+            "es": "¿Está despierto? ¿Está respirando?",
+            "item": "phr-is-he-breathing"
+          },
+          {
+            "who": "Andrés",
+            "en": "Yes, he's breathing and he's awake, but he's confused.",
+            "es": "Sí, respira y está despierto, pero está confundido."
+          },
+          {
+            "who": "Father",
+            "en": "I… [I hit my head] on the floor.",
+            "es": "Me… me pegué en la cabeza con el piso.",
+            "item": "phr-i-hit-my-head"
+          },
+          {
+            "who": "Kim",
+            "en": "Don't move him. Is there any bleeding?",
+            "es": "No lo mueva. ¿Está sangrando?"
+          },
+          {
+            "who": "Andrés",
+            "en": "A little, from his forehead.",
+            "es": "Un poco, de la frente."
+          },
+          {
+            "who": "Kim",
+            "en": "Press a clean towel on it gently. [Help is on the way].",
+            "es": "Ponga una toalla limpia con cuidado. La ayuda va en camino.",
+            "item": "phr-help-is-on-the-way"
+          },
+          {
+            "who": "Kim",
+            "en": "I need you to [stay on the line] until the paramedics arrive.",
+            "es": "Necesito que no cuelgue hasta que lleguen los paramédicos.",
+            "item": "phr-stay-on-the-line"
+          },
+          {
+            "who": "Andrés",
+            "en": "I can see the ambulance! A [paramedic] is coming to the door.",
+            "es": "¡Ya veo la ambulancia! Un paramédico viene hacia la puerta.",
+            "item": "voc-paramedic"
+          }
+        ],
+        "items": [
+          "phr-whats-your-emergency",
+          "phr-police-fire-or-ambulance",
+          "phr-i-need-an-ambulance",
+          "phr-whats-the-address-of-the-emergency",
+          "phr-is-he-breathing",
+          "phr-i-hit-my-head",
+          "phr-help-is-on-the-way",
+          "phr-stay-on-the-line",
+          "voc-paramedic"
+        ],
+        "questions": [
+          {
+            "q": "What happened to Andrés's father?",
+            "options": [
+              "He had a car accident",
+              "He fell down the stairs",
+              "He cut his hand"
+            ],
+            "answer": 1,
+            "why_es": "Andrés dice: My father fell down the stairs."
+          },
+          {
+            "q": "Which service does Andrés need?",
+            "options": [
+              "Police",
+              "Fire",
+              "Ambulance"
+            ],
+            "answer": 2,
+            "why_es": "Pide: I need an ambulance."
+          },
+          {
+            "q": "How is his father?",
+            "options": [
+              "Awake but confused",
+              "Unconscious",
+              "Totally fine"
+            ],
+            "answer": 0,
+            "why_es": "Está despierto pero confundido."
+          },
+          {
+            "q": "What does the operator ask Andrés to do?",
+            "options": [
+              "Hang up and wait",
+              "Drive to the hospital",
+              "Stay on the line"
+            ],
+            "answer": 2,
+            "why_es": "Kim dice: stay on the line."
+          }
+        ]
+      },
+      "production": [
+        {
+          "prompt_es": "Contesta al 911: di que necesitas una ambulancia porque tu mamá se cayó.",
+          "model": [
+            "I need an ambulance. My mother fell.",
+            "My mom fell down. I need an ambulance, please."
+          ],
+          "expect": [
+            [
+              "ambulance"
+            ],
+            [
+              "fell",
+              "fall"
+            ]
+          ]
+        },
+        {
+          "prompt_es": "Da tu dirección claramente.",
+          "model": [
+            "The address is 4518 Maple Crescent.",
+            "It's 4518 Maple Crescent, in the south end."
+          ],
+          "expect": [
+            [
+              "4518",
+              "crescent",
+              "address"
+            ]
+          ]
+        },
+        {
+          "prompt_es": "Di que está respirando pero no responde.",
+          "model": [
+            "She's breathing, but she's not responding.",
+            "She is breathing, but she isn't answering me."
+          ],
+          "expect": [
+            [
+              "breathing"
+            ],
+            [
+              "not"
+            ]
+          ]
+        }
+      ],
+      "repair": [
+        {
+          "situation_es": "No entendiste la pregunta del operador.",
+          "en": "Sorry, can you repeat that? My English isn't very good.",
+          "es": "Perdón, ¿lo puede repetir? Mi inglés no es muy bueno."
+        },
+        {
+          "situation_es": "Necesitas un intérprete.",
+          "en": "I need a Spanish interpreter, please.",
+          "es": "Necesito un intérprete de español, por favor."
+        },
+        {
+          "situation_es": "Quieres confirmar que viene la ayuda.",
+          "en": "Is the ambulance on the way?",
+          "es": "¿La ambulancia ya viene en camino?"
+        }
+      ],
+      "roleplay": {
+        "id": "rp-urgencias-medicas-b",
+        "area": "emergencias",
+        "level": "B1",
+        "title": "Allergic reaction at a party",
+        "title_es": "Reacción alérgica en una fiesta",
+        "setting_es": "En una fiesta, tu amigo comió algo con cacahuate y le cuesta respirar. Llamas al 911.",
+        "npc": "911 operator",
+        "turns": [
+          {
+            "npc": "911, what's your emergency?",
+            "npc_es": "911, ¿cuál es su emergencia?",
+            "task_es": "Di que tu amigo tiene una reacción alérgica y no puede respirar bien.",
+            "expect": [
+              [
+                "allergic",
+                "reaction",
+                "allergy"
+              ],
+              [
+                "breathe",
+                "breathing"
+              ]
+            ],
+            "model": [
+              "My friend is having an allergic reaction. He can't breathe well.",
+              "It's my friend. I think it's an allergic reaction, and he's having trouble breathing."
+            ],
+            "tips": [
+              {
+                "wrong": "\\balergic\\b",
+                "fix": "allergic",
+                "why_es": "Se escribe con doble l: *allergic* (suena a-LER-yik)."
+              }
+            ]
+          },
+          {
+            "npc": "Okay. Police, fire or ambulance?",
+            "npc_es": "Bien. ¿Policía, bomberos o ambulancia?",
+            "task_es": "Pide una ambulancia.",
+            "expect": [
+              [
+                "ambulance"
+              ]
+            ],
+            "model": [
+              "Ambulance, please!",
+              "We need an ambulance."
+            ]
+          },
+          {
+            "npc": "What's the address of the emergency?",
+            "npc_es": "¿Cuál es la dirección de la emergencia?",
+            "task_es": "Da la dirección: 2207 Birch Road.",
+            "expect": [
+              [
+                "2207",
+                "birch",
+                "road"
+              ]
+            ],
+            "model": [
+              "It's 2207 Birch Road.",
+              "2207 Birch Road, the house with the red door."
+            ]
+          },
+          {
+            "npc": "Does he have an epinephrine auto-injector with him?",
+            "npc_es": "¿Trae un autoinyector de epinefrina?",
+            "task_es": "Di que no sabes y que vas a revisar.",
+            "expect": [
+              [
+                "know",
+                "sure",
+                "check",
+                "ask"
+              ]
+            ],
+            "model": [
+              "I don't know. Let me ask.",
+              "I'm not sure. I'll check his bag."
+            ]
+          },
+          {
+            "npc": "Okay. Is his face or throat swollen?",
+            "npc_es": "Bien. ¿Tiene la cara o la garganta hinchada?",
+            "task_es": "Di que sí, que tiene la cara hinchada.",
+            "expect": [
+              [
+                "yes",
+                "yeah"
+              ],
+              [
+                "swollen",
+                "swelling"
+              ]
+            ],
+            "model": [
+              "Yes, his face is really swollen.",
+              "Yeah, his lips and face are swollen."
+            ]
+          },
+          {
+            "npc": "Help is on the way. Stay on the line and keep him sitting up.",
+            "npc_es": "La ayuda va en camino. No cuelgue y manténgalo sentado.",
+            "task_es": "Di que entendiste y que te quedas en la línea.",
+            "expect": [
+              [
+                "okay",
+                "ok",
+                "understand",
+                "got it",
+                "yes"
+              ],
+              [
+                "stay",
+                "line",
+                "here"
+              ]
+            ],
+            "model": [
+              "Okay, I'll stay on the line.",
+              "Got it. I'm here, I'm staying on the line."
+            ]
+          }
+        ],
+        "useful": [
+          "He's having an allergic reaction.",
+          "He can't breathe well.",
+          "His face is swollen.",
+          "I'll stay on the line."
+        ]
+      }
+    },
+    {
+      "id": "urgencias-medicas-c",
+      "band": "C1",
+      "level": "C1",
+      "minutes": 15,
+      "skills": [
+        "listen",
+        "read",
+        "speak",
+        "write"
+      ],
+      "objective_es": "Describir síntomas con precisión en triaje, dar antecedentes y entender el alta; hacerte escuchar con cortesía.",
+      "items": [
+        "col-triage-nurse",
+        "phr-it-came-on-suddenly",
+        "col-tightness-in-my-chest",
+        "col-shortness-of-breath",
+        "phr-on-a-scale-of-one-to-ten",
+        "col-family-history",
+        "col-discharge-instructions",
+        "phr-i-want-to-make-sure-i-understand",
+        "voc-er",
+        "col-sharp-pain"
+      ],
+      "lesson": {
+        "id": "ls-urgencias-medicas-c",
+        "level": "C1",
+        "topic": "health",
+        "order": 1025,
+        "title": "Triage at night",
+        "title_es": "Triaje de noche",
+        "intro_es": "Amira llega a urgencias con una presión rara en el pecho. Habla con el enfermero de triaje y después con el médico.",
+        "lines": [
+          {
+            "who": "Jordan",
+            "en": "Hi, I'm Jordan, the [triage nurse]. What brings you in tonight?",
+            "es": "Hola, soy Jordan, el enfermero de triaje. ¿Qué la trae por aquí esta noche?",
+            "item": "col-triage-nurse"
+          },
+          {
+            "who": "Amira",
+            "en": "I've had a strange pressure in my chest since dinner. [It came on suddenly] while I was doing the dishes.",
+            "es": "Tengo una presión rara en el pecho desde la cena. Empezó de repente mientras lavaba los trastes.",
+            "item": "phr-it-came-on-suddenly"
+          },
+          {
+            "who": "Jordan",
+            "en": "Can you describe it? Sharp, dull, burning?",
+            "es": "¿Me la puede describir? ¿Punzante, sorda, ardor?"
+          },
+          {
+            "who": "Amira",
+            "en": "It's more of a [tightness in my chest] than a pain, and it spreads to my left shoulder.",
+            "es": "Es más una opresión en el pecho que un dolor, y se extiende al hombro izquierdo.",
+            "item": "col-tightness-in-my-chest"
+          },
+          {
+            "who": "Jordan",
+            "en": "Any [shortness of breath], sweating or nausea?",
+            "es": "¿Falta de aire, sudoración o náuseas?",
+            "item": "col-shortness-of-breath"
+          },
+          {
+            "who": "Amira",
+            "en": "I get a bit winded on the stairs, but no nausea.",
+            "es": "Me agito un poco en las escaleras, pero sin náuseas."
+          },
+          {
+            "who": "Jordan",
+            "en": "[On a scale of one to ten], how bad is it right now?",
+            "es": "En una escala del uno al diez, ¿qué tan fuerte es ahora?",
+            "item": "phr-on-a-scale-of-one-to-ten"
+          },
+          {
+            "who": "Amira",
+            "en": "Maybe a five. It was closer to a seven an hour ago.",
+            "es": "Tal vez un cinco. Hace una hora era casi un siete."
+          },
+          {
+            "who": "Jordan",
+            "en": "Okay. Any [family history] of heart problems?",
+            "es": "Bien. ¿Antecedentes familiares de problemas del corazón?",
+            "item": "col-family-history"
+          },
+          {
+            "who": "Amira",
+            "en": "Yes, my father had a heart attack at fifty-two.",
+            "es": "Sí, mi papá tuvo un infarto a los cincuenta y dos."
+          },
+          {
+            "who": "Jordan",
+            "en": "Thanks, that matters. We'll get an ECG right away, before you see the doctor.",
+            "es": "Gracias, eso importa. Le haremos un electrocardiograma de inmediato, antes de que vea al médico."
+          },
+          {
+            "who": "Dr. Luc",
+            "en": "Your tests look reassuring, so we're sending you home. The nurse will go over your [discharge instructions].",
+            "es": "Sus estudios salieron tranquilizadores, así que la mandamos a casa. La enfermera le explicará sus indicaciones de alta.",
+            "item": "col-discharge-instructions"
+          },
+          {
+            "who": "Amira",
+            "en": "Before I go, [I want to make sure I understand]: which symptoms mean I should come back?",
+            "es": "Antes de irme, quiero asegurarme de entender: ¿qué síntomas significan que debo regresar?",
+            "item": "phr-i-want-to-make-sure-i-understand"
+          },
+          {
+            "who": "Dr. Luc",
+            "en": "Good question. If the tightness returns, gets worse, or you feel faint, come straight back or call 911.",
+            "es": "Buena pregunta. Si la opresión regresa, empeora o siente que se desmaya, regrese de inmediato o llame al 911."
+          }
+        ],
+        "items": [
+          "col-triage-nurse",
+          "phr-it-came-on-suddenly",
+          "col-tightness-in-my-chest",
+          "col-shortness-of-breath",
+          "phr-on-a-scale-of-one-to-ten",
+          "col-family-history",
+          "col-discharge-instructions",
+          "phr-i-want-to-make-sure-i-understand"
+        ],
+        "questions": [
+          {
+            "q": "When did Amira's symptom start?",
+            "options": [
+              "While she was doing the dishes",
+              "At work",
+              "In the morning"
+            ],
+            "answer": 0,
+            "why_es": "It came on suddenly while I was doing the dishes."
+          },
+          {
+            "q": "How does she describe the feeling?",
+            "options": [
+              "A sharp pain in her stomach",
+              "A tightness that spreads to her shoulder",
+              "A bad headache"
+            ],
+            "answer": 1,
+            "why_es": "Dice que es tightness y que se extiende al hombro."
+          },
+          {
+            "q": "Why is her family history important?",
+            "options": [
+              "Her mother is a nurse",
+              "She has no family doctor",
+              "Her father had a heart attack"
+            ],
+            "answer": 2,
+            "why_es": "Su papá tuvo un infarto a los 52."
+          },
+          {
+            "q": "What does Amira ask before leaving?",
+            "options": [
+              "When she can go back to work",
+              "Which symptoms mean she should come back",
+              "How much the visit costs"
+            ],
+            "answer": 1,
+            "why_es": "Pregunta qué síntomas significan que debe regresar."
+          }
+        ]
+      },
+      "production": [
+        {
+          "prompt_es": "Describe que el síntoma empezó de repente y cómo se siente, con precisión.",
+          "model": [
+            "It came on suddenly about an hour ago. It's more of a tightness than a sharp pain.",
+            "It started suddenly after dinner; it feels like pressure, not a sharp pain."
+          ],
+          "expect": [
+            [
+              "suddenly"
+            ],
+            [
+              "tightness",
+              "pressure",
+              "pain"
+            ]
+          ]
+        },
+        {
+          "prompt_es": "Menciona tus antecedentes familiares.",
+          "model": [
+            "There's a family history of heart disease; my father had a heart attack.",
+            "My mother had diabetes, so there's a family history."
+          ],
+          "expect": [
+            [
+              "family history"
+            ]
+          ]
+        },
+        {
+          "prompt_es": "Pide que te expliquen otra vez algo para asegurarte de que entendiste.",
+          "model": [
+            "I want to make sure I understand: should I come back if it gets worse?",
+            "Just to make sure I understand, could you go over that again?"
+          ],
+          "expect": [
+            [
+              "make sure"
+            ],
+            [
+              "understand"
+            ]
+          ]
+        }
+      ],
+      "repair": [
+        {
+          "situation_es": "El médico usa términos técnicos.",
+          "en": "Sorry, could you explain that in plain language?",
+          "es": "Perdón, ¿me lo podría explicar en palabras sencillas?"
+        },
+        {
+          "situation_es": "Te dieron muchas indicaciones.",
+          "en": "Could I get that in writing?",
+          "es": "¿Me lo puede dar por escrito?"
+        },
+        {
+          "situation_es": "Llevas mucho esperando y te sientes peor.",
+          "en": "Excuse me, the pain is getting worse. Could someone check on me?",
+          "es": "Disculpe, el dolor está empeorando. ¿Alguien me podría revisar?"
+        }
+      ],
+      "roleplay": {
+        "id": "rp-urgencias-medicas-c",
+        "area": "salud",
+        "level": "C1",
+        "title": "Speaking up in the waiting room",
+        "title_es": "Hacerte escuchar en la sala de espera",
+        "setting_es": "Llevas tres horas en la sala de espera de urgencias con tu mamá, que tiene un dolor abdominal fuerte que está empeorando. Hablas con la enfermera de triaje.",
+        "npc": "Triage nurse",
+        "turns": [
+          {
+            "npc": "Hi, can I help you?",
+            "npc_es": "Hola, ¿le puedo ayudar?",
+            "task_es": "Explica con cortesía que tu mamá lleva tres horas esperando y está empeorando.",
+            "expect": [
+              [
+                "three hours",
+                "3 hours",
+                "waiting"
+              ],
+              [
+                "worse"
+              ]
+            ],
+            "model": [
+              "Hi, sorry to bother you. My mom has been waiting for three hours, and her pain is getting worse.",
+              "Excuse me, we've been waiting about three hours, and my mother is getting worse."
+            ]
+          },
+          {
+            "npc": "I understand. Can you tell me what's changed?",
+            "npc_es": "Entiendo. ¿Me puede decir qué ha cambiado?",
+            "task_es": "Describe el cambio: el dolor es más agudo, del lado derecho, y ahora tiene fiebre.",
+            "expect": [
+              [
+                "sharp",
+                "sharper",
+                "worse"
+              ],
+              [
+                "right"
+              ],
+              [
+                "fever"
+              ]
+            ],
+            "model": [
+              "The pain is much sharper now, on her right side, and she has a fever.",
+              "It's moved to the right side and it's sharper, and now she's running a fever."
+            ]
+          },
+          {
+            "npc": "On a scale of one to ten, where would she put it?",
+            "npc_es": "En una escala del uno al diez, ¿cuánto diría ella?",
+            "task_es": "Di que antes era un cinco y ahora es un nueve.",
+            "expect": [
+              [
+                "nine",
+                "9"
+              ],
+              [
+                "five",
+                "5"
+              ]
+            ],
+            "model": [
+              "It was a five when we arrived; now it's a nine.",
+              "She says it's a nine now. It was about a five before."
+            ]
+          },
+          {
+            "npc": "Okay, thank you. That does change things. I'll reassess her right now.",
+            "npc_es": "Bien, gracias. Eso sí cambia las cosas. La reviso de nuevo ahora mismo.",
+            "task_es": "Agradece y menciona que ella habla poco inglés y necesita intérprete.",
+            "expect": [
+              [
+                "thank",
+                "thanks",
+                "appreciate"
+              ],
+              [
+                "interpreter",
+                "spanish"
+              ]
+            ],
+            "model": [
+              "Thank you, I really appreciate it. Also, she doesn't speak much English. Could we get a Spanish interpreter?",
+              "Thanks so much. Just so you know, she'll need a Spanish interpreter."
+            ]
+          },
+          {
+            "npc": "Absolutely, I'll request one by phone. Is she allergic to any medications?",
+            "npc_es": "Por supuesto, pido uno por teléfono. ¿Es alérgica a algún medicamento?",
+            "task_es": "Di que es alérgica a la penicilina.",
+            "expect": [
+              [
+                "allergic",
+                "allergy"
+              ],
+              [
+                "penicillin"
+              ]
+            ],
+            "model": [
+              "Yes, she's allergic to penicillin.",
+              "She has a penicillin allergy."
+            ],
+            "tips": [
+              {
+                "wrong": "\\bpenicilin\\b",
+                "fix": "penicillin",
+                "why_es": "Se escribe con doble l: *penicillin*."
+              }
+            ]
+          },
+          {
+            "npc": "Got it, I've flagged that. Let's bring her in now.",
+            "npc_es": "Entendido, ya lo marqué. Vamos a pasarla ahora.",
+            "task_es": "Agradece de forma natural.",
+            "expect": [
+              [
+                "thank",
+                "thanks",
+                "appreciate"
+              ]
+            ],
+            "model": [
+              "Thank you so much, that's a relief.",
+              "We really appreciate it, thank you."
+            ]
+          }
+        ],
+        "useful": [
+          "Sorry to bother you, but…",
+          "Her pain is getting worse.",
+          "It was a five; now it's a nine.",
+          "Could we get a Spanish interpreter?"
+        ]
+      }
+    }
+  ],
+  "new_items": [
+    {
+      "id": "phr-it-came-on-suddenly",
+      "type": "phrase",
+      "term": "it came on suddenly",
+      "level": "B2",
+      "topic": "health",
+      "freq": 3,
+      "ipa": "/ɪt ˈkeɪm ɑn ˈsʌdənli/",
+      "es": "empezó de repente",
+      "def": "the symptom started very quickly, without warning",
+      "note": "Lo contrario: it came on gradually (empezó poco a poco). Los médicos preguntan esto mucho.",
+      "areas": [
+        "salud",
+        "emergencias"
+      ],
+      "ex": [
+        {
+          "en": "The headache wasn't there before; [it came on suddenly].",
+          "es": "El dolor de cabeza no estaba antes; empezó de repente."
+        },
+        {
+          "en": "[It came on suddenly] while I was at work.",
+          "es": "Empezó de repente mientras estaba en el trabajo."
+        }
+      ]
+    },
+    {
+      "id": "col-tightness-in-my-chest",
+      "type": "collocation",
+      "term": "tightness in my chest",
+      "level": "B2",
+      "topic": "health",
+      "freq": 3,
+      "ipa": "/ˈtaɪtnəs ɪn maɪ ˈtʃɛst/",
+      "es": "opresión en el pecho",
+      "def": "a feeling of pressure or squeezing in your chest",
+      "note": "Más preciso que pain cuando sientes presión. Con este síntoma, urgencias o 911.",
+      "areas": [
+        "salud",
+        "emergencias"
+      ],
+      "ex": [
+        {
+          "en": "I feel some [tightness in my chest] when I walk.",
+          "es": "Siento opresión en el pecho cuando camino."
+        },
+        {
+          "en": "The [tightness in my chest] started an hour ago.",
+          "es": "La opresión en el pecho empezó hace una hora."
+        }
+      ]
+    },
+    {
+      "id": "col-family-history",
+      "type": "collocation",
+      "term": "family history",
+      "level": "B2",
+      "topic": "health",
+      "freq": 4,
+      "ipa": "/ˈfæməli ˈhɪstəri/",
+      "es": "antecedentes familiares",
+      "def": "illnesses that your parents or relatives have had",
+      "note": "Pregunta típica: Any family history of diabetes or heart disease?",
+      "areas": [
+        "salud"
+      ],
+      "ex": [
+        {
+          "en": "Is there any [family history] of heart disease?",
+          "es": "¿Hay antecedentes familiares de enfermedades del corazón?"
+        },
+        {
+          "en": "I have a [family history] of diabetes.",
+          "es": "Tengo antecedentes familiares de diabetes."
+        }
+      ]
+    },
+    {
+      "id": "col-discharge-instructions",
+      "type": "collocation",
+      "term": "discharge instructions",
+      "level": "C1",
+      "topic": "health",
+      "freq": 3,
+      "ipa": "/ˈdɪstʃɑrdʒ ɪnˌstrʌkʃənz/",
+      "es": "indicaciones de alta",
+      "def": "what the hospital tells you to do when you go home",
+      "note": "Discharge = alta del hospital. Pide que te las den por escrito.",
+      "areas": [
+        "salud"
+      ],
+      "ex": [
+        {
+          "en": "The nurse will go over your [discharge instructions].",
+          "es": "La enfermera le explicará sus indicaciones de alta."
+        },
+        {
+          "en": "Read your [discharge instructions] before you leave.",
+          "es": "Lea sus indicaciones de alta antes de irse."
+        }
+      ]
+    },
+    {
+      "id": "phr-i-want-to-make-sure-i-understand",
+      "type": "phrase",
+      "term": "I want to make sure I understand",
+      "level": "B2",
+      "topic": "daily",
+      "freq": 4,
+      "ipa": "/aɪ ˈwɑnt tə ˈmeɪk ˈʃʊr aɪ ˌʌndərˈstænd/",
+      "es": "quiero asegurarme de que entendí",
+      "def": "a polite way to check information before you act on it",
+      "note": "Muy útil con médicos, policía o bancos; después repite lo que entendiste.",
+      "areas": [
+        "salud",
+        "conversacion"
+      ],
+      "ex": [
+        {
+          "en": "[I want to make sure I understand]: two pills a day?",
+          "es": "Quiero asegurarme de que entendí: ¿dos pastillas al día?"
+        },
+        {
+          "en": "Sorry, [I want to make sure I understand] the next steps.",
+          "es": "Perdón, quiero asegurarme de entender los siguientes pasos."
+        }
+      ]
+    }
+  ]
+}

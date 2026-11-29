@@ -40,7 +40,7 @@ export default async function CollectionPage({ params }: PageProps<"/biblioteca/
           <Link href={`/repaso?coleccion=${col.id}`} className="btn btn-ghost">
             <Layers size={18} aria-hidden /> Repasar en tarjetas
           </Link>
-          <Link href={`/repaso?coleccion=${col.id}&adelantar=1`} className="btn btn-ghost">
+          <Link href={`/repaso?coleccion=${col.id}&ver=todo`} className="btn btn-ghost">
             Practicar aunque no venzan
           </Link>
         </div>

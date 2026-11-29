@@ -8401,5 +8401,456 @@
       "No hard feelings",
       "Let's swap numbers"
     ]
+  },
+  {
+    "id": "rp-911-car-accident",
+    "area": "emergencias",
+    "level": "B1",
+    "title": "Calling 911 after a crash",
+    "title_es": "Llamar al 911 después de un choque",
+    "setting_es": "Vas manejando en Edmonton y otro carro te choca por detrás en un semáforo. El otro conductor parece herido. Llamas al 911.",
+    "npc": "911 operator",
+    "turns": [
+      {
+        "npc": "911, what's your emergency?",
+        "npc_es": "911, ¿cuál es su emergencia?",
+        "task_es": "Di que hubo un accidente de carro.",
+        "expect": [
+          [
+            "accident",
+            "crash",
+            "hit"
+          ]
+        ],
+        "model": [
+          "There's been a car accident.",
+          "I was in a car accident. Someone hit my car."
+        ]
+      },
+      {
+        "npc": "Okay. Police, fire or ambulance?",
+        "npc_es": "Bien. ¿Policía, bomberos o ambulancia?",
+        "task_es": "Pide ambulancia y policía porque el otro conductor está herido.",
+        "expect": [
+          [
+            "ambulance"
+          ],
+          [
+            "police"
+          ]
+        ],
+        "model": [
+          "Ambulance and police, please. The other driver is hurt.",
+          "We need an ambulance and the police."
+        ]
+      },
+      {
+        "npc": "Where are you exactly?",
+        "npc_es": "¿Dónde está exactamente?",
+        "task_es": "Di que estás en la esquina de 97 Street y 118 Avenue.",
+        "expect": [
+          [
+            "97",
+            "118",
+            "corner"
+          ]
+        ],
+        "model": [
+          "I'm on the corner of 97 Street and 118 Avenue.",
+          "At 97 Street and 118 Avenue, near the gas station."
+        ],
+        "tips": [
+          {
+            "wrong": "\\bin the corner of\\b",
+            "fix": "on the corner of",
+            "why_es": "Para calles se dice *on the corner of…*; *in the corner* es dentro de un cuarto."
+          }
+        ]
+      },
+      {
+        "npc": "Is anyone hurt? Is the other driver awake?",
+        "npc_es": "¿Hay alguien herido? ¿El otro conductor está despierto?",
+        "task_es": "Di que tú estás bien y que él está despierto, pero le sangra la cabeza.",
+        "expect": [
+          [
+            "awake",
+            "conscious"
+          ],
+          [
+            "bleeding",
+            "blood"
+          ]
+        ],
+        "model": [
+          "I'm okay. He's awake, but he's bleeding from his head.",
+          "I'm not hurt. The other driver is conscious, but there's blood on his forehead."
+        ]
+      },
+      {
+        "npc": "Okay. Don't move him unless he's in danger. Are the cars blocking traffic?",
+        "npc_es": "Bien. No lo mueva a menos que esté en peligro. ¿Los carros están bloqueando el tráfico?",
+        "task_es": "Di que sí, que están en medio, y que prendiste las intermitentes.",
+        "expect": [
+          [
+            "yes",
+            "yeah"
+          ],
+          [
+            "hazard",
+            "hazards",
+            "lights",
+            "flashers"
+          ]
+        ],
+        "model": [
+          "Yes, they're in the middle of the road. I turned on my hazard lights.",
+          "Yeah, we're blocking a lane, but my hazards are on."
+        ]
+      },
+      {
+        "npc": "Good. Help is on the way. Please stay on the line until they arrive.",
+        "npc_es": "Bien. La ayuda va en camino. Por favor, no cuelgue hasta que lleguen.",
+        "task_es": "Di que entendiste y que no vas a colgar.",
+        "expect": [
+          [
+            "okay",
+            "ok",
+            "understand",
+            "got it",
+            "sure"
+          ],
+          [
+            "stay",
+            "line",
+            "won't hang up",
+            "not hang up"
+          ]
+        ],
+        "model": [
+          "Okay, I'll stay on the line.",
+          "Got it. I won't hang up."
+        ]
+      },
+      {
+        "npc": "The ambulance is two minutes away. Once the police arrive, you'll exchange insurance information.",
+        "npc_es": "La ambulancia está a dos minutos. Cuando llegue la policía, intercambiarán los datos del seguro.",
+        "task_es": "Pregunta si debes tomar fotos de los carros.",
+        "expect": [
+          [
+            "photos",
+            "pictures",
+            "photo"
+          ]
+        ],
+        "model": [
+          "Should I take photos of the cars?",
+          "Do I need to take pictures of the damage?"
+        ]
+      }
+    ],
+    "useful": [
+      "There's been a car accident.",
+      "We need an ambulance and the police.",
+      "I'm on the corner of…",
+      "He's bleeding from his head.",
+      "I'll stay on the line."
+    ]
+  },
+  {
+    "id": "rp-stolen-phone-police",
+    "area": "emergencias",
+    "level": "B1",
+    "title": "Reporting a stolen phone",
+    "title_es": "Denunciar el robo de tu celular",
+    "setting_es": "Te robaron el celular en el LRT. Vas a la estación de policía para hacer la denuncia, porque tu seguro te pide el número de expediente.",
+    "npc": "Police officer",
+    "turns": [
+      {
+        "npc": "Hi there. What can I do for you?",
+        "npc_es": "Hola. ¿En qué le puedo ayudar?",
+        "task_es": "Di que quieres denunciar el robo de tu celular.",
+        "expect": [
+          [
+            "report"
+          ],
+          [
+            "phone"
+          ],
+          [
+            "stolen",
+            "theft"
+          ]
+        ],
+        "model": [
+          "Hi, I'd like to report a stolen phone.",
+          "I want to report a theft. My phone was stolen."
+        ],
+        "tips": [
+          {
+            "wrong": "\\bdenounce\\b",
+            "fix": "report",
+            "why_es": "«Denunciar» un robo es *report*; *denounce* es condenar algo públicamente."
+          }
+        ]
+      },
+      {
+        "npc": "Sorry to hear that. When and where did it happen?",
+        "npc_es": "Lamento oír eso. ¿Cuándo y dónde pasó?",
+        "task_es": "Di que pasó ayer como a las 5:30, en el tren.",
+        "expect": [
+          [
+            "yesterday"
+          ],
+          [
+            "train",
+            "lrt"
+          ],
+          [
+            "5:30",
+            "five thirty"
+          ]
+        ],
+        "model": [
+          "It happened yesterday around 5:30, on the train.",
+          "Yesterday at about five thirty, on the LRT."
+        ]
+      },
+      {
+        "npc": "Did you see the person who took it?",
+        "npc_es": "¿Vio a la persona que se lo llevó?",
+        "task_es": "Di que no lo viste bien, solo que llevaba una chamarra roja.",
+        "expect": [
+          [
+            "good look",
+            "didn't see",
+            "not really"
+          ],
+          [
+            "red"
+          ],
+          [
+            "jacket",
+            "coat",
+            "hoodie"
+          ]
+        ],
+        "model": [
+          "Not really. I didn't get a good look, but he was wearing a red jacket.",
+          "I didn't see his face, only a red jacket."
+        ]
+      },
+      {
+        "npc": "Can you describe the phone? Do you know its serial number?",
+        "npc_es": "¿Puede describir el teléfono? ¿Sabe su número de serie?",
+        "task_es": "Di que es negro con funda azul y que el número está en la caja, en tu casa.",
+        "expect": [
+          [
+            "black"
+          ],
+          [
+            "blue"
+          ],
+          [
+            "box",
+            "home"
+          ]
+        ],
+        "model": [
+          "It's black with a blue case. The serial number is on the box at home.",
+          "A black phone in a blue case. I have the number on the box at home."
+        ]
+      },
+      {
+        "npc": "Okay. Have you contacted your phone company?",
+        "npc_es": "Bien. ¿Ya contactó a su compañía telefónica?",
+        "task_es": "Di que sí, que ya bloquearon la línea.",
+        "expect": [
+          [
+            "yes",
+            "yeah",
+            "already"
+          ],
+          [
+            "blocked",
+            "locked",
+            "cancelled",
+            "canceled",
+            "suspended"
+          ]
+        ],
+        "model": [
+          "Yes, they already blocked the line.",
+          "Yeah, I called them and they suspended my number."
+        ]
+      },
+      {
+        "npc": "Good. Here's your file number. Your insurance company will ask for it.",
+        "npc_es": "Bien. Aquí está su número de expediente. Su aseguradora se lo va a pedir.",
+        "task_es": "Pide que te lo escriba y pregunta si te avisarán si lo encuentran.",
+        "expect": [
+          [
+            "write"
+          ],
+          [
+            "let me know",
+            "call me",
+            "contact me",
+            "tell me",
+            "find"
+          ]
+        ],
+        "model": [
+          "Could you write it down for me? And will you let me know if you find it?",
+          "Can you write that down? Will you call me if you find the phone?"
+        ]
+      }
+    ],
+    "useful": [
+      "I'd like to report a stolen phone.",
+      "I didn't get a good look.",
+      "He was wearing…",
+      "Could you write it down?"
+    ]
+  },
+  {
+    "id": "rp-walk-in-symptoms",
+    "area": "salud",
+    "level": "A2",
+    "title": "Describing symptoms at a walk-in clinic",
+    "title_es": "Describir síntomas en una clínica sin cita",
+    "setting_es": "Te resbalaste en el hielo, te lastimaste el tobillo y fuiste a una clínica sin cita. El doctor te hace preguntas.",
+    "npc": "Doctor",
+    "turns": [
+      {
+        "npc": "Hi, I'm Dr. Patel. What brings you in today?",
+        "npc_es": "Hola, soy la doctora Patel. ¿Qué le trae por aquí hoy?",
+        "task_es": "Di que te resbalaste en el hielo y te duele el tobillo.",
+        "expect": [
+          [
+            "slipped",
+            "fell"
+          ],
+          [
+            "ankle"
+          ]
+        ],
+        "model": [
+          "I slipped on the ice, and my ankle hurts.",
+          "I fell on the ice this morning. My ankle really hurts."
+        ]
+      },
+      {
+        "npc": "Ouch. When did it happen?",
+        "npc_es": "Ay. ¿Cuándo pasó?",
+        "task_es": "Di que esta mañana, como a las 8.",
+        "expect": [
+          [
+            "morning",
+            "8",
+            "eight"
+          ]
+        ],
+        "model": [
+          "This morning, around 8.",
+          "It happened at about eight this morning."
+        ]
+      },
+      {
+        "npc": "Can you show me where it hurts?",
+        "npc_es": "¿Me enseña dónde le duele?",
+        "task_es": "Señala y di que te duele aquí, en un lado.",
+        "expect": [
+          [
+            "here"
+          ]
+        ],
+        "model": [
+          "It hurts right here, on the side.",
+          "Here, on the outside of my ankle."
+        ]
+      },
+      {
+        "npc": "On a scale of one to ten, how bad is the pain?",
+        "npc_es": "En una escala del uno al diez, ¿qué tanto le duele?",
+        "task_es": "Di que es un siete.",
+        "expect": [
+          [
+            "seven",
+            "7"
+          ]
+        ],
+        "model": [
+          "It's about a seven.",
+          "Maybe a seven out of ten."
+        ]
+      },
+      {
+        "npc": "Is it swollen? Can you walk on it?",
+        "npc_es": "¿Está hinchado? ¿Puede caminar?",
+        "task_es": "Di que está hinchado y que puedes caminar, pero poco.",
+        "expect": [
+          [
+            "swollen"
+          ],
+          [
+            "walk"
+          ]
+        ],
+        "model": [
+          "Yes, it's swollen, and I can walk, but only a little.",
+          "It's really swollen. I can walk, but it hurts a lot."
+        ]
+      },
+      {
+        "npc": "Are you taking any medication, or do you have any allergies?",
+        "npc_es": "¿Toma algún medicamento o tiene alergias?",
+        "task_es": "Di que eres alérgico a la penicilina y que no tomas medicamentos.",
+        "expect": [
+          [
+            "allergic",
+            "allergy"
+          ],
+          [
+            "penicillin"
+          ]
+        ],
+        "model": [
+          "I'm allergic to penicillin, and I don't take any medication.",
+          "No medication, but I have a penicillin allergy."
+        ],
+        "tips": [
+          {
+            "wrong": "\\ballergic of\\b",
+            "fix": "allergic to",
+            "why_es": "Se dice *allergic to*, no *allergic of*."
+          }
+        ]
+      },
+      {
+        "npc": "Okay. I think it's a sprained ankle, but let's get an X-ray to be sure.",
+        "npc_es": "Bien. Creo que es un esguince, pero hagamos una radiografía para estar seguros.",
+        "task_es": "Pregunta dónde te hacen la radiografía.",
+        "expect": [
+          [
+            "where"
+          ],
+          [
+            "x-ray",
+            "xray"
+          ]
+        ],
+        "model": [
+          "Where do I get the X-ray?",
+          "Okay. Where can I get the X-ray done?"
+        ]
+      }
+    ],
+    "useful": [
+      "I slipped on the ice.",
+      "It hurts right here.",
+      "It's about a seven.",
+      "It's swollen.",
+      "I'm allergic to penicillin."
+    ]
   }
 ]

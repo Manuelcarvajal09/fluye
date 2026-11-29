@@ -894,6 +894,11 @@ function Finish({ xp, stats, streak, dayXp, goal, totalXp, name, bestCombo, errs
           Otra ronda de 5 min
         </Link>
       </div>
+      {stats.learned > 0 && (
+        <Link href="/repaso?ver=nuevas" className="text-sm font-black text-brand-ink underline-offset-4 hover:underline">
+          Repasar ahora lo que aprendiste ({stats.learned})
+        </Link>
+      )}
     </main>
   );
 }
