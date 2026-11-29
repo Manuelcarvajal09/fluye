@@ -1,3 +1,4 @@
+import { isOwner } from "@/lib/access";
 import { requireProfile, settingsOf } from "@/lib/user";
 import { ensureFriendCode, friendsOf, mailbox } from "@/lib/social";
 import { walletOf } from "@/lib/economy";
@@ -8,7 +9,8 @@ import { leagueView, markLeagueSeen } from "@/lib/league";
 
 export const metadata = { title: "Amigos" };
 
-export default async function FriendsPage() {
+export default async function FriendsPage({ searchParams }: PageProps<"/amigos">) {
+  const sp = await searchParams;
   const profile = await requireProfile();
   const [code, social, mail] = await Promise.all([ensureFriendCode(profile), friendsOf(profile), mailbox(profile)]);
   const look = lookOf(settingsOf(profile).look);
@@ -17,6 +19,8 @@ export default async function FriendsPage() {
   if (league.last && !league.last.seen) await markLeagueSeen(profile.userId, league.last.week);
   return (
     <Friends
+      prefill={typeof sp.codigo === "string" ? sp.codigo : ""}
+      demo={isOwner(profile.userId)}
       code={code}
       friends={social.friends}
       ranking={social.ranking}

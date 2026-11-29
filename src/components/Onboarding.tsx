@@ -82,9 +82,8 @@ export function Onboarding({ name: initialName, level: initialLevel, areas: init
             <h1 className="text-3xl font-black">¿Para qué quieres el inglés?</h1>
             <p className="text-muted">Elige tus áreas: las sesiones priorizan su vocabulario, phrasal verbs y situaciones. Puedes cambiarlas en Ajustes.</p>
           </div>
-          {groups.map(({ g, items }) => (
-            <div key={g}>
-              <p className="mb-2 text-sm font-black uppercase tracking-wide text-muted">{GROUP_LABEL[g]}</p>
+          {groups.map(({ g, items }) => {
+            const chips = (
               <div className="flex flex-wrap gap-2">
                 {items.map((a) => {
                   const on = areas.includes(a.id);
@@ -95,8 +94,26 @@ export function Onboarding({ name: initialName, level: initialLevel, areas: init
                   );
                 })}
               </div>
-            </div>
-          ))}
+            );
+            // Lo cotidiano siempre a la vista; trabajo, ciencia y extra plegados (se abren solos si ya hay algo elegido).
+            if (g === "vida")
+              return (
+                <div key={g}>
+                  <p className="mb-2 text-sm font-black uppercase tracking-wide text-muted">{GROUP_LABEL[g]}</p>
+                  {chips}
+                </div>
+              );
+            const picked = items.filter((a) => areas.includes(a.id)).length;
+            return (
+              <details key={g} className="group rounded-[var(--r-md)] border border-line bg-surface px-4 py-3" open={picked > 0 || undefined}>
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-sm font-black uppercase tracking-wide text-muted">
+                  {GROUP_LABEL[g]} {picked > 0 && <span className="chip text-xs normal-case">{picked}</span>}
+                  <span className="ml-auto text-xs normal-case group-open:hidden">Ver {items.length}</span>
+                </summary>
+                <div className="pt-3">{chips}</div>
+              </details>
+            );
+          })}
           <div className="mt-auto grid grid-cols-2 gap-3">
             <button type="button" className="btn btn-ghost" onClick={() => setStep(0)}>
               Atrás
@@ -130,7 +147,16 @@ export function Onboarding({ name: initialName, level: initialLevel, areas: init
               </button>
             ))}
           </div>
-          <p className="text-muted">Con 20 minutos: 5 de repaso, 10 de contenido nuevo y 5 de práctica oral.</p>
+          <p className="text-muted" aria-live="polite">
+            {minutes === 5
+              ? "5 minutos: un repaso rápido y unas pocas expresiones nuevas. Ideal para no perder la racha."
+              : minutes === 10
+                ? "10 minutos: repaso, expresiones nuevas y una lección corta."
+                : minutes === 15
+                  ? "15 minutos: repaso, una lección con su historia y práctica escrita."
+                  : "20 minutos: repaso, lección completa y práctica oral."}{" "}
+            Puedes cambiarlo cuando quieras.
+          </p>
           <div className="mt-auto flex flex-col gap-3">
             <button type="button" disabled={busy} className="btn btn-primary" onClick={() => save(`/hoy?tour=1&min=${minutes}`)}>
               Listo, enséñame la app

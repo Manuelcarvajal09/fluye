@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Check, Copy, Send, UserPlus, X } from "lucide-react";
+import { Check, Copy, Send, Share2, UserPlus, X } from "lucide-react";
 import { Mascot } from "../Mascot";
 import { IcoBoost, IcoFlame, IcoGem, IcoGift, IcoMail, IcoTrophy } from "../Icons";
 import { opKey, useWallet, type Wallet } from "../wallet";
@@ -26,11 +26,12 @@ function lastSeen(day: string | null, today: string) {
 type Scene = { mode: "send" | "receive"; kind: GiftKind; amount: number; message: string; pet: Pet; other: string; mail?: Mail; demo?: boolean };
 
 /** Amigos: código para agregar, solicitudes, clasificación semanal, regalos y buzón. */
-export function Friends({ code, friends, ranking, inbox: initialInbox, sent, me, wallet, today, league }: { code: string; friends: Card[]; ranking: Card[]; inbox: Mail[]; sent: Mail[]; me: Pet; wallet: Omit<Wallet, "streak">; today: string; league?: LeagueData }) {
+export function Friends({ code, friends, ranking, inbox: initialInbox, sent, me, wallet, today, league, prefill = "", demo = false }: { prefill?: string; demo?: boolean; code: string; friends: Card[]; ranking: Card[]; inbox: Mail[]; sent: Mail[]; me: Pet; wallet: Omit<Wallet, "streak">; today: string; league?: LeagueData }) {
   const router = useRouter();
   const w = useWallet({ ...wallet, streak: 0 });
   const [inbox, setInbox] = useState(initialInbox);
-  const [add, setAdd] = useState("");
+  // Si llegas desde el enlace que te compartió alguien (/amigos?codigo=XXXX), su código ya viene escrito.
+  const [add, setAdd] = useState(prefill.toUpperCase().slice(0, 12));
   const [msg, setMsg] = useState<{ text: string; ok: boolean } | null>(null);
   const [busy, setBusy] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -95,6 +96,24 @@ export function Friends({ code, friends, ranking, inbox: initialInbox, sent, me,
               }}
             >
               {copied ? <Check size={18} /> : <Copy size={18} />} {copied ? "Copiado" : "Copiar"}
+            </button>
+            <button
+              type="button"
+              className="btn btn-primary h-11 min-h-11"
+              onClick={async () => {
+                const url = `${location.origin}/amigos?codigo=${code}`;
+                const text = `¡Estudiemos inglés juntos en Fluye! Mi código de amistad es ${code}.`;
+                try {
+                  if (navigator.share) return await navigator.share({ title: "Fluye", text, url });
+                } catch {
+                  return; // se canceló
+                }
+                void navigator.clipboard?.writeText(`${text} ${url}`);
+                setCopied(true);
+                setTimeout(() => setCopied(false), 1500);
+              }}
+            >
+              <Share2 size={18} aria-hidden /> Compartir
             </button>
           </div>
           <p className="text-xs text-muted">Compártelo con quien quieras. Tus amistades ven tu nombre, tu mascota, tu racha, tu XP de la semana y tu último día de estudio; nunca tus respuestas ni grabaciones.</p>
@@ -244,6 +263,7 @@ export function Friends({ code, friends, ranking, inbox: initialInbox, sent, me,
         </section>
       )}
 
+      {demo && (
       <details className="module p-4">
         <summary className="cursor-pointer font-black">Probar los recorridos de regalo (no envía nada)</summary>
         <div className="mt-3 flex flex-wrap gap-2">
@@ -259,6 +279,7 @@ export function Friends({ code, friends, ranking, inbox: initialInbox, sent, me,
           ))}
         </div>
       </details>
+      )}
 
       {composer && (
         <Composer

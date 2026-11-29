@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { and, eq, gte } from "drizzle-orm";
-import { Sparkles, Check, ChevronRight, MapIcon } from "lucide-react";
+import { Check, ChevronDown, ChevronRight, MapIcon, Sparkles } from "lucide-react";
 import { mapOf } from "@/lib/map";
 import { pct } from "@/lib/map-rules";
 import { IcoBook, IcoCards, IcoChart, IcoClock, IcoFlame, IcoIce, IcoJournal, IcoTarget, IcoTrophy, IcoTv } from "@/components/Icons";
@@ -225,9 +225,19 @@ export default async function Today({ searchParams }: PageProps<"/hoy">) {
         </Suspense>
       </div>
 
-      <Suspense fallback={<MoreSkeleton />}>
-        <HoyMore extra={extra} profile={profile} mods={mods} cols={cols} themed={themed} season={season} />
-      </Suspense>
+      {/* Lo secundario (diario, noticias, lecturas, repasos, colecciones…): plegado para quien empieza, para no abrumar. */}
+      <details className="hoy-more group flex flex-col gap-5" open={profile.xp >= 500 || undefined}>
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-[var(--r-md)] px-1 py-2 font-black">
+          <span>Más para hoy</span>
+          <span className="text-sm font-bold text-muted group-open:hidden">Diario, noticias, lecturas y más</span>
+          <ChevronDown size={20} className="text-muted transition-transform duration-200 group-open:rotate-180" aria-hidden />
+        </summary>
+        <div className="flex flex-col gap-5 pt-1">
+          <Suspense fallback={<MoreSkeleton />}>
+            <HoyMore extra={extra} profile={profile} mods={mods} cols={cols} themed={themed} season={season} />
+          </Suspense>
+        </div>
+      </details>
     </div>
   );
 }

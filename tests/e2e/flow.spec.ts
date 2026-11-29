@@ -70,6 +70,7 @@ test("registro → bienvenida → lección → progreso guardado → repasos al 
   await page.getByRole("textbox").fill("Prueba");
   await page.getByRole("button", { name: /Me defiendo poco/ }).click();
   await page.getByRole("button", { name: "Continuar" }).click();
+  await page.getByText("Ciencia", { exact: false }).first().click(); // grupo plegado
   await page.getByRole("button", { name: "Biología y trabajo de campo" }).click();
   await page.getByRole("button", { name: "Continuar" }).click();
   await page.getByRole("button", { name: "10 min" }).click();

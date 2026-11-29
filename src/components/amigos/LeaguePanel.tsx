@@ -48,7 +48,7 @@ export function LeaguePanel({ league }: { league: LeagueData }) {
       {last && (
         <p className={`rounded-[var(--r-md)] px-3 py-2 text-sm font-bold ${last.result === "up" ? "bg-good-soft text-good" : last.result === "down" ? "bg-bad-soft text-bad" : "bg-surface-2"}`}>
           La semana pasada {last.result === "up" ? `subiste de ${LEAGUES[last.tier]} a ${league.name} (+${last.gems} gemas)` : last.result === "down" ? `bajaste de ${LEAGUES[last.tier]} a ${league.name}` : `te mantuviste en ${league.name}`}
-          {last.rank && last.size ? ` · quedaste ${last.rank}.º de ${last.size}` : ""}.
+          {last.rank && last.size && last.size > 1 ? ` · quedaste ${last.rank}.º de ${last.size}` : ""}.
         </p>
       )}
       <ol className="flex flex-col gap-2">
@@ -79,6 +79,7 @@ export function LeaguePanel({ league }: { league: LeagueData }) {
           );
         })}
       </ol>
+      {league.entries.length === 1 && <p className="rounded-[var(--r-md)] bg-surface-2 px-3 py-2 text-sm font-bold text-muted">Por ahora no hay nadie más en esta liga. Comparte tu código de amistad (arriba) para competir con alguien.</p>}
       <p className="text-xs text-muted">
         Cada domingo se cierra la semana. Con 5 o más activos sube el 30 % de arriba y baja el 20 % de abajo; con menos, sube quien pase el mínimo de XP de la liga. Sin estudiar en toda la semana, bajas. Subir da gemas.
       </p>

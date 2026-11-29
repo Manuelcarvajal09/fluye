@@ -10,7 +10,7 @@ import { SessionRunner } from "@/components/session/SessionRunner";
 import { ProfileProviders } from "@/components/ProfileProviders";
 import { MyMascot } from "@/components/Coach";
 import { perksOf } from "@/lib/perks";
-import { grantDailyBoost } from "@/lib/economy";
+import { grantDailyBoost, inGrace } from "@/lib/economy";
 import { BOOST, LIVES } from "@/lib/wardrobe";
 
 export const metadata = { title: "Sesión" };
@@ -74,6 +74,7 @@ export default async function SessionPage({ searchParams }: PageProps<"/sesion">
         name={profile.name}
         lives={profile.lives}
         unlimited={perks.unlimitedLives}
+        grace={inGrace(profile.onboardedAt)}
         practice={noLives}
         shield={profile.shield}
         boostUntil={profile.boostUntil && profile.boostUntil > new Date() ? profile.boostUntil.toISOString() : null}

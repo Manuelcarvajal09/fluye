@@ -1,5 +1,5 @@
 "use client";
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { X, Check, Languages, Lightbulb } from "lucide-react";
 import { IcoBoost, IcoBolt, IcoFlame, IcoHeart, IcoShield, IcoTarget } from "../Icons";
@@ -56,8 +56,10 @@ const HINT: Record<string, string> = {
 const graded = (s: Step): s is GradedStep => "isNew" in s;
 const modeOf = (s: GradedStep): Mode => s.kind as Mode;
 
-export function SessionRunner({ initial, lessonId, streak: initialStreak, goal, dayXp: initialDayXp, totalXp, name, meta, resume = false, lives = HEARTS, shield = 0, boostUntil = null, unlimited = false, practice = false }: { initial: Step[]; lessonId?: string; streak: number; goal: number; dayXp: number; totalXp: number; name: string; meta: SessionMeta; resume?: boolean; lives?: number; shield?: number; boostUntil?: string | null; unlimited?: boolean; practice?: boolean }) {
-  const reduce = useReducedMotion();
+export function SessionRunner({ initial, lessonId, streak: initialStreak, goal, dayXp: initialDayXp, totalXp, name, meta, resume = false, lives = HEARTS, shield = 0, boostUntil = null, unlimited = false, grace = false, practice = false }: { grace?: boolean; initial: Step[]; lessonId?: string; streak: number; goal: number; dayXp: number; totalXp: number; name: string; meta: SessionMeta; resume?: boolean; lives?: number; shield?: number; boostUntil?: string | null; unlimited?: boolean; practice?: boolean }) {
+  // También respeta «Menos movimiento» de Ajustes (atributo data-motion en <html>), no solo el sistema.
+  const appReduced = useSyncExternalStore(() => () => {}, () => document.documentElement.dataset.motion === "reduced", () => false);
+  const reduce = useReducedMotion() || appReduced;
   const first = name.split(" ")[0] || undefined;
   const [combo, setCombo] = useState(0);
   const [bestCombo, setBestCombo] = useState(0);
@@ -222,7 +224,8 @@ export function SessionRunner({ initial, lessonId, streak: initialStreak, goal, 
       pending.current.push(p);
       setStats((st) => ({ right: st.right + (ok ? 1 : 0), total: st.total + 1, learned: st.learned + (s.isNew && s.kind === "recog" && !requeued.current.has(key) ? 1 : 0) }));
       // Lo fallado vuelve al final de la sesión (una vez), como en Anki "Again".
-      if (grade === 1 && !requeued.current.has(key)) {
+      // Lo fallado se repite al final, como mucho 3 veces por sesión: el resto vuelve en los repasos (la sesión no se alarga sin fin).
+      if (grade === 1 && !requeued.current.has(key) && requeued.current.size < 3) {
         requeued.current.add(key);
         setAgain((n) => n + 1);
         failed.current.set(s.item.id, s.item);
@@ -273,7 +276,7 @@ export function SessionRunner({ initial, lessonId, streak: initialStreak, goal, 
       if (shieldOn) {
         setShieldOn(false);
         note("shielded", "Tu protección se consumió: conservas la vida.");
-      } else if (!unlimited && !practice && hearts > 0) {
+      } else if (!unlimited && !grace && !practice && hearts > 0) {
         setHearts(hearts - 1);
         setLost((n) => n + 1);
         note(hearts - 1 === 0 ? "out" : "lost", hearts - 1 === 0 ? "Te quedaste sin vidas. Puedes seguir: recupéralas repasando." : "−1 vida");
@@ -289,7 +292,7 @@ export function SessionRunner({ initial, lessonId, streak: initialStreak, goal, 
     if (step.kind === "question") setLessonScore((s2) => ({ right: s2.right + (ok ? 1 : 0), total: s2.total + 1 }));
   };
 
-  if (done) return <Finish xp={xp} stats={stats} streak={streak} dayXp={dayXp} goal={goal} totalXp={totalXp} name={first} bestCombo={bestCombo} errs={errs} gems={gems} meta={shownMeta} hearts={hearts} lost={lost} unlimited={unlimited} />;
+  if (done) return <Finish xp={xp} stats={stats} streak={streak} dayXp={dayXp} goal={goal} totalXp={totalXp} name={first} bestCombo={bestCombo} errs={errs} gems={gems} meta={shownMeta} hearts={hearts} lost={lost} unlimited={unlimited} grace={grace} />;
 
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col px-4 pt-[max(env(safe-area-inset-top),1rem)] 2xl:max-w-3xl">
@@ -496,7 +499,7 @@ function StepTitle({ children, isNew }: { children: React.ReactNode; isNew?: boo
     <div className="mb-4">
       <p className="mb-1 flex items-center gap-2 text-sm font-semibold text-muted">
         Paso {pos} de {total}
-        {again > 0 && <span className="text-xs font-bold">(+{again} para repasar lo que fallaste)</span>}
+        {again > 0 && <span className="text-xs font-bold">(+{again} {again === 1 ? "repaso" : "repasos"} de lo que fallaste)</span>}
         {isNew && <span className="chip bg-accent-soft text-accent">NUEVO</span>}
       </p>
       <h1 className="text-[1.6rem] font-black leading-tight sm:text-3xl">{children}</h1>
@@ -745,7 +748,7 @@ function FeedbackBar({ fb, gradable, onContinue }: { fb: NonNullable<Feedback>; 
           </span>
           <div className="relative min-w-0 flex-1">
             {fb.ok && <FloatUp className="text-lg text-gold">+10 XP</FloatUp>}
-            <p className={`text-lg font-black leading-tight ${fb.ok ? "text-good" : "text-bad"}`}>{fb.ok ? (fb.close ? "¡Casi perfecto!" : "¡Correcto!") : "Respuesta correcta:"}</p>
+            <p className={`text-lg font-black leading-tight ${fb.ok ? "text-good" : "text-bad"}`}>{fb.ok ? (fb.close ? "¡Casi perfecto!" : "¡Correcto!") : "No exactamente. La respuesta es:"}</p>
             {fb.correctText && (!fb.ok || fb.close) && (
               <p className="mt-0.5 font-extrabold" lang="en">
                 {fb.correctText}
@@ -777,7 +780,7 @@ function FeedbackBar({ fb, gradable, onContinue }: { fb: NonNullable<Feedback>; 
   );
 }
 
-function Finish({ xp, stats, streak, dayXp, goal, totalXp, name, bestCombo, errs, gems, meta, hearts, lost, unlimited = false }: { unlimited?: boolean; hearts: number; lost: number; xp: number; stats: { right: number; total: number; learned: number }; streak: number; dayXp: number; goal: number; totalXp: number; name?: string; bestCombo: number; errs: Partial<Record<ErrorCategory, number>>; gems: number; meta: SessionMeta }) {
+function Finish({ xp, stats, streak, dayXp, goal, totalXp, name, bestCombo, errs, gems, meta, hearts, lost, unlimited = false, grace = false }: { grace?: boolean; unlimited?: boolean; hearts: number; lost: number; xp: number; stats: { right: number; total: number; learned: number }; streak: number; dayXp: number; goal: number; totalXp: number; name?: string; bestCombo: number; errs: Partial<Record<ErrorCategory, number>>; gems: number; meta: SessionMeta }) {
   const topErr = (Object.entries(errs) as [ErrorCategory, number][]).sort((a, b) => b[1] - a[1])[0];
   const celebrate = useCelebrations();
   const look = useLook();
@@ -799,7 +802,7 @@ function Finish({ xp, stats, streak, dayXp, goal, totalXp, name, bestCombo, errs
     { label: "XP", value: `+${shown}`, cls: "text-accent", icon: <IcoBolt size={30} /> },
     { label: "Precisión", value: `${Math.round(acc * 100)}%`, cls: "text-good", icon: <IcoTarget size={30} /> },
     { label: "Racha", value: `${streak}`, cls: "text-fire", icon: <IcoFlame size={30} className="flame" /> },
-    { label: unlimited ? "Vidas ilimitadas" : lost === 0 ? "¡Sin perder vidas!" : `Vidas (−${lost})`, value: unlimited ? "∞" : `${hearts}`, cls: "text-bad", icon: <IcoHeart size={30} /> },
+    { label: unlimited ? "Vidas ilimitadas" : grace ? "Primeros días: sin perder vidas" : lost === 0 ? "¡Sin perder vidas!" : `Vidas (−${lost})`, value: unlimited ? "∞" : `${hearts}`, cls: "text-bad", icon: <IcoHeart size={30} /> },
   ];
   return (
     <main className="mx-auto flex min-h-dvh max-w-xl flex-col items-center justify-center gap-5 px-4 py-10 text-center">

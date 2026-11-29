@@ -116,7 +116,7 @@ export default async function Explore() {
                     <span className="flex min-w-0 flex-1 flex-col gap-1 py-0.5">
                       {featured && <span className="text-xs font-black text-accent">Sugerida para ti</span>}
                       <span className={`flex items-center gap-2 font-black ${featured ? "font-display text-xl sm:text-2xl" : ""}`}>
-                        <RouteIcon name={r.icon} size={16} className="shrink-0 text-brand-ink" /> <span className="truncate">{r.title_es}</span>
+                        <RouteIcon name={r.icon} size={16} className="shrink-0 text-brand-ink" /> <span className="line-clamp-2">{r.title_es}</span>
                       </span>
                       <span className={`text-sm text-muted ${featured ? "line-clamp-3" : "line-clamp-2"}`}>{t.objective_es}</span>
                       <span className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 text-xs font-bold text-muted">

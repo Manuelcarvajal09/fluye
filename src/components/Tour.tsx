@@ -1,5 +1,6 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import { MyMascot, useLook } from "./Coach";
 import { IcoCards, IcoFlame, IcoGem, IcoHeart, IcoPeople, IcoShop } from "./Icons";
@@ -18,6 +19,7 @@ export function Tour({ auto, minutes = 5 }: { auto: boolean; minutes?: number })
   const [open, setOpen] = useState(auto);
   const [i, setI] = useState(0);
   const next = useRef<HTMLButtonElement>(null);
+  const mounted = useSyncExternalStore(() => () => {}, () => true, () => false);
   const slides: Slide[] = [
     {
       mood: "happy",
@@ -31,7 +33,7 @@ export function Tour({ auto, minutes = 5 }: { auto: boolean; minutes?: number })
       text: "Cada sesión mezcla expresiones nuevas con repasos. Lo que fallas vuelve pronto; lo que dominas, cada vez más espaciado.",
       points: [
         { icon: <IcoCards size={20} />, text: "Los repasos pendientes aparecen solos: no tienes que organizarlos." },
-        { icon: <IcoHeart size={20} />, text: "Cada error en algo nuevo cuesta una vida. Las recuperas repasando o al día siguiente." },
+        { icon: <IcoHeart size={20} />, text: "Cada error en algo nuevo cuesta una vida (tus primeros 3 días, no: equivócate sin miedo). Las recuperas repasando o al día siguiente." },
       ],
     },
     {
@@ -81,8 +83,9 @@ export function Tour({ auto, minutes = 5 }: { auto: boolean; minutes?: number })
     else router.replace("/hoy");
   }
 
-  if (!open) return null;
-  return (
+  if (!open || !mounted) return null;
+  // En el body: ningún contenedor animado de la página lo recorta ni lo deja bajo el menú.
+  return createPortal(
     <div className="scene-backdrop" role="dialog" aria-modal="true" aria-labelledby="tour-title">
       <div className="tour-card">
         <div className="flex items-center justify-between gap-3">
@@ -119,21 +122,22 @@ export function Tour({ auto, minutes = 5 }: { auto: boolean; minutes?: number })
             </button>
           )}
           {last ? (
-            <>
-              <button type="button" className="btn btn-ghost" onClick={() => finish(false)}>
-                Ver la app
-              </button>
-              <button ref={next} type="button" className="btn btn-primary flex-1" onClick={() => finish(true)}>
-                Empezar mi primera sesión
-              </button>
-            </>
+            <button ref={next} type="button" className="btn btn-primary flex-1" onClick={() => finish(true)}>
+              Empezar mi primera sesión
+            </button>
           ) : (
             <button ref={next} type="button" className="btn btn-primary flex-1" onClick={() => setI(i + 1)}>
               Siguiente
             </button>
           )}
         </div>
+        {last && (
+          <button type="button" className="-mt-2 self-center text-sm font-extrabold text-muted underline-offset-4 hover:underline" onClick={() => finish(false)}>
+            Prefiero ver la app primero
+          </button>
+        )}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

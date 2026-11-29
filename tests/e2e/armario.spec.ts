@@ -229,7 +229,7 @@ test("vidas: protección con gemas, pérdida de vidas y recuperación practicand
   const page = await login(browser, FRIEND_EMAIL);
   const A = B;
   await sql().query("delete from member_perks where user_id = $1", [A]);
-  await sql().query("update profiles set lives = 1, shield = 0, gems = 20, lives_day = (now() at time zone tz)::date where user_id = $1", [A]);
+  await sql().query("update profiles set lives = 1, shield = 0, gems = 20, lives_day = (now() at time zone tz)::date, onboarded_at = now() - interval '10 days' where user_id = $1", [A]); // fuera del periodo de gracia
   const k = key();
   expect((await api(page, "/api/shop", { action: "shield", key: k })).ok).toBe(true);
   await api(page, "/api/shop", { action: "shield", key: k });

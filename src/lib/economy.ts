@@ -200,12 +200,19 @@ export async function dailyLife(profile: Profile): Promise<Profile> {
 export type LifeChange = { lives: number; shield: number; change: "lost" | "shielded" | "gained" | "none"; reason?: string };
 
 /** Error en una lección: consume la protección si hay, si no resta una vida (nunca baja de 0 ni bloquea). */
+/** Días desde el registro en los que equivocarse no quita vidas. */
+export const GRACE_DAYS = 3;
+export const inGrace = (onboardedAt: Date | null | undefined) => !!onboardedAt && Date.now() - onboardedAt.getTime() < GRACE_DAYS * 86_400_000;
+
 export async function loseLife(userId: string, attemptKey: string): Promise<LifeChange> {
   const d = db();
   if ((await perksOf(userId)).unlimitedLives) {
     const cur = await reload(userId);
     return { lives: cur.lives, shield: cur.shield, change: "none" };
   }
+  // Periodo de gracia: los primeros días tras el registro los errores no cuestan vidas (se está aprendiendo cómo funciona todo).
+  const [me] = await d.select({ onboardedAt: P.onboardedAt, lives: P.lives, shield: P.shield }).from(P).where(eq(P.userId, userId));
+  if (inGrace(me?.onboardedAt)) return { lives: me.lives, shield: me.shield, change: "none" };
   const used = await d.update(P).set({ shield: 0 }).where(and(eq(P.userId, userId), gt(P.shield, 0))).returning({ lives: P.lives });
   if (used.length) {
     await d.insert(W).values({ userId, key: `shield-use:${attemptKey}`, currency: "shield", amount: -1, reason: "La protección evitó perder una vida" }).onConflictDoNothing();
