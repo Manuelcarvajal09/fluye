@@ -67,7 +67,9 @@ export function Appearance({ owned, addOwned, gems, allThemes, themePack: initia
             const mine = hasTheme(t.id);
             const on = theme === t.id;
             return (
-              <li key={t.id} className={`module flex flex-col gap-2 p-4 ${on ? "ring-2 ring-brand" : ""}`}>
+              <li key={t.id} className={`module flex flex-col gap-2 overflow-hidden p-4 ${on ? "ring-2 ring-brand" : ""}`}>
+                {/* eslint-disable-next-line @next/next/no-img-element -- portada ilustrada de la temática (tanda H) */}
+                <img src={`/ui/temas/tema-${t.id}-portada.webp`} alt="" loading="lazy" width={640} height={400} className="-mx-4 -mt-4 mb-1 aspect-[16/10] w-[calc(100%+2rem)] max-w-none object-cover" />
                 <ThemeMini id={t.id} preview={t.preview} swatch={t.swatch} />
                 <p className="flex items-center justify-between gap-2 font-black">
                   {t.name} <span className="chip text-xs">{TIERS[t.rarity]}</span>

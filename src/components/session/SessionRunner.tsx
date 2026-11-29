@@ -789,6 +789,9 @@ function Finish({ xp, stats, streak, dayXp, goal, totalXp, name, bestCombo, errs
   const before = levelFromXp(totalXp);
   const after = levelFromXp(totalXp + xp);
   const leveled = after.level > before.level;
+  // Ilustración de celebración (tanda G): subir de nivel, racha nueva o meta del día cumplida en esta sesión.
+  const justGoal = dayXp >= goal && dayXp - xp < goal;
+  const scene = leveled ? "subiste-nivel" : justGoal ? (streak > 1 ? "racha-nueva" : "meta-cumplida") : null;
   const say = useMemo(() => doneSay(acc, name, stats.total + xp), [acc, name, stats.total, xp]);
   // Frase motivacional del día (la misma que en Hoy y en el diario).
   const quote = useMemo(() => quoteOfDay(new Date().toISOString().slice(0, 10)), []);
@@ -809,7 +812,17 @@ function Finish({ xp, stats, streak, dayXp, goal, totalXp, name, bestCombo, errs
     <main className="mx-auto flex min-h-dvh max-w-xl flex-col items-center justify-center gap-5 px-4 py-10 text-center">
       {celebrate && <Confetti count={leveled ? 110 : 70} />}
       <div className="relative grid place-items-center">
-        <Celebration species={look.species} wear={wearOf(look)} />
+        {scene ? (
+          <div className="finish-scene relative w-full max-w-sm">
+            {/* eslint-disable-next-line @next/next/no-img-element -- ilustración de celebración */}
+            <img src={`/ui/ligas/celebracion-${scene}.webp`} alt="" className="h-auto w-full" />
+            <span className="absolute bottom-[6%] right-[4%] w-[40%]">
+              <MyMascot size={150} mood="cheer" />
+            </span>
+          </div>
+        ) : (
+          <Celebration species={look.species} wear={wearOf(look)} />
+        )}
         <Burst kind="mix" count={18} spread={120} size={18} />
       </div>
       <h1 className="text-4xl font-black">¡Sesión terminada!</h1>

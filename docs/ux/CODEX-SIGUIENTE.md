@@ -70,3 +70,20 @@ Tanda J · Detalles de la tienda y la economía
 
 Comprobación antes de entregar cada tanda: todos los PNG con transparencia real (salvo los fondos), mismos encuadres y línea base en los fotogramas de una animación, hoja de contacto en claro y oscuro, y nada de texto, logotipos ni personajes de otras apps.
 ```
+
+---
+
+## Mensaje 3 · Escenas de las misiones nuevas (viajes y urgencias)
+
+```text
+Encargo corto, mismo estilo que las escenas de la tanda A (cartoon limpio, contorno suave, luz cálida, sin texto ni logotipos ni marcas). Entrega un ZIP en Descargas: fluye-escenas-tandaK.zip, con manifest.json y LEEME.md. No toques el código ni el repositorio.
+
+Tres escenas nuevas para las misiones que acabo de añadir, en el mismo formato que las escenas existentes de las misiones (PNG 1600 × 900 sin transparencia, más una versión cuadrada 900 × 900 del mismo encuadre). Personajes adultos genéricos, diversos, sin parecido con nadie real:
+- scene-direcciones: una persona con el celular en la mano pregunta a otra en una esquina de una ciudad canadiense en otoño (semáforo, paradero de autobús, edificios bajos); la otra señala la calle.
+- scene-urgencias-medicas: sala de espera de una clínica sin cita / urgencias: recepcionista detrás del mostrador, una paciente con el brazo vendado, pantalla de turnos sin texto legible.
+- scene-robo-y-policia: mostrador de una estación de policía: un agente amable toma nota mientras una persona describe lo que le robaron (mochila abierta, cartera vacía); ambiente tranquilo, nada violento.
+
+Además, tres iconos de misión (PNG RGBA 256 × 256, mismo estilo que los iconos ilustrados de las rutas): un mapa con alfiler (direcciones), un botiquín con cruz (urgencias médicas) y un escudo de policía sin letras (robo y policía).
+
+Detente y avísame al terminar.
+```

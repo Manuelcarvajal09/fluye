@@ -131,6 +131,22 @@ export function ThemeGarland() {
 export function ThemeCorner() {
   const pack = usePack();
   const d = pack ? DECOR[pack] : undefined;
+  if (!pack || !d) return null;
+  // Esquina ilustrada (tanda H), con versión clara y oscura; el CSS muestra la del modo actual.
+  return (
+    <div className="theme-corner-art" aria-hidden>
+      {/* eslint-disable-next-line @next/next/no-img-element -- decoración */}
+      <img src={`/ui/temas/tema-${pack}-esquina-claro.webp`} alt="" className="tc-light" />
+      {/* eslint-disable-next-line @next/next/no-img-element -- decoración */}
+      <img src={`/ui/temas/tema-${pack}-esquina-oscuro.webp`} alt="" className="tc-dark" />
+    </div>
+  );
+}
+
+/** Adorno de esquina anterior (motivos dibujados en código); se conserva como respaldo. */
+export function ThemeCornerMotifs() {
+  const pack = usePack();
+  const d = pack ? DECOR[pack] : undefined;
   if (!d?.corner) return null;
   return (
     <div className="theme-corner" aria-hidden>

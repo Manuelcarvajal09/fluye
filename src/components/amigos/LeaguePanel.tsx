@@ -3,6 +3,7 @@ import { ArrowDown, ArrowUp, ChevronRight, Minus } from "lucide-react";
 import { LEAGUES } from "@/lib/league-rules";
 import { Mascot } from "../Mascot";
 import { LeagueBadge } from "./LeagueBadge";
+import { LeaguePromo } from "./LeaguePromo";
 
 export type LeagueEntry = { name: string; species: string; wear: string[]; xp: number; me: boolean; friend: boolean; zone: "up" | "stay" | "down" };
 export type LeagueData = {
@@ -39,7 +40,7 @@ export function LeaguePanel({ league }: { league: LeagueData }) {
     <div className="module flex flex-col gap-3 p-5">
       <div className="flex items-center gap-3">
         <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl" style={{ background: `color-mix(in oklab, ${LEAGUE_TINT[league.tier]} 22%, transparent)` }}>
-          <LeagueBadge tier={league.tier} size={54} />
+          {last?.result === "up" && !last.seen && last.tier + 1 === league.tier ? <LeaguePromo from={last.tier} size={54} /> : <LeagueBadge tier={league.tier} size={54} />}
         </span>
         <div className="min-w-0 flex-1">
           <h2 className="font-display text-2xl font-black">Liga {league.name}</h2>

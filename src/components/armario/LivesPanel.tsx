@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { IcoBoost, IcoCards, IcoGem, IcoGift, IcoHeart, IcoIce, IcoShield } from "../Icons";
+import { IcoCards, IcoGem, IcoGift, IcoHeart, IcoIce, IcoShield } from "../Icons";
 import { opKey, type Wallet } from "../wallet";
 import { centerOf, post } from "./api";
 import { BOOST, FREEZE, LIVES } from "@/lib/wardrobe";
@@ -33,7 +33,8 @@ export function LivesPanel({ wallet: w, freezes: initialFreezes, practice }: { w
       )}
       <article className="module flex flex-col gap-3 p-5 lg:col-span-2">
         <h2 className="flex items-center gap-2 font-display text-2xl font-black">
-          <IcoHeart size={28} /> Vidas: {w.lives}
+          {/* eslint-disable-next-line @next/next/no-img-element -- icono ilustrado (tanda J) */}
+          <img src="/ui/tienda/tienda-vida.webp" alt="" width={34} height={34} className="shrink-0" /> Vidas: {w.lives}
         </h2>
         <div className="flex flex-wrap gap-1" aria-hidden>
           {Array.from({ length: hearts }, (_, i) => (
@@ -67,7 +68,8 @@ export function LivesPanel({ wallet: w, freezes: initialFreezes, practice }: { w
 
       <article className="module flex flex-col gap-3 p-5">
         <h2 className="flex items-center gap-2 text-xl font-black">
-          <IcoShield size={28} /> Protección de vida
+          {/* eslint-disable-next-line @next/next/no-img-element -- icono ilustrado (tanda J) */}
+          <img src="/ui/tienda/tienda-protector-racha.webp" alt="" width={36} height={36} className="shrink-0" /> Protección de vida
         </h2>
         <p className="text-sm text-muted">Se activa con {LIVES.shieldGems} gemas. Tu próximo error en una lección no te quita vida: la protección se consume y te avisamos en ese momento.</p>
         <p className="font-bold">{w.shield ? "Activa: te cubre el próximo error." : "No tienes protección activa."}</p>
@@ -78,7 +80,8 @@ export function LivesPanel({ wallet: w, freezes: initialFreezes, practice }: { w
 
       <article className="module flex flex-col gap-3 p-5">
         <h2 className="flex items-center gap-2 text-xl font-black">
-          <IcoBoost size={28} /> Potenciadores
+          {/* eslint-disable-next-line @next/next/no-img-element -- icono ilustrado (tanda J) */}
+          <img src="/ui/tienda/tienda-turbo-xp.webp" alt="" width={36} height={36} className="shrink-0" /> Potenciadores
         </h2>
         <p className="text-sm text-muted">
           {BOOST.label}: todo el XP que ganes durante {BOOST.minutes} minutos cuenta doble. No cambia tus repasos ni tu calendario de memoria. También puedes regalarlos.

@@ -26,8 +26,10 @@ const ISLAND_ART_ALT: Record<MapLevel, string> = {
   C2: "Una bandera anaranjada ondea en una cumbre nevada al amanecer.",
 };
 
-function StopArt({ icon }: { icon: (typeof KIND)[ContentStop["kind"]]["icon"] | "repaso" }) {
-  return <Image src={`/mapa/parada-${icon}.svg`} alt="" width={52} height={52} unoptimized />;
+/** Icono de parada: color pleno en la actual; suave con palomita si está hecha; gris suave si está por hacer (tanda F). */
+function StopArt({ icon, state = "here" }: { icon: (typeof KIND)[ContentStop["kind"]]["icon"] | "repaso"; state?: "here" | "done" | "todo" }) {
+  const src = state === "here" ? `/mapa/parada-${icon}.svg` : `/ui/mapa/parada-${icon}-${state === "done" ? "hecha" : "bloqueada"}.svg`;
+  return <Image src={src} alt="" width={52} height={52} unoptimized />;
 }
 /**
  * Geometría del camino (en rem): cada fila mide ROW; la fila de «sigue aquí» suma espacio arriba para su globito.
@@ -89,8 +91,12 @@ function StopRow({ s, row }: { s: ContentStop; row: Row }) {
     <li className="map-row" style={{ height: `${row.h}rem`, paddingTop: `${row.extra}rem`, paddingLeft: `${row.x}rem` }}>
       <Link href={s.href} className="group flex h-full items-center gap-4" aria-label={`${label}: ${s.title}${s.done ? " (hecha)" : row.here ? " (sigue aquí)" : ""}`}>
         <span className={`map-node k-${s.kind} ${s.done ? "is-done" : row.here ? "is-here" : ""}`} aria-hidden>
-          {row.here && <span className="map-bubble">Empieza aquí</span>}
-          <StopArt icon={icon} />
+          {row.here && (
+            <span className="map-bubble">
+              <Image src="/ui/mapa/banderin-aqui.webp" alt="" width={20} height={20} unoptimized className="-ml-1 inline-block align-[-4px]" /> Empieza aquí
+            </span>
+          )}
+          <StopArt icon={icon} state={s.done ? "done" : row.here ? "here" : "todo"} />
           {s.done && (
             <span className="map-done">
               <Check size={12} strokeWidth={4} />
@@ -153,7 +159,7 @@ export default async function MapPage() {
         return (
           <details key={isl.level} id={`isla-${isl.level}`} className={`map-island module overflow-hidden`} open={isMine || undefined}>
             <summary className="flex cursor-pointer list-none flex-col focus-visible:-outline-offset-2">
-              <Image src={`/mapa/isla-${isl.level.toLowerCase()}.webp`} alt={ISLAND_ART_ALT[isl.level]} width={1500} height={500} unoptimized className="block h-auto w-full" />
+              <Image src={isl.total > 0 && isl.done >= isl.total ? `/ui/mapa/isla-${isl.level.toLowerCase()}-completada.webp` : `/mapa/isla-${isl.level.toLowerCase()}.webp`} alt={isl.total > 0 && isl.done >= isl.total ? `Isla ${isl.level} completada: ${ISLAND_ART_ALT[isl.level]}` : ISLAND_ART_ALT[isl.level]} width={1500} height={500} unoptimized className="block h-auto w-full" />
               <span className="flex flex-col gap-2.5 p-5">
                 <span className="flex flex-wrap items-center gap-2">
                   <b className="font-display text-3xl font-extrabold">{isl.level}</b>
@@ -176,6 +182,7 @@ export default async function MapPage() {
               {isl.sections.length === 0 && <p className="text-muted">Todavía no hay lecciones de este nivel. Cuando las agreguemos aparecerán aquí; mientras, tus expresiones {isl.level} sí cuentan arriba.</p>}
               {isl.sections.map((s) => (
                 <section key={s.id} aria-labelledby={`sec-${s.id}`} className="flex flex-col gap-3">
+                  <Image src="/ui/mapa/separador-seccion.webp" alt="" width={512} height={128} unoptimized className="mx-auto -mb-2 h-auto w-40 opacity-90" />
                   <h2 id={`sec-${s.id}`} className="map-section-head">
                     <span className="map-ring-mini" style={{ ["--p" as string]: pct(s.done, s.total) }} aria-hidden>
                       <span>{s.done}/{s.total}</span>
@@ -199,7 +206,7 @@ export default async function MapPage() {
                           <li className="map-row" style={{ height: `${ROW}rem`, paddingLeft: `${rows[nStops].x}rem` }}>
                             <Link href="/repaso" className="group flex h-full items-center gap-4">
                               <span className={`map-node map-review ${s.chest.ready ? "is-done" : ""}`} aria-hidden>
-                                <StopArt icon="repaso" />
+                                <StopArt icon="repaso" state={s.chest.ready ? "done" : "here"} />
                               </span>
                               <span>
                                 <b className="block leading-snug group-hover:underline">Repaso</b>

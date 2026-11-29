@@ -11,7 +11,7 @@ import type { Mood } from "@/lib/wardrobe";
  * Recorrido de bienvenida: cinco tarjetas cortas la primera vez que alguien llega a Hoy (después de las preguntas
  * iniciales). Se puede saltar en cualquier momento y volver a ver desde el Perfil. No bloquea nada: es un diálogo.
  */
-type Slide = { mood: Mood; title: string; text: string; points: { icon: React.ReactNode; text: string }[] };
+type Slide = { art: string; mood: Mood; title: string; text: string; points: { icon: React.ReactNode; text: string }[] };
 
 export function Tour({ auto, minutes = 5 }: { auto: boolean; minutes?: number }) {
   const router = useRouter();
@@ -22,12 +22,14 @@ export function Tour({ auto, minutes = 5 }: { auto: boolean; minutes?: number })
   const mounted = useSyncExternalStore(() => () => {}, () => true, () => false);
   const slides: Slide[] = [
     {
+      art: "estudiar-cada-dia",
       mood: "happy",
       title: `¡Hola! Soy ${look.name}`,
       text: "Te acompaño a aprender inglés para la vida real. En un minuto te enseño cómo funciona Fluye.",
       points: [{ icon: <Play size={18} fill="currentColor" aria-hidden />, text: "El botón verde «Estudiar» siempre abre tu sesión del día. Con 5 o 10 minutos basta." }],
     },
     {
+      art: "repasos-que-vuelven",
       mood: "think",
       title: "Tu sesión diaria",
       text: "Cada sesión mezcla expresiones nuevas con repasos. Lo que fallas vuelve pronto; lo que dominas, cada vez más espaciado.",
@@ -37,6 +39,7 @@ export function Tour({ auto, minutes = 5 }: { auto: boolean; minutes?: number })
       ],
     },
     {
+      art: "racha-gemas-liga",
       mood: "cheer",
       title: "Racha, gemas y liga",
       text: "La constancia cuenta más que la perfección.",
@@ -47,6 +50,7 @@ export function Tour({ auto, minutes = 5 }: { auto: boolean; minutes?: number })
       ],
     },
     {
+      art: "mapa-explorar",
       mood: "wow",
       title: "Tu viaje y Explorar",
       text: "Todo el contenido está ordenado por nivel, de A1 a C2.",
@@ -56,6 +60,7 @@ export function Tour({ auto, minutes = 5 }: { auto: boolean; minutes?: number })
       ],
     },
     {
+      art: "campana-avisos",
       mood: "proud",
       title: "¡Listo para empezar!",
       text: "La campana de arriba te avisa de regalos, la liga y recordatorios. Si algo no queda claro, este recorrido está en tu Perfil.",
@@ -101,7 +106,14 @@ export function Tour({ auto, minutes = 5 }: { auto: boolean; minutes?: number })
           )}
         </div>
         <div key={i} className="fade-up flex flex-col items-center gap-3 text-center">
-          <MyMascot size={120} mood={s.mood} />
+          {/* Ilustración del paso (tanda I) con tu mascota en el hueco de la izquierda. */}
+          <div className="relative w-full">
+            {/* eslint-disable-next-line @next/next/no-img-element -- ilustración del recorrido */}
+            <img src={`/ui/avisos/bienvenida-${s.art}.webp`} alt="" width={720} height={480} className="h-auto w-full rounded-[var(--r-md)]" />
+            <span className="absolute bottom-[4%] left-[3%] w-[36%]">
+              <MyMascot size={110} mood={s.mood} />
+            </span>
+          </div>
           <h2 id="tour-title" className="font-display text-2xl font-extrabold">
             {s.title}
           </h2>

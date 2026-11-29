@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { Check, Lock, RotateCcw, Save, X } from "lucide-react";
 import { Mascot } from "../Mascot";
 import { Burst } from "../Burst";
-import { IcoChest, IcoGem, IcoHeart, IcoIce, IcoShop, IcoStar } from "../Icons";
+import { IcoChest, IcoGem, IcoHeart, IcoShop, IcoStar } from "../Icons";
 import { opKey, useWallet, type Wallet } from "../wallet";
 import { post } from "./api";
 import { Chests } from "./Chests";
@@ -62,7 +62,8 @@ export function Armario(props: { tab: Tab; owned: string[]; look: Look; wallet: 
       </div>
       {tab === "armario" && (
         <button type="button" onClick={() => go("vidas")} className="module flex items-center gap-3 p-3 text-left">
-          <IcoIce size={30} />
+          {/* eslint-disable-next-line @next/next/no-img-element -- icono ilustrado (tanda J) */}
+          <img src="/ui/tienda/tienda-congelador-racha.webp" alt="" width={40} height={40} className="shrink-0" />
           <span className="min-w-0 flex-1">
             <b className="block">Protector de racha</b>
             <span className="text-sm text-muted">Cubre un día sin meta para que no pierdas tu racha. Puedes tener {FREEZE.max}.</span>

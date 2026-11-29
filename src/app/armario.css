@@ -74,3 +74,13 @@
 @keyframes stage-flash { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--glow) 0%, transparent); } 40% { box-shadow: 0 0 60px 6px color-mix(in srgb, var(--glow) 55%, transparent); } 100% { box-shadow: 0 0 0 0 transparent; } }
 @media (prefers-reduced-motion: reduce) { .chest-beam, .chest-leak, .chest-stage.is-legend { animation: none !important; } .chest-beam { opacity: 0.4; } }
 :root[data-motion="reduced"] :is(.chest-beam, .chest-leak, .chest-stage.is-legend) { animation: none !important; }
+
+/* Cofre ilustrado por fotogramas (tanda E): haz de luz y destellos como capas. */
+.chest-thumb { width: 7.5rem; height: 7.5rem; object-fit: contain; filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.12)); transition: transform 160ms var(--ease-out); }
+.chest-haz { transform-origin: 50% 80%; animation: haz-in 0.5s cubic-bezier(0.23, 1, 0.32, 1) backwards, haz-pulse 2.4s 0.5s ease-in-out infinite; opacity: 0.95; pointer-events: none; }
+@keyframes haz-in { from { opacity: 0; transform: scale(0.7, 0.3); } }
+@keyframes haz-pulse { 50% { opacity: 0.8; transform: scale(1.03); } }
+.chest-spark { pointer-events: none; animation: spark 1.4s ease-in-out infinite backwards; }
+@keyframes spark { 0% { opacity: 0; transform: scale(0.5) rotate(0deg); } 40% { opacity: 1; transform: scale(1) rotate(25deg); } 100% { opacity: 0; transform: scale(0.6) translateY(-10px) rotate(45deg); } }
+:root[data-motion="reduced"] .chest-haz, :root[data-motion="reduced"] .chest-spark { animation: none; }
+@media (prefers-reduced-motion: reduce) { .chest-haz, .chest-spark { animation: none; } }

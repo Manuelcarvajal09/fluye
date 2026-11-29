@@ -54,7 +54,8 @@ export function Chests({ look, gems, onGot }: { look: Look; gems: number; onGot:
       <ul className="grid gap-4 md:grid-cols-3">
         {CHESTS.map((c, i) => (
           <li key={c.id} className="module flex flex-col items-center gap-3 p-5">
-            <ChestArt i={i} size={120} />
+            {/* eslint-disable-next-line @next/next/no-img-element -- miniatura ilustrada del cofre */}
+            <img src={`/ui/cofres/cofre-${CHESTS[i].id}-tienda.webp`} alt="" width={120} height={120} className="chest-thumb" />
             <h2 className="font-display text-2xl font-black">{c.name}</h2>
             <table className="w-full text-sm">
               <caption className="sr-only">Probabilidades del {c.name}</caption>
@@ -130,6 +131,47 @@ const CHEST_ART = [
   { body: "#4f8f6a", bodyDark: "#3a7052", lid: "#6fb589", band: "#d9a441", bandLight: "#f6d98a", lock: "#f0c35a", inner: "#234a35" },
   { body: "#6d55b8", bodyDark: "#513d94", lid: "#8d74d8", band: "#f2c14e", bandLight: "#ffe9a8", lock: "#ffd76a", inner: "#2c2060" },
 ] as const;
+
+const FRAMES = ["01-cerrado", "02-sacudida-izq", "03-sacudida-centro", "04-sacudida-der", "05-sacudida-centro", "06-entreabierto", "07-entreabierto", "08-abierto", "09-vacio"] as const;
+/** Precarga los fotogramas de un cofre (así la animación no parpadea la primera vez). */
+function usePreload(id: string) {
+  useEffect(() => {
+    for (const f of [...FRAMES.map((x) => `cofre-${id}-${x}`), `cofre-${id}-haz`, ...(id === "aurora" ? ["cofre-aurora-legendario"] : [])]) {
+      const im = new Image();
+      im.src = `/ui/cofres/${f}.webp`;
+    }
+  }, [id]);
+}
+
+/**
+ * Cofre ilustrado (arte de Codex, tanda E) por fotogramas sobre un lienzo común de 768 × 768 con la base en y = 640.
+ * La escena decide el fotograma; el haz de luz y los destellos son capas aparte con su propia animación.
+ */
+function ChestFrames({ id, frame, size, beam, sparkles, legend }: { id: string; frame: number; size: number; beam: boolean; sparkles: boolean; legend: boolean }) {
+  const src = legend ? "/ui/cofres/cofre-aurora-legendario.webp" : `/ui/cofres/cofre-${id}-${FRAMES[frame]}.webp`;
+  return (
+    <span className="relative block" style={{ width: size, height: size }}>
+      {beam && (
+        // eslint-disable-next-line @next/next/no-img-element -- capa de luz
+        <img src={`/ui/cofres/cofre-${id}-haz.webp`} alt="" className="chest-haz absolute inset-0 h-full w-full" />
+      )}
+      {/* eslint-disable-next-line @next/next/no-img-element -- fotograma del cofre */}
+      <img src={src} alt="" className="relative h-full w-full" draggable={false} />
+      {sparkles &&
+        [
+          [18, 30],
+          [74, 24],
+          [10, 58],
+          [84, 54],
+          [32, 12],
+          [62, 8],
+        ].map(([x, y], n) => (
+          // eslint-disable-next-line @next/next/no-img-element -- destello
+          <img key={n} src={`/ui/cofres/cofre-${id}-destello-${n + 1}.webp`} alt="" className="chest-spark absolute" style={{ left: `${x}%`, top: `${y}%`, width: size * 0.13, animationDelay: `${n * 0.12}s` }} />
+        ))}
+    </span>
+  );
+}
 
 export function ChestArt({ i, size = 96, open = false, glow, light = 0 }: { i: number; size?: number; open?: boolean; glow?: string; light?: number }) {
   const k = CHEST_ART[i] ?? CHEST_ART[0];
@@ -216,7 +258,8 @@ export function ChestScene({ look, chest, result, test, onClose }: { look: Look;
   const reduced = typeof window !== "undefined" && (matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.motion === "reduced");
   // Fases: se acerca → tiembla → la luz crece por la rendija (más larga cuanto mayor la rareza) → se abre → sale el premio.
   const [phase, setPhase] = useState<"walk" | "shake" | "charge" | "open" | "reveal" | "done">(reduced ? "done" : "walk");
-  const [light, setLight] = useState(0);
+  const [tick, setTick] = useState(0);
+  usePreload(CHESTS[chest]?.id ?? "semilla");
   const close = useRef<HTMLButtonElement>(null);
   const empty = result.outcome === "empty";
   const tier = (empty ? 0 : (result.tier ?? 0)) as 0 | 1 | 2 | 3;
@@ -242,18 +285,11 @@ export function ChestScene({ look, chest, result, test, onClose }: { look: Look;
       setTimeout(() => (setPhase("reveal"), playSfx(empty ? "chest-empty" : (`reveal-${tier}` as const))), t3),
       setTimeout(() => setPhase("done"), t3 + 900),
     ];
-    // La luz de la rendija crece de forma continua durante la carga.
-    let raf = 0;
-    const start = performance.now() + t1;
-    const grow = (now: number) => {
-      const p = Math.max(0, Math.min(1, (now - start) / charge));
-      setLight(empty ? p * 0.25 : p * (0.55 + tier * 0.15));
-      if (now < start + charge) raf = requestAnimationFrame(grow);
-    };
-    raf = requestAnimationFrame(grow);
+    // Reloj de fotogramas para la sacudida y el parpadeo de la luz por la rendija.
+    const iv = setInterval(() => setTick((t) => t + 1), 110);
     return () => {
       timers.forEach(clearTimeout);
-      cancelAnimationFrame(raf);
+      clearInterval(iv);
     };
   }, [reduced, tier, empty]);
   useEffect(() => {
@@ -268,6 +304,8 @@ export function ChestScene({ look, chest, result, test, onClose }: { look: Look;
   const mood: Mood = phase === "walk" ? "happy" : phase === "shake" || phase === "charge" ? "wow" : phase === "open" ? "wow" : result.outcome === "empty" ? "oops" : result.outcome === "dup" ? "think" : tier >= 3 ? "proud" : "cheer";
   const opened = phase === "open" || phase === "reveal" || phase === "done";
   const shown = phase === "reveal" || phase === "done";
+  // Fotograma: reposo → sacudida (02–05) → entreabierto con luz (06/07) → abierto (08) o vacío (09).
+  const frame = phase === "walk" ? 0 : phase === "shake" ? 1 + (tick % 4) : phase === "charge" ? (empty ? 1 + (tick % 4) : 5 + (tick % 2)) : empty ? 8 : 7;
   const title = result.outcome === "empty" ? "Esta vez salió vacío" : result.outcome === "dup" ? "¡Repetido!" : tier >= 3 ? "¡LEGENDARIO!" : `¡${TIERS[tier]}!`;
   const text =
     result.outcome === "empty"
@@ -289,11 +327,9 @@ export function ChestScene({ look, chest, result, test, onClose }: { look: Look;
             <Mascot species={look.species} wear={wearOf(look)} mood={mood} size={130} animate="none" fx={phase === "done"} decorative />
           </span>
           <span className={`relative ${phase === "shake" ? "chest-shake" : phase === "charge" ? `chest-shake chest-shake-${tier} chest-charging` : ""}`}>
-            {opened && result.outcome !== "empty" && <span className={`chest-rays chest-rays-${tier}`} aria-hidden />}
-            {opened && result.outcome !== "empty" && <span className={`chest-beam chest-beam-${tier}`} aria-hidden />}
             {shown && result.outcome !== "empty" && <Burst kind={tier >= 2 ? "mix" : "stars"} count={8 + tier * 6} spread={90 + tier * 25} size={14 + tier * 2} />}
             {opened && result.outcome === "empty" && <span className="chest-dust" aria-hidden />}
-            <ChestArt i={chest} size={160} open={opened} light={light} glow={phase === "charge" || opened ? color : undefined} />
+            <ChestFrames id={CHESTS[chest]?.id ?? "semilla"} frame={frame} size={230} beam={opened && !empty} sparkles={shown && !empty && tier >= 1} legend={shown && !empty && tier === 3 && CHESTS[chest]?.id === "aurora"} />
             {shown && result.outcome !== "empty" && result.id && (
               // eslint-disable-next-line @next/next/no-img-element -- premio
               <img src={itemSrc} alt="" className={`chest-prize chest-prize-${tier} ${result.outcome === "dup" ? "is-dup" : ""}`} />

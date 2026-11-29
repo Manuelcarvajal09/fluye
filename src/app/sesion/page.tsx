@@ -98,7 +98,14 @@ function NoLives({ profile, min }: { profile: Awaited<ReturnType<typeof requireP
   return (
     <ProfileProviders profile={profile}>
       <main className="mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center gap-4 px-4 text-center">
-        <MyMascot mood="encourage" size={150} />
+        {/* Ilustración de «sin vidas» (tanda J) con tu mascota en el hueco. */}
+        <div className="relative w-full max-w-xs">
+          {/* eslint-disable-next-line @next/next/no-img-element -- ilustración */}
+          <img src="/ui/tienda/tienda-sin-vidas.webp" alt="" width={600} height={450} className="h-auto w-full" />
+          <span className="absolute bottom-[4%] left-[3%] w-[38%]">
+            <MyMascot mood="encourage" size={110} />
+          </span>
+        </div>
         <h1 className="text-3xl font-black">Te quedaste sin vidas</h1>
         <p className="text-muted">Hoy ya no hay lecciones ni expresiones nuevas, pero puedes seguir estudiando: en el repaso, cada {LIVES.practiceGoal} aciertos recuperas una vida (hasta {LIVES.practicePerDay} al día). Mañana recibes una vida más.</p>
         <div className="flex w-full flex-col gap-2">
