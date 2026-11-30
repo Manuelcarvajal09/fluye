@@ -41,7 +41,7 @@ const exFixesFile = join(root, "content", "catalog", "ex-revisado.json");
 const EX_FIX = existsSync(exFixesFile) ? JSON.parse(readFileSync(exFixesFile, "utf8")) : {};
 // Groserías e insultos: la fuente no los marca. Se marcan aquí para que las sesiones y el vocabulario esencial no los
 // propongan salvo que la persona active «lenguaje explícito» (las anatómicas o médicas neutras no se marcan).
-const VULGAR = new Set(["fuck", "fucking", "fucked", "fucker", "motherfucker", "shit", "shitty", "bullshit", "bitch", "ass", "asshole", "arse", "dick", "cock", "pussy", "cunt", "bastard", "whore", "slut", "piss", "twat", "prick", "tit", "boob", "porn", "porno", "dildo", "horny", "goddamn", "crap"]);
+const VULGAR = new Set(["cum", "fuck", "fucking", "fucked", "fucker", "motherfucker", "shit", "shitty", "bullshit", "bitch", "ass", "asshole", "arse", "dick", "cock", "pussy", "cunt", "bastard", "whore", "slut", "piss", "twat", "prick", "tit", "boob", "porn", "porno", "dildo", "horny", "goddamn", "crap"]);
 const OFFENSIVE = new Set(["nigger", "nigga", "fag", "faggot", "retard", "retarded"]);
 const BAND_FREQ = { "1k": 5, "2k": 5, "3k": 4, "4k": 4, "5k": 3, "6k": 3, "7k": 2, "8k": 2, "9k": 2, "10k": 1, "10k+": 1 };
 const rows = readFileSync(src, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l));
