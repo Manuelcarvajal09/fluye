@@ -1,6 +1,13 @@
 {
  "lex-a-prep": {
-  "1": "Tengo mucho que decir al respecto."
+  "0": {
+   "en": "I drink coffee twice a day.",
+   "es": "Tomo café dos veces al día."
+  },
+  "1": {
+   "en": "She works forty hours a week.",
+   "es": "Ella trabaja cuarenta horas a la semana."
+  }
  },
  "lex-ability-noun": {
   "0": "Deberías aprovechar al máximo tus capacidades."
@@ -14,11 +21,24 @@
  "lex-accept-verb": {
   "1": "Logré que aceptara mi ayuda."
  },
+ "lex-accord-verb": {
+  "1": {
+   "en": "According to the news, it will rain today.",
+   "es": "Según las noticias, hoy va a llover."
+  }
+ },
  "lex-account-noun": {
   "0": "Póngalo en mi cuenta."
  },
  "lex-across-adv": {
-  "0": "Cruzamos el hielo caminando."
+  "0": {
+   "en": "He ran across to help me.",
+   "es": "Cruzó corriendo para ayudarme."
+  },
+  "1": {
+   "en": "The lake is two kilometers across.",
+   "es": "El lago mide dos kilómetros de ancho."
+  }
  },
  "lex-activity-noun": {
   "0": "Tenemos más espacio para actividades.",
@@ -33,6 +53,16 @@
  "lex-agree-verb": {
   "1": "No puedo estar de acuerdo contigo en ese punto."
  },
+ "lex-all-adv": {
+  "0": {
+   "en": "I was all alone at the party.",
+   "es": "Estaba completamente solo en la fiesta."
+  },
+  "1": {
+   "en": "Your shirt is all wet.",
+   "es": "Tu camisa está toda mojada."
+  }
+ },
  "lex-almost-adv": {
   "0": "Por poco me atropella un carro.",
   "1": "Ya casi todo el trabajo está hecho."
@@ -41,10 +71,21 @@
   "0": "No quiero estar solo toda mi vida."
  },
  "lex-alone-adv": {
-  "0": "No tiene edad suficiente para vivir solo."
+  "0": "No tiene edad suficiente para vivir solo.",
+  "1": {
+   "en": "I usually eat lunch alone.",
+   "es": "Casi siempre como solo."
+  }
  },
  "lex-along-adv": {
-  "0": "Tom manejó a lo largo de una carretera desierta."
+  "0": {
+   "en": "You can bring your friend along.",
+   "es": "Puedes traer a tu amigo."
+  },
+  "1": {
+   "en": "Do you want to come along?",
+   "es": "¿Quieres venir con nosotros?"
+  }
  },
  "lex-although-conj": {
   "1": "La veo todo el tiempo, aunque nunca hablo con ella."
@@ -53,25 +94,57 @@
   "0": "Siempre ha sido así.",
   "1": "No siempre tengo tiempo para hacer eso."
  },
+ "lex-amaze-verb": {
+  "1": {
+   "en": "Your kindness always amazes me.",
+   "es": "Tu amabilidad siempre me sorprende."
+  }
+ },
+ "lex-american-noun": {
+  "0": {
+   "en": "Many Americans visit Canada in the summer.",
+   "es": "Muchos estadounidenses visitan Canadá en el verano."
+  }
+ },
+ "lex-among-prep": {
+  "1": {
+   "en": "We shared the pizza among the four of us.",
+   "es": "Compartimos la pizza entre los cuatro."
+  }
+ },
  "lex-another-det": {
   "1": "¿Por qué no lo intentas otra vez?"
  },
  "lex-any-adv": {
+  "0": {
+   "en": "Are you feeling any better today?",
+   "es": "¿Te sientes algo mejor hoy?"
+  },
   "1": "¿Puede haber algo mejor que eso?"
  },
  "lex-application-noun": {
   "1": "La compañía aceptó su solicitud."
  },
  "lex-approach-noun": {
-  "0": "Hace falta con urgencia un nuevo enfoque para resolver este problema."
+  "0": "Hace falta con urgencia un nuevo enfoque para resolver este problema.",
+  "1": {
+   "en": "I like your approach to the problem.",
+   "es": "Me gusta tu manera de abordar el problema."
+  }
  },
  "lex-april-noun": {
   "0": "Tengo muchas ganas de verte este abril.",
   "1": "Estaré en la preparatoria el próximo abril."
  },
  "lex-around-adv": {
-  "0": "Dimos una vuelta por la ciudad en nuestro carro.",
-  "1": "Él es diferente de las personas a su alrededor."
+  "0": {
+   "en": "Is there a bank around here?",
+   "es": "¿Hay un banco por aquí?"
+  },
+  "1": {
+   "en": "I'll be home around six.",
+   "es": "Llego a casa como a las seis."
+  }
  },
  "lex-around-prep": {
   "1": "Él miró a su alrededor en la sala de espera."
@@ -79,8 +152,44 @@
  "lex-arrive-verb": {
   "1": "¿A qué hora llegas a la escuela?"
  },
+ "lex-as-adv": {
+  "0": {
+   "en": "My son is as tall as me.",
+   "es": "Mi hijo es tan alto como yo."
+  }
+ },
+ "lex-as-conj": {
+  "1": {
+   "en": "As I was leaving, the phone rang.",
+   "es": "Cuando iba saliendo, sonó el teléfono."
+  }
+ },
+ "lex-as-prep": {
+  "0": {
+   "en": "She works as a nurse in Toronto.",
+   "es": "Ella trabaja de enfermera en Toronto."
+  },
+  "1": {
+   "en": "I used my jacket as a pillow.",
+   "es": "Usé mi chamarra como almohada."
+  }
+ },
  "lex-ass-noun": {
+  "0": {
+   "en": "He slipped on the ice and fell on his ass.",
+   "es": "Se resbaló en el hielo y se cayó de nalgas."
+  },
   "1": "Sinceramente, pareces un idiota."
+ },
+ "lex-associate-noun": {
+  "0": {
+   "en": "She is a business associate of my father.",
+   "es": "Ella es socia de negocios de mi papá."
+  },
+  "1": {
+   "en": "He introduced me to his associates at work.",
+   "es": "Me presentó a sus colegas del trabajo."
+  }
  },
  "lex-associate-verb": {
   "1": "Cuando decimos libertad, la asociamos con Lincoln."
@@ -103,6 +212,26 @@
  "lex-available-adj": {
   "1": "Avísanos si estás disponible la próxima semana."
  },
+ "lex-average-noun": {
+  "0": {
+   "en": "My grades are above average.",
+   "es": "Mis calificaciones están arriba del promedio."
+  },
+  "1": {
+   "en": "On average, I sleep seven hours a night.",
+   "es": "En promedio, duermo siete horas por noche."
+  }
+ },
+ "lex-award-verb": {
+  "0": {
+   "en": "They awarded her a prize for her work.",
+   "es": "Le otorgaron un premio por su trabajo."
+  },
+  "1": {
+   "en": "The school awards five scholarships every year.",
+   "es": "La escuela otorga cinco becas cada año."
+  }
+ },
  "lex-bad-adj": {
   "0": "No pensé que fuera tan malo."
  },
@@ -113,11 +242,24 @@
  "lex-band-noun": {
   "1": "Mi escuela tiene una banda."
  },
+ "lex-base-noun": {
+  "1": {
+   "en": "The lamp has a heavy base.",
+   "es": "La lámpara tiene una base pesada."
+  }
+ },
  "lex-battle-noun": {
   "1": "Se perdió la batalla."
  },
  "lex-beat-noun": {
-  "1": "¿Me van a dar una golpiza?"
+  "0": {
+   "en": "I love the beat of this song.",
+   "es": "Me encanta el ritmo de esta canción."
+  },
+  "1": {
+   "en": "The doctor listened to the beat of my heart.",
+   "es": "El doctor escuchó el latido de mi corazón."
+  }
  },
  "lex-beat-verb": {
   "1": "¡Te voy a dar una paliza!"
@@ -125,36 +267,136 @@
  "lex-because-conj": {
   "1": "Voy porque quiero."
  },
+ "lex-bed-verb": {
+  "0": {
+   "en": "We bedded down on the floor for the night.",
+   "es": "Nos acostamos en el piso para pasar la noche."
+  },
+  "1": {
+   "en": "She bedded the kids down early tonight.",
+   "es": "Esta noche acostó temprano a los niños."
+  }
+ },
  "lex-before-adv": {
-  "0": "Habrá sido igual que antes."
+  "0": {
+   "en": "I have never been here before.",
+   "es": "Nunca había estado aquí antes."
+  }
+ },
+ "lex-before-prep": {
+  "0": {
+   "en": "Wash your hands before dinner.",
+   "es": "Lávate las manos antes de cenar."
+  },
+  "1": {
+   "en": "I always drink coffee before work.",
+   "es": "Siempre tomo café antes del trabajo."
+  }
  },
  "lex-behind-adv": {
-  "0": "Oí a alguien decir mi nombre desde atrás."
+  "0": "Oí a alguien decir mi nombre desde atrás.",
+  "1": {
+   "en": "He walks slowly and always falls behind.",
+   "es": "Camina despacio y siempre se queda atrás."
+  }
+ },
+ "lex-behind-prep": {
+  "0": {
+   "en": "The cat is hiding behind the sofa.",
+   "es": "El gato está escondido detrás del sillón."
+  },
+  "1": {
+   "en": "There is a small park behind my house.",
+   "es": "Hay un parque pequeño detrás de mi casa."
+  }
+ },
+ "lex-being-noun": {
+  "0": {
+   "en": "A human being needs food and water.",
+   "es": "Un ser humano necesita comida y agua."
+  },
+  "1": {
+   "en": "We are all human beings.",
+   "es": "Todos somos seres humanos."
+  }
  },
  "lex-below-adv": {
   "1": "Si quieres dejar un comentario, haz clic en el campo de texto de abajo."
  },
  "lex-benefit-noun": {
+  "0": {
+   "en": "This job has good benefits.",
+   "es": "Este trabajo tiene buenas prestaciones."
+  },
   "1": "Dale el beneficio de la duda."
  },
  "lex-best-noun": {
+  "0": {
+   "en": "We want the best for our children.",
+   "es": "Queremos lo mejor para nuestros hijos."
+  },
   "1": "Lo único que tienes que hacer es dar lo mejor de ti."
+ },
+ "lex-better-verb": {
+  "0": {
+   "en": "I want to better my English.",
+   "es": "Quiero mejorar mi inglés."
+  },
+  "1": {
+   "en": "He came to Canada to better his life.",
+   "es": "Vino a Canadá para mejorar su vida."
+  }
+ },
+ "lex-bill-noun": {
+  "0": {
+   "en": "Can we have the bill, please?",
+   "es": "¿Nos trae la cuenta, por favor?"
+  }
  },
  "lex-bite-verb": {
   "0": "Si me muerdes, te muerdo."
  },
+ "lex-black-noun": {
+  "0": {
+   "en": "Black is a good color for a suit.",
+   "es": "El negro es un buen color para un traje."
+  },
+  "1": {
+   "en": "She always dresses in black.",
+   "es": "Ella siempre se viste de negro."
+  }
+ },
  "lex-block-noun": {
   "0": "Esta cuadra no tiene alberca comunitaria.",
-  "1": "Más tonto que un bloque de madera."
+  "1": {
+   "en": "We live two blocks from the school.",
+   "es": "Vivimos a dos cuadras de la escuela."
+  }
+ },
+ "lex-blue-noun": {
+  "1": {
+   "en": "Blue is my favorite color.",
+   "es": "El azul es mi color favorito."
+  }
  },
  "lex-british-adj": {
-  "0": "Los británicos tienen mucho respeto por la ley y el orden."
+  "0": {
+   "en": "She has a British accent.",
+   "es": "Ella tiene acento británico."
+  }
  },
  "lex-brown-adj": {
   "0": "El gato es café."
  },
  "lex-brown-noun": {
-  "0": "Mételo en una bolsa de papel café."
+  "0": {
+   "en": "Brown is my favorite color.",
+   "es": "El café es mi color favorito."
+  },
+  "1": {
+   "en": "I painted the door a dark brown.",
+   "es": "Pinté la puerta de café oscuro."
+  }
  },
  "lex-build-verb": {
   "1": "Construí una casa nueva."
@@ -165,8 +407,25 @@
  "lex-buy-verb": {
   "0": "¿Quién te dijo que me compraras eso?"
  },
+ "lex-by-adv": {
+  "0": {
+   "en": "A bus went by without stopping.",
+   "es": "Pasó un camión sin detenerse."
+  },
+  "1": {
+   "en": "Time goes by so fast.",
+   "es": "El tiempo pasa muy rápido."
+  }
+ },
  "lex-by-prep": {
-  "1": "Esta es, por mucho, la mejor manera."
+  "0": {
+   "en": "I go to work by bus.",
+   "es": "Voy al trabajo en camión."
+  },
+  "1": {
+   "en": "Please send it by Friday.",
+   "es": "Por favor, mándalo para el viernes."
+  }
  },
  "lex-call-noun": {
   "0": "¿Hubo alguna llamada para mí?"
@@ -180,20 +439,60 @@
  "lex-card-noun": {
   "0": "Esta tarjeta no es para ti."
  },
+ "lex-catch-noun": {
+  "0": {
+   "en": "That was a nice catch!",
+   "es": "¡Qué buena atrapada!"
+  },
+  "1": {
+   "en": "It's free? What's the catch?",
+   "es": "¿Es gratis? ¿Cuál es el truco?"
+  }
+ },
  "lex-catch-verb": {
   "0": "Lo atrapamos tratando de salirse de su cuarto."
  },
+ "lex-cell-noun": {
+  "0": {
+   "en": "Call me on my cell after work.",
+   "es": "Llámame al celular después del trabajo."
+  },
+  "1": {
+   "en": "The thief spent the night in a cell.",
+   "es": "El ladrón pasó la noche en una celda."
+  }
+ },
  "lex-central-adj": {
-  "0": "¿Hacia dónde queda Central Park?"
+  "0": {
+   "en": "Our apartment is in a central location.",
+   "es": "Nuestro departamento está en una zona céntrica."
+  }
  },
  "lex-century-noun": {
   "1": "Solo pasa una vez cada siglo."
  },
  "lex-challenge-verb": {
-  "0": "Lo reté a un juego."
+  "0": "Lo reté a un juego.",
+  "1": {
+   "en": "My son challenged me to a race.",
+   "es": "Mi hijo me retó a una carrera."
+  }
+ },
+ "lex-change-noun": {
+  "0": {
+   "en": "I need a change in my life.",
+   "es": "Necesito un cambio en mi vida."
+  }
  },
  "lex-charge-noun": {
-  "0": "¿Cuánto te cobraron por hacer eso?"
+  "0": {
+   "en": "Is there a charge for parking?",
+   "es": "¿Hay algún cobro por el estacionamiento?"
+  },
+  "1": {
+   "en": "Who is in charge here?",
+   "es": "¿Quién está a cargo aquí?"
+  }
  },
  "lex-charge-verb": {
   "0": "Me cobraste de más."
@@ -209,49 +508,164 @@
   "0": "Tom afirmaba ser el dueño del terreno."
  },
  "lex-clean-adj": {
-  "0": "Lo que voy a hacer es limpiar el cuarto."
+  "0": {
+   "en": "Are your hands clean?",
+   "es": "¿Tienes las manos limpias?"
+  }
+ },
+ "lex-clear-adv": {
+  "0": {
+   "en": "I can hear you loud and clear.",
+   "es": "Te escucho fuerte y claro."
+  },
+  "1": {
+   "en": "Please stand clear of the doors.",
+   "es": "Por favor, aléjense de las puertas."
+  }
  },
  "lex-clear-verb": {
   "1": "Voy a dar una vuelta para despejar la mente."
  },
+ "lex-close-noun": {
+  "0": {
+   "en": "The meeting came to a close at five.",
+   "es": "La junta llegó a su fin a las cinco."
+  },
+  "1": {
+   "en": "At the close of the day, I was very tired.",
+   "es": "Al final del día estaba muy cansado."
+  }
+ },
  "lex-code-verb": {
   "0": "Programar puede ser divertido.",
-  "1": "La carta estaba escrita en clave."
+  "1": {
+   "en": "I'm learning to code at night.",
+   "es": "Estoy aprendiendo a programar en las noches."
+  }
  },
  "lex-cold-noun": {
-  "1": "La verdad no hace tanto frío."
+  "1": {
+   "en": "I have a bad cold this week.",
+   "es": "Esta semana tengo un resfriado muy fuerte."
+  }
  },
  "lex-college-noun": {
   "1": "Nos conocimos en la universidad."
+ },
+ "lex-common-adj": {
+  "0": {
+   "en": "Garcia is a common last name.",
+   "es": "García es un apellido común."
+  },
+  "1": {
+   "en": "Colds are very common in winter.",
+   "es": "Las gripas son muy comunes en invierno."
+  }
+ },
+ "lex-common-noun": {
+  "0": {
+   "en": "We have a lot in common.",
+   "es": "Tenemos mucho en común."
+  },
+  "1": {
+   "en": "Do you and Ana have anything in common?",
+   "es": "¿Tú y Ana tienen algo en común?"
+  }
+ },
+ "lex-complete-adj": {
+  "1": {
+   "en": "The list is not complete yet.",
+   "es": "La lista todavía no está completa."
+  }
  },
  "lex-computer-noun": {
   "0": "¿Cuántas computadoras has tenido hasta ahora?",
   "1": "¿Tienes una computadora en casa?"
  },
  "lex-concern-noun": {
-  "0": "Agradezco tu preocupación."
+  "0": "Agradezco tu preocupación.",
+  "1": {
+   "en": "My biggest concern is money.",
+   "es": "Mi mayor preocupación es el dinero."
+  }
  },
  "lex-concern-verb": {
   "1": "La verdad, no te concierne."
  },
  "lex-condition-verb": {
-  "0": "¿La habitación tiene aire acondicionado?"
+  "0": {
+   "en": "This shampoo conditions your hair.",
+   "es": "Este champú acondiciona tu cabello."
+  },
+  "1": {
+   "en": "Athletes condition their bodies every day.",
+   "es": "Los atletas acondicionan su cuerpo todos los días."
+  }
  },
  "lex-conference-noun": {
   "0": "Dejé mi teléfono en la sala de juntas."
+ },
+ "lex-contact-noun": {
+  "0": {
+   "en": "We lost contact after high school.",
+   "es": "Perdimos el contacto después de la prepa."
+  },
+  "1": {
+   "en": "I'm still in contact with my old boss.",
+   "es": "Sigo en contacto con mi antiguo jefe."
+  }
  },
  "lex-contract-noun": {
   "1": "Eso va en contra del contrato."
  },
  "lex-contract-verb": {
-  "0": "Mi contrato es de tiempo completo."
+  "0": {
+   "en": "He contracted the flu last winter.",
+   "es": "Contrajo gripa el invierno pasado."
+  },
+  "1": {
+   "en": "The company contracted a new cleaning service.",
+   "es": "La empresa contrató un nuevo servicio de limpieza."
+  }
+ },
+ "lex-cost-noun": {
+  "0": {
+   "en": "The cost of rent in Toronto is very high.",
+   "es": "El costo de la renta en Toronto es muy alto."
+  },
+  "1": {
+   "en": "We split the cost of the trip.",
+   "es": "Nos dividimos el costo del viaje."
+  }
+ },
+ "lex-count-noun": {
+  "1": {
+   "en": "The count was wrong, so we did it again.",
+   "es": "El conteo estaba mal, así que lo volvimos a hacer."
+  }
  },
  "lex-court-noun": {
   "0": "Te toca a ti."
  },
+ "lex-court-verb": {
+  "0": {
+   "en": "He courted her for two years before the wedding.",
+   "es": "La cortejó dos años antes de la boda."
+  },
+  "1": {
+   "en": "The company is courting new customers.",
+   "es": "La empresa está buscando atraer clientes nuevos."
+  }
+ },
  "lex-cover-noun": {
   "0": "Leí el libro de principio a fin.",
   "1": "Esta tapa no queda."
+ },
+ "lex-cross-noun": {
+  "0": {
+   "en": "She wears a small cross around her neck.",
+   "es": "Ella trae una cruz pequeña en el cuello."
+  }
  },
  "lex-cross-verb": {
   "0": "Cruza la calle con cuidado."
@@ -263,19 +677,73 @@
   "1": "Lo arrastró la corriente."
  },
  "lex-cut-adj": {
-  "0": "Me corté el pelo."
+  "0": {
+   "en": "Put the cut onions in the pan.",
+   "es": "Pon la cebolla cortada en el sartén."
+  },
+  "1": {
+   "en": "She has a cut lip.",
+   "es": "Ella tiene el labio cortado."
+  }
  },
  "lex-cut-noun": {
-  "1": "Cortaron el agua."
+  "0": {
+   "en": "I have a small cut on my finger.",
+   "es": "Tengo una cortadita en el dedo."
+  },
+  "1": {
+   "en": "The company announced job cuts.",
+   "es": "La empresa anunció recortes de personal."
+  }
+ },
+ "lex-daily-noun": {
+  "0": {
+   "en": "My dad reads the local daily every morning.",
+   "es": "Mi papá lee el diario local cada mañana."
+  },
+  "1": {
+   "en": "The story was in all the dailies.",
+   "es": "La noticia salió en todos los diarios."
+  }
  },
  "lex-damage-noun": {
   "0": "¿Le hice algún daño?"
+ },
+ "lex-damn-noun": {
+  "0": {
+   "en": "I don't give a damn about his money.",
+   "es": "Me importa un comino su dinero."
+  },
+  "1": {
+   "en": "He doesn't give a damn what people think.",
+   "es": "Le importa un comino lo que piense la gente."
+  }
+ },
+ "lex-damn-verb": {
+  "1": {
+   "en": "He damned the day he met her.",
+   "es": "Maldijo el día en que la conoció."
+  }
  },
  "lex-dark-noun": {
   "1": "No se puede ver en la oscuridad."
  },
  "lex-date-noun": {
-  "0": "Que te diviertas en tu cita."
+  "0": "Que te diviertas en tu cita.",
+  "1": {
+   "en": "What's the date today?",
+   "es": "¿Qué fecha es hoy?"
+  }
+ },
+ "lex-date-verb": {
+  "0": {
+   "en": "They have been dating for two years.",
+   "es": "Llevan dos años saliendo."
+  },
+  "1": {
+   "en": "Is she dating anyone right now?",
+   "es": "¿Está saliendo con alguien ahorita?"
+  }
  },
  "lex-dead-adj": {
   "0": "Murió hace tres años."
@@ -283,11 +751,25 @@
  "lex-decide-verb": {
   "0": "¿Qué te hizo decidirte a venir aquí ahora?"
  },
+ "lex-deep-noun": {
+  "0": {
+   "en": "Strange fish live in the deep.",
+   "es": "En las profundidades viven peces raros."
+  },
+  "1": {
+   "en": "Old sailors told stories about monsters of the deep.",
+   "es": "Los marineros viejos contaban historias de monstruos de las profundidades."
+  }
+ },
  "lex-degree-noun": {
   "1": "Tom tiene un título en biología."
  },
  "lex-demand-verb": {
-  "0": "Le exigieron dinero."
+  "0": "Le exigieron dinero.",
+  "1": {
+   "en": "The workers demanded better pay.",
+   "es": "Los trabajadores exigieron un mejor sueldo."
+  }
  },
  "lex-department-noun": {
   "1": "Hoy hay ofertas en esa tienda departamental."
@@ -299,10 +781,61 @@
   "0": "Prendí el ventilador y lo dirigí hacia la pared."
  },
  "lex-doctor-verb": {
-  "0": "Quiero que vayas a ver a un doctor."
+  "0": {
+   "en": "He doctored the photo to look thinner.",
+   "es": "Alteró la foto para verse más delgado."
+  },
+  "1": {
+   "en": "Someone doctored the numbers in the report.",
+   "es": "Alguien alteró las cifras del informe."
+  }
+ },
+ "lex-doe-noun": {
+  "1": {
+   "en": "We saw a doe and her baby in the park.",
+   "es": "Vimos una cierva con su cría en el parque."
+  }
+ },
+ "lex-double-noun": {
+  "1": {
+   "en": "The actor used a double for the fight scenes.",
+   "es": "El actor usó un doble para las escenas de pelea."
+  }
+ },
+ "lex-down-adj": {
+  "0": {
+   "en": "The website is down right now.",
+   "es": "La página está caída en este momento."
+  },
+  "1": {
+   "en": "He seems a little down today.",
+   "es": "Él se ve un poco triste hoy."
+  }
  },
  "lex-down-adv": {
   "0": "Baja para acá."
+ },
+ "lex-down-prep": {
+  "0": {
+   "en": "She walked down the street.",
+   "es": "Ella caminó por la calle."
+  },
+  "1": {
+   "en": "The kids ran down the stairs.",
+   "es": "Los niños bajaron corriendo las escaleras."
+  }
+ },
+ "lex-draw-noun": {
+  "1": {
+   "en": "The prize draw is on Friday.",
+   "es": "El sorteo del premio es el viernes."
+  }
+ },
+ "lex-draw-verb": {
+  "1": {
+   "en": "Can you draw a map for me?",
+   "es": "¿Me puedes dibujar un mapa?"
+  }
  },
  "lex-drink-noun": {
   "0": "Este trago es cortesía de la casa.",
@@ -315,23 +848,86 @@
  "lex-due-adj": {
   "1": "El cierre de la escuela se debió a la fuerte nevada."
  },
+ "lex-each-adv": {
+  "0": {
+   "en": "The tickets cost five dollars each.",
+   "es": "Los boletos cuestan cinco dólares cada uno."
+  },
+  "1": {
+   "en": "We got two tickets each.",
+   "es": "Nos tocaron dos boletos a cada uno."
+  }
+ },
  "lex-early-adj": {
-  "0": "No tienes que levantarte tan temprano."
+  "0": {
+   "en": "I have an early meeting tomorrow.",
+   "es": "Mañana tengo una junta temprano."
+  },
+  "1": {
+   "en": "She was early for her appointment.",
+   "es": "Llegó temprano a su cita."
+  }
  },
  "lex-earth-verb": {
-  "0": "¿Qué demonios crees que estás haciendo?"
+  "0": {
+   "en": "The electrician earthed the washing machine.",
+   "es": "El electricista conectó la lavadora a tierra."
+  },
+  "1": {
+   "en": "Make sure the oven is earthed.",
+   "es": "Asegúrate de que el horno esté conectado a tierra."
+  }
  },
  "lex-east-adj": {
-  "0": "Es común en Oriente."
+  "0": {
+   "en": "The east side of the house gets morning sun.",
+   "es": "El lado este de la casa recibe el sol de la mañana."
+  },
+  "1": {
+   "en": "We drove along the east coast.",
+   "es": "Manejamos por la costa este."
+  }
  },
  "lex-easy-adj": {
   "0": "¿Crees que esto es fácil para mí?"
  },
+ "lex-easy-adv": {
+  "0": {
+   "en": "Take it easy, you just left the hospital.",
+   "es": "Tómalo con calma, acabas de salir del hospital."
+  },
+  "1": {
+   "en": "Go easy on him, he's new here.",
+   "es": "No seas tan duro con él, es nuevo aquí."
+  }
+ },
  "lex-effort-noun": {
   "1": "Tienes que esforzarte por llevarte bien con todos."
  },
+ "lex-either-det": {
+  "0": {
+   "en": "You can park on either side of the street.",
+   "es": "Puedes estacionarte en cualquiera de los dos lados de la calle."
+  },
+  "1": {
+   "en": "Either answer is correct.",
+   "es": "Cualquiera de las dos respuestas es correcta."
+  }
+ },
+ "lex-end-verb": {
+  "1": {
+   "en": "The movie ends at ten.",
+   "es": "La película termina a las diez."
+  }
+ },
  "lex-energy-noun": {
   "0": "Hoy no tengo energía."
+ },
+ "lex-enough-adv": {
+  "1": {
+   "en": "This box isn't big enough.",
+   "es": "Esta caja no es lo bastante grande."
+  }
  },
  "lex-enter-verb": {
   "0": "Lo vieron entrar a la habitación."
@@ -340,11 +936,33 @@
   "0": "La ciudad entera estaba bajo el agua.",
   "1": "No hubo agua caliente durante todo un mes."
  },
+ "lex-european-adj": {
+  "1": {
+   "en": "We visited three European cities last summer.",
+   "es": "El verano pasado visitamos tres ciudades europeas."
+  }
+ },
+ "lex-even-adj": {
+  "0": {
+   "en": "Two, four and six are even numbers.",
+   "es": "Dos, cuatro y seis son números pares."
+  },
+  "1": {
+   "en": "The floor is not even here.",
+   "es": "El piso no está parejo aquí."
+  }
+ },
  "lex-event-noun": {
   "1": "Lo mejor era no hablar más de esos sucesos."
  },
  "lex-everything-pron": {
   "0": "Hice todo lo que me dijeron que hiciera."
+ },
+ "lex-except-conj": {
+  "1": {
+   "en": "I'd go with you, except I have to work.",
+   "es": "Iría contigo, salvo que tengo que trabajar."
+  }
  },
  "lex-eye-noun": {
   "0": "¿Por qué no mantienes los ojos abiertos?"
@@ -353,16 +971,41 @@
   "0": "¿Estás seguro de tus datos?"
  },
  "lex-fall-noun": {
-  "0": "Tiene suerte de seguir viva después de esa caída."
+  "0": "Tiene suerte de seguir viva después de esa caída.",
+  "1": {
+   "en": "The leaves turn red in the fall.",
+   "es": "Las hojas se ponen rojas en otoño."
+  }
  },
  "lex-fan-noun": {
   "0": "Prendí el ventilador y lo dirigí hacia la pared."
  },
+ "lex-fan-verb": {
+  "0": {
+   "en": "She fanned herself with a magazine.",
+   "es": "Se abanicó con una revista."
+  },
+  "1": {
+   "en": "It was hot, so I fanned my face.",
+   "es": "Hacía calor, así que me eché aire en la cara."
+  }
+ },
  "lex-far-adj": {
-  "0": "¿Está cerca o lejos de ti?"
+  "0": "¿Está cerca o lejos de ti?",
+  "1": {
+   "en": "The station is not far from my house.",
+   "es": "La estación no está lejos de mi casa."
+  }
  },
  "lex-fast-adj": {
-  "1": "¿Cómo llegaste tan rápido?"
+  "0": {
+   "en": "He has a very fast car.",
+   "es": "Él tiene un carro muy rápido."
+  },
+  "1": {
+   "en": "Is there a fast way to get downtown?",
+   "es": "¿Hay una forma rápida de llegar al centro?"
+  }
  },
  "lex-fast-adv": {
   "0": "Soy el que corre más rápido de los tres."
@@ -371,7 +1014,10 @@
   "0": "Tiene facciones muy proporcionadas."
  },
  "lex-feature-verb": {
-  "1": "La superficie tranquila reflejaba sus rasgos como un espejo."
+  "1": {
+   "en": "The new phone features a bigger screen.",
+   "es": "El nuevo celular cuenta con una pantalla más grande."
+  }
  },
  "lex-feeling-noun": {
   "0": "Tengo el presentimiento de que tiene razón."
@@ -380,31 +1026,80 @@
   "0": "Tengo algunas cosas que hacer."
  },
  "lex-fight-noun": {
-  "0": "Después de los comerciales, veremos la segunda parte de la pelea."
+  "0": "Después de los comerciales, veremos la segunda parte de la pelea.",
+  "1": {
+   "en": "My brothers had a big fight last night.",
+   "es": "Mis hermanos tuvieron una pelea fuerte anoche."
+  }
+ },
+ "lex-figure-noun": {
+  "0": {
+   "en": "The sales figures for this month are good.",
+   "es": "Las cifras de ventas de este mes son buenas."
+  }
  },
  "lex-file-verb": {
   "0": "A Tom se le olvidó presentar su declaración de impuestos.",
   "1": "¡Levanta una denuncia en la policía!"
  },
  "lex-fill-noun": {
-  "0": "Llena esto, por favor.",
-  "1": "¿Tengo que llenar este formulario ahora?"
+  "0": {
+   "en": "The pillow's fill is soft cotton.",
+   "es": "El relleno de la almohada es de algodón suave."
+  },
+  "1": {
+   "en": "They used sand as fill for the hole.",
+   "es": "Usaron arena como relleno para el hoyo."
+  }
+ },
+ "lex-final-noun": {
+  "0": {
+   "en": "I have to study for my math final.",
+   "es": "Tengo que estudiar para mi examen final de matemáticas."
+  },
+  "1": {
+   "en": "Did you watch the final last night?",
+   "es": "¿Viste la final anoche?"
+  }
  },
  "lex-fire-verb": {
   "1": "No te pueden despedir."
  },
  "lex-first-noun": {
-  "0": "Es la primera vez que pienso en esto."
+  "0": {
+   "en": "She was the first to arrive.",
+   "es": "Ella fue la primera en llegar."
+  },
+  "1": {
+   "en": "He was the first in his family to finish college.",
+   "es": "Él fue el primero de su familia en terminar la universidad."
+  }
  },
  "lex-fit-noun": {
-  "0": "Esta camisa no me queda bien del cuello.",
-  "1": "Estos zapatos no me quedan bien."
+  "0": {
+   "en": "These jeans are a good fit.",
+   "es": "Estos jeans me quedan bien."
+  },
+  "1": {
+   "en": "He had a coughing fit during the movie.",
+   "es": "Le dio un ataque de tos durante la película."
+  }
+ },
+ "lex-five-noun": {
+  "0": {
+   "en": "My son can count to five in English.",
+   "es": "Mi hijo sabe contar hasta el cinco en inglés."
+  }
  },
  "lex-fly-verb": {
   "0": "¿De verdad crees que puedo volar?"
  },
  "lex-focus-noun": {
-  "0": "Tom perdió la concentración."
+  "0": "Tom perdió la concentración.",
+  "1": {
+   "en": "This job needs a lot of focus.",
+   "es": "Este trabajo requiere mucha concentración."
+  }
  },
  "lex-focus-verb": {
   "0": "Ese es el trabajo en el que tenemos que enfocarnos primero."
@@ -418,8 +1113,28 @@
  "lex-force-noun": {
   "1": "Lo tomaron por la fuerza."
  },
+ "lex-former-noun": {
+  "0": {
+   "en": "I like tea and coffee, but I prefer the former.",
+   "es": "Me gustan el té y el café, pero prefiero el primero."
+  },
+  "1": {
+   "en": "Between the red car and the blue car, the former is cheaper.",
+   "es": "Entre el carro rojo y el azul, el primero es más barato."
+  }
+ },
  "lex-forward-adv": {
   "0": "El carro iba hacia adelante."
+ },
+ "lex-four-noun": {
+  "0": {
+   "en": "A table for four, please.",
+   "es": "Una mesa para cuatro, por favor."
+  },
+  "1": {
+   "en": "My daughter just turned four.",
+   "es": "Mi hija acaba de cumplir cuatro años."
+  }
  },
  "lex-free-adj": {
   "0": "Eres libre de irte a tu casa."
@@ -427,8 +1142,21 @@
  "lex-from-prep": {
   "0": "Regrésalo a donde lo sacaste."
  },
+ "lex-front-noun": {
+  "0": {
+   "en": "Let's sit in the front of the bus.",
+   "es": "Sentémonos adelante en el camión."
+  }
+ },
  "lex-fuck-interj": {
-  "0": "Me vale madre lo que pienses."
+  "0": {
+   "en": "Fuck! I forgot my keys.",
+   "es": "¡Chingado! Se me olvidaron las llaves."
+  },
+  "1": {
+   "en": "Oh, fuck, the car won't start.",
+   "es": "¡Chingado, el carro no arranca!"
+  }
  },
  "lex-fuck-verb": {
   "0": "Me jodiste la vida."
@@ -438,8 +1166,14 @@
   "1": "¿Y cuál es el pinche plan B?"
  },
  "lex-fund-verb": {
-  "0": "La industria depende mucho del financiamiento del gobierno.",
-  "1": "No tenemos un mecanismo de financiamiento sostenido."
+  "0": {
+   "en": "The city funds free English classes.",
+   "es": "La ciudad financia clases de inglés gratuitas."
+  },
+  "1": {
+   "en": "Who is going to fund the new park?",
+   "es": "¿Quién va a financiar el nuevo parque?"
+  }
  },
  "lex-gain-noun": {
   "0": "Su pérdida es nuestra ganancia."
@@ -450,14 +1184,82 @@
  "lex-gas-noun": {
   "1": "¿Dónde pago la gasolina?"
  },
+ "lex-go-noun": {
+  "0": {
+   "en": "Wait, it's my go now.",
+   "es": "Espera, ahora es mi turno."
+  },
+  "1": {
+   "en": "Let me have a go at it.",
+   "es": "Déjame intentarlo."
+  }
+ },
+ "lex-goal-noun": {
+  "0": {
+   "en": "My goal is to speak English well.",
+   "es": "Mi meta es hablar bien inglés."
+  }
+ },
+ "lex-gold-adj": {
+  "0": {
+   "en": "She wears a gold ring.",
+   "es": "Ella usa un anillo de oro."
+  }
+ },
+ "lex-gold-noun": {
+  "1": {
+   "en": "The price of gold went up again.",
+   "es": "El precio del oro volvió a subir."
+  }
+ },
  "lex-good-noun": {
-  "1": "Muchachos, vayan y pásenla bien."
+  "0": {
+   "en": "This medicine will do you good.",
+   "es": "Esta medicina te va a hacer bien."
+  },
+  "1": {
+   "en": "She always tries to do good for others.",
+   "es": "Ella siempre trata de hacer el bien a los demás."
+  }
+ },
+ "lex-grant-noun": {
+  "0": {
+   "en": "She got a grant to study in Toronto.",
+   "es": "Le dieron una beca para estudiar en Toronto."
+  },
+  "1": {
+   "en": "The city gives grants to small businesses.",
+   "es": "La ciudad da apoyos a los pequeños negocios."
+  }
  },
  "lex-green-noun": {
-  "0": "La luz verde significa que puedes avanzar."
+  "0": {
+   "en": "Green is a nice color for a kitchen.",
+   "es": "El verde es un buen color para una cocina."
+  }
  },
  "lex-hair-noun": {
   "1": "¿Qué se hizo en el pelo?"
+ },
+ "lex-half-adj": {
+  "0": {
+   "en": "I only work a half day on Fridays.",
+   "es": "Los viernes solo trabajo medio día."
+  },
+  "1": {
+   "en": "We waited a half hour for the bus.",
+   "es": "Esperamos el camión media hora."
+  }
+ },
+ "lex-half-adv": {
+  "0": {
+   "en": "The glass is half empty.",
+   "es": "El vaso está medio vacío."
+  },
+  "1": {
+   "en": "I was half asleep when you called.",
+   "es": "Estaba medio dormido cuando llamaste."
+  }
  },
  "lex-hand-verb": {
   "0": "¿Podrías pasarme esa revista?",
@@ -480,7 +1282,10 @@
  },
  "lex-high-noun": {
   "0": "Las acciones alcanzaron su punto más alto en julio pasado.",
-  "1": "Ya era hora de que alguien hiciera algo con el alto costo de la atención médica."
+  "1": {
+   "en": "Today's high will be twenty degrees.",
+   "es": "La máxima de hoy será de veinte grados."
+  }
  },
  "lex-him-pron": {
   "0": "No sé por qué no te cae bien."
@@ -488,8 +1293,21 @@
  "lex-himself-pron": {
   "1": "\"Quiero ese libro\", se dijo a sí mismo."
  },
+ "lex-hit-noun": {
+  "0": {
+   "en": "That song was a big hit last summer.",
+   "es": "Esa canción fue un gran éxito el verano pasado."
+  },
+  "1": {
+   "en": "He took a hard hit to the head.",
+   "es": "Recibió un golpe fuerte en la cabeza."
+  }
+ },
  "lex-hold-verb": {
-  "0": "Tienes que contenerte."
+  "0": {
+   "en": "Can you hold my bag, please?",
+   "es": "¿Me puedes sostener la bolsa, por favor?"
+  }
  },
  "lex-hope-noun": {
   "0": "Toda su esperanza se había perdido."
@@ -503,23 +1321,87 @@
  "lex-hotel-noun": {
   "1": "Antes había un hotel por aquí."
  },
+ "lex-human-noun": {
+  "1": {
+   "en": "Dogs understand humans very well.",
+   "es": "Los perros entienden muy bien a los humanos."
+  }
+ },
  "lex-important-adj": {
   "1": "Hice lo que era importante para mí."
  },
+ "lex-in-adj": {
+  "0": {
+   "en": "Is the doctor in today?",
+   "es": "¿Está el doctor hoy?"
+  },
+  "1": {
+   "en": "Big jackets are in this winter.",
+   "es": "Las chamarras grandes están de moda este invierno."
+  }
+ },
+ "lex-in-adv": {
+  "0": {
+   "en": "It's cold outside, please come in.",
+   "es": "Hace frío afuera, por favor pasa."
+  },
+  "1": {
+   "en": "We stayed in and watched a movie.",
+   "es": "Nos quedamos en casa y vimos una película."
+  }
+ },
+ "lex-individual-noun": {
+  "0": {
+   "en": "Each individual must show an ID.",
+   "es": "Cada persona debe mostrar una identificación."
+  }
+ },
  "lex-inside-adv": {
-  "1": "No puedo ver dentro de tu cabeza."
+  "1": {
+   "en": "It's cold, let's go inside.",
+   "es": "Hace frío, vamos adentro."
+  }
+ },
+ "lex-inside-noun": {
+  "1": {
+   "en": "The inside of the car is very clean.",
+   "es": "El interior del carro está muy limpio."
+  }
  },
  "lex-instead-adv": {
-  "0": "Voy a ir a verlo yo en vez de ti."
+  "0": "Voy a ir a verlo yo en vez de ti.",
+  "1": {
+   "en": "There was no coffee, so I drank tea instead.",
+   "es": "No había café, así que mejor tomé té."
+  }
+ },
+ "lex-interest-noun": {
+  "0": {
+   "en": "She shows a lot of interest in cooking.",
+   "es": "Ella muestra mucho interés por la cocina."
+  }
  },
  "lex-international-adj": {
-  "0": "Mi corazón es francés, ¡pero mi trasero es internacional!"
+  "0": {
+   "en": "We landed at the international airport.",
+   "es": "Aterrizamos en el aeropuerto internacional."
+  }
  },
  "lex-its-det": {
   "0": "Por favor, regrésalo a su lugar."
  },
  "lex-january-noun": {
   "1": "Conocí a Tom en enero de este año."
+ },
+ "lex-just-adj": {
+  "0": {
+   "en": "The judge made a just decision.",
+   "es": "El juez tomó una decisión justa."
+  },
+  "1": {
+   "en": "He is a just and honest boss.",
+   "es": "Es un jefe justo y honesto."
+  }
  },
  "lex-keep-verb": {
   "1": "¿No quieres que me lo quede?"
@@ -528,7 +1410,10 @@
   "0": "No quieres saber lo que pienso."
  },
  "lex-labour-noun": {
-  "1": "Julia Gillard, la primera mujer en ser primera ministra de Australia, fue destituida como líder del Partido Laborista."
+  "1": {
+   "en": "The bill includes parts and labour.",
+   "es": "La cuenta incluye piezas y mano de obra."
+  }
  },
  "lex-language-noun": {
   "0": "Deberías cuidar tu lenguaje cuando hables con ella.",
@@ -538,8 +1423,20 @@
   "0": "Fue la semana pasada."
  },
  "lex-late-adv": {
-  "0": "Vas a volver a llegar tarde a la escuela.",
-  "1": "Dile que no llegue tarde a la escuela."
+  "0": {
+   "en": "I got home late last night.",
+   "es": "Llegué tarde a casa anoche."
+  },
+  "1": {
+   "en": "The bus arrived late again.",
+   "es": "El camión llegó tarde otra vez."
+  }
+ },
+ "lex-lead-noun": {
+  "1": {
+   "en": "Our team has a two-goal lead.",
+   "es": "Nuestro equipo lleva una ventaja de dos goles."
+  }
  },
  "lex-lead-verb": {
   "0": "Tú nos guías."
@@ -547,21 +1444,72 @@
  "lex-league-noun": {
   "0": "¿Cuánto falta para que empiece la liga?"
  },
+ "lex-least-det": {
+  "0": {
+   "en": "She has the least free time of all of us.",
+   "es": "Ella es la que tiene menos tiempo libre de todos."
+  },
+  "1": {
+   "en": "This car uses the least gas.",
+   "es": "Este carro es el que gasta menos gasolina."
+  }
+ },
  "lex-leave-verb": {
   "1": "Ella no quería que él saliera de la habitación."
  },
+ "lex-left-adj": {
+  "1": {
+   "en": "I broke my left arm last year.",
+   "es": "Me rompí el brazo izquierdo el año pasado."
+  }
+ },
  "lex-left-adv": {
-  "1": "Está allá a la izquierda."
+  "1": {
+   "en": "Turn left at the bank.",
+   "es": "Da vuelta a la izquierda en el banco."
+  }
+ },
+ "lex-less-adv": {
+  "0": {
+   "en": "Please talk less and listen more.",
+   "es": "Por favor, habla menos y escucha más."
+  },
+  "1": {
+   "en": "This chair is less comfortable than that one.",
+   "es": "Esta silla es menos cómoda que esa."
+  }
  },
  "lex-letter-noun": {
   "0": "Me tomó tres horas escribir la carta.",
   "1": "¿Qué letra es esta?"
+ },
+ "lex-level-adj": {
+  "1": {
+   "en": "Make sure the shelf is level.",
+   "es": "Asegúrate de que la repisa esté nivelada."
+  }
  },
  "lex-lie-noun": {
   "1": "De ahora en adelante nunca diré una mentira."
  },
  "lex-lie-verb": {
   "0": "¿Por qué mientes?"
+ },
+ "lex-like-other": {
+  "0": {
+   "en": "It was, like, the best day ever.",
+   "es": "Fue, o sea, el mejor día de todos."
+  },
+  "1": {
+   "en": "We waited like two hours for the bus.",
+   "es": "Esperamos como dos horas el camión."
+  }
+ },
+ "lex-like-prep": {
+  "0": {
+   "en": "She looks like her mother.",
+   "es": "Ella se parece a su mamá."
+  }
  },
  "lex-like-verb": {
   "0": "Ella pensó que podría lograr gustarle a él.",
@@ -577,11 +1525,56 @@
   "0": "La policía está intentando vincularme con las muertes de mis papás."
  },
  "lex-little-adj": {
-  "0": "Demasiado poco es igual de malo que demasiado.",
-  "1": "En este momento traigo muy poco dinero."
+  "0": {
+   "en": "We live in a little house.",
+   "es": "Vivimos en una casa pequeña."
+  },
+  "1": {
+   "en": "My little sister is ten years old.",
+   "es": "Mi hermana menor tiene diez años."
+  }
+ },
+ "lex-live-adj": {
+  "0": {
+   "en": "I love live music.",
+   "es": "Me encanta la música en vivo."
+  },
+  "1": {
+   "en": "The store sells live lobsters.",
+   "es": "La tienda vende langostas vivas."
+  }
+ },
+ "lex-local-adj": {
+  "1": {
+   "en": "We buy vegetables from a local farm.",
+   "es": "Compramos verduras de una granja local."
+  }
  },
  "lex-local-noun": {
-  "0": "Todos nuestros hijos van a la escuela de la zona."
+  "0": {
+   "en": "Ask a local for the best place to eat.",
+   "es": "Pregúntale a alguien de la zona dónde se come mejor."
+  }
+ },
+ "lex-long-adv": {
+  "0": {
+   "en": "How long have you lived here?",
+   "es": "¿Cuánto tiempo llevas viviendo aquí?"
+  },
+  "1": {
+   "en": "I can't stay long, I have to work.",
+   "es": "No puedo quedarme mucho tiempo, tengo que trabajar."
+  }
+ },
+ "lex-long-noun": {
+  "0": {
+   "en": "I won't be gone for long.",
+   "es": "No voy a tardar mucho."
+  },
+  "1": {
+   "en": "Before long, you will speak English well.",
+   "es": "Dentro de poco vas a hablar bien inglés."
+  }
  },
  "lex-look-noun": {
   "1": "Él me pidió que le echara un vistazo."
@@ -595,15 +1588,65 @@
  "lex-lot-noun": {
   "0": "Tengo mucho en qué pensar estos días."
  },
+ "lex-low-adv": {
+  "0": {
+   "en": "The plane is flying very low.",
+   "es": "El avión está volando muy bajo."
+  },
+  "1": {
+   "en": "Please talk low so you don't wake the baby.",
+   "es": "Por favor habla bajito para no despertar al bebé."
+  }
+ },
  "lex-low-noun": {
-  "0": "Mantén un perfil bajo."
+  "0": {
+   "en": "Tonight's low will be minus ten degrees.",
+   "es": "La mínima de esta noche será de menos diez grados."
+  },
+  "1": {
+   "en": "Prices hit a new low this week.",
+   "es": "Los precios llegaron a un nuevo mínimo esta semana."
+  }
+ },
+ "lex-major-adj": {
+  "1": {
+   "en": "We had a major problem at work.",
+   "es": "Tuvimos un problema importante en el trabajo."
+  }
+ },
+ "lex-major-noun": {
+  "0": {
+   "en": "What is your major in college?",
+   "es": "¿Qué carrera estudias en la universidad?"
+  },
+  "1": {
+   "en": "She changed her major to nursing.",
+   "es": "Se cambió de carrera a enfermería."
+  }
+ },
+ "lex-make-noun": {
+  "0": {
+   "en": "What make is your car?",
+   "es": "¿De qué marca es tu carro?"
+  },
+  "1": {
+   "en": "This make of phone is very popular.",
+   "es": "Esta marca de celular es muy popular."
+  }
  },
  "lex-make-verb": {
   "0": "¿De verdad quieres ganar algo de dinero?",
   "1": "No voy a llegar a tiempo."
  },
  "lex-making-noun": {
-  "1": "¿Te estás inventando esto?"
+  "0": {
+   "en": "Cheese making takes a lot of time.",
+   "es": "La elaboración de queso toma mucho tiempo."
+  },
+  "1": {
+   "en": "We watched a video about the making of the movie.",
+   "es": "Vimos un video sobre cómo se hizo la película."
+  }
  },
  "lex-manage-verb": {
   "0": "¿Cómo le haces para lograr esto?"
@@ -611,11 +1654,39 @@
  "lex-march-noun": {
   "0": "Me voy a ir en marzo."
  },
+ "lex-mark-noun": {
+  "1": {
+   "en": "I got good marks in math this year.",
+   "es": "Este año saqué buenas calificaciones en matemáticas."
+  }
+ },
  "lex-market-noun": {
   "1": "Hoy vi a ya sabes quién en el mercado."
  },
  "lex-master-verb": {
   "1": "No es nada fácil dominar un idioma extranjero."
+ },
+ "lex-match-verb": {
+  "0": {
+   "en": "Your shoes match your bag.",
+   "es": "Tus zapatos combinan con tu bolsa."
+  }
+ },
+ "lex-may-aux": {
+  "0": {
+   "en": "May I use your bathroom?",
+   "es": "¿Puedo usar su baño?"
+  },
+  "1": {
+   "en": "It may rain this afternoon.",
+   "es": "Puede que llueva esta tarde."
+  }
+ },
+ "lex-medium-noun": {
+  "0": {
+   "en": "Do you have this shirt in a medium?",
+   "es": "¿Tiene esta camisa en talla mediana?"
+  }
  },
  "lex-message-noun": {
   "1": "No me llegó tu mensaje."
@@ -625,6 +1696,16 @@
  },
  "lex-mind-verb": {
   "1": "¿Te importaría si me fuera temprano a casa?"
+ },
+ "lex-mine-verb": {
+  "0": {
+   "en": "They mine gold in this area.",
+   "es": "En esta zona extraen oro."
+  },
+  "1": {
+   "en": "My uncle mined coal for twenty years.",
+   "es": "Mi tío extrajo carbón durante veinte años."
+  }
  },
  "lex-minute-noun": {
   "1": "¿Los necesitas ahora mismo?"
@@ -641,8 +1722,47 @@
  "lex-movie-noun": {
   "1": "¿Por qué no vamos a ver una película?"
  },
+ "lex-much-adv": {
+  "0": {
+   "en": "Thank you very much for your help.",
+   "es": "Muchas gracias por tu ayuda."
+  }
+ },
+ "lex-much-det": {
+  "0": {
+   "en": "I don't have much time today.",
+   "es": "No tengo mucho tiempo hoy."
+  },
+  "1": {
+   "en": "We don't have much food at home.",
+   "es": "No tenemos mucha comida en casa."
+  }
+ },
+ "lex-murder-verb": {
+  "1": {
+   "en": "The man was murdered in his home.",
+   "es": "El hombre fue asesinado en su casa."
+  }
+ },
+ "lex-national-noun": {
+  "0": {
+   "en": "He is a Mexican national living in Canada.",
+   "es": "Es un ciudadano mexicano que vive en Canadá."
+  },
+  "1": {
+   "en": "Foreign nationals need a visa to enter.",
+   "es": "Los ciudadanos extranjeros necesitan visa para entrar."
+  }
+ },
  "lex-natural-noun": {
-  "0": "¿Cuál es el color natural de tu pelo?"
+  "0": {
+   "en": "She's a natural at dancing.",
+   "es": "Tiene un talento natural para el baile."
+  },
+  "1": {
+   "en": "You're a natural with kids.",
+   "es": "Tienes un don natural con los niños."
+  }
  },
  "lex-network-noun": {
   "0": "Su trabajo es conectar las computadoras a la red."
@@ -650,20 +1770,83 @@
  "lex-never-adv": {
   "0": "Ellos nunca habían visto nuestra casa."
  },
+ "lex-next-adj": {
+  "0": {
+   "en": "See you next week!",
+   "es": "¡Nos vemos la próxima semana!"
+  }
+ },
  "lex-next-adv": {
-  "0": "Agarra eso y guárdalo en esto. Ponlos junto a eso."
+  "0": {
+   "en": "What do we do next?",
+   "es": "¿Qué hacemos después?"
+  },
+  "1": {
+   "en": "First wash the rice, next add water.",
+   "es": "Primero lava el arroz, luego agrega agua."
+  }
+ },
+ "lex-no-other": {
+  "0": {
+   "en": "No, I don't want more coffee.",
+   "es": "No, ya no quiero más café."
+  },
+  "1": {
+   "en": "No, thank you. I'm fine.",
+   "es": "No, gracias. Estoy bien."
+  }
  },
  "lex-north-adj": {
-  "0": "¿Hacia dónde está el norte?"
+  "0": {
+   "en": "We live in the north part of town.",
+   "es": "Vivimos en la zona norte de la ciudad."
+  },
+  "1": {
+   "en": "The north side of the house is cold.",
+   "es": "El lado norte de la casa es frío."
+  }
  },
  "lex-not-adv": {
   "1": "No estoy seguro de saber qué hacer."
  },
+ "lex-note-verb": {
+  "0": {
+   "en": "Please note that the office is closed on Monday.",
+   "es": "Toma en cuenta que la oficina está cerrada el lunes."
+  },
+  "1": {
+   "en": "I noted his phone number on a piece of paper.",
+   "es": "Anoté su número de teléfono en un papel."
+  }
+ },
  "lex-november-noun": {
   "1": "La gente votó en noviembre."
  },
+ "lex-now-noun": {
+  "0": {
+   "en": "That's all for now, thank you.",
+   "es": "Eso es todo por ahora, gracias."
+  },
+  "1": {
+   "en": "Until now, everything has gone well.",
+   "es": "Hasta ahora, todo ha salido bien."
+  }
+ },
+ "lex-numb-verb": {
+  "0": {
+   "en": "The cold numbed my fingers.",
+   "es": "El frío me entumeció los dedos."
+  },
+  "1": {
+   "en": "The dentist will numb your mouth first.",
+   "es": "Primero el dentista te va a dormir la boca."
+  }
+ },
  "lex-off-adj": {
-  "1": "¿Por qué apagaste la luz?"
+  "1": {
+   "en": "Make sure the stove is off.",
+   "es": "Asegúrate de que la estufa esté apagada."
+  }
  },
  "lex-offer-noun": {
   "0": "Vine a hacerte una oferta."
@@ -675,11 +1858,50 @@
  "lex-old-adj": {
   "0": "¿Cuál es más viejo, este libro o aquel?"
  },
+ "lex-on-adv": {
+  "0": {
+   "en": "Please go on, I'm listening.",
+   "es": "Por favor, sigue, te estoy escuchando."
+  }
+ },
+ "lex-on-prep": {
+  "1": {
+   "en": "Your keys are on the table.",
+   "es": "Tus llaves están en la mesa."
+  }
+ },
  "lex-one-noun": {
-  "1": "¿Eres tú quien llamó a la policía?"
+  "0": {
+   "en": "Press one for English.",
+   "es": "Marque uno para inglés."
+  },
+  "1": {
+   "en": "Our team is number one this year.",
+   "es": "Nuestro equipo es el número uno este año."
+  }
+ },
+ "lex-one-num": {
+  "0": {
+   "en": "I have one brother and two sisters.",
+   "es": "Tengo un hermano y dos hermanas."
+  }
  },
  "lex-one-pron": {
+  "0": {
+   "en": "I like the red one better.",
+   "es": "Me gusta más el rojo."
+  },
   "1": "¿Por qué no pruebas uno de estos?"
+ },
+ "lex-online-adj": {
+  "0": {
+   "en": "I'm taking an online English course.",
+   "es": "Estoy tomando un curso de inglés en línea."
+  },
+  "1": {
+   "en": "Online shopping is very easy.",
+   "es": "Comprar por internet es muy fácil."
+  }
  },
  "lex-only-adv": {
   "1": "Solo tienes que hacer lo que te dijeron."
@@ -688,7 +1910,14 @@
   "1": "Ambos eventos están abiertos al público."
  },
  "lex-open-noun": {
-  "1": "No puedo mantener los ojos abiertos."
+  "0": {
+   "en": "We like to eat out in the open.",
+   "es": "Nos gusta comer al aire libre."
+  },
+  "1": {
+   "en": "She watched the Canadian Open on TV.",
+   "es": "Ella vio el Abierto de Canadá en la tele."
+  }
  },
  "lex-open-verb": {
   "1": "¿A qué hora abren?"
@@ -699,38 +1928,151 @@
  "lex-order-verb": {
   "1": "Podría ordenarte que te quedaras."
  },
+ "lex-original-adj": {
+  "1": {
+   "en": "I still have the original receipt.",
+   "es": "Todavía tengo el recibo original."
+  }
+ },
+ "lex-original-noun": {
+  "0": {
+   "en": "This is a copy; the original is in a museum.",
+   "es": "Esta es una copia; el original está en un museo."
+  }
+ },
  "lex-our-det": {
   "1": "Todos nuestros hijos van a la escuela de la colonia."
  },
+ "lex-out-adv": {
+  "1": {
+   "en": "Let's eat out tonight.",
+   "es": "Vamos a comer fuera esta noche."
+  }
+ },
  "lex-out-interj": {
-  "0": "¿Quieres salir a jugar?"
+  "0": {
+   "en": "Out! Get out of my kitchen now!",
+   "es": "¡Fuera! ¡Sal de mi cocina ahora!"
+  },
+  "1": {
+   "en": "Out! The dog can't stay in here.",
+   "es": "¡Fuera! El perro no puede estar aquí adentro."
+  }
+ },
+ "lex-outside-adj": {
+  "0": {
+   "en": "The outside walls need new paint.",
+   "es": "Las paredes exteriores necesitan pintura nueva."
+  },
+  "1": {
+   "en": "We sat at an outside table.",
+   "es": "Nos sentamos en una mesa de afuera."
+  }
  },
  "lex-outside-adv": {
   "1": "Hay mucha gente afuera."
  },
+ "lex-outside-noun": {
+  "1": {
+   "en": "The outside of the box is wet.",
+   "es": "La parte de afuera de la caja está mojada."
+  }
+ },
  "lex-over-prep": {
-  "1": "Está allá a la izquierda."
+  "0": {
+   "en": "There is a bridge over the river.",
+   "es": "Hay un puente sobre el río."
+  },
+  "1": {
+   "en": "The tickets cost over fifty dollars.",
+   "es": "Los boletos cuestan más de cincuenta dólares."
+  }
+ },
+ "lex-page-verb": {
+  "0": {
+   "en": "They paged the doctor over the speakers.",
+   "es": "Llamaron al doctor por el altavoz."
+  },
+  "1": {
+   "en": "Please page me when my table is ready.",
+   "es": "Por favor, llámeme cuando mi mesa esté lista."
+  }
  },
  "lex-partner-noun": {
   "1": "No tengo pareja."
  },
+ "lex-party-noun": {
+  "0": {
+   "en": "Are you coming to my birthday party?",
+   "es": "¿Vas a venir a mi fiesta de cumpleaños?"
+  }
+ },
+ "lex-pass-noun": {
+  "1": {
+   "en": "I bought a monthly bus pass.",
+   "es": "Compré un pase mensual para el camión."
+  }
+ },
  "lex-pass-verb": {
-  "0": "Esta vez voy a tener que decir que no."
+  "0": "Esta vez voy a tener que decir que no.",
+  "1": {
+   "en": "Can you pass me the salt, please?",
+   "es": "¿Me pasas la sal, por favor?"
+  }
+ },
+ "lex-past-adj": {
+  "1": {
+   "en": "I was very busy this past week.",
+   "es": "Estuve muy ocupado esta última semana."
+  }
+ },
+ "lex-patient-noun": {
+  "0": {
+   "en": "The doctor has many patients today.",
+   "es": "El doctor tiene muchos pacientes hoy."
+  },
+  "1": {
+   "en": "The nurse is talking to a patient.",
+   "es": "La enfermera está hablando con un paciente."
+  }
  },
  "lex-pay-verb": {
   "0": "Recibes lo que pagas."
  },
+ "lex-people-noun": {
+  "1": {
+   "en": "Many people live in this building.",
+   "es": "Mucha gente vive en este edificio."
+  }
+ },
  "lex-period-noun": {
   "0": "Se me atrasó el periodo."
  },
+ "lex-photo-verb": {
+  "0": {
+   "en": "She loves to photo old buildings.",
+   "es": "Le encanta fotografiar edificios viejos."
+  },
+  "1": {
+   "en": "I want to photo the sunset tonight.",
+   "es": "Quiero fotografiar el atardecer esta noche."
+  }
+ },
  "lex-pick-noun": {
-  "1": "Tengo que pasar por él a las cinco."
+  "1": {
+   "en": "Who is your pick to win the game?",
+   "es": "¿Quién es tu favorito para ganar el partido?"
+  }
  },
  "lex-plant-noun": {
   "1": "¿Les hablas a tus plantas?"
  },
  "lex-play-noun": {
-  "0": "La obra empezó exactamente a tiempo."
+  "0": "La obra empezó exactamente a tiempo.",
+  "1": {
+   "en": "We went to see a play downtown.",
+   "es": "Fuimos a ver una obra de teatro al centro."
+  }
  },
  "lex-player-noun": {
   "1": "Cada jugador dio lo mejor de sí mismo."
@@ -743,6 +2085,16 @@
  },
  "lex-political-adj": {
   "1": "Había perdido todo su poder político."
+ },
+ "lex-pop-verb": {
+  "0": {
+   "en": "The balloon popped and the baby laughed.",
+   "es": "El globo reventó y el bebé se rio."
+  },
+  "1": {
+   "en": "I'll pop into the store for some milk.",
+   "es": "Voy a pasar a la tienda por leche."
+  }
  },
  "lex-position-noun": {
   "0": "No estoy en posición de contestar."
@@ -757,6 +2109,12 @@
   "0": "¿Hasta dónde estás dispuesto a llegar?",
   "1": "Necesitamos un poco más de tiempo para prepararnos."
  },
+ "lex-present-noun": {
+  "0": {
+   "en": "Thank you for the birthday present!",
+   "es": "¡Gracias por el regalo de cumpleaños!"
+  }
+ },
  "lex-present-verb": {
   "1": "Vamos a presentar nuestra idea al comité."
  },
@@ -766,11 +2124,67 @@
  "lex-pretty-adj": {
   "1": "Ella es muy bonita."
  },
+ "lex-private-adj": {
+  "1": {
+   "en": "This is a private beach.",
+   "es": "Esta es una playa privada."
+  }
+ },
+ "lex-private-noun": {
+  "0": {
+   "en": "Can we talk in private?",
+   "es": "¿Podemos hablar en privado?"
+  },
+  "1": {
+   "en": "My grandfather was a private in the army.",
+   "es": "Mi abuelo fue soldado raso en el ejército."
+  }
+ },
  "lex-problem-noun": {
   "0": "El problema es que está demasiado lejos."
  },
+ "lex-process-verb": {
+  "1": {
+   "en": "Your application will take weeks to process.",
+   "es": "Procesar tu solicitud tomará varias semanas."
+  }
+ },
+ "lex-produce-verb": {
+  "1": {
+   "en": "This factory produces cars and trucks.",
+   "es": "Esta fábrica produce carros y camiones."
+  }
+ },
+ "lex-professional-noun": {
+  "1": {
+   "en": "We should call a professional to fix the roof.",
+   "es": "Deberíamos llamar a un profesional para arreglar el techo."
+  }
+ },
  "lex-program-noun": {
   "1": "¿Me podría dar un programa?"
+ },
+ "lex-project-verb": {
+  "0": {
+   "en": "They projected the movie on the wall.",
+   "es": "Proyectaron la película en la pared."
+  },
+  "1": {
+   "en": "The company projects more sales next year.",
+   "es": "La empresa proyecta más ventas para el próximo año."
+  }
+ },
+ "lex-public-adj": {
+  "0": {
+   "en": "Is there a public library near here?",
+   "es": "¿Hay una biblioteca pública cerca de aquí?"
+  }
+ },
+ "lex-public-noun": {
+  "1": {
+   "en": "This park is closed to the public today.",
+   "es": "Hoy este parque está cerrado al público."
+  }
  },
  "lex-pull-noun": {
   "1": "Le dio un buen jalón a la cuerda."
@@ -780,10 +2194,21 @@
   "1": "¡No me tomes el pelo!"
  },
  "lex-push-noun": {
-  "0": "Le dimos un empujón al carro."
+  "0": "Le dimos un empujón al carro.",
+  "1": {
+   "en": "The door opened with one push.",
+   "es": "La puerta se abrió con un solo empujón."
+  }
  },
  "lex-quick-noun": {
-  "0": "Solo quiero echar un vistazo rápido."
+  "0": {
+   "en": "He bites his nails to the quick.",
+   "es": "Se muerde las uñas hasta la carne viva."
+  },
+  "1": {
+   "en": "Don't cut your nails down to the quick.",
+   "es": "No te cortes las uñas hasta la carne viva."
+  }
  },
  "lex-race-noun": {
   "0": "Ahora era una carrera contra el tiempo."
@@ -794,11 +2219,46 @@
  "lex-raise-noun": {
   "0": "No me dieron un aumento."
  },
+ "lex-range-noun": {
+  "0": {
+   "en": "The price range is from ten to twenty dollars.",
+   "es": "El rango de precios va de diez a veinte dólares."
+  }
+ },
  "lex-rather-adv": {
   "0": "Él es maestro más que escritor."
  },
+ "lex-real-noun": {
+  "0": {
+   "en": "A real was an old Spanish coin.",
+   "es": "Un real era una moneda española antigua."
+  },
+  "1": {
+   "en": "My grandfather kept an old silver real.",
+   "es": "Mi abuelo guardaba un real antiguo de plata."
+  }
+ },
  "lex-really-interj": {
-  "0": "¿De verdad ya encontraste un nuevo trabajo?"
+  "0": {
+   "en": "Really? You moved to Canada?",
+   "es": "¿En serio? ¿Te mudaste a Canadá?"
+  },
+  "1": {
+   "en": "Really? That's great news!",
+   "es": "¿De verdad? ¡Qué buena noticia!"
+  }
+ },
+ "lex-record-verb": {
+  "1": {
+   "en": "Can I record our conversation?",
+   "es": "¿Puedo grabar nuestra conversación?"
+  }
+ },
+ "lex-red-noun": {
+  "1": {
+   "en": "She looks beautiful in red.",
+   "es": "Se ve hermosa de rojo."
+  }
  },
  "lex-refer-verb": {
   "0": "Suelo consultar el diccionario."
@@ -806,36 +2266,130 @@
  "lex-regard-verb": {
   "0": "Lo consideramos un gran hombre."
  },
+ "lex-release-noun": {
+  "0": {
+   "en": "The movie's release is next Friday.",
+   "es": "El estreno de la película es el próximo viernes."
+  },
+  "1": {
+   "en": "Everyone was happy about his release from jail.",
+   "es": "Todos se alegraron de su liberación de la cárcel."
+  }
+ },
  "lex-remember-verb": {
   "1": "No recuerdo haber hecho eso nunca."
  },
  "lex-require-verb": {
-  "0": "¿Educación física es una materia obligatoria?"
+  "0": {
+   "en": "This job requires a driver's license.",
+   "es": "Este trabajo requiere licencia de manejo."
+  }
+ },
+ "lex-research-verb": {
+  "0": {
+   "en": "I researched the best schools for my kids.",
+   "es": "Investigué cuáles son las mejores escuelas para mis hijos."
+  },
+  "1": {
+   "en": "She is researching jobs in Vancouver.",
+   "es": "Está investigando opciones de trabajo en Vancouver."
+  }
+ },
+ "lex-respect-noun": {
+  "1": {
+   "en": "Show some respect to your grandparents.",
+   "es": "Muéstrales respeto a tus abuelos."
+  }
  },
  "lex-rest-noun": {
-  "0": "Ahora necesitas descansar."
+  "0": {
+   "en": "I need a short rest after lunch.",
+   "es": "Necesito un descanso corto después de comer."
+  }
  },
  "lex-result-noun": {
   "0": "No deberías menospreciar este resultado."
  },
+ "lex-result-verb": {
+  "0": {
+   "en": "The accident resulted in a lot of traffic.",
+   "es": "El accidente provocó mucho tráfico."
+  },
+  "1": {
+   "en": "Eating too much sugar can result in health problems.",
+   "es": "Comer mucho azúcar puede causar problemas de salud."
+  }
+ },
+ "lex-review-noun": {
+  "0": {
+   "en": "I always read the reviews before I buy something.",
+   "es": "Siempre leo las reseñas antes de comprar algo."
+  },
+  "1": {
+   "en": "My boss gave me a good review.",
+   "es": "Mi jefe me dio una buena evaluación."
+  }
+ },
  "lex-review-verb": {
-  "1": "Todas las entradas están sujetas a revisión una vez agregadas."
+  "1": {
+   "en": "Please review your answers before you finish.",
+   "es": "Por favor, revisa tus respuestas antes de terminar."
+  }
  },
  "lex-ride-verb": {
   "1": "Me gusta montar a caballo de vez en cuando."
  },
+ "lex-right-adj": {
+  "0": {
+   "en": "Is this the right address?",
+   "es": "¿Es esta la dirección correcta?"
+  },
+  "1": {
+   "en": "I write with my right hand.",
+   "es": "Escribo con la mano derecha."
+  }
+ },
+ "lex-right-adv": {
+  "0": {
+   "en": "Wait here, I'll be right back.",
+   "es": "Espera aquí, ahorita regreso."
+  },
+  "1": {
+   "en": "Turn right at the next light.",
+   "es": "Da vuelta a la derecha en el próximo semáforo."
+  }
+ },
+ "lex-right-noun": {
+  "1": {
+   "en": "The bank is on the right.",
+   "es": "El banco está a la derecha."
+  }
+ },
  "lex-rise-noun": {
-  "0": "Si quieres provocar a la gente, simplemente di la verdad.",
+  "0": {
+   "en": "There was a big rise in rent this year.",
+   "es": "Este año hubo un gran aumento en la renta."
+  },
   "1": "¿Por qué rechazaste su petición de aumento de sueldo?"
  },
  "lex-rise-verb": {
-  "1": "Pégale a la pelota cuando vaya subiendo."
+  "1": {
+   "en": "The sun rises early in summer.",
+   "es": "En verano el sol sale temprano."
+  }
  },
  "lex-road-noun": {
   "1": "Lo vi cruzar la calle."
  },
  "lex-rock-verb": {
-  "1": "Estaba duro como piedra."
+  "0": {
+   "en": "She rocked the baby to sleep.",
+   "es": "Meció al bebé hasta que se durmió."
+  },
+  "1": {
+   "en": "The small boat rocked in the wind.",
+   "es": "La lanchita se mecía con el viento."
+  }
  },
  "lex-role-noun": {
   "0": "Una chica muy bonita interpreta el papel."
@@ -846,16 +2400,68 @@
  "lex-room-noun": {
   "0": "Todas las personas en este cuarto son hombres."
  },
+ "lex-round-noun": {
+  "0": {
+   "en": "The next round of drinks is on me.",
+   "es": "La siguiente ronda la pago yo."
+  },
+  "1": {
+   "en": "He won the fight in the third round.",
+   "es": "Ganó la pelea en el tercer asalto."
+  }
+ },
+ "lex-rule-verb": {
+  "0": {
+   "en": "The king ruled the country for forty years.",
+   "es": "El rey gobernó el país durante cuarenta años."
+  },
+  "1": {
+   "en": "The judge ruled in our favor.",
+   "es": "El juez falló a nuestro favor."
+  }
+ },
+ "lex-russian-noun": {
+  "0": {
+   "en": "My neighbor is a Russian from Moscow.",
+   "es": "Mi vecino es un ruso de Moscú."
+  },
+  "1": {
+   "en": "She speaks Russian with her mother.",
+   "es": "Ella habla ruso con su mamá."
+  }
+ },
  "lex-school-noun": {
   "0": "¿Cuántas escuelas hay en su ciudad?",
   "1": "¿Tu escuela está lejos de tu casa?"
  },
  "lex-school-verb": {
-  "0": "Solía ir a la escuela con él.",
-  "1": "Ya casi es hora de ir a la escuela."
+  "0": {
+   "en": "She schools her kids at home.",
+   "es": "Ella educa a sus hijos en casa."
+  },
+  "1": {
+   "en": "He was schooled in Mexico and Canada.",
+   "es": "Él fue educado en México y en Canadá."
+  }
  },
  "lex-score-noun": {
   "1": "Casi saqué calificación perfecta."
+ },
+ "lex-score-verb": {
+  "1": {
+   "en": "She scored ninety on the test.",
+   "es": "Sacó noventa en el examen."
+  }
+ },
+ "lex-second-noun": {
+  "0": {
+   "en": "Wait a second, please.",
+   "es": "Espera un segundo, por favor."
+  },
+  "1": {
+   "en": "The rice needs thirty more seconds.",
+   "es": "El arroz necesita treinta segundos más."
+  }
  },
  "lex-security-noun": {
   "1": "¿Alguien puede llamar a seguridad?"
@@ -870,17 +2476,106 @@
  "lex-september-noun": {
   "0": "Entró a esta escuela en septiembre del año pasado."
  },
+ "lex-serve-verb": {
+  "0": {
+   "en": "They serve breakfast until eleven.",
+   "es": "Sirven el desayuno hasta las once."
+  }
+ },
  "lex-service-noun": {
   "1": "La comida es muy buena, y el servicio también."
+ },
+ "lex-set-adj": {
+  "0": {
+   "en": "Are you all set for the trip?",
+   "es": "¿Ya estás listo para el viaje?"
+  },
+  "1": {
+   "en": "The price is set, so we can't change it.",
+   "es": "El precio ya está fijo, así que no lo podemos cambiar."
+  }
+ },
+ "lex-set-verb": {
+  "0": {
+   "en": "Please set the table for dinner.",
+   "es": "Por favor, pon la mesa para la cena."
+  },
+  "1": {
+   "en": "I set my alarm for six.",
+   "es": "Puse mi alarma a las seis."
+  }
  },
  "lex-several-det": {
   "0": "Ya llevo varias horas trabajando aquí."
  },
+ "lex-sex-noun": {
+  "0": {
+   "en": "Please write your name, age and sex on the form.",
+   "es": "Escribe tu nombre, edad y sexo en el formulario."
+  },
+  "1": {
+   "en": "Do you know the baby's sex yet?",
+   "es": "¿Ya saben el sexo del bebé?"
+  }
+ },
+ "lex-ship-verb": {
+  "0": {
+   "en": "We ship orders every Monday.",
+   "es": "Enviamos los pedidos todos los lunes."
+  },
+  "1": {
+   "en": "They shipped my package yesterday.",
+   "es": "Ayer enviaron mi paquete."
+  }
+ },
+ "lex-shit-interj": {
+  "0": {
+   "en": "Shit! I'm late for work.",
+   "es": "¡Chin! Voy tarde al trabajo."
+  },
+  "1": {
+   "en": "Shit, I left my phone at home.",
+   "es": "¡Chin, dejé el celular en la casa!"
+  }
+ },
  "lex-shit-verb": {
-  "0": "¡Chinga tu madre!"
+  "0": {
+   "en": "The dog shit on the neighbor's lawn again.",
+   "es": "El perro se cagó otra vez en el pasto del vecino."
+  }
+ },
+ "lex-shoot-noun": {
+  "0": {
+   "en": "We have a photo shoot tomorrow.",
+   "es": "Mañana tenemos una sesión de fotos."
+  },
+  "1": {
+   "en": "The movie shoot took three months.",
+   "es": "El rodaje de la película duró tres meses."
+  }
  },
  "lex-short-adj": {
   "0": "Suelen decir que la vida es corta."
+ },
+ "lex-short-noun": {
+  "0": {
+   "en": "I'm wearing shorts because it's hot.",
+   "es": "Traigo shorts porque hace calor."
+  },
+  "1": {
+   "en": "We watched a short before the movie.",
+   "es": "Vimos un cortometraje antes de la película."
+  }
+ },
+ "lex-shot-adj": {
+  "0": {
+   "en": "These old boots are shot.",
+   "es": "Estas botas viejas ya están arruinadas."
+  },
+  "1": {
+   "en": "After that long week, I'm totally shot.",
+   "es": "Después de esa semana tan larga, estoy agotado."
+  }
  },
  "lex-shot-noun": {
   "0": "Solo fue un intento a ciegas."
@@ -888,6 +2583,32 @@
  "lex-sign-noun": {
   "0": "Tom no entendía lo que significaba la señal.",
   "1": "¿Qué significa este letrero?"
+ },
+ "lex-simple-noun": {
+  "0": {
+   "en": "Grandma made a simple from wild herbs.",
+   "es": "La abuela preparó un remedio con hierbas silvestres."
+  },
+  "1": {
+   "en": "This old book lists many simples for colds.",
+   "es": "Este libro viejo trae muchos remedios de hierbas para el resfriado."
+  }
+ },
+ "lex-since-conj": {
+  "0": {
+   "en": "Since it's raining, let's stay home.",
+   "es": "Como está lloviendo, quedémonos en casa."
+  }
+ },
+ "lex-single-noun": {
+  "0": {
+   "en": "Their new single is on the radio.",
+   "es": "Su nuevo sencillo está sonando en la radio."
+  },
+  "1": {
+   "en": "This app helps singles meet new people.",
+   "es": "Esta app ayuda a los solteros a conocer gente nueva."
+  }
  },
  "lex-sit-verb": {
   "1": "¿Me puedo sentar a tu lado?"
@@ -903,13 +2624,45 @@
   "1": "Estoy buscando un lugar donde dormir."
  },
  "lex-so-adv": {
-  "0": "¿Por qué eres tan bueno para eso?"
+  "0": "¿Por qué eres tan bueno para eso?",
+  "1": {
+   "en": "I'm so happy to see you!",
+   "es": "¡Estoy tan feliz de verte!"
+  }
+ },
+ "lex-so-conj": {
+  "0": {
+   "en": "It was raining, so I took a taxi.",
+   "es": "Estaba lloviendo, así que tomé un taxi."
+  }
  },
  "lex-society-noun": {
   "1": "La sociedad lo nombró presidente."
  },
+ "lex-some-det": {
+  "0": {
+   "en": "I need some milk for the coffee.",
+   "es": "Necesito algo de leche para el café."
+  }
+ },
+ "lex-some-pron": {
+  "0": {
+   "en": "I made cookies. Do you want some?",
+   "es": "Hice galletas. ¿Quieres algunas?"
+  },
+  "1": {
+   "en": "Some of my friends live in Calgary.",
+   "es": "Algunos de mis amigos viven en Calgary."
+  }
+ },
  "lex-something-pron": {
   "0": "Creo que tengo algo que quizás quieras."
+ },
+ "lex-son-noun": {
+  "1": {
+   "en": "My son starts school in September.",
+   "es": "Mi hijo entra a la escuela en septiembre."
+  }
  },
  "lex-soon-adv": {
   "1": "Te devuelvo la llamada en cuanto pueda."
@@ -917,8 +2670,74 @@
  "lex-sorry-adj": {
   "0": "Lamentamos no poder ayudarlos."
  },
+ "lex-sorry-interj": {
+  "0": {
+   "en": "Sorry, I'm late again!",
+   "es": "¡Perdón, otra vez llegué tarde!"
+  },
+  "1": {
+   "en": "Sorry, can you repeat that?",
+   "es": "Perdón, ¿puedes repetir eso?"
+  }
+ },
  "lex-sort-noun": {
   "0": "Ese tipo de cosas no me interesan."
+ },
+ "lex-sort-verb": {
+  "0": {
+   "en": "Please sort the clothes by color.",
+   "es": "Por favor, separa la ropa por colores."
+  },
+  "1": {
+   "en": "I sorted my emails this morning.",
+   "es": "Hoy en la mañana ordené mis correos."
+  }
+ },
+ "lex-sound-verb": {
+  "0": {
+   "en": "The alarm sounds at six every morning.",
+   "es": "La alarma suena a las seis todas las mañanas."
+  }
+ },
+ "lex-south-adj": {
+  "0": {
+   "en": "We live on the south side of the city.",
+   "es": "Vivimos en la zona sur de la ciudad."
+  },
+  "1": {
+   "en": "Take the south exit of the station.",
+   "es": "Toma la salida sur de la estación."
+  }
+ },
+ "lex-south-adv": {
+  "0": {
+   "en": "Birds fly south in the winter.",
+   "es": "Las aves vuelan al sur en invierno."
+  },
+  "1": {
+   "en": "Drive south for about ten minutes.",
+   "es": "Maneja hacia el sur unos diez minutos."
+  }
+ },
+ "lex-special-noun": {
+  "0": {
+   "en": "Today's special is chicken soup.",
+   "es": "El especial de hoy es sopa de pollo."
+  },
+  "1": {
+   "en": "The store has a special on milk this week.",
+   "es": "La tienda tiene una oferta de leche esta semana."
+  }
+ },
+ "lex-specific-noun": {
+  "0": {
+   "en": "Let's discuss the specifics tomorrow.",
+   "es": "Hablemos de los detalles mañana."
+  },
+  "1": {
+   "en": "I don't remember the specifics of the deal.",
+   "es": "No recuerdo los detalles del trato."
+  }
  },
  "lex-speed-noun": {
   "1": "Siempre manejo por debajo del límite de velocidad."
@@ -927,13 +2746,27 @@
   "1": "Voy a acelerar el video."
  },
  "lex-spot-verb": {
-  "0": "Ya me vio y viene para acá."
+  "0": "Ya me vio y viene para acá.",
+  "1": {
+   "en": "Can you spot the mistake in this sentence?",
+   "es": "¿Puedes encontrar el error en esta oración?"
+  }
  },
  "lex-staff-noun": {
   "1": "No todo el personal estaba presente."
  },
  "lex-stage-noun": {
   "1": "¿Quién es la chica que está cantando en el escenario?"
+ },
+ "lex-stand-noun": {
+  "0": {
+   "en": "We bought tacos at a food stand.",
+   "es": "Compramos tacos en un puesto de comida."
+  },
+  "1": {
+   "en": "Put the phone on the stand.",
+   "es": "Pon el celular en el soporte."
+  }
  },
  "lex-step-noun": {
   "0": "Subimos paso a paso."
@@ -948,8 +2781,28 @@
  "lex-still-adj": {
   "0": "Quédate quieto un momento, por favor."
  },
+ "lex-still-noun": {
+  "0": {
+   "en": "In the still of the night, I heard a noise.",
+   "es": "En la quietud de la noche, oí un ruido."
+  },
+  "1": {
+   "en": "I love the still of early morning.",
+   "es": "Me encanta la quietud de la madrugada."
+  }
+ },
  "lex-stock-noun": {
   "0": "Las acciones alcanzaron su punto más alto en julio pasado."
+ },
+ "lex-stock-verb": {
+  "0": {
+   "en": "Does this store stock baby food?",
+   "es": "¿Esta tienda tiene comida para bebé?"
+  },
+  "1": {
+   "en": "We stock the shelves every morning.",
+   "es": "Surtimos los estantes cada mañana."
+  }
  },
  "lex-stop-noun": {
   "0": "Creo que esa era nuestra parada."
@@ -959,46 +2812,118 @@
   "1": "La nueva tienda va a abrir la próxima semana."
  },
  "lex-straight-adj": {
-  "1": "Sigue derecho por esta calle."
+  "1": {
+   "en": "She has long, straight hair.",
+   "es": "Tiene el pelo largo y lacio."
+  }
  },
  "lex-straight-adv": {
   "1": "Siga derecho por esta calle y dé vuelta a la derecha en el tercer semáforo."
  },
  "lex-straight-noun": {
-  "1": "Fui directo al grano."
+  "0": {
+   "en": "The car sped up on the last straight.",
+   "es": "El carro aceleró en la última recta."
+  },
+  "1": {
+   "en": "The club is open to gays and straights.",
+   "es": "El club está abierto a gays y heterosexuales."
+  }
+ },
+ "lex-strike-verb": {
+  "1": {
+   "en": "The ball struck him on the head.",
+   "es": "La pelota lo golpeó en la cabeza."
+  }
  },
  "lex-study-noun": {
   "1": "¿Cómo van tus estudios?"
+ },
+ "lex-stuff-verb": {
+  "1": {
+   "en": "I stuffed all my clothes into one bag.",
+   "es": "Metí toda mi ropa en una sola maleta."
+  }
  },
  "lex-subject-adj": {
   "1": "Todas las entradas están sujetas a revisión una vez agregadas."
  },
  "lex-subject-noun": {
+  "0": {
+   "en": "My favorite subject is math.",
+   "es": "Mi materia favorita son las matemáticas."
+  },
   "1": "Falta un sujeto en la oración relativa."
  },
  "lex-suggest-verb": {
   "1": "Más te vale hacer lo que te sugiero."
  },
+ "lex-super-adj": {
+  "0": {
+   "en": "We had a super time at the party.",
+   "es": "La pasamos súper bien en la fiesta."
+  },
+  "1": {
+   "en": "That's a super idea!",
+   "es": "¡Es una súper idea!"
+  }
+ },
+ "lex-supply-noun": {
+  "0": {
+   "en": "We have a good supply of food for the winter.",
+   "es": "Tenemos una buena provisión de comida para el invierno."
+  }
+ },
  "lex-supply-verb": {
   "1": "La ciudad está bien abastecida de agua."
  },
  "lex-support-noun": {
-  "1": "¿Hay alguna evidencia que apoye su postura?"
+  "1": {
+   "en": "Thank you for all your support.",
+   "es": "Gracias por todo tu apoyo."
+  }
  },
  "lex-support-verb": {
   "0": "Él tenía una familia grande que mantener."
  },
  "lex-sure-interj": {
-  "0": "No estoy seguro de cómo manejar esto.",
+  "0": {
+   "en": "Sure, I can help you with that.",
+   "es": "Claro, te puedo ayudar con eso."
+  },
   "1": "Claro que sí, en un dos por tres."
  },
  "lex-taking-noun": {
-  "0": "Después de bañarse, Tomás cenó."
+  "0": {
+   "en": "The taking of photos is not allowed here.",
+   "es": "Aquí no se permite tomar fotos."
+  },
+  "1": {
+   "en": "The taking of the city lasted three days.",
+   "es": "La toma de la ciudad duró tres días."
+  }
  },
  "lex-target-verb": {
-  "1": "Al final, dio en el blanco."
+  "0": {
+   "en": "The ad targets young people.",
+   "es": "El anuncio está dirigido a los jóvenes."
+  },
+  "1": {
+   "en": "This program targets new immigrants.",
+   "es": "Este programa está dirigido a inmigrantes recién llegados."
+  }
+ },
+ "lex-teach-verb": {
+  "0": {
+   "en": "Can you teach me how to cook?",
+   "es": "¿Me enseñas a cocinar?"
+  }
  },
  "lex-ten-noun": {
+  "0": {
+   "en": "Ten is my lucky number.",
+   "es": "El diez es mi número de la suerte."
+  },
   "1": "En cualquier caso, tienes que estar aquí antes de las diez."
  },
  "lex-term-noun": {
@@ -1013,17 +2938,77 @@
  "lex-thank-verb": {
   "0": "No sé cómo agradecértelo."
  },
+ "lex-that-adv": {
+  "0": {
+   "en": "The test wasn't that hard.",
+   "es": "El examen no estuvo tan difícil."
+  },
+  "1": {
+   "en": "I didn't know you were that tall.",
+   "es": "No sabía que eras tan alto."
+  }
+ },
+ "lex-that-conj": {
+  "0": {
+   "en": "I think that you are right.",
+   "es": "Creo que tienes razón."
+  },
+  "1": {
+   "en": "She told me that she was tired.",
+   "es": "Ella me dijo que estaba cansada."
+  }
+ },
  "lex-their-det": {
   "1": "Déjalos hacer su trabajo."
  },
  "lex-themselves-pron": {
   "1": "Ellos hablan consigo mismos."
  },
+ "lex-third-noun": {
+  "0": {
+   "en": "A third of the class is from Mexico.",
+   "es": "Un tercio de la clase es de México."
+  },
+  "1": {
+   "en": "She was the third to arrive.",
+   "es": "Ella fue la tercera en llegar."
+  }
+ },
+ "lex-though-adv": {
+  "0": {
+   "en": "The food was good. A bit expensive, though.",
+   "es": "La comida estaba buena, aunque un poco cara."
+  },
+  "1": {
+   "en": "It's cold today. It's sunny, though.",
+   "es": "Hoy hace frío. Aunque hay sol."
+  }
+ },
  "lex-thought-noun": {
   "1": "Ella puso sus pensamientos por escrito."
  },
  "lex-three-noun": {
   "1": "Soy uno de los tres muchachos que hicieron eso."
+ },
+ "lex-through-adj": {
+  "0": {
+   "en": "Are you through with the computer?",
+   "es": "¿Ya terminaste con la computadora?"
+  },
+  "1": {
+   "en": "We are through for today, see you tomorrow.",
+   "es": "Ya terminamos por hoy, nos vemos mañana."
+  }
+ },
+ "lex-through-adv": {
+  "0": {
+   "en": "The police let us through.",
+   "es": "La policía nos dejó pasar."
+  },
+  "1": {
+   "en": "I read the book all the way through.",
+   "es": "Leí el libro hasta el final."
+  }
  },
  "lex-through-prep": {
   "0": "Él se abrió paso entre la multitud."
@@ -1032,18 +3017,45 @@
   "0": "El libro todavía no tiene título."
  },
  "lex-to-other": {
-  "1": "Ya es hora de que vayas a la escuela."
+  "1": {
+   "en": "I want to learn English this year.",
+   "es": "Quiero aprender inglés este año."
+  }
+ },
+ "lex-to-prep": {
+  "0": {
+   "en": "I walk to work every morning.",
+   "es": "Camino al trabajo todas las mañanas."
+  }
  },
  "lex-today-adv": {
   "0": "Hoy la pasé muy bien contigo."
+ },
+ "lex-touch-noun": {
+  "0": {
+   "en": "Let's stay in touch after the course.",
+   "es": "Sigamos en contacto después del curso."
+  },
+  "1": {
+   "en": "The screen responds to a light touch.",
+   "es": "La pantalla responde a un toque suave."
+  }
  },
  "lex-tour-noun": {
   "1": "¿El tour incluye la comida?"
  },
  "lex-track-verb": {
-  "0": "Los perros no tardaron mucho en rastrear al venado herido."
+  "0": "Los perros no tardaron mucho en rastrear al venado herido.",
+  "1": {
+   "en": "This app tracks your package.",
+   "es": "Esta app rastrea tu paquete."
+  }
  },
  "lex-trade-verb": {
+  "0": {
+   "en": "I traded my bike for a guitar.",
+   "es": "Cambié mi bici por una guitarra."
+  },
   "1": "Japón solía comerciar con seda en grandes cantidades."
  },
  "lex-train-noun": {
@@ -1052,29 +3064,100 @@
  "lex-tree-noun": {
   "0": "Mira la punta de ese árbol."
  },
+ "lex-trust-noun": {
+  "1": {
+   "en": "Trust is very important in a relationship.",
+   "es": "La confianza es muy importante en una relación."
+  }
+ },
  "lex-truth-noun": {
   "0": "Solo quiero una cosa: que me digas la verdad."
  },
  "lex-turn-noun": {
-  "0": "Dimos una vuelta por la ciudad en nuestro carro."
+  "0": "Dimos una vuelta por la ciudad en nuestro carro.",
+  "1": {
+   "en": "It's your turn to wash the dishes.",
+   "es": "Te toca lavar los trastes."
+  }
  },
  "lex-turn-verb": {
   "0": "Por favor, voltéate y mírame."
  },
  "lex-two-noun": {
-  "0": "Este es, por mucho, el mejor de los dos."
+  "0": "Este es, por mucho, el mejor de los dos.",
+  "1": {
+   "en": "Two and two make four.",
+   "es": "Dos más dos son cuatro."
+  }
+ },
+ "lex-type-verb": {
+  "0": {
+   "en": "I type fast on my phone.",
+   "es": "Escribo rápido en el celular."
+  },
+  "1": {
+   "en": "Please type your name in the box.",
+   "es": "Por favor, escribe tu nombre en el recuadro."
+  }
  },
  "lex-until-prep": {
-  "1": "No vino hasta que lo llamé."
+  "1": {
+   "en": "The store is open until nine.",
+   "es": "La tienda está abierta hasta las nueve."
+  }
+ },
+ "lex-up-adj": {
+  "0": {
+   "en": "Are you up? It's time for school.",
+   "es": "¿Ya estás despierto? Es hora de ir a la escuela."
+  },
+  "1": {
+   "en": "The kids were up all night.",
+   "es": "Los niños estuvieron despiertos toda la noche."
+  }
  },
  "lex-up-adv": {
+  "0": {
+   "en": "Please stand up for a moment.",
+   "es": "Por favor, ponte de pie un momento."
+  },
   "1": "¿Cómo llegaste hasta ahí arriba?"
+ },
+ "lex-up-prep": {
+  "0": {
+   "en": "We walked up the hill.",
+   "es": "Subimos la colina caminando."
+  },
+  "1": {
+   "en": "He ran up the stairs.",
+   "es": "Subió corriendo las escaleras."
+  }
  },
  "lex-update-noun": {
   "0": "¿Hay alguna actualización de seguridad?"
  },
+ "lex-used-adj": {
+  "0": {
+   "en": "I bought a used car last week.",
+   "es": "Compré un carro usado la semana pasada."
+  },
+  "1": {
+   "en": "I'm used to the cold weather now.",
+   "es": "Ya estoy acostumbrado al frío."
+  }
+ },
  "lex-video-noun": {
   "0": "Te haré un video."
+ },
+ "lex-wait-noun": {
+  "0": {
+   "en": "The wait at the doctor's office was two hours.",
+   "es": "La espera en el consultorio fue de dos horas."
+  },
+  "1": {
+   "en": "It was a long wait for the bus.",
+   "es": "La espera del camión fue muy larga."
+  }
  },
  "lex-war-noun": {
   "0": "La familia la pasó mal después de la guerra."
@@ -1085,17 +3168,89 @@
  "lex-water-noun": {
   "0": "No hay agua en el pozo."
  },
+ "lex-welcome-noun": {
+  "1": {
+   "en": "Thank you for the warm welcome.",
+   "es": "Gracias por la cálida bienvenida."
+  }
+ },
+ "lex-west-adj": {
+  "0": {
+   "en": "We live on the west side of the city.",
+   "es": "Vivimos en el lado oeste de la ciudad."
+  },
+  "1": {
+   "en": "The west coast of Canada is beautiful.",
+   "es": "La costa oeste de Canadá es hermosa."
+  }
+ },
+ "lex-what-det": {
+  "1": {
+   "en": "What color is your new car?",
+   "es": "¿De qué color es tu carro nuevo?"
+  }
+ },
  "lex-what-interj": {
-  "1": "Tenemos que averiguar qué es."
+  "0": {
+   "en": "What? I can't hear you.",
+   "es": "¿Qué? No te oigo."
+  },
+  "1": {
+   "en": "What? You lost your keys again?",
+   "es": "¿Cómo? ¿Otra vez perdiste tus llaves?"
+  }
  },
  "lex-whatever-det": {
-  "1": "Haga lo que haga, ella dice que puedo hacerlo mejor."
+  "0": {
+   "en": "Take whatever seat you like.",
+   "es": "Toma cualquier asiento que quieras."
+  },
+  "1": {
+   "en": "Whatever color you choose will look nice.",
+   "es": "Cualquier color que elijas se verá bien."
+  }
  },
  "lex-whatever-pron": {
+  "0": {
+   "en": "Eat whatever you want.",
+   "es": "Come lo que quieras."
+  },
   "1": "Lo que sea que le dijiste lo hizo sentir mejor."
  },
  "lex-when-adv": {
-  "0": "¿Me avisas cuándo tengo que bajarme?"
+  "0": "¿Me avisas cuándo tengo que bajarme?",
+  "1": {
+   "en": "When does the store open?",
+   "es": "¿Cuándo abre la tienda?"
+  }
+ },
+ "lex-when-conj": {
+  "0": {
+   "en": "Call me when you get home.",
+   "es": "Llámame cuando llegues a casa."
+  }
+ },
+ "lex-which-det": {
+  "1": {
+   "en": "Which bus goes downtown?",
+   "es": "¿Qué camión va al centro?"
+  }
+ },
+ "lex-which-pron": {
+  "0": {
+   "en": "Which do you want, tea or coffee?",
+   "es": "¿Cuál quieres, té o café?"
+  }
+ },
+ "lex-white-noun": {
+  "0": {
+   "en": "White is my favorite color.",
+   "es": "El blanco es mi color favorito."
+  },
+  "1": {
+   "en": "She looks great in white.",
+   "es": "Se ve muy bien de blanco."
+  }
  },
  "lex-wide-adj": {
   "1": "El río es ancho."
@@ -1112,6 +3267,16 @@
  "lex-worker-noun": {
   "1": "Hoy dejemos que los trabajadores se vayan temprano a casa."
  },
+ "lex-working-adj": {
+  "0": {
+   "en": "My working hours are from nine to five.",
+   "es": "Mi horario de trabajo es de nueve a cinco."
+  },
+  "1": {
+   "en": "Do you have a working phone?",
+   "es": "¿Tienes un teléfono que funcione?"
+  }
+ },
  "lex-worth-adj": {
   "1": "El marco en sí vale más que el cuadro."
  },
@@ -1120,6 +3285,16 @@
  },
  "lex-write-verb": {
   "0": "Por favor, escríbeme de vez en cuando."
+ },
+ "lex-wrong-noun": {
+  "0": {
+   "en": "Kids must learn right from wrong.",
+   "es": "Los niños deben aprender a distinguir el bien del mal."
+  },
+  "1": {
+   "en": "Two wrongs don't make a right.",
+   "es": "Un mal no se arregla con otro mal."
+  }
  },
  "lex-yeah-other": {
   "1": "Sí, yo también lo creo."

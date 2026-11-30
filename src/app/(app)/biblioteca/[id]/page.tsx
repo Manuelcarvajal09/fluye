@@ -131,7 +131,9 @@ export default async function ItemPage({ params }: PageProps<"/biblioteca/[id]">
         {it.syn?.length ? <p className="text-sm text-muted">Parecidos: {it.syn.join(", ")}</p> : null}
         {cat && (
           <p className="rounded-[var(--r-md)] bg-surface-2 p-3 text-xs text-muted">
-            Del catálogo: frecuencia #{cat.rank} (wordfreq 3.1.1) · significado de Wiktionary (CC BY-SA 4.0) · ejemplos de Tatoeba (CC BY 2.0 FR{cat.ex.some((e) => e.by) ? `; autores: ${[...new Set(cat.ex.map((e) => e.by).filter(Boolean))].join(", ")}` : ""}) · nivel {cat.level} estimado por frecuencia · revisión automática, sin revisión humana.
+            Del catálogo: frecuencia #{cat.rank} (wordfreq 3.1.1) · significado de Wiktionary (CC BY-SA 4.0) · {cat.ex.some((e) => e.src !== "fluye") ? <>ejemplos de Tatoeba (CC BY 2.0 FR{cat.ex.some((e) => e.by) ? `; autores: ${[...new Set(cat.ex.map((e) => e.by).filter(Boolean))].join(", ")}` : ""})</> : null}
+            {cat.ex.some((e) => e.src === "fluye") ? `${cat.ex.some((e) => e.src !== "fluye") ? " y " : ""}ejemplos originales de Fluye` : ""} · nivel {cat.level} estimado por frecuencia ·{" "}
+            {cat.review === "revisado" ? "traducción revisada a mano." : "revisión automática, sin revisión humana."}
             {cat.status === "pending" ? " Ficha pendiente: falta traducción o ejemplo verificado, por eso aún no se puede estudiar." : ""}
           </p>
         )}

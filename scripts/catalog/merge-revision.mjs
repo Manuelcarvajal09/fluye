@@ -19,10 +19,21 @@ for (const f of readdirSync(DIR).sort()) {
       const t = String(v.es ?? v).trim();
       if (t) (esOut[id] = t), es++;
     }
+  // Sustituciones completas (frase original nueva): van después de las correcciones de traducción y mandan sobre ellas.
+  if (/^ex-swap-\d+\.json$/.test(f))
+    for (const [id, v] of Object.entries(read(join(DIR, f)))) {
+      if (!ids.has(id)) throw new Error(`id desconocido ${id} en ${f}`);
+      for (const [n, x] of Object.entries(v)) {
+        if (!x?.en || !x?.es) throw new Error(`sustitución incompleta ${id}#${n} en ${f}`);
+        (exOut[id] ??= {})[n] = { en: x.en.trim(), es: x.es.trim() };
+        ex++;
+      }
+    }
   if (/^ex-fix-\d+\.json$/.test(f))
     for (const [id, v] of Object.entries(read(join(DIR, f)))) {
       if (!ids.has(id)) throw new Error(`id desconocido ${id} en ${f}`);
-      exOut[id] = { ...(exOut[id] ?? {}), ...v };
+      // Una corrección de traducción no pisa una frase ya sustituida.
+      for (const [n, t] of Object.entries(v)) if (typeof exOut[id]?.[n] !== "object") (exOut[id] ??= {})[n] = t;
       ex += Object.keys(v).length;
     }
 }

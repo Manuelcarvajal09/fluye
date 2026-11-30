@@ -35,7 +35,8 @@ const bracket = (en, forms) => {
 // así no se pierden al regenerar lemmas.jsonl. Formato: { "<id>": "<español revisado>" }.
 const fixesFile = join(root, "content", "catalog", "es-revisado.json");
 const ES_FIX = existsSync(fixesFile) ? JSON.parse(readFileSync(fixesFile, "utf8")) : {};
-// Traducciones revisadas de los ejemplos: { "<id>": { "<índice>": "<español revisado>" } }.
+// Ejemplos revisados: { "<id>": { "<índice>": "<español revisado>" | { en, es } } }. Con { en, es } la frase se sustituye
+// por una original de Fluye (cuando la de la fuente usaba la palabra con otra función o no tenía sentido).
 const exFixesFile = join(root, "content", "catalog", "ex-revisado.json");
 const EX_FIX = existsSync(exFixesFile) ? JSON.parse(readFileSync(exFixesFile, "utf8")) : {};
 // Groserías e insultos: la fuente no los marca. Se marcan aquí para que las sesiones y el vocabulario esencial no los
@@ -48,7 +49,11 @@ let dups = 0;
 const outRows = rows.map((r) => {
   const forms = [r.lemma, ...(r.forms ?? [])];
   const ex = (r.ex ?? [])
-    .map((e, n) => ({ en: bracket(e.en, forms), es: EX_FIX[r.id]?.[n] ?? e.es, src: e.src, by: authors.get(e.src) }))
+    .map((e, n) => {
+      const fix = EX_FIX[r.id]?.[n];
+      if (fix && typeof fix === "object") return { en: bracket(fix.en, forms), es: fix.es, src: "fluye", by: undefined };
+      return { en: bracket(e.en, forms), es: fix ?? e.es, src: e.src, by: authors.get(e.src) };
+    })
     .filter((e) => e.en);
   const dupOf = curated.get(r.lemma.toLowerCase());
   if (dupOf) dups++;
