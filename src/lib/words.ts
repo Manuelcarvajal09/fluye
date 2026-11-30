@@ -17,11 +17,13 @@ export type Word = { id: string; studyId: string; term: string; es: string; ipa?
  * función («in» preposición, adverbio…); aquí se unen y se muestran todos sus significados. Se estudia la entrada más
  * frecuente (las duplicadas de un ítem curado se estudian con ese ítem).
  */
+/** Temas delicados: útiles (p. ej. para una denuncia) y siguen en el catálogo, pero no en la cuadrícula de vocabulario. */
+const SENSITIVE = new Set(["rape", "suicide"]);
 /** Con varias funciones de una misma palabra, primero la más útil al aprender («in»: preposición antes que adverbio). */
 const POS_ORDER = ["prep", "det", "pron", "conj", "aux", "verb", "noun", "adj", "adv", "interj", "num", "other"];
 const WORDS: Word[] = (() => {
   // Sin groserías ni insultos: el vocabulario esencial es para todos (siguen en el catálogo y en «Inglés real»).
-  const sorted = (CATALOG as CatalogEntry[]).filter((c) => c.status === "complete" && !c.explicit && c.register !== "vulgar" && c.register !== "offensive").sort((a, b) => a.rank - b.rank || POS_ORDER.indexOf(a.pos) - POS_ORDER.indexOf(b.pos));
+  const sorted = (CATALOG as CatalogEntry[]).filter((c) => c.status === "complete" && !c.explicit && c.register !== "vulgar" && c.register !== "offensive" && !SENSITIVE.has(c.term.toLowerCase())).sort((a, b) => a.rank - b.rank || POS_ORDER.indexOf(a.pos) - POS_ORDER.indexOf(b.pos));
   const byTerm = new Map<string, { first: CatalogEntry; es: string[]; art?: string }>();
   for (const c of sorted) {
     const k = c.term.toLowerCase();

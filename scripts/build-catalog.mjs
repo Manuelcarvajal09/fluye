@@ -48,10 +48,14 @@ const rows = readFileSync(src, "utf8").split("\n").filter(Boolean).map((l) => JS
 let dups = 0;
 const outRows = rows.map((r) => {
   const forms = [r.lemma, ...(r.forms ?? [])];
-  const ex = (r.ex ?? [])
+  // Ejemplos de la fuente más los que agrega la revisión (índices nuevos con { en, es } para entradas sin ejemplos).
+  const fixes = EX_FIX[r.id] ?? {};
+  const total = Math.max((r.ex ?? []).length, ...Object.keys(fixes).map((n) => Number(n) + 1));
+  const ex = Array.from({ length: total }, (_, n) => (r.ex ?? [])[n] ?? { en: "", es: "" })
     .map((e, n) => {
-      const fix = EX_FIX[r.id]?.[n];
+      const fix = fixes[n];
       if (fix && typeof fix === "object") return { en: bracket(fix.en, forms), es: fix.es, src: "fluye", by: undefined };
+      if (!e.en) return { en: null, es: "" };
       return { en: bracket(e.en, forms), es: fix ?? e.es, src: e.src, by: authors.get(e.src) };
     })
     .filter((e) => e.en);
