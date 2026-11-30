@@ -17,13 +17,17 @@ export type Word = { id: string; studyId: string; term: string; es: string; ipa?
  * función («in» preposición, adverbio…); aquí se unen y se muestran todos sus significados. Se estudia la entrada más
  * frecuente (las duplicadas de un ítem curado se estudian con ese ítem).
  */
+/** Con varias funciones de una misma palabra, primero la más útil al aprender («in»: preposición antes que adverbio). */
+const POS_ORDER = ["prep", "det", "pron", "conj", "aux", "verb", "noun", "adj", "adv", "interj", "num", "other"];
 const WORDS: Word[] = (() => {
-  const sorted = (CATALOG as CatalogEntry[]).filter((c) => c.status === "complete").sort((a, b) => a.rank - b.rank);
+  // Sin groserías ni insultos: el vocabulario esencial es para todos (siguen en el catálogo y en «Inglés real»).
+  const sorted = (CATALOG as CatalogEntry[]).filter((c) => c.status === "complete" && !c.explicit && c.register !== "vulgar" && c.register !== "offensive").sort((a, b) => a.rank - b.rank || POS_ORDER.indexOf(a.pos) - POS_ORDER.indexOf(b.pos));
   const byTerm = new Map<string, { first: CatalogEntry; es: string[]; art?: string }>();
   for (const c of sorted) {
     const k = c.term.toLowerCase();
     const g = byTerm.get(k) ?? { first: c, es: [] as string[], art: undefined as string | undefined };
-    for (const m of c.es.split(/[,;]\s*/)) if (m && !g.es.includes(m) && g.es.length < 4) g.es.push(m);
+    // Se omiten los sentidos marcados como raros: la tarjeta muestra lo que más se usa.
+    for (const m of c.es.split(/[,;]\s*/)) if (m && !/uso raro/.test(m) && !g.es.includes(m) && g.es.length < 4) g.es.push(m);
     g.art ??= ART[c.id] ?? ART[c.dupOf ?? ""];
     byTerm.set(k, g);
   }

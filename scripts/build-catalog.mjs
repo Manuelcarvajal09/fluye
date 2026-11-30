@@ -31,13 +31,24 @@ const bracket = (en, forms) => {
   }
   return null;
 };
+// Traducciones revisadas a mano (content/catalog/es-revisado.json): se aplican encima de la fuente automática,
+// así no se pierden al regenerar lemmas.jsonl. Formato: { "<id>": "<español revisado>" }.
+const fixesFile = join(root, "content", "catalog", "es-revisado.json");
+const ES_FIX = existsSync(fixesFile) ? JSON.parse(readFileSync(fixesFile, "utf8")) : {};
+// Traducciones revisadas de los ejemplos: { "<id>": { "<índice>": "<español revisado>" } }.
+const exFixesFile = join(root, "content", "catalog", "ex-revisado.json");
+const EX_FIX = existsSync(exFixesFile) ? JSON.parse(readFileSync(exFixesFile, "utf8")) : {};
+// Groserías e insultos: la fuente no los marca. Se marcan aquí para que las sesiones y el vocabulario esencial no los
+// propongan salvo que la persona active «lenguaje explícito» (las anatómicas o médicas neutras no se marcan).
+const VULGAR = new Set(["fuck", "fucking", "fucked", "fucker", "motherfucker", "shit", "shitty", "bullshit", "bitch", "ass", "asshole", "arse", "dick", "cock", "pussy", "cunt", "bastard", "whore", "slut", "piss", "twat", "prick", "tit", "boob", "porn", "porno", "dildo", "horny", "goddamn", "crap"]);
+const OFFENSIVE = new Set(["nigger", "nigga", "fag", "faggot", "retard", "retarded"]);
 const BAND_FREQ = { "1k": 5, "2k": 5, "3k": 4, "4k": 4, "5k": 3, "6k": 3, "7k": 2, "8k": 2, "9k": 2, "10k": 1, "10k+": 1 };
 const rows = readFileSync(src, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l));
 let dups = 0;
 const outRows = rows.map((r) => {
   const forms = [r.lemma, ...(r.forms ?? [])];
   const ex = (r.ex ?? [])
-    .map((e) => ({ en: bracket(e.en, forms), es: e.es, src: e.src, by: authors.get(e.src) }))
+    .map((e, n) => ({ en: bracket(e.en, forms), es: EX_FIX[r.id]?.[n] ?? e.es, src: e.src, by: authors.get(e.src) }))
     .filter((e) => e.en);
   const dupOf = curated.get(r.lemma.toLowerCase());
   if (dupOf) dups++;
@@ -51,20 +62,22 @@ const outRows = rows.map((r) => {
     level: r.level_est,
     topic: "daily",
     freq: BAND_FREQ[r.band] ?? 1,
-    es: r.es ?? "",
+    es: ES_FIX[r.id] ?? r.es ?? "",
     def: (r.sense_en ?? "").slice(0, 140),
     ex,
     areas: ["conversacion"],
     tags: ["catalog"],
     band: r.band,
     rank: r.rank,
-    register: r.register && r.register !== "neutral" ? r.register : undefined,
+    register: OFFENSIVE.has(r.lemma.toLowerCase()) ? "offensive" : VULGAR.has(r.lemma.toLowerCase()) ? "vulgar" : r.register && r.register !== "neutral" ? r.register : undefined,
+    explicit: VULGAR.has(r.lemma.toLowerCase()) || OFFENSIVE.has(r.lemma.toLowerCase()) || undefined,
     variants: r.variants,
-    status: r.es && ex.length ? "complete" : "pending",
-    review: r.review ?? "auto",
+    status: (ES_FIX[r.id] ?? r.es) && ex.length ? "complete" : "pending",
+    review: ES_FIX[r.id] ? "revisado" : (r.review ?? "auto"),
     dupOf,
   };
 });
 writeFileSync(out, JSON.stringify(outRows));
 const complete = outRows.filter((r) => r.status === "complete").length;
+console.log(`catálogo: ${Object.keys(ES_FIX).length} traducciones y ${Object.values(EX_FIX).reduce((a, x) => a + Object.keys(x).length, 0)} ejemplos revisados aplicados`);
 console.log(`catálogo: ${outRows.length} entradas · ${new Set(outRows.map((r) => r.term)).size} lemas · ${complete} completas · ${dups} enlazadas a ítems existentes`);

@@ -1,0 +1,1130 @@
+{
+ "lex-a-prep": {
+  "1": "Tengo mucho que decir al respecto."
+ },
+ "lex-ability-noun": {
+  "0": "Deberías aprovechar al máximo tus capacidades."
+ },
+ "lex-able-adj": {
+  "1": "Pensé que podría ayudar."
+ },
+ "lex-about-prep": {
+  "1": "¿Por qué no me contaste esto?"
+ },
+ "lex-accept-verb": {
+  "1": "Logré que aceptara mi ayuda."
+ },
+ "lex-account-noun": {
+  "0": "Póngalo en mi cuenta."
+ },
+ "lex-across-adv": {
+  "0": "Cruzamos el hielo caminando."
+ },
+ "lex-activity-noun": {
+  "0": "Tenemos más espacio para actividades.",
+  "1": "Muchos niños se quedan después de clases para hacer actividades extracurriculares."
+ },
+ "lex-addition-noun": {
+  "1": "Además de buena salud, tiene buena cabeza."
+ },
+ "lex-age-noun": {
+  "0": "A su edad, ya debería saberlo."
+ },
+ "lex-agree-verb": {
+  "1": "No puedo estar de acuerdo contigo en ese punto."
+ },
+ "lex-almost-adv": {
+  "0": "Por poco me atropella un carro.",
+  "1": "Ya casi todo el trabajo está hecho."
+ },
+ "lex-alone-adj": {
+  "0": "No quiero estar solo toda mi vida."
+ },
+ "lex-alone-adv": {
+  "0": "No tiene edad suficiente para vivir solo."
+ },
+ "lex-along-adv": {
+  "0": "Tom manejó a lo largo de una carretera desierta."
+ },
+ "lex-although-conj": {
+  "1": "La veo todo el tiempo, aunque nunca hablo con ella."
+ },
+ "lex-always-adv": {
+  "0": "Siempre ha sido así.",
+  "1": "No siempre tengo tiempo para hacer eso."
+ },
+ "lex-another-det": {
+  "1": "¿Por qué no lo intentas otra vez?"
+ },
+ "lex-any-adv": {
+  "1": "¿Puede haber algo mejor que eso?"
+ },
+ "lex-application-noun": {
+  "1": "La compañía aceptó su solicitud."
+ },
+ "lex-approach-noun": {
+  "0": "Hace falta con urgencia un nuevo enfoque para resolver este problema."
+ },
+ "lex-april-noun": {
+  "0": "Tengo muchas ganas de verte este abril.",
+  "1": "Estaré en la preparatoria el próximo abril."
+ },
+ "lex-around-adv": {
+  "0": "Dimos una vuelta por la ciudad en nuestro carro.",
+  "1": "Él es diferente de las personas a su alrededor."
+ },
+ "lex-around-prep": {
+  "1": "Él miró a su alrededor en la sala de espera."
+ },
+ "lex-arrive-verb": {
+  "1": "¿A qué hora llegas a la escuela?"
+ },
+ "lex-ass-noun": {
+  "1": "Sinceramente, pareces un idiota."
+ },
+ "lex-associate-verb": {
+  "1": "Cuando decimos libertad, la asociamos con Lincoln."
+ },
+ "lex-at-prep": {
+  "0": "La pasé muy bien en la fiesta."
+ },
+ "lex-attack-noun": {
+  "0": "El ataque fue mostrado en video."
+ },
+ "lex-attempt-noun": {
+  "0": "Tom ni siquiera intentó responder la pregunta."
+ },
+ "lex-attention-noun": {
+  "1": "¿Me permiten su atención, por favor?"
+ },
+ "lex-authority-noun": {
+  "0": "Lo reportaron a las autoridades."
+ },
+ "lex-available-adj": {
+  "1": "Avísanos si estás disponible la próxima semana."
+ },
+ "lex-bad-adj": {
+  "0": "No pensé que fuera tan malo."
+ },
+ "lex-ball-noun": {
+  "0": "Pásale la pelota rápido a la persona que está detrás de ti.",
+  "1": "Por favor, lanza la pelota."
+ },
+ "lex-band-noun": {
+  "1": "Mi escuela tiene una banda."
+ },
+ "lex-battle-noun": {
+  "1": "Se perdió la batalla."
+ },
+ "lex-beat-noun": {
+  "1": "¿Me van a dar una golpiza?"
+ },
+ "lex-beat-verb": {
+  "1": "¡Te voy a dar una paliza!"
+ },
+ "lex-because-conj": {
+  "1": "Voy porque quiero."
+ },
+ "lex-before-adv": {
+  "0": "Habrá sido igual que antes."
+ },
+ "lex-behind-adv": {
+  "0": "Oí a alguien decir mi nombre desde atrás."
+ },
+ "lex-below-adv": {
+  "1": "Si quieres dejar un comentario, haz clic en el campo de texto de abajo."
+ },
+ "lex-benefit-noun": {
+  "1": "Dale el beneficio de la duda."
+ },
+ "lex-best-noun": {
+  "1": "Lo único que tienes que hacer es dar lo mejor de ti."
+ },
+ "lex-bite-verb": {
+  "0": "Si me muerdes, te muerdo."
+ },
+ "lex-block-noun": {
+  "0": "Esta cuadra no tiene alberca comunitaria.",
+  "1": "Más tonto que un bloque de madera."
+ },
+ "lex-british-adj": {
+  "0": "Los británicos tienen mucho respeto por la ley y el orden."
+ },
+ "lex-brown-adj": {
+  "0": "El gato es café."
+ },
+ "lex-brown-noun": {
+  "0": "Mételo en una bolsa de papel café."
+ },
+ "lex-build-verb": {
+  "1": "Construí una casa nueva."
+ },
+ "lex-building-noun": {
+  "0": "Este edificio sigue en construcción."
+ },
+ "lex-buy-verb": {
+  "0": "¿Quién te dijo que me compraras eso?"
+ },
+ "lex-by-prep": {
+  "1": "Esta es, por mucho, la mejor manera."
+ },
+ "lex-call-noun": {
+  "0": "¿Hubo alguna llamada para mí?"
+ },
+ "lex-campaign-noun": {
+  "0": "Se escribieron muchas canciones de campaña."
+ },
+ "lex-car-noun": {
+  "1": "¿Puedo usar tu carro hoy?"
+ },
+ "lex-card-noun": {
+  "0": "Esta tarjeta no es para ti."
+ },
+ "lex-catch-verb": {
+  "0": "Lo atrapamos tratando de salirse de su cuarto."
+ },
+ "lex-central-adj": {
+  "0": "¿Hacia dónde queda Central Park?"
+ },
+ "lex-century-noun": {
+  "1": "Solo pasa una vez cada siglo."
+ },
+ "lex-challenge-verb": {
+  "0": "Lo reté a un juego."
+ },
+ "lex-charge-noun": {
+  "0": "¿Cuánto te cobraron por hacer eso?"
+ },
+ "lex-charge-verb": {
+  "0": "Me cobraste de más."
+ },
+ "lex-child-noun": {
+  "1": "Él hizo todo lo que pudo por su hijo."
+ },
+ "lex-claim-noun": {
+  "0": "Dijeron que su afirmación era falsa.",
+  "1": "No quiero rechazar esta reclamación."
+ },
+ "lex-claim-verb": {
+  "0": "Tom afirmaba ser el dueño del terreno."
+ },
+ "lex-clean-adj": {
+  "0": "Lo que voy a hacer es limpiar el cuarto."
+ },
+ "lex-clear-verb": {
+  "1": "Voy a dar una vuelta para despejar la mente."
+ },
+ "lex-code-verb": {
+  "0": "Programar puede ser divertido.",
+  "1": "La carta estaba escrita en clave."
+ },
+ "lex-cold-noun": {
+  "1": "La verdad no hace tanto frío."
+ },
+ "lex-college-noun": {
+  "1": "Nos conocimos en la universidad."
+ },
+ "lex-computer-noun": {
+  "0": "¿Cuántas computadoras has tenido hasta ahora?",
+  "1": "¿Tienes una computadora en casa?"
+ },
+ "lex-concern-noun": {
+  "0": "Agradezco tu preocupación."
+ },
+ "lex-concern-verb": {
+  "1": "La verdad, no te concierne."
+ },
+ "lex-condition-verb": {
+  "0": "¿La habitación tiene aire acondicionado?"
+ },
+ "lex-conference-noun": {
+  "0": "Dejé mi teléfono en la sala de juntas."
+ },
+ "lex-contract-noun": {
+  "1": "Eso va en contra del contrato."
+ },
+ "lex-contract-verb": {
+  "0": "Mi contrato es de tiempo completo."
+ },
+ "lex-court-noun": {
+  "0": "Te toca a ti."
+ },
+ "lex-cover-noun": {
+  "0": "Leí el libro de principio a fin.",
+  "1": "Esta tapa no queda."
+ },
+ "lex-cross-verb": {
+  "0": "Cruza la calle con cuidado."
+ },
+ "lex-culture-noun": {
+  "1": "Él es lo que llamamos un hombre culto."
+ },
+ "lex-current-noun": {
+  "1": "Lo arrastró la corriente."
+ },
+ "lex-cut-adj": {
+  "0": "Me corté el pelo."
+ },
+ "lex-cut-noun": {
+  "1": "Cortaron el agua."
+ },
+ "lex-damage-noun": {
+  "0": "¿Le hice algún daño?"
+ },
+ "lex-dark-noun": {
+  "1": "No se puede ver en la oscuridad."
+ },
+ "lex-date-noun": {
+  "0": "Que te diviertas en tu cita."
+ },
+ "lex-dead-adj": {
+  "0": "Murió hace tres años."
+ },
+ "lex-decide-verb": {
+  "0": "¿Qué te hizo decidirte a venir aquí ahora?"
+ },
+ "lex-degree-noun": {
+  "1": "Tom tiene un título en biología."
+ },
+ "lex-demand-verb": {
+  "0": "Le exigieron dinero."
+ },
+ "lex-department-noun": {
+  "1": "Hoy hay ofertas en esa tienda departamental."
+ },
+ "lex-describe-verb": {
+  "0": "¿Podrías describirlos?"
+ },
+ "lex-direct-verb": {
+  "0": "Prendí el ventilador y lo dirigí hacia la pared."
+ },
+ "lex-doctor-verb": {
+  "0": "Quiero que vayas a ver a un doctor."
+ },
+ "lex-down-adv": {
+  "0": "Baja para acá."
+ },
+ "lex-drink-noun": {
+  "0": "Este trago es cortesía de la casa.",
+  "1": "Voy a prepararme un trago."
+ },
+ "lex-drop-verb": {
+  "0": "Hagas lo que hagas, que no se te caiga tu celular nuevo.",
+  "1": "Perdón, se me cayó el cuchillo."
+ },
+ "lex-due-adj": {
+  "1": "El cierre de la escuela se debió a la fuerte nevada."
+ },
+ "lex-early-adj": {
+  "0": "No tienes que levantarte tan temprano."
+ },
+ "lex-earth-verb": {
+  "0": "¿Qué demonios crees que estás haciendo?"
+ },
+ "lex-east-adj": {
+  "0": "Es común en Oriente."
+ },
+ "lex-easy-adj": {
+  "0": "¿Crees que esto es fácil para mí?"
+ },
+ "lex-effort-noun": {
+  "1": "Tienes que esforzarte por llevarte bien con todos."
+ },
+ "lex-energy-noun": {
+  "0": "Hoy no tengo energía."
+ },
+ "lex-enter-verb": {
+  "0": "Lo vieron entrar a la habitación."
+ },
+ "lex-entire-adj": {
+  "0": "La ciudad entera estaba bajo el agua.",
+  "1": "No hubo agua caliente durante todo un mes."
+ },
+ "lex-event-noun": {
+  "1": "Lo mejor era no hablar más de esos sucesos."
+ },
+ "lex-everything-pron": {
+  "0": "Hice todo lo que me dijeron que hiciera."
+ },
+ "lex-eye-noun": {
+  "0": "¿Por qué no mantienes los ojos abiertos?"
+ },
+ "lex-fact-noun": {
+  "0": "¿Estás seguro de tus datos?"
+ },
+ "lex-fall-noun": {
+  "0": "Tiene suerte de seguir viva después de esa caída."
+ },
+ "lex-fan-noun": {
+  "0": "Prendí el ventilador y lo dirigí hacia la pared."
+ },
+ "lex-far-adj": {
+  "0": "¿Está cerca o lejos de ti?"
+ },
+ "lex-fast-adj": {
+  "1": "¿Cómo llegaste tan rápido?"
+ },
+ "lex-fast-adv": {
+  "0": "Soy el que corre más rápido de los tres."
+ },
+ "lex-feature-noun": {
+  "0": "Tiene facciones muy proporcionadas."
+ },
+ "lex-feature-verb": {
+  "1": "La superficie tranquila reflejaba sus rasgos como un espejo."
+ },
+ "lex-feeling-noun": {
+  "0": "Tengo el presentimiento de que tiene razón."
+ },
+ "lex-few-det": {
+  "0": "Tengo algunas cosas que hacer."
+ },
+ "lex-fight-noun": {
+  "0": "Después de los comerciales, veremos la segunda parte de la pelea."
+ },
+ "lex-file-verb": {
+  "0": "A Tom se le olvidó presentar su declaración de impuestos.",
+  "1": "¡Levanta una denuncia en la policía!"
+ },
+ "lex-fill-noun": {
+  "0": "Llena esto, por favor.",
+  "1": "¿Tengo que llenar este formulario ahora?"
+ },
+ "lex-fire-verb": {
+  "1": "No te pueden despedir."
+ },
+ "lex-first-noun": {
+  "0": "Es la primera vez que pienso en esto."
+ },
+ "lex-fit-noun": {
+  "0": "Esta camisa no me queda bien del cuello.",
+  "1": "Estos zapatos no me quedan bien."
+ },
+ "lex-fly-verb": {
+  "0": "¿De verdad crees que puedo volar?"
+ },
+ "lex-focus-noun": {
+  "0": "Tom perdió la concentración."
+ },
+ "lex-focus-verb": {
+  "0": "Ese es el trabajo en el que tenemos que enfocarnos primero."
+ },
+ "lex-follow-verb": {
+  "1": "Lo seguí hasta su cuarto."
+ },
+ "lex-for-prep": {
+  "1": "Él no tiene necesidad de trabajar."
+ },
+ "lex-force-noun": {
+  "1": "Lo tomaron por la fuerza."
+ },
+ "lex-forward-adv": {
+  "0": "El carro iba hacia adelante."
+ },
+ "lex-free-adj": {
+  "0": "Eres libre de irte a tu casa."
+ },
+ "lex-from-prep": {
+  "0": "Regrésalo a donde lo sacaste."
+ },
+ "lex-fuck-interj": {
+  "0": "Me vale madre lo que pienses."
+ },
+ "lex-fuck-verb": {
+  "0": "Me jodiste la vida."
+ },
+ "lex-fucking-noun": {
+  "0": "No tiene ningún pinche sentido.",
+  "1": "¿Y cuál es el pinche plan B?"
+ },
+ "lex-fund-verb": {
+  "0": "La industria depende mucho del financiamiento del gobierno.",
+  "1": "No tenemos un mecanismo de financiamiento sostenido."
+ },
+ "lex-gain-noun": {
+  "0": "Su pérdida es nuestra ganancia."
+ },
+ "lex-game-noun": {
+  "0": "¿A qué hora empieza el partido?"
+ },
+ "lex-gas-noun": {
+  "1": "¿Dónde pago la gasolina?"
+ },
+ "lex-good-noun": {
+  "1": "Muchachos, vayan y pásenla bien."
+ },
+ "lex-green-noun": {
+  "0": "La luz verde significa que puedes avanzar."
+ },
+ "lex-hair-noun": {
+  "1": "¿Qué se hizo en el pelo?"
+ },
+ "lex-hand-verb": {
+  "0": "¿Podrías pasarme esa revista?",
+  "1": "Ella le pasó la llave."
+ },
+ "lex-he-pron": {
+  "0": "Él es diferente de las personas a su alrededor."
+ },
+ "lex-health-noun": {
+  "1": "Levantarse temprano es bueno para la salud."
+ },
+ "lex-heart-noun": {
+  "0": "Te quiero con todo mi corazón."
+ },
+ "lex-here-adv": {
+  "0": "Pasamos buenos ratos aquí, ¿verdad?"
+ },
+ "lex-hey-interj": {
+  "1": "¡Oye! ¿Adónde vas?"
+ },
+ "lex-high-noun": {
+  "0": "Las acciones alcanzaron su punto más alto en julio pasado.",
+  "1": "Ya era hora de que alguien hiciera algo con el alto costo de la atención médica."
+ },
+ "lex-him-pron": {
+  "0": "No sé por qué no te cae bien."
+ },
+ "lex-himself-pron": {
+  "1": "\"Quiero ese libro\", se dijo a sí mismo."
+ },
+ "lex-hold-verb": {
+  "0": "Tienes que contenerte."
+ },
+ "lex-hope-noun": {
+  "0": "Toda su esperanza se había perdido."
+ },
+ "lex-hope-verb": {
+  "1": "Espero poder recuperar mi antiguo trabajo."
+ },
+ "lex-hot-adj": {
+  "0": "¿Por qué hace tanto calor?"
+ },
+ "lex-hotel-noun": {
+  "1": "Antes había un hotel por aquí."
+ },
+ "lex-important-adj": {
+  "1": "Hice lo que era importante para mí."
+ },
+ "lex-inside-adv": {
+  "1": "No puedo ver dentro de tu cabeza."
+ },
+ "lex-instead-adv": {
+  "0": "Voy a ir a verlo yo en vez de ti."
+ },
+ "lex-international-adj": {
+  "0": "Mi corazón es francés, ¡pero mi trasero es internacional!"
+ },
+ "lex-its-det": {
+  "0": "Por favor, regrésalo a su lugar."
+ },
+ "lex-january-noun": {
+  "1": "Conocí a Tom en enero de este año."
+ },
+ "lex-keep-verb": {
+  "1": "¿No quieres que me lo quede?"
+ },
+ "lex-know-verb": {
+  "0": "No quieres saber lo que pienso."
+ },
+ "lex-labour-noun": {
+  "1": "Julia Gillard, la primera mujer en ser primera ministra de Australia, fue destituida como líder del Partido Laborista."
+ },
+ "lex-language-noun": {
+  "0": "Deberías cuidar tu lenguaje cuando hables con ella.",
+  "1": "¿Cuántos idiomas hablas?"
+ },
+ "lex-last-adj": {
+  "0": "Fue la semana pasada."
+ },
+ "lex-late-adv": {
+  "0": "Vas a volver a llegar tarde a la escuela.",
+  "1": "Dile que no llegue tarde a la escuela."
+ },
+ "lex-lead-verb": {
+  "0": "Tú nos guías."
+ },
+ "lex-league-noun": {
+  "0": "¿Cuánto falta para que empiece la liga?"
+ },
+ "lex-leave-verb": {
+  "1": "Ella no quería que él saliera de la habitación."
+ },
+ "lex-left-adv": {
+  "1": "Está allá a la izquierda."
+ },
+ "lex-letter-noun": {
+  "0": "Me tomó tres horas escribir la carta.",
+  "1": "¿Qué letra es esta?"
+ },
+ "lex-lie-noun": {
+  "1": "De ahora en adelante nunca diré una mentira."
+ },
+ "lex-lie-verb": {
+  "0": "¿Por qué mientes?"
+ },
+ "lex-like-verb": {
+  "0": "Ella pensó que podría lograr gustarle a él.",
+  "1": "Él le empezó a gustar de inmediato."
+ },
+ "lex-likely-adj": {
+  "1": "Es probable que gane el partido."
+ },
+ "lex-line-noun": {
+  "1": "Llevo cinco años en ese tipo de trabajo."
+ },
+ "lex-link-verb": {
+  "0": "La policía está intentando vincularme con las muertes de mis papás."
+ },
+ "lex-little-adj": {
+  "0": "Demasiado poco es igual de malo que demasiado.",
+  "1": "En este momento traigo muy poco dinero."
+ },
+ "lex-local-noun": {
+  "0": "Todos nuestros hijos van a la escuela de la zona."
+ },
+ "lex-look-noun": {
+  "1": "Él me pidió que le echara un vistazo."
+ },
+ "lex-lose-verb": {
+  "1": "Creo que perdimos uno en el camino."
+ },
+ "lex-lost-adj": {
+  "1": "Es que me siento muy perdido."
+ },
+ "lex-lot-noun": {
+  "0": "Tengo mucho en qué pensar estos días."
+ },
+ "lex-low-noun": {
+  "0": "Mantén un perfil bajo."
+ },
+ "lex-make-verb": {
+  "0": "¿De verdad quieres ganar algo de dinero?",
+  "1": "No voy a llegar a tiempo."
+ },
+ "lex-making-noun": {
+  "1": "¿Te estás inventando esto?"
+ },
+ "lex-manage-verb": {
+  "0": "¿Cómo le haces para lograr esto?"
+ },
+ "lex-march-noun": {
+  "0": "Me voy a ir en marzo."
+ },
+ "lex-market-noun": {
+  "1": "Hoy vi a ya sabes quién en el mercado."
+ },
+ "lex-master-verb": {
+  "1": "No es nada fácil dominar un idioma extranjero."
+ },
+ "lex-message-noun": {
+  "1": "No me llegó tu mensaje."
+ },
+ "lex-mind-noun": {
+  "1": "Ella decidió ir a la universidad."
+ },
+ "lex-mind-verb": {
+  "1": "¿Te importaría si me fuera temprano a casa?"
+ },
+ "lex-minute-noun": {
+  "1": "¿Los necesitas ahora mismo?"
+ },
+ "lex-model-noun": {
+  "0": "Usa esto como modelo."
+ },
+ "lex-modern-adj": {
+  "1": "Los bomberos ahora tienen vehículos más modernos."
+ },
+ "lex-move-noun": {
+  "1": "Tom necesita dar el paso."
+ },
+ "lex-movie-noun": {
+  "1": "¿Por qué no vamos a ver una película?"
+ },
+ "lex-natural-noun": {
+  "0": "¿Cuál es el color natural de tu pelo?"
+ },
+ "lex-network-noun": {
+  "0": "Su trabajo es conectar las computadoras a la red."
+ },
+ "lex-never-adv": {
+  "0": "Ellos nunca habían visto nuestra casa."
+ },
+ "lex-next-adv": {
+  "0": "Agarra eso y guárdalo en esto. Ponlos junto a eso."
+ },
+ "lex-north-adj": {
+  "0": "¿Hacia dónde está el norte?"
+ },
+ "lex-not-adv": {
+  "1": "No estoy seguro de saber qué hacer."
+ },
+ "lex-november-noun": {
+  "1": "La gente votó en noviembre."
+ },
+ "lex-off-adj": {
+  "1": "¿Por qué apagaste la luz?"
+ },
+ "lex-offer-noun": {
+  "0": "Vine a hacerte una oferta."
+ },
+ "lex-oil-noun": {
+  "0": "La luz del aceite está prendida.",
+  "1": "Lo siguiente que queremos hacer es revisar el nivel de aceite."
+ },
+ "lex-old-adj": {
+  "0": "¿Cuál es más viejo, este libro o aquel?"
+ },
+ "lex-one-noun": {
+  "1": "¿Eres tú quien llamó a la policía?"
+ },
+ "lex-one-pron": {
+  "1": "¿Por qué no pruebas uno de estos?"
+ },
+ "lex-only-adv": {
+  "1": "Solo tienes que hacer lo que te dijeron."
+ },
+ "lex-open-adj": {
+  "1": "Ambos eventos están abiertos al público."
+ },
+ "lex-open-noun": {
+  "1": "No puedo mantener los ojos abiertos."
+ },
+ "lex-open-verb": {
+  "1": "¿A qué hora abren?"
+ },
+ "lex-operate-verb": {
+  "1": "No logro entender cómo usar esta máquina."
+ },
+ "lex-order-verb": {
+  "1": "Podría ordenarte que te quedaras."
+ },
+ "lex-our-det": {
+  "1": "Todos nuestros hijos van a la escuela de la colonia."
+ },
+ "lex-out-interj": {
+  "0": "¿Quieres salir a jugar?"
+ },
+ "lex-outside-adv": {
+  "1": "Hay mucha gente afuera."
+ },
+ "lex-over-prep": {
+  "1": "Está allá a la izquierda."
+ },
+ "lex-partner-noun": {
+  "1": "No tengo pareja."
+ },
+ "lex-pass-verb": {
+  "0": "Esta vez voy a tener que decir que no."
+ },
+ "lex-pay-verb": {
+  "0": "Recibes lo que pagas."
+ },
+ "lex-period-noun": {
+  "0": "Se me atrasó el periodo."
+ },
+ "lex-pick-noun": {
+  "1": "Tengo que pasar por él a las cinco."
+ },
+ "lex-plant-noun": {
+  "1": "¿Les hablas a tus plantas?"
+ },
+ "lex-play-noun": {
+  "0": "La obra empezó exactamente a tiempo."
+ },
+ "lex-player-noun": {
+  "1": "Cada jugador dio lo mejor de sí mismo."
+ },
+ "lex-point-noun": {
+  "0": "Entiendo lo que quieres decir."
+ },
+ "lex-point-verb": {
+  "1": "Lo señalé."
+ },
+ "lex-political-adj": {
+  "1": "Había perdido todo su poder político."
+ },
+ "lex-position-noun": {
+  "0": "No estoy en posición de contestar."
+ },
+ "lex-post-noun": {
+  "0": "Por una distracción, chocó contra un poste con su carro."
+ },
+ "lex-power-noun": {
+  "0": "Haré todo lo que esté en mi poder."
+ },
+ "lex-prepare-verb": {
+  "0": "¿Hasta dónde estás dispuesto a llegar?",
+  "1": "Necesitamos un poco más de tiempo para prepararnos."
+ },
+ "lex-present-verb": {
+  "1": "Vamos a presentar nuestra idea al comité."
+ },
+ "lex-president-noun": {
+  "0": "Le comunico con el presidente."
+ },
+ "lex-pretty-adj": {
+  "1": "Ella es muy bonita."
+ },
+ "lex-problem-noun": {
+  "0": "El problema es que está demasiado lejos."
+ },
+ "lex-program-noun": {
+  "1": "¿Me podría dar un programa?"
+ },
+ "lex-pull-noun": {
+  "1": "Le dio un buen jalón a la cuerda."
+ },
+ "lex-pull-verb": {
+  "0": "Tienes que jalar esa puerta para abrirla.",
+  "1": "¡No me tomes el pelo!"
+ },
+ "lex-push-noun": {
+  "0": "Le dimos un empujón al carro."
+ },
+ "lex-quick-noun": {
+  "0": "Solo quiero echar un vistazo rápido."
+ },
+ "lex-race-noun": {
+  "0": "Ahora era una carrera contra el tiempo."
+ },
+ "lex-radio-noun": {
+  "0": "En esa época todavía no había radios."
+ },
+ "lex-raise-noun": {
+  "0": "No me dieron un aumento."
+ },
+ "lex-rather-adv": {
+  "0": "Él es maestro más que escritor."
+ },
+ "lex-really-interj": {
+  "0": "¿De verdad ya encontraste un nuevo trabajo?"
+ },
+ "lex-refer-verb": {
+  "0": "Suelo consultar el diccionario."
+ },
+ "lex-regard-verb": {
+  "0": "Lo consideramos un gran hombre."
+ },
+ "lex-remember-verb": {
+  "1": "No recuerdo haber hecho eso nunca."
+ },
+ "lex-require-verb": {
+  "0": "¿Educación física es una materia obligatoria?"
+ },
+ "lex-rest-noun": {
+  "0": "Ahora necesitas descansar."
+ },
+ "lex-result-noun": {
+  "0": "No deberías menospreciar este resultado."
+ },
+ "lex-review-verb": {
+  "1": "Todas las entradas están sujetas a revisión una vez agregadas."
+ },
+ "lex-ride-verb": {
+  "1": "Me gusta montar a caballo de vez en cuando."
+ },
+ "lex-rise-noun": {
+  "0": "Si quieres provocar a la gente, simplemente di la verdad.",
+  "1": "¿Por qué rechazaste su petición de aumento de sueldo?"
+ },
+ "lex-rise-verb": {
+  "1": "Pégale a la pelota cuando vaya subiendo."
+ },
+ "lex-road-noun": {
+  "1": "Lo vi cruzar la calle."
+ },
+ "lex-rock-verb": {
+  "1": "Estaba duro como piedra."
+ },
+ "lex-role-noun": {
+  "0": "Una chica muy bonita interpreta el papel."
+ },
+ "lex-roll-verb": {
+  "1": "¡Si no me devuelven mi cartera para mañana, van a rodar cabezas!"
+ },
+ "lex-room-noun": {
+  "0": "Todas las personas en este cuarto son hombres."
+ },
+ "lex-school-noun": {
+  "0": "¿Cuántas escuelas hay en su ciudad?",
+  "1": "¿Tu escuela está lejos de tu casa?"
+ },
+ "lex-school-verb": {
+  "0": "Solía ir a la escuela con él.",
+  "1": "Ya casi es hora de ir a la escuela."
+ },
+ "lex-score-noun": {
+  "1": "Casi saqué calificación perfecta."
+ },
+ "lex-security-noun": {
+  "1": "¿Alguien puede llamar a seguridad?"
+ },
+ "lex-self-noun": {
+  "0": "Para mi clase de francés, escribimos una carta a nuestro yo del futuro.",
+  "1": "El enojo lo consume a uno mismo; la satisfacción, a los demás."
+ },
+ "lex-sense-verb": {
+  "0": "Siento que algo anda mal."
+ },
+ "lex-september-noun": {
+  "0": "Entró a esta escuela en septiembre del año pasado."
+ },
+ "lex-service-noun": {
+  "1": "La comida es muy buena, y el servicio también."
+ },
+ "lex-several-det": {
+  "0": "Ya llevo varias horas trabajando aquí."
+ },
+ "lex-shit-verb": {
+  "0": "¡Chinga tu madre!"
+ },
+ "lex-short-adj": {
+  "0": "Suelen decir que la vida es corta."
+ },
+ "lex-shot-noun": {
+  "0": "Solo fue un intento a ciegas."
+ },
+ "lex-sign-noun": {
+  "0": "Tom no entendía lo que significaba la señal.",
+  "1": "¿Qué significa este letrero?"
+ },
+ "lex-sit-verb": {
+  "1": "¿Me puedo sentar a tu lado?"
+ },
+ "lex-size-noun": {
+  "1": "¡Mira el tamaño de esa fila!"
+ },
+ "lex-sleep-noun": {
+  "0": "Tom necesita dormir un poco.",
+  "1": "Los niños necesitan dormir mucho."
+ },
+ "lex-sleep-verb": {
+  "1": "Estoy buscando un lugar donde dormir."
+ },
+ "lex-so-adv": {
+  "0": "¿Por qué eres tan bueno para eso?"
+ },
+ "lex-society-noun": {
+  "1": "La sociedad lo nombró presidente."
+ },
+ "lex-something-pron": {
+  "0": "Creo que tengo algo que quizás quieras."
+ },
+ "lex-soon-adv": {
+  "1": "Te devuelvo la llamada en cuanto pueda."
+ },
+ "lex-sorry-adj": {
+  "0": "Lamentamos no poder ayudarlos."
+ },
+ "lex-sort-noun": {
+  "0": "Ese tipo de cosas no me interesan."
+ },
+ "lex-speed-noun": {
+  "1": "Siempre manejo por debajo del límite de velocidad."
+ },
+ "lex-speed-verb": {
+  "1": "Voy a acelerar el video."
+ },
+ "lex-spot-verb": {
+  "0": "Ya me vio y viene para acá."
+ },
+ "lex-staff-noun": {
+  "1": "No todo el personal estaba presente."
+ },
+ "lex-stage-noun": {
+  "1": "¿Quién es la chica que está cantando en el escenario?"
+ },
+ "lex-step-noun": {
+  "0": "Subimos paso a paso."
+ },
+ "lex-stick-noun": {
+  "1": "Iba caminando con un palo en la mano."
+ },
+ "lex-stick-verb": {
+  "0": "No puedo quitarlo, está bien pegado.",
+  "1": "Pegué las hojas en la pared."
+ },
+ "lex-still-adj": {
+  "0": "Quédate quieto un momento, por favor."
+ },
+ "lex-stock-noun": {
+  "0": "Las acciones alcanzaron su punto más alto en julio pasado."
+ },
+ "lex-stop-noun": {
+  "0": "Creo que esa era nuestra parada."
+ },
+ "lex-store-noun": {
+  "0": "En esta tienda venden muy barato.",
+  "1": "La nueva tienda va a abrir la próxima semana."
+ },
+ "lex-straight-adj": {
+  "1": "Sigue derecho por esta calle."
+ },
+ "lex-straight-adv": {
+  "1": "Siga derecho por esta calle y dé vuelta a la derecha en el tercer semáforo."
+ },
+ "lex-straight-noun": {
+  "1": "Fui directo al grano."
+ },
+ "lex-study-noun": {
+  "1": "¿Cómo van tus estudios?"
+ },
+ "lex-subject-adj": {
+  "1": "Todas las entradas están sujetas a revisión una vez agregadas."
+ },
+ "lex-subject-noun": {
+  "1": "Falta un sujeto en la oración relativa."
+ },
+ "lex-suggest-verb": {
+  "1": "Más te vale hacer lo que te sugiero."
+ },
+ "lex-supply-verb": {
+  "1": "La ciudad está bien abastecida de agua."
+ },
+ "lex-support-noun": {
+  "1": "¿Hay alguna evidencia que apoye su postura?"
+ },
+ "lex-support-verb": {
+  "0": "Él tenía una familia grande que mantener."
+ },
+ "lex-sure-interj": {
+  "0": "No estoy seguro de cómo manejar esto.",
+  "1": "Claro que sí, en un dos por tres."
+ },
+ "lex-taking-noun": {
+  "0": "Después de bañarse, Tomás cenó."
+ },
+ "lex-target-verb": {
+  "1": "Al final, dio en el blanco."
+ },
+ "lex-ten-noun": {
+  "1": "En cualquier caso, tienes que estar aquí antes de las diez."
+ },
+ "lex-term-noun": {
+  "0": "¿Se separaron en buenos términos?"
+ },
+ "lex-test-noun": {
+  "1": "Tengo un examen la próxima semana."
+ },
+ "lex-text-verb": {
+  "0": "Tom dejó de mandarle mensajes a Mary."
+ },
+ "lex-thank-verb": {
+  "0": "No sé cómo agradecértelo."
+ },
+ "lex-their-det": {
+  "1": "Déjalos hacer su trabajo."
+ },
+ "lex-themselves-pron": {
+  "1": "Ellos hablan consigo mismos."
+ },
+ "lex-thought-noun": {
+  "1": "Ella puso sus pensamientos por escrito."
+ },
+ "lex-three-noun": {
+  "1": "Soy uno de los tres muchachos que hicieron eso."
+ },
+ "lex-through-prep": {
+  "0": "Él se abrió paso entre la multitud."
+ },
+ "lex-title-noun": {
+  "0": "El libro todavía no tiene título."
+ },
+ "lex-to-other": {
+  "1": "Ya es hora de que vayas a la escuela."
+ },
+ "lex-today-adv": {
+  "0": "Hoy la pasé muy bien contigo."
+ },
+ "lex-tour-noun": {
+  "1": "¿El tour incluye la comida?"
+ },
+ "lex-track-verb": {
+  "0": "Los perros no tardaron mucho en rastrear al venado herido."
+ },
+ "lex-trade-verb": {
+  "1": "Japón solía comerciar con seda en grandes cantidades."
+ },
+ "lex-train-noun": {
+  "0": "Lo vi una vez en el tren."
+ },
+ "lex-tree-noun": {
+  "0": "Mira la punta de ese árbol."
+ },
+ "lex-truth-noun": {
+  "0": "Solo quiero una cosa: que me digas la verdad."
+ },
+ "lex-turn-noun": {
+  "0": "Dimos una vuelta por la ciudad en nuestro carro."
+ },
+ "lex-turn-verb": {
+  "0": "Por favor, voltéate y mírame."
+ },
+ "lex-two-noun": {
+  "0": "Este es, por mucho, el mejor de los dos."
+ },
+ "lex-until-prep": {
+  "1": "No vino hasta que lo llamé."
+ },
+ "lex-up-adv": {
+  "1": "¿Cómo llegaste hasta ahí arriba?"
+ },
+ "lex-update-noun": {
+  "0": "¿Hay alguna actualización de seguridad?"
+ },
+ "lex-video-noun": {
+  "0": "Te haré un video."
+ },
+ "lex-war-noun": {
+  "0": "La familia la pasó mal después de la guerra."
+ },
+ "lex-watch-verb": {
+  "0": "¿Por qué me están viendo todo el tiempo?"
+ },
+ "lex-water-noun": {
+  "0": "No hay agua en el pozo."
+ },
+ "lex-what-interj": {
+  "1": "Tenemos que averiguar qué es."
+ },
+ "lex-whatever-det": {
+  "1": "Haga lo que haga, ella dice que puedo hacerlo mejor."
+ },
+ "lex-whatever-pron": {
+  "1": "Lo que sea que le dijiste lo hizo sentir mejor."
+ },
+ "lex-when-adv": {
+  "0": "¿Me avisas cuándo tengo que bajarme?"
+ },
+ "lex-wide-adj": {
+  "1": "El río es ancho."
+ },
+ "lex-wife-noun": {
+  "0": "¿Todavía estás enamorado de tu esposa?"
+ },
+ "lex-wish-verb": {
+  "0": "Ojalá alguien lo hiciera por mí."
+ },
+ "lex-without-prep": {
+  "0": "¿Cuánto tiempo puede vivir una persona sin agua?"
+ },
+ "lex-worker-noun": {
+  "1": "Hoy dejemos que los trabajadores se vayan temprano a casa."
+ },
+ "lex-worth-adj": {
+  "1": "El marco en sí vale más que el cuadro."
+ },
+ "lex-would-aux": {
+  "1": "Me gustaría que vinieras conmigo."
+ },
+ "lex-write-verb": {
+  "0": "Por favor, escríbeme de vez en cuando."
+ },
+ "lex-yeah-other": {
+  "1": "Sí, yo también lo creo."
+ },
+ "lex-yourself-pron": {
+  "0": "¿Pudiste hacer eso tú solo?"
+ }
+}
