@@ -10,6 +10,12 @@ export const metadata = { title: "Vocabulario esencial" };
 /** Lo que enseña una sesión de 15 minutos con una lista concreta (ver buildSession, rama «only»). */
 const WORDS_PER_SESSION = 10;
 
+/** Lotes a mostrar: el primero, el último y dos a cada lado del actual; 0 marca un salto («…»). */
+function windowOf(cur: number, pages: number): number[] {
+  const keep = [...new Set([1, pages, cur - 2, cur - 1, cur, cur + 1, cur + 2])].filter((n) => n >= 1 && n <= pages).sort((a, b) => a - b);
+  return keep.flatMap((n, i) => (i > 0 && n - keep[i - 1] > 1 ? [0, n] : [n]));
+}
+
 const STATE = { new: { label: "Nueva", cls: "" }, learning: { label: "Aprendiendo", cls: "is-learning" }, mastered: { label: "Dominada", cls: "is-mastered" } } as const;
 
 /**
@@ -145,13 +151,38 @@ export default async function WordsPage({ searchParams }: PageProps<"/palabras">
           })}
         </ul>
 
-        <nav aria-label="Lotes" className="flex flex-wrap gap-1.5">
-          {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (
-            <Link key={n} href={href({ lote: n })} aria-current={n === lote ? "page" : undefined} className={`chip-btn h-9 min-w-9 justify-center !px-2 text-xs ${n === lote ? "is-on" : ""}`}>
-              {n}
-            </Link>
-          ))}
-        </nav>
+        {/* Navegación compacta: primero, último y los cercanos al actual, más un selector para saltar a cualquiera. */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <nav aria-label="Lotes" className="flex flex-wrap items-center gap-1.5">
+            {windowOf(lote, pages).map((n, i) =>
+              n === 0 ? (
+                <span key={`g${i}`} className="px-1 text-sm font-black text-muted" aria-hidden>
+                  …
+                </span>
+              ) : (
+                <Link key={n} href={href({ lote: n })} aria-current={n === lote ? "page" : undefined} aria-label={`Lote ${n}`} className={`chip-btn h-9 min-w-9 justify-center !px-2 text-xs ${n === lote ? "is-on" : ""}`}>
+                  {n}
+                </Link>
+              ),
+            )}
+          </nav>
+          <form action="/palabras" className="flex items-center gap-2">
+            <input type="hidden" name="nivel" value={level} />
+            <label htmlFor="ir-lote" className="text-sm font-bold text-muted">
+              Ir al lote
+            </label>
+            <select id="ir-lote" name="lote" defaultValue={lote} className="h-10 rounded-[var(--r-sm)] border border-line bg-surface px-2 font-bold">
+              {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (
+                <option key={n} value={n}>
+                  {n} · palabras {((n - 1) * BATCH + 1).toLocaleString("es-MX")}–{Math.min(n * BATCH, list.length).toLocaleString("es-MX")}
+                </option>
+              ))}
+            </select>
+            <button type="submit" className="btn btn-ghost h-10 min-h-10 px-3 text-sm">
+              Ir
+            </button>
+          </form>
+        </div>
       </section>
     </div>
   );
