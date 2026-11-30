@@ -41,6 +41,7 @@ export default async function Explore() {
               title: "Aprender",
               links: [
                 { href: "/mapa", label: "Tu viaje (A1–C2)", icon: <MapIcon size={20} aria-hidden /> },
+                { href: "/palabras", label: "Vocabulario esencial", icon: <IcoBook size={20} /> },
                 { href: "/lecturas", label: "Lecturas", icon: <IcoBook size={20} /> },
                 { href: "/noticias", label: "Noticia de Canadá", icon: <IcoPencil size={20} /> },
                 { href: "/practicar/gramatica", label: "Gramática e IELTS", icon: <IcoPuzzle size={20} /> },

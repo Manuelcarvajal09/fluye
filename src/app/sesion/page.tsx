@@ -1,3 +1,4 @@
+import { batchIds } from "@/lib/words";
 import Link from "next/link";
 import { requireProfile, settingsOf } from "@/lib/user";
 import { buildSession } from "@/lib/session";
@@ -23,11 +24,13 @@ export default async function SessionPage({ searchParams }: PageProps<"/sesion">
   const resume = sp.reanudar === "1";
   const lessonPick = typeof sp.leccion === "string" && LESSONS.some((l) => l.id === sp.leccion) ? sp.leccion : undefined;
   const col = typeof sp.coleccion === "string" ? await collectionOf(profile.userId, sp.coleccion) : null;
+  // Lote del vocabulario esencial («palabras=A1-3»): estudia solo esas palabras.
+  const wordBatch = typeof sp.palabras === "string" ? batchIds(sp.palabras) : null;
   // Sin vidas (y sin vidas ilimitadas): nada nuevo hasta recuperarlas; el repaso y la práctica siguen abiertos.
   const perks = await perksOf(profile.userId);
   const noLives = profile.lives <= 0 && !perks.unlimitedLives;
   if (noLives && sp.repaso !== "1" && !resume) return <NoLives profile={profile} min={min} />;
-  const [{ steps, lessonId, kind, away }, [today]] = await Promise.all([buildSession(profile, min, { trackId, lessonId: lessonPick, only: col?.items, noNew: noLives, qaFormat: process.env.FLUYE_QA === "1" && sp.formato === "build" ? "build" : undefined }), lastDays(profile, 1)]);
+  const [{ steps, lessonId, kind, away }, [today]] = await Promise.all([buildSession(profile, min, { trackId, lessonId: lessonPick, only: col?.items ?? wordBatch ?? undefined, noNew: noLives, qaFormat: process.env.FLUYE_QA === "1" && sp.formato === "build" ? "build" : undefined }), lastDays(profile, 1)]);
   // Bono del día: quien empieza su primera sesión del día recibe 15 minutos de doble XP (incentivo por jugar; no se acumula).
   const boosted = !!profile.boostUntil && profile.boostUntil > new Date();
   let dailyBonus = false;

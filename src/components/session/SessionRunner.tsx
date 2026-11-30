@@ -16,6 +16,7 @@ import { Celebration } from "../ux/Celebration";
 import { quoteOfDay } from "@/lib/quotes";
 import { wearOf } from "@/lib/look";
 import { playSfx } from "@/lib/audio/sfx";
+import { artOf } from "@/lib/word-art";
 import { correctSay, doneSay, wrongSay, type Say } from "@/lib/motivation";
 import { levelFromXp, levelTitle } from "@/lib/game";
 import { SpeakPanel, type SpeakResult } from "../SpeakPanel";
@@ -572,7 +573,7 @@ function Intro({ step, onNext }: { step: Extract<Step, { kind: "intro" }>; onNex
       <article className="card flex flex-col gap-4 p-5">
         <div className="flex items-start gap-3">
           <AudioButton text={it.term} autoPlayKey={it.id + "i"} />
-          <div className="min-w-0">
+          <div className="min-w-0 flex-1">
             <p className="text-3xl font-black leading-tight">{it.term}</p>
             <p className="flex flex-wrap items-center gap-2 text-muted">
               {it.ipa && <span className="font-mono">{it.ipa}</span>}
@@ -581,7 +582,14 @@ function Intro({ step, onNext }: { step: Extract<Step, { kind: "intro" }>; onNex
             </p>
           </div>
         </div>
-        <p className="text-2xl font-extrabold text-brand-ink">{it.es}</p>
+        <p className="flex items-center gap-3 text-2xl font-extrabold text-brand-ink">
+          {artOf(it.id) && (
+            <span className="text-4xl leading-none" aria-hidden>
+              {artOf(it.id)}
+            </span>
+          )}
+          {it.es}
+        </p>
         <p className="text-muted">
           <Languages size={16} className="mr-1 inline" aria-hidden />
           <span lang="en">{it.def}</span>

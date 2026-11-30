@@ -159,7 +159,8 @@ test("amistad y los tres regalos entre dos cuentas, cobrados y entregados una so
   await expect(a.getByRole("heading", { name: "Tus amistades" })).toBeVisible();
   await expect(a.locator("li", { hasText: "Amiga" }).first()).toBeVisible();
   // Logro de primera amistad, para las dos cuentas.
-  for (const id of [A, B]) expect((await sql().query("select 1 from inventory where user_id = $1 and item_id = 'pz-primera-amistad'", [id])).length).toBe(1);
+  // Se espera a que el servidor termine de aceptar (el nombre «Amiga» ya puede verse antes en la tabla de liga).
+  for (const id of [A, B]) await expect.poll(async () => (await sql().query("select 1 from inventory where user_id = $1 and item_id = 'pz-primera-amistad'", [id])).length, { timeout: 15_000 }).toBe(1);
 
   const gemsA0 = (await profile(A)).gems;
   const boostsA0 = (await profile(A)).boosts;

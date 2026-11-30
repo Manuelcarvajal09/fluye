@@ -91,6 +91,13 @@ export default async function Library({ searchParams }: PageProps<"/biblioteca">
           </span>
           <span className="chip bg-brand-soft text-brand-ink">Abrir</span>
         </Link>
+        <Link href="/palabras" className="module flex items-center justify-between gap-3 p-4 ring-2 ring-brand/30">
+          <span>
+            <span className="block font-black">Vocabulario esencial</span>
+            <span className="block text-sm text-muted">Las palabras más usadas por nivel (A1–C2), en lotes de 25, con imagen, audio y regalos.</span>
+          </span>
+          <span className="chip bg-brand-soft text-brand-ink">Abrir</span>
+        </Link>
         <Link href="/biblioteca/palabras" className="module flex items-center justify-between gap-3 p-4">
           <span>
             <span className="block font-black">Catálogo de palabras</span>

@@ -1,0 +1,7385 @@
+[
+  {
+    "id": "phr-hang-it-to-dry",
+    "type": "phrase",
+    "term": "hang it to dry",
+    "level": "A2",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ˈhæŋ ɪt tə ˈdraɪ/",
+    "es": "tiéndelo para que se seque; no lo metas a la secadora",
+    "def": "dry a piece of clothing on a hanger or a line, not in a machine",
+    "note": "En etiquetas: hang dry = secar colgado; tumble dry = secadora. Mucha ropa se encoge en la secadora.",
+    "areas": [
+      "hogar",
+      "vivienda"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "Don't put my sweater in the dryer, [hang it to dry].",
+        "es": "No metas mi suéter a la secadora, tiéndelo para que se seque."
+      },
+      {
+        "en": "This shirt is delicate, so just [hang it to dry].",
+        "es": "Esta camisa es delicada, así que nomás tiéndela."
+      }
+    ]
+  },
+  {
+    "id": "phr-the-dryer-is-done",
+    "type": "phrase",
+    "term": "the dryer is done",
+    "level": "A2",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ðə ˈdraɪər ɪz ˈdʌn/",
+    "es": "ya terminó la secadora",
+    "def": "said when the machine that dries clothes has finished",
+    "note": "Igual con la lavadora: the washer is done. Done = terminado: dinner is done, I'm done.",
+    "areas": [
+      "hogar",
+      "vivienda"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "[The dryer is done], can you fold the towels?",
+        "es": "Ya terminó la secadora, ¿puedes doblar las toallas?"
+      },
+      {
+        "en": "I heard the beep, [the dryer is done].",
+        "es": "Oí el pitido, ya terminó la secadora."
+      }
+    ]
+  },
+  {
+    "id": "phr-the-toilet-is-running",
+    "type": "phrase",
+    "term": "the toilet is running",
+    "level": "B1",
+    "topic": "home",
+    "freq": 3,
+    "ipa": "/ðə ˈtɔɪlət ɪz ˈrʌnɪŋ/",
+    "es": "el baño se queda tirando agua",
+    "def": "said when water keeps flowing in the toilet after you flush",
+    "note": "Casi siempre se arregla moviendo la manija: jiggle the handle. Si sigue, avísale al landlord.",
+    "areas": [
+      "hogar",
+      "vivienda"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "[The toilet is running] again, can you jiggle the handle?",
+        "es": "Otra vez el baño se queda tirando agua, ¿le mueves a la manija?"
+      },
+      {
+        "en": "Call the landlord, [the toilet is running] nonstop.",
+        "es": "Llámale al casero, el baño no deja de tirar agua."
+      }
+    ]
+  },
+  {
+    "id": "phr-the-toilet-is-clogged",
+    "type": "phrase",
+    "term": "the toilet is clogged",
+    "level": "A2",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ðə ˈtɔɪlət ɪz ˈklɑɡd/",
+    "es": "el baño está tapado",
+    "def": "said when the toilet is blocked and the water does not go down",
+    "note": "Se destapa con un plunger. Para el lavabo o el fregadero: the sink is clogged.",
+    "areas": [
+      "hogar",
+      "vivienda"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "Don't flush again, [the toilet is clogged]!",
+        "es": "¡No le vuelvas a jalar, el baño está tapado!"
+      },
+      {
+        "en": "[The toilet is clogged]. Where's the plunger?",
+        "es": "El baño está tapado. ¿Dónde está el destapacaños?"
+      }
+    ]
+  },
+  {
+    "id": "voc-plunger",
+    "type": "vocab",
+    "term": "plunger",
+    "level": "B1",
+    "topic": "home",
+    "freq": 3,
+    "ipa": "/ˈplʌndʒər/",
+    "es": "destapacaños; chupón (para el baño)",
+    "def": "a tool with a rubber cup and a handle used to clear a blocked toilet or sink",
+    "areas": [
+      "hogar",
+      "vivienda"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "Grab the [plunger], the toilet is clogged again.",
+        "es": "Agarra el destapacaños, otra vez se tapó el baño."
+      },
+      {
+        "en": "We keep the [plunger] behind the toilet.",
+        "es": "El chupón lo tenemos detrás del baño."
+      }
+    ]
+  },
+  {
+    "id": "phr-the-light-bulb-burned-out",
+    "type": "phrase",
+    "term": "the light bulb burned out",
+    "level": "A2",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ðə ˈlaɪt ˌbʌlb ˌbɜrnd ˈaʊt/",
+    "es": "se fundió el foco",
+    "def": "said when a light stops working because the bulb is dead",
+    "note": "También se dice burnt out. Bulb = foco; lamp = lámpara.",
+    "areas": [
+      "hogar",
+      "vivienda"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "[The light bulb burned out] in the bathroom.",
+        "es": "Se fundió el foco del baño."
+      },
+      {
+        "en": "It's dark in here, I think [the light bulb burned out].",
+        "es": "Está oscuro aquí, creo que se fundió el foco."
+      }
+    ]
+  },
+  {
+    "id": "col-change-the-light-bulb",
+    "type": "collocation",
+    "term": "change the light bulb",
+    "level": "A2",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ˈtʃeɪndʒ ðə ˈlaɪt ˌbʌlb/",
+    "es": "cambiar el foco",
+    "def": "to take out a dead bulb and put in a new one",
+    "areas": [
+      "hogar",
+      "vivienda"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "Can you [change the light bulb] in the hallway?",
+        "es": "¿Puedes cambiar el foco del pasillo?"
+      },
+      {
+        "en": "I [changed the light bulb], but it still doesn't work.",
+        "es": "Cambié el foco, pero sigue sin servir."
+      }
+    ]
+  },
+  {
+    "id": "phr-dont-leave-your-stuff-everywhere",
+    "type": "phrase",
+    "term": "don't leave your stuff everywhere",
+    "level": "A2",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ˈdoʊnt ˈliv jər ˈstʌf ˈɛvriˌwɛr/",
+    "es": "no dejes tus cosas tiradas por todos lados",
+    "def": "a request to stop leaving your things all over the house",
+    "note": "Stuff = cosas (informal e incontable): my stuff, your stuff. Nunca «stuffs».",
+    "areas": [
+      "hogar",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "pareja"
+    ],
+    "ex": [
+      {
+        "en": "Babe, [don't leave your stuff everywhere], please.",
+        "es": "Amor, no dejes tus cosas tiradas por todos lados, porfa."
+      },
+      {
+        "en": "I just cleaned, so [don't leave your stuff everywhere].",
+        "es": "Acabo de limpiar, así que no dejes tus cosas tiradas por todos lados."
+      }
+    ]
+  },
+  {
+    "id": "phr-pick-up-your-stuff",
+    "type": "phrase",
+    "term": "pick up your stuff",
+    "level": "A2",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ˈpɪk ʌp jər ˈstʌf/",
+    "es": "levanta tus cosas",
+    "def": "a request to collect your things from the floor or the table",
+    "note": "Separable: pick it up. Con niños: pick up your toys.",
+    "areas": [
+      "hogar",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "familia"
+    ],
+    "ex": [
+      {
+        "en": "[Pick up your stuff] before your grandma gets here.",
+        "es": "Levanta tus cosas antes de que llegue tu abuela."
+      },
+      {
+        "en": "I told you to [pick up your stuff] an hour ago.",
+        "es": "Te dije que levantaras tus cosas hace una hora."
+      }
+    ]
+  },
+  {
+    "id": "phr-whose-stuff-is-this",
+    "type": "phrase",
+    "term": "whose stuff is this?",
+    "level": "A2",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ˈhuz ˈstʌf ɪz ˈðɪs/",
+    "es": "¿de quién son estas cosas?",
+    "def": "a question to find out who owns things left somewhere",
+    "note": "Whose = de quién. No confundir con who's (who is): Who's home?",
+    "areas": [
+      "hogar",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "familia"
+    ],
+    "ex": [
+      {
+        "en": "[Whose stuff is this]? It's all over the table.",
+        "es": "¿De quién son estas cosas? Están por toda la mesa."
+      },
+      {
+        "en": "Hey, [whose stuff is this] in the hallway?",
+        "es": "Oye, ¿de quién son estas cosas del pasillo?"
+      }
+    ]
+  },
+  {
+    "id": "phr-the-dishes-are-piling-up",
+    "type": "phrase",
+    "term": "the dishes are piling up",
+    "level": "B1",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ðə ˈdɪʃɪz ər ˌpaɪlɪŋ ˈʌp/",
+    "es": "se están juntando los trastes",
+    "def": "said when there are more and more dirty dishes waiting to be washed",
+    "note": "Pile up = acumularse: the laundry is piling up, the bills are piling up.",
+    "areas": [
+      "hogar",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "pareja"
+    ],
+    "ex": [
+      {
+        "en": "[The dishes are piling up], let's do them now.",
+        "es": "Se están juntando los trastes, lavémoslos ya."
+      },
+      {
+        "en": "Nobody washed anything and [the dishes are piling up].",
+        "es": "Nadie lavó nada y se están juntando los trastes."
+      }
+    ]
+  },
+  {
+    "id": "col-run-the-dishwasher",
+    "type": "collocation",
+    "term": "run the dishwasher",
+    "level": "A2",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ˈrʌn ðə ˈdɪʃˌwɑʃər/",
+    "es": "poner el lavaplatos (a lavar)",
+    "def": "to start the machine that washes the dishes",
+    "note": "También: start the dishwasher. Is the dishwasher clean or dirty? = ¿lo de adentro ya está lavado?",
+    "areas": [
+      "hogar",
+      "vivienda"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "It's full, can you [run the dishwasher] tonight?",
+        "es": "Ya está lleno, ¿puedes poner el lavaplatos hoy en la noche?"
+      },
+      {
+        "en": "I [ran the dishwasher] before bed.",
+        "es": "Puse el lavaplatos antes de dormirme."
+      }
+    ]
+  },
+  {
+    "id": "phr-the-garbage-is-full",
+    "type": "phrase",
+    "term": "the garbage is full",
+    "level": "A2",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ðə ˈɡɑrbɪdʒ ɪz ˈfʊl/",
+    "es": "ya se llenó la basura",
+    "def": "said when the garbage can has no more space",
+    "note": "En Canadá se dice garbage más que trash. Garbage can = bote de basura.",
+    "areas": [
+      "hogar",
+      "vivienda",
+      "canada"
+    ],
+    "tags": [
+      "casa",
+      "ca"
+    ],
+    "ex": [
+      {
+        "en": "[The garbage is full], can you take it out?",
+        "es": "Ya se llenó la basura, ¿la sacas?"
+      },
+      {
+        "en": "Don't throw that in there, [the garbage is full].",
+        "es": "No tires eso ahí, ya se llenó la basura."
+      }
+    ]
+  },
+  {
+    "id": "col-take-out-the-compost",
+    "type": "collocation",
+    "term": "take out the compost",
+    "level": "A2",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ˌteɪk ˈaʊt ðə ˈkɑmpoʊst/",
+    "es": "sacar la composta (los orgánicos)",
+    "def": "to carry the bin with food scraps outside so it can be collected",
+    "note": "En muchas ciudades de Canadá: green bin = orgánicos, blue bin = reciclaje, black bin = basura. Separable: take it out.",
+    "areas": [
+      "hogar",
+      "vivienda",
+      "canada"
+    ],
+    "tags": [
+      "casa",
+      "ca"
+    ],
+    "ex": [
+      {
+        "en": "It smells, can you [take out the compost]?",
+        "es": "Ya huele, ¿puedes sacar la composta?"
+      },
+      {
+        "en": "I [took out the compost] this morning.",
+        "es": "Saqué la composta en la mañana."
+      }
+    ]
+  },
+  {
+    "id": "col-put-the-bins-out",
+    "type": "collocation",
+    "term": "put the bins out",
+    "level": "B1",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ˈpʊt ðə ˈbɪnz ˈaʊt/",
+    "es": "sacar los botes de basura a la calle",
+    "def": "to move the garbage and recycling containers to the street for pickup",
+    "note": "Se hace la noche anterior o temprano el día que pasa el camión. Bring the bins in = meterlos de nuevo.",
+    "areas": [
+      "hogar",
+      "vivienda",
+      "canada"
+    ],
+    "tags": [
+      "casa",
+      "ca"
+    ],
+    "ex": [
+      {
+        "en": "Pickup is tomorrow, don't forget to [put the bins out].",
+        "es": "Mañana pasa la basura, no se te olvide sacar los botes."
+      },
+      {
+        "en": "I [put the bins out] last night.",
+        "es": "Saqué los botes anoche."
+      }
+    ]
+  },
+  {
+    "id": "col-bring-the-bins-in",
+    "type": "collocation",
+    "term": "bring the bins in",
+    "level": "B1",
+    "topic": "home",
+    "freq": 3,
+    "ipa": "/ˈbrɪŋ ðə ˈbɪnz ˈɪn/",
+    "es": "meter los botes de basura",
+    "def": "to move the empty garbage containers back from the street",
+    "note": "Muchas ciudades piden meterlos el mismo día de la recolección.",
+    "areas": [
+      "hogar",
+      "vivienda",
+      "canada"
+    ],
+    "tags": [
+      "casa",
+      "ca"
+    ],
+    "ex": [
+      {
+        "en": "The truck already came, can you [bring the bins in]?",
+        "es": "Ya pasó el camión, ¿metes los botes?"
+      },
+      {
+        "en": "It's windy, let's [bring the bins in] before they blow away.",
+        "es": "Está haciendo aire, metamos los botes antes de que se vuelen."
+      }
+    ]
+  },
+  {
+    "id": "col-change-the-garbage-bag",
+    "type": "collocation",
+    "term": "change the garbage bag",
+    "level": "A2",
+    "topic": "home",
+    "freq": 3,
+    "ipa": "/ˈtʃeɪndʒ ðə ˈɡɑrbɪdʒ ˌbæɡ/",
+    "es": "cambiar la bolsa de la basura",
+    "def": "to take out the full bag and put a new one in the garbage can",
+    "areas": [
+      "hogar",
+      "vivienda"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "Can you [change the garbage bag] when you take it out?",
+        "es": "¿Puedes cambiar la bolsa de la basura cuando la saques?"
+      },
+      {
+        "en": "I [changed the garbage bag], but we're out of bags now.",
+        "es": "Cambié la bolsa de la basura, pero ya no quedan bolsas."
+      }
+    ]
+  },
+  {
+    "id": "col-dry-the-dishes",
+    "type": "collocation",
+    "term": "dry the dishes",
+    "level": "A2",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ˈdraɪ ðə ˈdɪʃɪz/",
+    "es": "secar los trastes",
+    "def": "to make clean plates and glasses dry with a towel",
+    "note": "Dish towel = trapo de cocina.",
+    "areas": [
+      "hogar",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "pareja"
+    ],
+    "ex": [
+      {
+        "en": "I'll wash and you [dry the dishes], deal?",
+        "es": "Yo lavo y tú secas los trastes, ¿va?"
+      },
+      {
+        "en": "She [dried the dishes] while we talked.",
+        "es": "Ella secó los trastes mientras platicábamos."
+      }
+    ]
+  },
+  {
+    "id": "col-put-the-dishes-away",
+    "type": "collocation",
+    "term": "put the dishes away",
+    "level": "A2",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ˈpʊt ðə ˈdɪʃɪz əˈweɪ/",
+    "es": "guardar los trastes",
+    "def": "to put clean plates and cups back in the cupboards",
+    "note": "Separable: put them away. Igual con la ropa: put the laundry away.",
+    "areas": [
+      "hogar",
+      "vivienda"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "The dishwasher is done, can you [put the dishes away]?",
+        "es": "Ya terminó el lavaplatos, ¿guardas los trastes?"
+      },
+      {
+        "en": "I [put the dishes away], but I don't know where the bowls go.",
+        "es": "Guardé los trastes, pero no sé dónde van los tazones."
+      }
+    ]
+  },
+  {
+    "id": "phr-take-your-shoes-off",
+    "type": "phrase",
+    "term": "take your shoes off",
+    "level": "A2",
+    "topic": "home",
+    "freq": 5,
+    "ipa": "/ˈteɪk jər ˈʃuz ˈɔf/",
+    "es": "quítate los zapatos",
+    "def": "a request to remove your shoes, usually at the door",
+    "note": "En casi todas las casas de Canadá se quitan los zapatos al entrar, sobre todo en invierno.",
+    "areas": [
+      "hogar",
+      "canada",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "ca"
+    ],
+    "ex": [
+      {
+        "en": "Come in! [Take your shoes off] by the door.",
+        "es": "¡Pásale! Quítate los zapatos junto a la puerta."
+      },
+      {
+        "en": "Please [take your shoes off], the floor is clean.",
+        "es": "Por favor quítate los zapatos, el piso está limpio."
+      }
+    ]
+  },
+  {
+    "id": "col-hang-up-your-coat",
+    "type": "collocation",
+    "term": "hang up your coat",
+    "level": "A2",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ˌhæŋ ˈʌp jər ˈkoʊt/",
+    "es": "colgar tu abrigo",
+    "def": "to put your jacket on a hook or hanger instead of leaving it out",
+    "note": "En Canadá, coat = abrigo o chamarra gruesa de invierno. Separable: hang it up.",
+    "areas": [
+      "hogar",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "familia"
+    ],
+    "ex": [
+      {
+        "en": "[Hang up your coat], don't throw it on the couch.",
+        "es": "Cuelga tu abrigo, no lo avientes al sillón."
+      },
+      {
+        "en": "Did you [hang up your coat]? It's on the floor again.",
+        "es": "¿Colgaste tu abrigo? Otra vez está en el piso."
+      }
+    ]
+  },
+  {
+    "id": "pv-air-out",
+    "type": "phrasal",
+    "term": "air out",
+    "level": "B1",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ˌɛr ˈaʊt/",
+    "sep": true,
+    "es": "ventilar; airear",
+    "def": "to let fresh air into a room or onto something that smells",
+    "note": "Separable: air it out. Muy común después de cocinar pescado o de pintar.",
+    "areas": [
+      "hogar",
+      "vivienda"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "Open the windows and [air out] the kitchen.",
+        "es": "Abre las ventanas y ventila la cocina."
+      },
+      {
+        "en": "I [aired out] the bedroom this morning.",
+        "es": "Ventilé la recámara en la mañana."
+      }
+    ]
+  },
+  {
+    "id": "phr-its-stuffy-in-here",
+    "type": "phrase",
+    "term": "it's stuffy in here",
+    "level": "B1",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ɪts ˈstʌfi ɪn ˈhɪr/",
+    "es": "está muy encerrado aquí; no corre el aire",
+    "def": "said when a room feels warm and the air is not fresh",
+    "note": "Stuffy también = nariz tapada: I have a stuffy nose.",
+    "areas": [
+      "hogar",
+      "vivienda"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "[It's stuffy in here], can I open a window?",
+        "es": "Está muy encerrado aquí, ¿puedo abrir una ventana?"
+      },
+      {
+        "en": "Turn down the heat, [it's stuffy in here].",
+        "es": "Bájale a la calefacción, aquí no corre el aire."
+      }
+    ]
+  },
+  {
+    "id": "phr-the-smoke-alarm-is-beeping",
+    "type": "phrase",
+    "term": "the smoke alarm is beeping",
+    "level": "B1",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ðə ˈsmoʊk əˌlɑrm ɪz ˈbipɪŋ/",
+    "es": "está pitando la alarma de humo",
+    "def": "said when the fire alarm makes a short sound again and again",
+    "note": "Si pita cada minuto, casi siempre es la pila: it needs a new battery. Si suena fuerte y seguido, puede ser humo de verdad.",
+    "areas": [
+      "hogar",
+      "vivienda"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "[The smoke alarm is beeping] again, it needs a battery.",
+        "es": "Otra vez está pitando la alarma de humo, necesita pila."
+      },
+      {
+        "en": "I can't sleep, [the smoke alarm is beeping] every minute.",
+        "es": "No puedo dormir, la alarma de humo pita cada minuto."
+      }
+    ]
+  },
+  {
+    "id": "phr-the-faucet-is-dripping",
+    "type": "phrase",
+    "term": "the faucet is dripping",
+    "level": "B1",
+    "topic": "home",
+    "freq": 3,
+    "ipa": "/ðə ˈfɔsɪt ɪz ˈdrɪpɪŋ/",
+    "es": "la llave está goteando",
+    "def": "said when water keeps falling from the tap in drops",
+    "note": "Faucet (EE. UU. y Canadá) = tap (más británico, también se oye en Canadá).",
+    "areas": [
+      "hogar",
+      "vivienda"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "[The faucet is dripping], did you close it all the way?",
+        "es": "La llave está goteando, ¿la cerraste bien?"
+      },
+      {
+        "en": "Text the landlord, [the faucet is dripping] again.",
+        "es": "Mándale mensaje al casero, otra vez está goteando la llave."
+      }
+    ]
+  },
+  {
+    "id": "col-iron-a-shirt",
+    "type": "collocation",
+    "term": "iron a shirt",
+    "level": "A2",
+    "topic": "home",
+    "freq": 3,
+    "ipa": "/ˈaɪərn ə ˈʃɜrt/",
+    "es": "planchar una camisa",
+    "def": "to make a shirt smooth using a hot iron",
+    "note": "Iron se pronuncia /ˈaɪərn/, como «áiern». Wrinkled = arrugado.",
+    "areas": [
+      "hogar"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "I need to [iron a shirt] for the interview.",
+        "es": "Tengo que planchar una camisa para la entrevista."
+      },
+      {
+        "en": "He [ironed a shirt] before work because it was so wrinkled.",
+        "es": "Planchó una camisa antes del trabajo porque estaba arrugadísima."
+      }
+    ]
+  },
+  {
+    "id": "phr-this-shrank-in-the-wash",
+    "type": "phrase",
+    "term": "this shrank in the wash",
+    "level": "B1",
+    "topic": "home",
+    "freq": 3,
+    "ipa": "/ˈðɪs ˈʃræŋk ɪn ðə ˈwɑʃ/",
+    "es": "esto se encogió al lavarlo",
+    "def": "said when clothes got smaller after washing",
+    "note": "Shrink, shrank, shrunk. Para evitarlo: wash in cold, hang to dry.",
+    "areas": [
+      "hogar"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "Look at my sweater! [This shrank in the wash].",
+        "es": "¡Mira mi suéter! Se encogió al lavarlo."
+      },
+      {
+        "en": "I think [this shrank in the wash], it doesn't fit.",
+        "es": "Creo que esto se encogió al lavarlo, ya no me queda."
+      }
+    ]
+  },
+  {
+    "id": "col-sort-the-laundry",
+    "type": "collocation",
+    "term": "sort the laundry",
+    "level": "A2",
+    "topic": "home",
+    "freq": 3,
+    "ipa": "/ˈsɔrt ðə ˈlɔndri/",
+    "es": "separar la ropa (blanca, de color, oscura)",
+    "def": "to put dirty clothes into groups by color before washing",
+    "note": "Whites = blancos; darks = oscuros; colors = de color; delicates = ropa delicada.",
+    "areas": [
+      "hogar"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "[Sort the laundry] first, the whites go in a separate load.",
+        "es": "Separa la ropa primero, lo blanco va en otra carga."
+      },
+      {
+        "en": "I [sorted the laundry], so you can start the washer.",
+        "es": "Ya separé la ropa, así que puedes prender la lavadora."
+      }
+    ]
+  },
+  {
+    "id": "phr-the-floor-is-wet",
+    "type": "phrase",
+    "term": "the floor is wet",
+    "level": "A2",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ðə ˈflɔr ɪz ˈwɛt/",
+    "es": "el piso está mojado",
+    "def": "a warning that the floor has water on it",
+    "note": "Para avisar: watch out, the floor is wet = aguas, el piso está mojado.",
+    "areas": [
+      "hogar"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "Watch out, [the floor is wet]!",
+        "es": "¡Aguas, el piso está mojado!"
+      },
+      {
+        "en": "[The floor is wet] by the door from all the snow.",
+        "es": "El piso está mojado junto a la puerta por toda la nieve."
+      }
+    ]
+  },
+  {
+    "id": "phr-i-just-mopped",
+    "type": "phrase",
+    "term": "I just mopped",
+    "level": "A2",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/aɪ ˈdʒʌst ˈmɑpt/",
+    "es": "acabo de trapear",
+    "def": "said to tell people not to walk on the clean floor yet",
+    "note": "Just + pasado = acabar de: I just ate, I just got home.",
+    "areas": [
+      "hogar",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "pareja"
+    ],
+    "ex": [
+      {
+        "en": "Don't walk in here, [I just mopped]!",
+        "es": "¡No pases por aquí, acabo de trapear!"
+      },
+      {
+        "en": "Wait, [I just mopped], let it dry.",
+        "es": "Espérate, acabo de trapear, deja que se seque."
+      }
+    ]
+  },
+  {
+    "id": "voc-sticky",
+    "type": "vocab",
+    "term": "sticky",
+    "level": "A2",
+    "topic": "home",
+    "freq": 3,
+    "ipa": "/ˈstɪki/",
+    "es": "pegajoso",
+    "def": "covered with something like sugar or juice, so things stick to it",
+    "areas": [
+      "hogar"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "The kitchen floor is [sticky], did someone spill juice?",
+        "es": "El piso de la cocina está pegajoso, ¿alguien tiró jugo?"
+      },
+      {
+        "en": "My hands are [sticky] from the syrup.",
+        "es": "Tengo las manos pegajosas por la miel."
+      }
+    ]
+  },
+  {
+    "id": "col-do-a-quick-clean-up",
+    "type": "collocation",
+    "term": "do a quick clean-up",
+    "level": "B1",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ˈdu ə ˈkwɪk ˈklin ˌʌp/",
+    "es": "hacer una limpieza rápida; darle una limpiadita",
+    "def": "to clean and tidy fast, for example before guests arrive",
+    "note": "Clean-up (sustantivo) lleva guion; clean up (verbo) no.",
+    "areas": [
+      "hogar",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "pareja"
+    ],
+    "ex": [
+      {
+        "en": "They're coming at six, let's [do a quick clean-up].",
+        "es": "Llegan a las seis, hagamos una limpieza rápida."
+      },
+      {
+        "en": "I [did a quick clean-up] before you got home.",
+        "es": "Le di una limpiadita antes de que llegaras."
+      }
+    ]
+  },
+  {
+    "id": "col-deep-clean",
+    "type": "collocation",
+    "term": "deep clean",
+    "level": "B1",
+    "topic": "home",
+    "freq": 3,
+    "ipa": "/ˈdip ˌklin/",
+    "es": "limpiar a fondo",
+    "def": "to clean every part of a place very well, not just the surface",
+    "note": "También es sustantivo: the kitchen needs a deep clean. Spring cleaning = limpieza general de primavera.",
+    "areas": [
+      "hogar",
+      "vivienda"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "We need to [deep clean] the kitchen this weekend.",
+        "es": "Tenemos que limpiar la cocina a fondo este fin."
+      },
+      {
+        "en": "I [deep cleaned] the bathroom before we moved out.",
+        "es": "Limpié el baño a fondo antes de mudarnos."
+      }
+    ]
+  },
+  {
+    "id": "voc-declutter",
+    "type": "vocab",
+    "term": "declutter",
+    "level": "B1",
+    "topic": "home",
+    "freq": 3,
+    "ipa": "/diˈklʌtər/",
+    "es": "deshacerse de lo que sobra; despejar",
+    "def": "to remove things you do not need so a place is more organized",
+    "note": "Clutter = cosas amontonadas que estorban. Va mucho con donate (donar) y throw out.",
+    "areas": [
+      "hogar",
+      "vivienda"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "We need to [declutter] the garage before winter.",
+        "es": "Tenemos que sacar lo que sobra de la cochera antes del invierno."
+      },
+      {
+        "en": "I [decluttered] my closet and donated two bags.",
+        "es": "Despejé mi clóset y doné dos bolsas."
+      }
+    ]
+  },
+  {
+    "id": "voc-messy",
+    "type": "vocab",
+    "term": "messy",
+    "level": "A2",
+    "topic": "home",
+    "freq": 5,
+    "ipa": "/ˈmɛsi/",
+    "es": "desordenado; tirado; hecho un desastre",
+    "def": "not tidy, with things all over the place",
+    "note": "También de personas: he's messy = es desordenado. Lo contrario: tidy, neat.",
+    "areas": [
+      "hogar"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "Sorry, the living room is a little [messy] today.",
+        "es": "Perdón, la sala está un poco tirada hoy."
+      },
+      {
+        "en": "Your room is so [messy], clean it up!",
+        "es": "¡Tu cuarto está hecho un desastre, levántalo!"
+      }
+    ]
+  },
+  {
+    "id": "phr-whats-that-smell",
+    "type": "phrase",
+    "term": "what's that smell?",
+    "level": "A2",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ˈwʌts ˈðæt ˈsmɛl/",
+    "es": "¿qué es ese olor?; ¿a qué huele?",
+    "def": "a question when you notice a strange or strong smell",
+    "note": "Si huele mal: something smells funny, it stinks. Si huele rico: it smells good.",
+    "areas": [
+      "hogar"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "Ew, [what's that smell]? Is it the garbage?",
+        "es": "Guácala, ¿qué es ese olor? ¿Es la basura?"
+      },
+      {
+        "en": "Mmm, [what's that smell]? Are you baking?",
+        "es": "Mmm, ¿a qué huele? ¿Estás horneando?"
+      }
+    ]
+  },
+  {
+    "id": "voc-stink",
+    "type": "vocab",
+    "term": "stink",
+    "level": "A2",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/stɪŋk/",
+    "es": "apestar; oler feo",
+    "def": "to have a very bad smell",
+    "note": "Stink, stank, stunk. That stinks también = qué gacho (algo malo que pasó).",
+    "areas": [
+      "hogar"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "The garbage [stinks], take it out please.",
+        "es": "La basura apesta, sácala por favor."
+      },
+      {
+        "en": "Open a window, your gym bag [stinks]!",
+        "es": "Abre una ventana, tu maleta del gimnasio apesta."
+      }
+    ]
+  },
+  {
+    "id": "voc-scrub",
+    "type": "vocab",
+    "term": "scrub",
+    "level": "A2",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/skrʌb/",
+    "es": "tallar; restregar",
+    "def": "to clean something by rubbing it hard with a brush or sponge",
+    "areas": [
+      "hogar"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "You have to [scrub] the pan, it's really burnt.",
+        "es": "Hay que tallar el sartén, está bien quemado."
+      },
+      {
+        "en": "I [scrubbed] the tub for an hour.",
+        "es": "Tallé la tina una hora."
+      }
+    ]
+  },
+  {
+    "id": "pv-scrub-off",
+    "type": "phrasal",
+    "term": "scrub off",
+    "level": "B1",
+    "topic": "home",
+    "freq": 3,
+    "ipa": "/ˌskrʌb ˈɔf/",
+    "sep": true,
+    "es": "quitar tallando (una mancha, mugre)",
+    "def": "to remove dirt or a stain by rubbing hard",
+    "note": "Separable: scrub it off. Si no sale: it won't come off.",
+    "areas": [
+      "hogar"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "Use hot water to [scrub off] the grease.",
+        "es": "Usa agua caliente para quitar la grasa tallando."
+      },
+      {
+        "en": "I [scrubbed off] the marker from the wall.",
+        "es": "Quité tallando el plumón de la pared."
+      }
+    ]
+  },
+  {
+    "id": "phr-let-it-soak",
+    "type": "phrase",
+    "term": "let it soak",
+    "level": "A2",
+    "topic": "food",
+    "freq": 4,
+    "ipa": "/ˈlɛt ɪt ˈsoʊk/",
+    "es": "déjalo remojando",
+    "def": "leave a dirty pan or dish in water so the food comes off easily",
+    "note": "Para ollas pegadas: let it soak overnight = déjalo remojando toda la noche.",
+    "areas": [
+      "hogar",
+      "restaurantes"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "Don't scrub the pot now, just [let it soak].",
+        "es": "No talles la olla ahorita, nomás déjala remojando."
+      },
+      {
+        "en": "Fill it with hot water and [let it soak] overnight.",
+        "es": "Llénala de agua caliente y déjala remojando toda la noche."
+      }
+    ]
+  },
+  {
+    "id": "voc-dust",
+    "type": "vocab",
+    "term": "dust",
+    "level": "A2",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/dʌst/",
+    "es": "sacudir (el polvo)",
+    "def": "to clean the dust off furniture with a cloth",
+    "note": "Dust también es el sustantivo (polvo). Dust off = desempolvar.",
+    "areas": [
+      "hogar"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "Can you [dust] the shelves in the living room?",
+        "es": "¿Puedes sacudir los libreros de la sala?"
+      },
+      {
+        "en": "I [dusted] the TV, it was so dirty.",
+        "es": "Sacudí la tele, estaba bien sucia."
+      }
+    ]
+  },
+  {
+    "id": "voc-spill",
+    "type": "vocab",
+    "term": "spill",
+    "level": "A2",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/spɪl/",
+    "es": "tirar; derramar (un líquido)",
+    "def": "to make a liquid fall out of its container by accident",
+    "note": "Pasado: spilled (también spilt). Oops, I spilled it = ups, lo tiré.",
+    "areas": [
+      "hogar"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "Oops, I [spilled] coffee on the couch.",
+        "es": "Ups, tiré café en el sillón."
+      },
+      {
+        "en": "Careful, don't [spill] your juice!",
+        "es": "¡Cuidado, no tires tu jugo!"
+      }
+    ]
+  },
+  {
+    "id": "voc-stain",
+    "type": "vocab",
+    "term": "stain",
+    "level": "A2",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/steɪn/",
+    "es": "mancha",
+    "def": "a dirty mark on clothes or furniture that is hard to remove",
+    "note": "Stain remover = quitamanchas. The stain won't come out = la mancha no sale.",
+    "areas": [
+      "hogar"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "There's a coffee [stain] on the rug.",
+        "es": "Hay una mancha de café en el tapete."
+      },
+      {
+        "en": "This [stain] won't come out.",
+        "es": "Esta mancha no sale."
+      }
+    ]
+  },
+  {
+    "id": "phr-who-used-all-the-hot-water",
+    "type": "phrase",
+    "term": "who used all the hot water?",
+    "level": "B1",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ˈhu ˈjuzd ˈɔl ðə ˈhɑt ˈwɔtər/",
+    "es": "¿quién se acabó el agua caliente?",
+    "def": "a complaint when the shower is cold because someone used it all",
+    "note": "En muchos departamentos el boiler (hot water tank) es chico y se acaba rápido.",
+    "areas": [
+      "hogar",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "pareja"
+    ],
+    "ex": [
+      {
+        "en": "Ugh, [who used all the hot water]?",
+        "es": "Uf, ¿quién se acabó el agua caliente?"
+      },
+      {
+        "en": "My shower was freezing! [Who used all the hot water]?",
+        "es": "¡Me bañé con agua helada! ¿Quién se acabó el agua caliente?"
+      }
+    ]
+  },
+  {
+    "id": "phr-the-wi-fi-is-down",
+    "type": "phrase",
+    "term": "the Wi-Fi is down",
+    "level": "A2",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ðə ˈwaɪˌfaɪ ɪz ˈdaʊn/",
+    "es": "se cayó el internet; no hay wifi",
+    "def": "said when the internet connection at home is not working",
+    "note": "Down = sin servicio: the app is down. Para arreglarlo: restart the router.",
+    "areas": [
+      "hogar",
+      "vivienda"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "[The Wi-Fi is down] again, I can't work.",
+        "es": "Otra vez se cayó el internet, no puedo trabajar."
+      },
+      {
+        "en": "I think [the Wi-Fi is down], nothing is loading.",
+        "es": "Creo que se cayó el wifi, no carga nada."
+      }
+    ]
+  },
+  {
+    "id": "col-restart-the-router",
+    "type": "collocation",
+    "term": "restart the router",
+    "level": "A2",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/riˈstɑrt ðə ˈraʊtər/",
+    "es": "reiniciar el módem",
+    "def": "to turn the internet box off and on again",
+    "note": "Router se dice /ˈraʊtər/ en EE. UU. y Canadá. Unplug it, wait ten seconds, plug it back in.",
+    "areas": [
+      "hogar",
+      "vivienda"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "Try to [restart the router] before you call them.",
+        "es": "Intenta reiniciar el módem antes de llamarles."
+      },
+      {
+        "en": "I [restarted the router] and it works now.",
+        "es": "Reinicié el módem y ya jala."
+      }
+    ]
+  },
+  {
+    "id": "phr-i-locked-myself-out",
+    "type": "phrase",
+    "term": "I locked myself out",
+    "level": "B1",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/aɪ ˈlɑkt maɪˈsɛlf ˈaʊt/",
+    "es": "me quedé afuera sin llaves",
+    "def": "said when you cannot get in because your keys are inside",
+    "note": "Muchos dejan una spare key (llave de repuesto) con un vecino o un familiar.",
+    "areas": [
+      "hogar",
+      "vivienda",
+      "emergencias"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "Can you come home? [I locked myself out].",
+        "es": "¿Puedes venir a la casa? Me quedé afuera sin llaves."
+      },
+      {
+        "en": "[I locked myself out] and had to call the landlord.",
+        "es": "Me quedé afuera sin llaves y tuve que llamarle al casero."
+      }
+    ]
+  },
+  {
+    "id": "voc-furnace",
+    "type": "vocab",
+    "term": "furnace",
+    "level": "B1",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ˈfɜrnəs/",
+    "es": "calefacción central; calentador de la casa",
+    "def": "the machine in a house that heats the air for all the rooms",
+    "note": "Muy común en casas de Canadá, casi siempre en el basement. Furnace filter = filtro que se cambia cada pocos meses.",
+    "areas": [
+      "hogar",
+      "vivienda",
+      "canada"
+    ],
+    "tags": [
+      "casa",
+      "ca"
+    ],
+    "ex": [
+      {
+        "en": "The [furnace] isn't working and it's minus twenty!",
+        "es": "¡La calefacción no sirve y estamos a veinte bajo cero!"
+      },
+      {
+        "en": "Someone is coming to check the [furnace] tomorrow.",
+        "es": "Mañana viene alguien a revisar la calefacción."
+      }
+    ]
+  },
+  {
+    "id": "phr-move-the-couch-back",
+    "type": "phrase",
+    "term": "move the couch back",
+    "level": "A2",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ˈmuv ðə ˈkaʊtʃ ˈbæk/",
+    "es": "regresa el sillón a su lugar",
+    "def": "a request to put the sofa back in its usual place",
+    "note": "Back = de regreso a su lugar. Sirve con cualquier mueble: move the table back, push the dresser back.",
+    "areas": [
+      "hogar",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "pareja"
+    ],
+    "ex": [
+      {
+        "en": "We're done vacuuming, [move the couch back].",
+        "es": "Ya terminamos de aspirar, regresa el sillón a su lugar."
+      },
+      {
+        "en": "Can you help me [move the couch back]?",
+        "es": "¿Me ayudas a regresar el sillón a su lugar?"
+      }
+    ]
+  },
+  {
+    "id": "phr-push-it-against-the-wall",
+    "type": "phrase",
+    "term": "push it against the wall",
+    "level": "A2",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ˈpʊʃ ɪt əˈɡɛnst ðə ˈwɔl/",
+    "es": "pégalo a la pared",
+    "def": "a request to move furniture until it touches the wall",
+    "note": "Against = pegado a, recargado en. Lean it against the wall = recárgalo en la pared.",
+    "areas": [
+      "hogar",
+      "vivienda"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "The bed is in the way, [push it against the wall].",
+        "es": "La cama estorba, pégala a la pared."
+      },
+      {
+        "en": "Let's [push it against the wall] to make more space.",
+        "es": "Peguémoslo a la pared para que haya más espacio."
+      }
+    ]
+  },
+  {
+    "id": "phr-put-it-back-where-it-goes",
+    "type": "phrase",
+    "term": "put it back where it goes",
+    "level": "A2",
+    "topic": "home",
+    "freq": 5,
+    "ipa": "/ˈpʊt ɪt ˈbæk wɛr ɪt ˈɡoʊz/",
+    "es": "ponlo en su lugar",
+    "def": "a request to return something to its usual place",
+    "note": "Where it goes = donde va. Variante: put it back where you found it = déjalo donde lo encontraste.",
+    "areas": [
+      "hogar",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "familia"
+    ],
+    "ex": [
+      {
+        "en": "When you're done with the tape, [put it back where it goes].",
+        "es": "Cuando acabes con la cinta, ponla en su lugar."
+      },
+      {
+        "en": "Please [put it back where it goes], not on the counter.",
+        "es": "Por favor ponlo en su lugar, no en la barra."
+      }
+    ]
+  },
+  {
+    "id": "phr-lift-on-three",
+    "type": "phrase",
+    "term": "lift on three",
+    "level": "A2",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ˈlɪft ɑn ˈθri/",
+    "es": "a la de tres, levantamos",
+    "def": "said before two people pick up something heavy at the same time",
+    "note": "Se cuenta en voz alta: one, two, three, lift! También: on the count of three.",
+    "areas": [
+      "hogar",
+      "vivienda"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "Grab that side. Okay, [lift on three].",
+        "es": "Agarra de ese lado. Va, a la de tres levantamos."
+      },
+      {
+        "en": "[Lift on three]: one, two, three!",
+        "es": "A la de tres levantamos: ¡una, dos, tres!"
+      }
+    ]
+  },
+  {
+    "id": "phr-careful-its-heavy",
+    "type": "phrase",
+    "term": "careful, it's heavy",
+    "level": "A2",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ˈkɛrfəl ɪts ˈhɛvi/",
+    "es": "cuidado, está pesado",
+    "def": "a warning before someone picks up or carries something",
+    "areas": [
+      "hogar",
+      "vivienda"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "[Careful, it's heavy], use both hands.",
+        "es": "Cuidado, está pesado, usa las dos manos."
+      },
+      {
+        "en": "Here, take this box. [Careful, it's heavy]!",
+        "es": "Toma esta caja. ¡Cuidado, está pesada!"
+      }
+    ]
+  },
+  {
+    "id": "phr-slide-it-in",
+    "type": "phrase",
+    "term": "slide it in",
+    "level": "A2",
+    "topic": "home",
+    "freq": 3,
+    "ipa": "/ˈslaɪd ɪt ˈɪn/",
+    "es": "mételo deslizándolo",
+    "def": "a request to push something smoothly into a space",
+    "note": "Slide = deslizar. Slide it over = recórrelo; slide it under = mételo debajo.",
+    "areas": [
+      "hogar",
+      "vivienda"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "Tilt the shelf a bit and [slide it in].",
+        "es": "Inclina el librero tantito y mételo deslizándolo."
+      },
+      {
+        "en": "There's room under the bed, just [slide it in].",
+        "es": "Hay espacio debajo de la cama, nomás deslízalo para adentro."
+      }
+    ]
+  },
+  {
+    "id": "phr-watch-your-fingers",
+    "type": "phrase",
+    "term": "watch your fingers",
+    "level": "A2",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ˈwɑtʃ jər ˈfɪŋɡərz/",
+    "es": "cuidado con los dedos",
+    "def": "a warning so someone does not hurt their hands",
+    "note": "Watch your head = cuidado con la cabeza; watch your step = cuidado al pisar.",
+    "areas": [
+      "hogar"
+    ],
+    "tags": [
+      "casa",
+      "familia"
+    ],
+    "ex": [
+      {
+        "en": "[Watch your fingers], I'm closing the door.",
+        "es": "Cuidado con los dedos, voy a cerrar la puerta."
+      },
+      {
+        "en": "Put it down slowly and [watch your fingers].",
+        "es": "Bájalo despacio y cuidado con los dedos."
+      }
+    ]
+  },
+  {
+    "id": "phr-a-little-to-the-left",
+    "type": "phrase",
+    "term": "a little to the left",
+    "level": "A2",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ə ˈlɪtəl tə ðə ˈlɛft/",
+    "es": "tantito a la izquierda",
+    "def": "an instruction to move something a short distance left",
+    "note": "Más natural que «more left». Igual: a little higher, a little lower, a bit to the right.",
+    "areas": [
+      "hogar",
+      "vivienda"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "Move the picture [a little to the left].",
+        "es": "Mueve el cuadro tantito a la izquierda."
+      },
+      {
+        "en": "[A little to the left]... perfect, stop!",
+        "es": "Tantito a la izquierda... ¡perfecto, ya!"
+      }
+    ]
+  },
+  {
+    "id": "phr-right-there-is-good",
+    "type": "phrase",
+    "term": "right there is good",
+    "level": "A2",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ˈraɪt ˈðɛr ɪz ˈɡʊd/",
+    "es": "ahí está bien; ahí déjalo",
+    "def": "said to tell someone they can put something down in that spot",
+    "note": "También: that's good right there. Right there = justo ahí.",
+    "areas": [
+      "hogar",
+      "vivienda"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "— Where do you want this box? — [Right there is good].",
+        "es": "— ¿Dónde quieres esta caja? — Ahí está bien."
+      },
+      {
+        "en": "Put the lamp down. Yeah, [right there is good].",
+        "es": "Deja la lámpara. Sí, ahí está bien."
+      }
+    ]
+  },
+  {
+    "id": "phr-let-me-get-a-better-grip",
+    "type": "phrase",
+    "term": "let me get a better grip",
+    "level": "B1",
+    "topic": "home",
+    "freq": 3,
+    "ipa": "/ˈlɛt mi ˈɡɛt ə ˈbɛtər ˈɡrɪp/",
+    "es": "déjame agarrarlo mejor",
+    "def": "said when you need to hold something heavy in a safer way",
+    "note": "Grip = agarre. Hold on (espérate), let me get a better grip.",
+    "areas": [
+      "hogar",
+      "vivienda"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "Wait, wait, [let me get a better grip].",
+        "es": "Espérate, espérate, déjame agarrarlo mejor."
+      },
+      {
+        "en": "Put it down for a sec, [let me get a better grip].",
+        "es": "Bájalo un segundo, déjame agarrarlo mejor."
+      }
+    ]
+  },
+  {
+    "id": "pv-set-down",
+    "type": "phrasal",
+    "term": "set down",
+    "level": "A2",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ˌsɛt ˈdaʊn/",
+    "sep": true,
+    "es": "dejar; bajar (con cuidado)",
+    "def": "to put something you are holding onto the floor or a table",
+    "note": "Separable: set it down. Casi igual que put down; set down suena más cuidadoso.",
+    "areas": [
+      "hogar"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "syn": [
+      "put down"
+    ],
+    "ex": [
+      {
+        "en": "You can [set down] your bags by the door.",
+        "es": "Puedes dejar tus bolsas junto a la puerta."
+      },
+      {
+        "en": "She [set down] the tray and sat on the couch.",
+        "es": "Dejó la charola y se sentó en el sillón."
+      }
+    ]
+  },
+  {
+    "id": "phr-lift-with-your-legs",
+    "type": "phrase",
+    "term": "lift with your legs",
+    "level": "B1",
+    "topic": "home",
+    "freq": 3,
+    "ipa": "/ˈlɪft wɪð jər ˈlɛɡz/",
+    "es": "levanta con las piernas (no con la espalda)",
+    "def": "advice to bend your knees so you do not hurt your back",
+    "areas": [
+      "hogar",
+      "vivienda",
+      "salud"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "Bend your knees and [lift with your legs].",
+        "es": "Dobla las rodillas y levanta con las piernas."
+      },
+      {
+        "en": "[Lift with your legs] or you'll hurt your back.",
+        "es": "Levanta con las piernas o te vas a lastimar la espalda."
+      }
+    ]
+  },
+  {
+    "id": "phr-dont-scratch-the-floor",
+    "type": "phrase",
+    "term": "don't scratch the floor",
+    "level": "A2",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ˈdoʊnt ˈskrætʃ ðə ˈflɔr/",
+    "es": "no rayes el piso",
+    "def": "a warning to be careful when moving furniture",
+    "note": "Scratch = rayar o rasguño. Para evitarlo: felt pads = fieltros para las patas.",
+    "areas": [
+      "hogar",
+      "vivienda"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "Lift it, [don't scratch the floor]!",
+        "es": "¡Levántalo, no rayes el piso!"
+      },
+      {
+        "en": "Put a blanket under it so you [don't scratch the floor].",
+        "es": "Ponle una cobija abajo para que no rayes el piso."
+      }
+    ]
+  },
+  {
+    "id": "col-rearrange-the-furniture",
+    "type": "collocation",
+    "term": "rearrange the furniture",
+    "level": "B1",
+    "topic": "home",
+    "freq": 3,
+    "ipa": "/ˌriəˈreɪndʒ ðə ˈfɜrnɪtʃər/",
+    "es": "cambiar los muebles de lugar",
+    "def": "to move sofas, tables and beds to new places in a room",
+    "note": "Furniture es incontable: a piece of furniture, nunca «furnitures».",
+    "areas": [
+      "hogar",
+      "vivienda"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "Let's [rearrange the furniture] in the living room.",
+        "es": "Cambiemos los muebles de la sala de lugar."
+      },
+      {
+        "en": "We [rearranged the furniture] and now it feels bigger.",
+        "es": "Cambiamos los muebles de lugar y ahora se siente más grande."
+      }
+    ]
+  },
+  {
+    "id": "phr-move-it-out-of-the-way",
+    "type": "phrase",
+    "term": "move it out of the way",
+    "level": "A2",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ˈmuv ɪt ˈaʊt əv ðə ˈweɪ/",
+    "es": "quítalo de en medio",
+    "def": "a request to move something that is blocking the path",
+    "note": "In the way = estorbando. Get out of the way! = ¡quítate!",
+    "areas": [
+      "hogar"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "The vacuum is in the hallway, [move it out of the way].",
+        "es": "La aspiradora está en el pasillo, quítala de en medio."
+      },
+      {
+        "en": "Can you [move it out of the way]? I can't get through.",
+        "es": "¿Lo quitas de en medio? No puedo pasar."
+      }
+    ]
+  },
+  {
+    "id": "phr-it-doesnt-fit",
+    "type": "phrase",
+    "term": "it doesn't fit",
+    "level": "A2",
+    "topic": "home",
+    "freq": 5,
+    "ipa": "/ɪt ˈdʌzənt ˈfɪt/",
+    "es": "no cabe",
+    "def": "said when something is too big for the space",
+    "note": "Fit = caber o quedar (ropa): it doesn't fit me = no me queda.",
+    "areas": [
+      "hogar",
+      "vivienda"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "We tried every way, but [it doesn't fit].",
+        "es": "Lo intentamos de todas formas, pero no cabe."
+      },
+      {
+        "en": "[It doesn't fit] in the trunk, we need a bigger car.",
+        "es": "No cabe en la cajuela, necesitamos un carro más grande."
+      }
+    ]
+  },
+  {
+    "id": "phr-turn-it-sideways",
+    "type": "phrase",
+    "term": "turn it sideways",
+    "level": "B1",
+    "topic": "home",
+    "freq": 3,
+    "ipa": "/ˈtɜrn ɪt ˈsaɪdˌweɪz/",
+    "es": "ponlo de lado; voltéalo de ladito",
+    "def": "an instruction to rotate something so its narrow side goes first",
+    "areas": [
+      "hogar",
+      "vivienda"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "It won't go in like that, [turn it sideways].",
+        "es": "Así no entra, ponlo de lado."
+      },
+      {
+        "en": "If you [turn it sideways], it fits.",
+        "es": "Si lo pones de lado, sí cabe."
+      }
+    ]
+  },
+  {
+    "id": "phr-grab-the-other-end",
+    "type": "phrase",
+    "term": "grab the other end",
+    "level": "A2",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ˈɡræb ði ˈʌðər ˈɛnd/",
+    "es": "agarra del otro lado",
+    "def": "a request to hold the opposite side of something heavy",
+    "areas": [
+      "hogar",
+      "vivienda"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "[Grab the other end] and we'll carry it together.",
+        "es": "Agarra del otro lado y lo cargamos entre los dos."
+      },
+      {
+        "en": "I can't do it alone, [grab the other end].",
+        "es": "No puedo yo solo, agarra del otro lado."
+      }
+    ]
+  },
+  {
+    "id": "phr-its-stuck",
+    "type": "phrase",
+    "term": "it's stuck",
+    "level": "A2",
+    "topic": "home",
+    "freq": 5,
+    "ipa": "/ɪts ˈstʌk/",
+    "es": "está atorado",
+    "def": "said when something cannot move or open",
+    "note": "Get stuck = atorarse: the drawer got stuck. También en el tráfico: we're stuck in traffic.",
+    "areas": [
+      "hogar"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "I can't open the drawer, [it's stuck].",
+        "es": "No puedo abrir el cajón, está atorado."
+      },
+      {
+        "en": "Pull harder, [it's stuck] on the carpet.",
+        "es": "Jala más fuerte, se atoró con la alfombra."
+      }
+    ]
+  },
+  {
+    "id": "phr-coming-through",
+    "type": "phrase",
+    "term": "coming through!",
+    "level": "B1",
+    "topic": "home",
+    "freq": 3,
+    "ipa": "/ˈkʌmɪŋ ˈθru/",
+    "es": "¡con permiso, voy pasando!",
+    "def": "a warning to people that you need to pass while carrying something",
+    "note": "Se dice cargando algo o con prisa. Más cortés: excuse me, coming through.",
+    "areas": [
+      "hogar",
+      "conversacion"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "[Coming through]! Hot soup!",
+        "es": "¡Voy pasando! ¡Sopa caliente!"
+      },
+      {
+        "en": "Excuse me, [coming through], this box is heavy.",
+        "es": "Con permiso, voy pasando, esta caja pesa."
+      }
+    ]
+  },
+  {
+    "id": "phr-the-picture-is-crooked",
+    "type": "phrase",
+    "term": "the picture is crooked",
+    "level": "B1",
+    "topic": "home",
+    "freq": 3,
+    "ipa": "/ðə ˈpɪktʃər ɪz ˈkrʊkɪd/",
+    "es": "el cuadro está chueco",
+    "def": "said when a picture on the wall is not straight",
+    "note": "Crooked se pronuncia en dos sílabas: /ˈkrʊkɪd/. Straighten it = enderézalo.",
+    "areas": [
+      "hogar",
+      "vivienda"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "[The picture is crooked], can you fix it?",
+        "es": "El cuadro está chueco, ¿lo acomodas?"
+      },
+      {
+        "en": "I think [the picture is crooked] again.",
+        "es": "Creo que otra vez está chueco el cuadro."
+      }
+    ]
+  },
+  {
+    "id": "phr-theres-a-piece-missing",
+    "type": "phrase",
+    "term": "there's a piece missing",
+    "level": "A2",
+    "topic": "home",
+    "freq": 3,
+    "ipa": "/ðɛrz ə ˈpis ˈmɪsɪŋ/",
+    "es": "falta una pieza",
+    "def": "said when something you are putting together is not complete",
+    "note": "Missing = que falta. There's a screw missing = falta un tornillo.",
+    "areas": [
+      "hogar",
+      "vivienda"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "I can't finish the shelf, [there's a piece missing].",
+        "es": "No puedo terminar el librero, falta una pieza."
+      },
+      {
+        "en": "Check the box again, [there's a piece missing].",
+        "es": "Revisa otra vez la caja, falta una pieza."
+      }
+    ]
+  },
+  {
+    "id": "pv-flip-over",
+    "type": "phrasal",
+    "term": "flip over",
+    "level": "A2",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ˌflɪp ˈoʊvər/",
+    "sep": true,
+    "es": "voltear (al revés)",
+    "def": "to turn something so the other side is on top",
+    "note": "Separable: flip it over. En la cocina: flip the pancakes = voltea los hot cakes.",
+    "areas": [
+      "hogar",
+      "vivienda"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "Help me [flip over] the mattress.",
+        "es": "Ayúdame a voltear el colchón."
+      },
+      {
+        "en": "Wait two minutes, then [flip over] the burgers.",
+        "es": "Espera dos minutos y luego voltea las hamburguesas."
+      }
+    ]
+  },
+  {
+    "id": "voc-dresser",
+    "type": "vocab",
+    "term": "dresser",
+    "level": "A2",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ˈdrɛsər/",
+    "es": "cómoda; cajonera",
+    "def": "a piece of bedroom furniture with drawers for clothes",
+    "note": "En EE. UU. y Canadá dresser = cómoda con cajones (no tocador).",
+    "areas": [
+      "hogar",
+      "vivienda"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "Push the [dresser] back where it goes.",
+        "es": "Regresa la cómoda a su lugar."
+      },
+      {
+        "en": "My socks are in the top drawer of the [dresser].",
+        "es": "Mis calcetines están en el primer cajón de la cómoda."
+      }
+    ]
+  },
+  {
+    "id": "voc-nightstand",
+    "type": "vocab",
+    "term": "nightstand",
+    "level": "A2",
+    "topic": "home",
+    "freq": 3,
+    "ipa": "/ˈnaɪtˌstænd/",
+    "es": "buró",
+    "def": "a small table next to the bed",
+    "areas": [
+      "hogar",
+      "vivienda"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "Your glasses are on the [nightstand].",
+        "es": "Tus lentes están en el buró."
+      },
+      {
+        "en": "I leave my phone on the [nightstand] at night.",
+        "es": "En la noche dejo el cel en el buró."
+      }
+    ]
+  },
+  {
+    "id": "voc-drawer",
+    "type": "vocab",
+    "term": "drawer",
+    "level": "A2",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/drɔr/",
+    "es": "cajón",
+    "def": "a box that slides in and out of a piece of furniture",
+    "note": "Se pronuncia casi como «dror», en una sílaba.",
+    "areas": [
+      "hogar"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "The spoons are in the top [drawer].",
+        "es": "Las cucharas están en el primer cajón."
+      },
+      {
+        "en": "Close the [drawer], I keep hitting my knee.",
+        "es": "Cierra el cajón, me sigo pegando en la rodilla."
+      }
+    ]
+  },
+  {
+    "id": "voc-cupboard",
+    "type": "vocab",
+    "term": "cupboard",
+    "level": "A2",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ˈkʌbərd/",
+    "es": "alacena; gabinete (de cocina)",
+    "def": "a cabinet with doors, often in the kitchen, for dishes or food",
+    "note": "La «p» no se pronuncia: /ˈkʌbərd/. También se dice cabinet.",
+    "areas": [
+      "hogar"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "The glasses go in the [cupboard] above the sink.",
+        "es": "Los vasos van en la alacena arriba del fregadero."
+      },
+      {
+        "en": "There's nothing in the [cupboard] but rice.",
+        "es": "No hay nada en la alacena más que arroz."
+      }
+    ]
+  },
+  {
+    "id": "voc-pantry",
+    "type": "vocab",
+    "term": "pantry",
+    "level": "A2",
+    "topic": "food",
+    "freq": 3,
+    "ipa": "/ˈpæntri/",
+    "es": "despensa (el lugar)",
+    "def": "a small room or cupboard where you keep food",
+    "areas": [
+      "hogar",
+      "compras"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "The cereal is in the [pantry].",
+        "es": "El cereal está en la despensa."
+      },
+      {
+        "en": "Let's check the [pantry] before we go shopping.",
+        "es": "Revisemos la despensa antes de ir al súper."
+      }
+    ]
+  },
+  {
+    "id": "col-junk-drawer",
+    "type": "collocation",
+    "term": "junk drawer",
+    "level": "B1",
+    "topic": "home",
+    "freq": 3,
+    "ipa": "/ˈdʒʌŋk ˌdrɔr/",
+    "es": "el cajón de los tiliches",
+    "def": "a kitchen drawer full of small random things like batteries and tape",
+    "note": "Casi todas las casas tienen uno. Junk = cachivaches, cosas sin valor.",
+    "areas": [
+      "hogar"
+    ],
+    "tags": [
+      "casa",
+      "pareja"
+    ],
+    "ex": [
+      {
+        "en": "Check the [junk drawer], there might be batteries.",
+        "es": "Busca en el cajón de los tiliches, a lo mejor hay pilas."
+      },
+      {
+        "en": "The spare key is in the [junk drawer].",
+        "es": "La llave de repuesto está en el cajón de los tiliches."
+      }
+    ]
+  },
+  {
+    "id": "voc-hamper",
+    "type": "vocab",
+    "term": "hamper",
+    "level": "B1",
+    "topic": "home",
+    "freq": 3,
+    "ipa": "/ˈhæmpər/",
+    "es": "cesto de la ropa sucia",
+    "def": "a basket where you put dirty clothes",
+    "note": "También: laundry basket (canasta para cargar la ropa).",
+    "areas": [
+      "hogar"
+    ],
+    "tags": [
+      "casa",
+      "familia"
+    ],
+    "ex": [
+      {
+        "en": "Put your dirty socks in the [hamper], not on the floor.",
+        "es": "Echa tus calcetines sucios al cesto, no al piso."
+      },
+      {
+        "en": "The [hamper] is full, I'll do laundry tonight.",
+        "es": "El cesto está lleno, hoy en la noche lavo ropa."
+      }
+    ]
+  },
+  {
+    "id": "voc-duvet",
+    "type": "vocab",
+    "term": "duvet",
+    "level": "B1",
+    "topic": "home",
+    "freq": 3,
+    "ipa": "/duˈveɪ/",
+    "es": "edredón (relleno)",
+    "def": "a thick soft blanket filled with feathers or other material",
+    "note": "Duvet cover = funda del edredón. En EE. UU. también se dice comforter.",
+    "areas": [
+      "hogar",
+      "vivienda",
+      "canada"
+    ],
+    "tags": [
+      "casa",
+      "ca"
+    ],
+    "ex": [
+      {
+        "en": "It's cold tonight, grab the thick [duvet].",
+        "es": "Hace frío hoy, saca el edredón grueso."
+      },
+      {
+        "en": "I washed the [duvet] cover this morning.",
+        "es": "Lavé la funda del edredón en la mañana."
+      }
+    ]
+  },
+  {
+    "id": "voc-dustpan",
+    "type": "vocab",
+    "term": "dustpan",
+    "level": "A2",
+    "topic": "home",
+    "freq": 3,
+    "ipa": "/ˈdʌstˌpæn/",
+    "es": "recogedor",
+    "def": "a flat container you use with a brush or broom to pick up dirt",
+    "note": "Sweep it into the dustpan = échalo al recogedor.",
+    "areas": [
+      "hogar"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "Where's the [dustpan]? I broke a glass.",
+        "es": "¿Dónde está el recogedor? Rompí un vaso."
+      },
+      {
+        "en": "Hold the [dustpan] while I sweep.",
+        "es": "Detén el recogedor mientras barro."
+      }
+    ]
+  },
+  {
+    "id": "col-dish-soap",
+    "type": "collocation",
+    "term": "dish soap",
+    "level": "A2",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ˈdɪʃ ˌsoʊp/",
+    "es": "jabón para trastes",
+    "def": "liquid soap for washing dishes by hand",
+    "note": "No va en el lavaplatos: para eso es dishwasher detergent o pods.",
+    "areas": [
+      "hogar",
+      "compras"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "We're out of [dish soap], add it to the list.",
+        "es": "Se acabó el jabón para trastes, apúntalo en la lista."
+      },
+      {
+        "en": "Use a little [dish soap] and hot water.",
+        "es": "Usa un poco de jabón para trastes y agua caliente."
+      }
+    ]
+  },
+  {
+    "id": "col-paper-towel",
+    "type": "collocation",
+    "term": "paper towel",
+    "level": "A2",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ˈpeɪpər ˌtaʊəl/",
+    "es": "toalla de papel; papel de cocina",
+    "def": "thick paper from a roll used for cleaning and drying",
+    "note": "Se usa mucho en plural: paper towels. A roll of paper towels = un rollo de papel de cocina.",
+    "areas": [
+      "hogar",
+      "compras"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "Grab a [paper towel], I spilled some milk.",
+        "es": "Agarra una toalla de papel, tiré leche."
+      },
+      {
+        "en": "Wipe it with a [paper towel].",
+        "es": "Límpialo con una toalla de papel."
+      }
+    ]
+  },
+  {
+    "id": "col-power-bar",
+    "type": "collocation",
+    "term": "power bar",
+    "level": "B1",
+    "topic": "home",
+    "freq": 3,
+    "ipa": "/ˈpaʊər ˌbɑr/",
+    "es": "multicontacto; regleta",
+    "def": "a strip with several outlets that you plug into the wall",
+    "note": "Así se dice en Canadá. En EE. UU.: power strip. (Power bar también es una barra energética.)",
+    "areas": [
+      "hogar",
+      "canada"
+    ],
+    "tags": [
+      "casa",
+      "ca"
+    ],
+    "ex": [
+      {
+        "en": "Plug the TV into the [power bar].",
+        "es": "Conecta la tele al multicontacto."
+      },
+      {
+        "en": "We need another [power bar] for the office.",
+        "es": "Necesitamos otro multicontacto para la oficina."
+      }
+    ]
+  },
+  {
+    "id": "col-laundry-room",
+    "type": "collocation",
+    "term": "laundry room",
+    "level": "A2",
+    "topic": "home",
+    "freq": 3,
+    "ipa": "/ˈlɔndri ˌrum/",
+    "es": "cuarto de lavado",
+    "def": "the room where the washer and dryer are",
+    "note": "En edificios suele ser compartido, a veces con monedas o app. Laundromat = lavandería.",
+    "areas": [
+      "hogar",
+      "vivienda"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "The [laundry room] is in the basement.",
+        "es": "El cuarto de lavado está en el sótano."
+      },
+      {
+        "en": "Someone left their clothes in the [laundry room] again.",
+        "es": "Alguien dejó otra vez su ropa en el cuarto de lavado."
+      }
+    ]
+  },
+  {
+    "id": "voc-mudroom",
+    "type": "vocab",
+    "term": "mudroom",
+    "level": "B2",
+    "topic": "home",
+    "freq": 2,
+    "ipa": "/ˈmʌdˌrum/",
+    "es": "entrada para botas y abrigos",
+    "def": "a small room by the back or side door where you leave wet boots and coats",
+    "note": "Muy común en casas de Canadá por la nieve y el lodo.",
+    "areas": [
+      "hogar",
+      "vivienda",
+      "canada"
+    ],
+    "tags": [
+      "casa",
+      "ca"
+    ],
+    "ex": [
+      {
+        "en": "Leave your snowy boots in the [mudroom].",
+        "es": "Deja tus botas con nieve en la entrada."
+      },
+      {
+        "en": "Our new house has a [mudroom] by the garage.",
+        "es": "Nuestra casa nueva tiene un cuartito para botas junto a la cochera."
+      }
+    ]
+  },
+  {
+    "id": "phr-what-do-you-want-for-dinner",
+    "type": "phrase",
+    "term": "what do you want for dinner?",
+    "level": "A2",
+    "topic": "food",
+    "freq": 5,
+    "ipa": "/ˈwʌt du ju ˈwɑnt fər ˈdɪnər/",
+    "es": "¿qué quieres de cenar?",
+    "def": "a question to decide what to eat in the evening",
+    "note": "Dinner = la cena (comida fuerte de la noche). Más casual: what do you feel like for dinner?",
+    "areas": [
+      "hogar",
+      "restaurantes",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "pareja"
+    ],
+    "ex": [
+      {
+        "en": "Hey babe, [what do you want for dinner]?",
+        "es": "Oye amor, ¿qué quieres de cenar?"
+      },
+      {
+        "en": "[What do you want for dinner]? I can make pasta.",
+        "es": "¿Qué quieres de cenar? Puedo hacer pasta."
+      }
+    ]
+  },
+  {
+    "id": "phr-what-do-you-feel-like-doing-today",
+    "type": "phrase",
+    "term": "what do you feel like doing today?",
+    "level": "A2",
+    "topic": "daily",
+    "freq": 4,
+    "ipa": "/ˈwʌt du ju ˈfil laɪk ˈduɪŋ təˈdeɪ/",
+    "es": "¿qué se te antoja hacer hoy?",
+    "def": "a relaxed question about what someone wants to do",
+    "note": "Feel like + -ing = tener ganas de: I feel like staying home. Para comida: what do you feel like eating?",
+    "areas": [
+      "conversacion",
+      "relaciones",
+      "hogar"
+    ],
+    "tags": [
+      "casa",
+      "pareja"
+    ],
+    "ex": [
+      {
+        "en": "It's Saturday! [What do you feel like doing today]?",
+        "es": "¡Es sábado! ¿Qué se te antoja hacer hoy?"
+      },
+      {
+        "en": "[What do you feel like doing today]? A walk, maybe?",
+        "es": "¿Qué se te antoja hacer hoy? ¿Una caminata?"
+      }
+    ]
+  },
+  {
+    "id": "phr-im-starving",
+    "type": "phrase",
+    "term": "I'm starving",
+    "level": "A2",
+    "topic": "food",
+    "freq": 5,
+    "ipa": "/aɪm ˈstɑrvɪŋ/",
+    "es": "me muero de hambre",
+    "def": "an informal way to say you are very hungry",
+    "note": "Exageración normal en la plática. Más suave: I'm pretty hungry.",
+    "areas": [
+      "hogar",
+      "restaurantes"
+    ],
+    "tags": [
+      "casa",
+      "pareja"
+    ],
+    "ex": [
+      {
+        "en": "[I'm starving], when is dinner?",
+        "es": "Me muero de hambre, ¿a qué hora es la cena?"
+      },
+      {
+        "en": "I skipped lunch and [I'm starving].",
+        "es": "No comí y me muero de hambre."
+      }
+    ]
+  },
+  {
+    "id": "phr-its-almost-ready",
+    "type": "phrase",
+    "term": "it's almost ready",
+    "level": "A2",
+    "topic": "food",
+    "freq": 5,
+    "ipa": "/ɪts ˈɔlmoʊst ˈrɛdi/",
+    "es": "ya casi está",
+    "def": "said when food or something you are making will be done very soon",
+    "areas": [
+      "hogar",
+      "restaurantes"
+    ],
+    "tags": [
+      "casa",
+      "pareja"
+    ],
+    "ex": [
+      {
+        "en": "Sit down, [it's almost ready].",
+        "es": "Siéntate, ya casi está."
+      },
+      {
+        "en": "Don't open the oven, [it's almost ready].",
+        "es": "No abras el horno, ya casi está."
+      }
+    ]
+  },
+  {
+    "id": "col-clear-the-table",
+    "type": "collocation",
+    "term": "clear the table",
+    "level": "A2",
+    "topic": "food",
+    "freq": 4,
+    "ipa": "/ˈklɪr ðə ˈteɪbəl/",
+    "es": "levantar la mesa; recoger los platos",
+    "def": "to take the dishes off the table after a meal",
+    "note": "Lo contrario: set the table = poner la mesa.",
+    "areas": [
+      "hogar",
+      "restaurantes"
+    ],
+    "tags": [
+      "casa",
+      "familia"
+    ],
+    "ex": [
+      {
+        "en": "Kids, [clear the table], please.",
+        "es": "Niños, levanten la mesa, por favor."
+      },
+      {
+        "en": "I [cleared the table] and loaded the dishwasher.",
+        "es": "Levanté la mesa y cargué el lavaplatos."
+      }
+    ]
+  },
+  {
+    "id": "phr-its-burnt",
+    "type": "phrase",
+    "term": "it's burnt",
+    "level": "A2",
+    "topic": "food",
+    "freq": 4,
+    "ipa": "/ɪts ˈbɜrnt/",
+    "es": "está quemado",
+    "def": "said when food is black or overcooked from too much heat",
+    "note": "Burnt y burned se usan las dos. A little burnt = medio quemado.",
+    "areas": [
+      "hogar",
+      "restaurantes"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "Oh no, [it's burnt] on the bottom.",
+        "es": "Ay no, está quemado de abajo."
+      },
+      {
+        "en": "Don't eat the toast, [it's burnt].",
+        "es": "No te comas el pan tostado, está quemado."
+      }
+    ]
+  },
+  {
+    "id": "col-grab-a-snack",
+    "type": "collocation",
+    "term": "grab a snack",
+    "level": "A2",
+    "topic": "food",
+    "freq": 4,
+    "ipa": "/ˈɡræb ə ˈsnæk/",
+    "es": "agarrar algo de botana",
+    "def": "to get something small to eat between meals",
+    "note": "Grab = agarrar rápido. Grab a coffee, grab a bite = comer algo rápido.",
+    "areas": [
+      "hogar",
+      "restaurantes"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "I'm going to [grab a snack], want anything?",
+        "es": "Voy a agarrar algo de botana, ¿quieres algo?"
+      },
+      {
+        "en": "She [grabbed a snack] before soccer practice.",
+        "es": "Agarró algo de botana antes del entrenamiento de fut."
+      }
+    ]
+  },
+  {
+    "id": "phr-can-you-pass-the-salt",
+    "type": "phrase",
+    "term": "can you pass the salt?",
+    "level": "A1",
+    "topic": "food",
+    "freq": 5,
+    "ipa": "/kən ju ˈpæs ðə ˈsɔlt/",
+    "es": "¿me pasas la sal?",
+    "def": "a polite request at the table",
+    "note": "Pass = pasar algo a alguien. Más formal: could you pass the salt, please?",
+    "areas": [
+      "hogar",
+      "restaurantes"
+    ],
+    "tags": [
+      "casa",
+      "familia"
+    ],
+    "ex": [
+      {
+        "en": "[Can you pass the salt]? Thanks.",
+        "es": "¿Me pasas la sal? Gracias."
+      },
+      {
+        "en": "Babe, [can you pass the salt] and the pepper?",
+        "es": "Amor, ¿me pasas la sal y la pimienta?"
+      }
+    ]
+  },
+  {
+    "id": "phr-do-you-want-seconds",
+    "type": "phrase",
+    "term": "do you want seconds?",
+    "level": "B1",
+    "topic": "food",
+    "freq": 4,
+    "ipa": "/du ju ˈwɑnt ˈsɛkəndz/",
+    "es": "¿quieres repetir?; ¿te sirvo más?",
+    "def": "a question to offer someone more food after the first plate",
+    "note": "Seconds = segunda porción. Go back for seconds = repetir.",
+    "areas": [
+      "hogar",
+      "restaurantes"
+    ],
+    "tags": [
+      "casa",
+      "familia"
+    ],
+    "ex": [
+      {
+        "en": "There's more rice. [Do you want seconds]?",
+        "es": "Hay más arroz. ¿Quieres repetir?"
+      },
+      {
+        "en": "[Do you want seconds], or are you full?",
+        "es": "¿Te sirvo más o ya estás lleno?"
+      }
+    ]
+  },
+  {
+    "id": "phr-save-me-some",
+    "type": "phrase",
+    "term": "save me some",
+    "level": "A2",
+    "topic": "food",
+    "freq": 4,
+    "ipa": "/ˈseɪv mi ˈsʌm/",
+    "es": "apártame tantito; guárdame un poco",
+    "def": "a request to leave some food for you",
+    "areas": [
+      "hogar",
+      "restaurantes"
+    ],
+    "tags": [
+      "casa",
+      "pareja"
+    ],
+    "ex": [
+      {
+        "en": "I'll be home late, [save me some]!",
+        "es": "Voy a llegar tarde, ¡apártame tantito!"
+      },
+      {
+        "en": "Don't eat all the cake, [save me some].",
+        "es": "No te acabes todo el pastel, guárdame un poco."
+      }
+    ]
+  },
+  {
+    "id": "phr-taste-this",
+    "type": "phrase",
+    "term": "taste this",
+    "level": "A2",
+    "topic": "food",
+    "freq": 4,
+    "ipa": "/ˈteɪst ˈðɪs/",
+    "es": "prueba esto",
+    "def": "a request to try a little food to see how it is",
+    "note": "Taste = probar (el sabor). Try también sirve: try this.",
+    "areas": [
+      "hogar",
+      "restaurantes"
+    ],
+    "tags": [
+      "casa",
+      "pareja"
+    ],
+    "ex": [
+      {
+        "en": "[Taste this], is it good?",
+        "es": "Prueba esto, ¿está bueno?"
+      },
+      {
+        "en": "Come here and [taste this] sauce.",
+        "es": "Ven y prueba esta salsa."
+      }
+    ]
+  },
+  {
+    "id": "phr-does-it-need-more-salt",
+    "type": "phrase",
+    "term": "does it need more salt?",
+    "level": "A2",
+    "topic": "food",
+    "freq": 4,
+    "ipa": "/dʌz ɪt ˈnid ˈmɔr ˈsɔlt/",
+    "es": "¿le falta sal?",
+    "def": "a question when you want someone's opinion about the taste",
+    "note": "Need more = le falta: does it need more lime? = ¿le falta limón?",
+    "areas": [
+      "hogar",
+      "restaurantes"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "Try the soup. [Does it need more salt]?",
+        "es": "Prueba la sopa. ¿Le falta sal?"
+      },
+      {
+        "en": "Be honest, [does it need more salt]?",
+        "es": "Sé honesto, ¿le falta sal?"
+      }
+    ]
+  },
+  {
+    "id": "phr-its-too-spicy",
+    "type": "phrase",
+    "term": "it's too spicy",
+    "level": "A2",
+    "topic": "food",
+    "freq": 4,
+    "ipa": "/ɪts ˈtu ˈspaɪsi/",
+    "es": "pica mucho; está muy picoso",
+    "def": "said when food has too much hot pepper for you",
+    "note": "Spicy = picante; mild = que no pica. Ojo: hot puede ser caliente o picante.",
+    "areas": [
+      "hogar",
+      "restaurantes"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "I can't eat this, [it's too spicy].",
+        "es": "No me lo puedo comer, pica mucho."
+      },
+      {
+        "en": "Don't give it to the kids, [it's too spicy].",
+        "es": "No se lo des a los niños, está muy picoso."
+      }
+    ]
+  },
+  {
+    "id": "phr-what-are-you-making",
+    "type": "phrase",
+    "term": "what are you making?",
+    "level": "A2",
+    "topic": "food",
+    "freq": 4,
+    "ipa": "/ˈwʌt ər ju ˈmeɪkɪŋ/",
+    "es": "¿qué estás haciendo (de comer)?",
+    "def": "a question about what food someone is cooking",
+    "note": "Con comida se usa make: make dinner, make a sandwich. Cook también sirve.",
+    "areas": [
+      "hogar",
+      "restaurantes"
+    ],
+    "tags": [
+      "casa",
+      "pareja"
+    ],
+    "ex": [
+      {
+        "en": "Wow, it smells great. [What are you making]?",
+        "es": "Guau, huele delicioso. ¿Qué estás haciendo?"
+      },
+      {
+        "en": "[What are you making]? Can I help?",
+        "es": "¿Qué estás cocinando? ¿Te ayudo?"
+      }
+    ]
+  },
+  {
+    "id": "col-pack-a-lunch",
+    "type": "collocation",
+    "term": "pack a lunch",
+    "level": "A2",
+    "topic": "food",
+    "freq": 4,
+    "ipa": "/ˈpæk ə ˈlʌntʃ/",
+    "es": "preparar el lunch (para llevar)",
+    "def": "to prepare food in a container to eat later at work or school",
+    "note": "Packed lunch = comida que llevas de casa. Lunch box = lonchera.",
+    "areas": [
+      "hogar",
+      "restaurantes"
+    ],
+    "tags": [
+      "casa",
+      "familia"
+    ],
+    "ex": [
+      {
+        "en": "I [packed a lunch], so I don't need to buy anything.",
+        "es": "Me preparé el lunch, así que no tengo que comprar nada."
+      },
+      {
+        "en": "Can you [pack a lunch] for the kids tomorrow?",
+        "es": "¿Puedes preparar el lunch de los niños para mañana?"
+      }
+    ]
+  },
+  {
+    "id": "col-put-the-coffee-on",
+    "type": "collocation",
+    "term": "put the coffee on",
+    "level": "B1",
+    "topic": "food",
+    "freq": 4,
+    "ipa": "/ˈpʊt ðə ˈkɔfi ˌɑn/",
+    "es": "poner el café",
+    "def": "to start making coffee in the coffee maker",
+    "note": "Igual con el té: put the kettle on = poner el agua a calentar.",
+    "areas": [
+      "hogar",
+      "restaurantes"
+    ],
+    "tags": [
+      "casa",
+      "pareja"
+    ],
+    "ex": [
+      {
+        "en": "I'm up, I'll [put the coffee on].",
+        "es": "Ya me levanté, voy a poner el café."
+      },
+      {
+        "en": "Can you [put the coffee on] while I shower?",
+        "es": "¿Pones el café mientras me baño?"
+      }
+    ]
+  },
+  {
+    "id": "col-preheat-the-oven",
+    "type": "collocation",
+    "term": "preheat the oven",
+    "level": "A2",
+    "topic": "food",
+    "freq": 3,
+    "ipa": "/priˈhit ði ˈʌvən/",
+    "es": "precalentar el horno",
+    "def": "to turn on the oven before cooking so it is hot",
+    "note": "En Canadá y EE. UU. las recetas usan °F: 350 °F ≈ 180 °C.",
+    "areas": [
+      "hogar",
+      "restaurantes"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "[Preheat the oven] to 350 degrees.",
+        "es": "Precalienta el horno a 350 grados."
+      },
+      {
+        "en": "I [preheated the oven], the pizza goes in now.",
+        "es": "Ya precalenté el horno, ahora entra la pizza."
+      }
+    ]
+  },
+  {
+    "id": "col-set-a-timer",
+    "type": "collocation",
+    "term": "set a timer",
+    "level": "A2",
+    "topic": "food",
+    "freq": 4,
+    "ipa": "/ˈsɛt ə ˈtaɪmər/",
+    "es": "poner un timer",
+    "def": "to make a clock count down and ring when the time is up",
+    "note": "Set an alarm = poner alarma (para despertar). Set a timer = para cocinar o para los niños.",
+    "areas": [
+      "hogar",
+      "restaurantes"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "[Set a timer] for twenty minutes.",
+        "es": "Pon un timer de veinte minutos."
+      },
+      {
+        "en": "I forgot to [set a timer] and the rice burned.",
+        "es": "Se me olvidó poner el timer y se quemó el arroz."
+      }
+    ]
+  },
+  {
+    "id": "phr-did-you-turn-off-the-stove",
+    "type": "phrase",
+    "term": "did you turn off the stove?",
+    "level": "A2",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/dɪd ju ˌtɜrn ˈɔf ðə ˈstoʊv/",
+    "es": "¿apagaste la estufa?",
+    "def": "a question to check the stove is not still on",
+    "note": "Stove = estufa; oven = horno. Turn off = apagar; turn on = prender.",
+    "areas": [
+      "hogar",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "pareja"
+    ],
+    "ex": [
+      {
+        "en": "Wait, [did you turn off the stove]?",
+        "es": "Espérate, ¿apagaste la estufa?"
+      },
+      {
+        "en": "Before we leave, [did you turn off the stove]?",
+        "es": "Antes de irnos, ¿apagaste la estufa?"
+      }
+    ]
+  },
+  {
+    "id": "phr-let-it-cool-down",
+    "type": "phrase",
+    "term": "let it cool down",
+    "level": "A2",
+    "topic": "food",
+    "freq": 4,
+    "ipa": "/ˈlɛt ɪt ˌkul ˈdaʊn/",
+    "es": "déjalo enfriar",
+    "def": "advice to wait until something hot is less hot",
+    "note": "Cool down / cool off = enfriarse. Con niños: blow on it = sóplale.",
+    "areas": [
+      "hogar",
+      "restaurantes"
+    ],
+    "tags": [
+      "casa",
+      "familia"
+    ],
+    "ex": [
+      {
+        "en": "Don't eat it yet, [let it cool down].",
+        "es": "No te lo comas todavía, déjalo enfriar."
+      },
+      {
+        "en": "Take the cake out and [let it cool down].",
+        "es": "Saca el pastel y déjalo enfriar."
+      }
+    ]
+  },
+  {
+    "id": "phr-careful-its-hot",
+    "type": "phrase",
+    "term": "careful, it's hot",
+    "level": "A1",
+    "topic": "food",
+    "freq": 5,
+    "ipa": "/ˈkɛrfəl ɪts ˈhɑt/",
+    "es": "cuidado, está caliente",
+    "def": "a warning before someone touches or eats something hot",
+    "areas": [
+      "hogar",
+      "restaurantes"
+    ],
+    "tags": [
+      "casa",
+      "familia"
+    ],
+    "ex": [
+      {
+        "en": "[Careful, it's hot], the plate was in the oven.",
+        "es": "Cuidado, está caliente, el plato estuvo en el horno."
+      },
+      {
+        "en": "Here's your soup. [Careful, it's hot]!",
+        "es": "Aquí está tu sopa. ¡Cuidado, está caliente!"
+      }
+    ]
+  },
+  {
+    "id": "phr-im-not-hungry",
+    "type": "phrase",
+    "term": "I'm not hungry",
+    "level": "A1",
+    "topic": "food",
+    "freq": 4,
+    "ipa": "/aɪm ˈnɑt ˈhʌŋɡri/",
+    "es": "no tengo hambre",
+    "def": "said when you do not want to eat now",
+    "note": "El hambre se «es» en inglés: I'm hungry, nunca «I have hunger».",
+    "areas": [
+      "hogar",
+      "restaurantes"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "No thanks, [I'm not hungry] right now.",
+        "es": "No, gracias, ahorita no tengo hambre."
+      },
+      {
+        "en": "[I'm not hungry], I had a big lunch.",
+        "es": "No tengo hambre, comí mucho a mediodía."
+      }
+    ]
+  },
+  {
+    "id": "phr-i-already-ate",
+    "type": "phrase",
+    "term": "I already ate",
+    "level": "A1",
+    "topic": "food",
+    "freq": 4,
+    "ipa": "/aɪ ɔlˈrɛdi ˈeɪt/",
+    "es": "ya comí",
+    "def": "said when you have eaten and do not need food now",
+    "note": "Ate se pronuncia /eɪt/, igual que eight. Ya cené = I already had dinner.",
+    "areas": [
+      "hogar",
+      "restaurantes"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "Don't make anything for me, [I already ate].",
+        "es": "No me hagas nada, ya comí."
+      },
+      {
+        "en": "Thanks, but [I already ate] at work.",
+        "es": "Gracias, pero ya comí en el trabajo."
+      }
+    ]
+  },
+  {
+    "id": "col-breakfast-for-dinner",
+    "type": "collocation",
+    "term": "breakfast for dinner",
+    "level": "B1",
+    "topic": "food",
+    "freq": 3,
+    "ipa": "/ˈbrɛkfəst fər ˈdɪnər/",
+    "es": "desayuno de cena",
+    "def": "eating breakfast food like eggs or pancakes in the evening",
+    "note": "Muy común en familias de Canadá y EE. UU. cuando no hay ganas de cocinar.",
+    "areas": [
+      "hogar",
+      "restaurantes"
+    ],
+    "tags": [
+      "casa",
+      "familia"
+    ],
+    "ex": [
+      {
+        "en": "Let's have [breakfast for dinner]: pancakes and eggs!",
+        "es": "¡Cenemos como desayuno: hot cakes y huevos!"
+      },
+      {
+        "en": "The kids love [breakfast for dinner].",
+        "es": "A los niños les encanta cenar cosas de desayuno."
+      }
+    ]
+  },
+  {
+    "id": "phr-the-bread-is-stale",
+    "type": "phrase",
+    "term": "the bread is stale",
+    "level": "A2",
+    "topic": "food",
+    "freq": 3,
+    "ipa": "/ðə ˈbrɛd ɪz ˈsteɪl/",
+    "es": "el pan está duro",
+    "def": "said when bread is old and dry",
+    "note": "Stale = viejo, seco (pan, galletas). Moldy = con hongos.",
+    "areas": [
+      "hogar",
+      "restaurantes"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "Don't use that, [the bread is stale].",
+        "es": "No uses ese, el pan está duro."
+      },
+      {
+        "en": "[The bread is stale], but it's fine for toast.",
+        "es": "El pan está duro, pero sirve para tostar."
+      }
+    ]
+  },
+  {
+    "id": "voc-moldy",
+    "type": "vocab",
+    "term": "moldy",
+    "level": "B1",
+    "topic": "food",
+    "freq": 3,
+    "ipa": "/ˈmoʊldi/",
+    "es": "enmohecido; con hongos",
+    "def": "covered with a soft green or white growth because it is old",
+    "note": "En Canadá también se escribe mouldy. Mold/mould = moho.",
+    "areas": [
+      "hogar",
+      "restaurantes"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "Throw out the cheese, it's [moldy].",
+        "es": "Tira el queso, ya tiene hongos."
+      },
+      {
+        "en": "There are [moldy] strawberries at the bottom.",
+        "es": "Hay fresas con moho hasta abajo."
+      }
+    ]
+  },
+  {
+    "id": "phr-its-still-frozen",
+    "type": "phrase",
+    "term": "it's still frozen",
+    "level": "A2",
+    "topic": "food",
+    "freq": 3,
+    "ipa": "/ɪts ˈstɪl ˈfroʊzən/",
+    "es": "todavía está congelado",
+    "def": "said when food has not thawed yet",
+    "note": "Thaw / defrost = descongelar.",
+    "areas": [
+      "hogar",
+      "restaurantes"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "I can't cook the chicken, [it's still frozen].",
+        "es": "No puedo cocinar el pollo, todavía está congelado."
+      },
+      {
+        "en": "Leave it out longer, [it's still frozen] in the middle.",
+        "es": "Déjalo afuera más tiempo, todavía está congelado de en medio."
+      }
+    ]
+  },
+  {
+    "id": "col-cover-it-with-foil",
+    "type": "collocation",
+    "term": "cover it with foil",
+    "level": "A2",
+    "topic": "food",
+    "freq": 3,
+    "ipa": "/ˈkʌvər ɪt wɪð ˈfɔɪl/",
+    "es": "tápalo con papel aluminio",
+    "def": "to put thin metal paper over food to keep it warm or fresh",
+    "note": "Foil = tin foil = aluminum foil (en Canadá también aluminium). Plastic wrap = plástico para envolver.",
+    "areas": [
+      "hogar",
+      "restaurantes"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "[Cover it with foil] so it stays warm.",
+        "es": "Tápalo con papel aluminio para que no se enfríe."
+      },
+      {
+        "en": "I [covered it with foil] and put it in the fridge.",
+        "es": "Lo tapé con papel aluminio y lo metí al refri."
+      }
+    ]
+  },
+  {
+    "id": "col-make-breakfast",
+    "type": "collocation",
+    "term": "make breakfast",
+    "level": "A1",
+    "topic": "food",
+    "freq": 4,
+    "ipa": "/ˈmeɪk ˈbrɛkfəst/",
+    "es": "hacer el desayuno",
+    "def": "to prepare the first meal of the day",
+    "note": "Make, no do: make breakfast, make lunch, make dinner.",
+    "areas": [
+      "hogar",
+      "restaurantes"
+    ],
+    "tags": [
+      "casa",
+      "pareja"
+    ],
+    "ex": [
+      {
+        "en": "I'll [make breakfast] if you make the coffee.",
+        "es": "Yo hago el desayuno si tú haces el café."
+      },
+      {
+        "en": "He [made breakfast] for everyone on Sunday.",
+        "es": "Él hizo el desayuno para todos el domingo."
+      }
+    ]
+  },
+  {
+    "id": "phr-is-there-any-coffee-left",
+    "type": "phrase",
+    "term": "is there any coffee left?",
+    "level": "B1",
+    "topic": "food",
+    "freq": 4,
+    "ipa": "/ɪz ðɛr ˈɛni ˈkɔfi ˈlɛft/",
+    "es": "¿queda café?",
+    "def": "a question to check if some coffee remains",
+    "note": "Left = que queda: there's no milk left = ya no queda leche.",
+    "areas": [
+      "hogar",
+      "restaurantes"
+    ],
+    "tags": [
+      "casa",
+      "pareja"
+    ],
+    "ex": [
+      {
+        "en": "[Is there any coffee left]? I need a cup.",
+        "es": "¿Queda café? Necesito una taza."
+      },
+      {
+        "en": "[Is there any coffee left] or should I make more?",
+        "es": "¿Queda café o hago más?"
+      }
+    ]
+  },
+  {
+    "id": "pv-snack-on",
+    "type": "phrasal",
+    "term": "snack on",
+    "level": "B1",
+    "topic": "food",
+    "freq": 3,
+    "ipa": "/ˈsnæk ɑn/",
+    "sep": false,
+    "es": "botanear; picar (algo)",
+    "def": "to eat small amounts of a food between meals",
+    "note": "Inseparable: snack on chips. Healthy snacks = botanas sanas.",
+    "areas": [
+      "hogar",
+      "restaurantes"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "I [snack on] nuts when I work from home.",
+        "es": "Botaneo nueces cuando trabajo desde casa."
+      },
+      {
+        "en": "Stop [snacking on] cookies, dinner's almost ready.",
+        "es": "Ya deja de picar galletas, la cena ya casi está."
+      }
+    ]
+  },
+  {
+    "id": "pv-scarf-down",
+    "type": "phrasal",
+    "term": "scarf down",
+    "level": "B2",
+    "topic": "food",
+    "freq": 3,
+    "ipa": "/ˌskɑrf ˈdaʊn/",
+    "sep": true,
+    "es": "tragarse; comer rapidísimo",
+    "def": "to eat something very quickly",
+    "note": "Informal (EE. UU. y Canadá). Separable: scarf it down. Parecido: wolf down.",
+    "areas": [
+      "hogar",
+      "restaurantes"
+    ],
+    "tags": [
+      "casa",
+      "informal"
+    ],
+    "register": "informal",
+    "syn": [
+      "wolf down"
+    ],
+    "ex": [
+      {
+        "en": "He [scarfed down] his breakfast and ran to the bus.",
+        "es": "Se tragó el desayuno y corrió al camión."
+      },
+      {
+        "en": "Don't [scarf down] your food, slow down.",
+        "es": "No te tragues la comida, más despacio."
+      }
+    ]
+  },
+  {
+    "id": "pv-cut-up",
+    "type": "phrasal",
+    "term": "cut up",
+    "level": "A2",
+    "topic": "food",
+    "freq": 4,
+    "ipa": "/ˌkʌt ˈʌp/",
+    "sep": true,
+    "es": "cortar en pedacitos",
+    "def": "to cut food into small pieces",
+    "note": "Separable: cut it up. Con niños: can you cut up his chicken?",
+    "areas": [
+      "hogar",
+      "restaurantes"
+    ],
+    "tags": [
+      "casa",
+      "familia"
+    ],
+    "syn": [
+      "chop up"
+    ],
+    "ex": [
+      {
+        "en": "Can you [cut up] the chicken for the baby?",
+        "es": "¿Le cortas el pollo en pedacitos al bebé?"
+      },
+      {
+        "en": "I [cut up] some fruit for a snack.",
+        "es": "Corté fruta en pedacitos para botanear."
+      }
+    ]
+  },
+  {
+    "id": "phr-what-are-you-up-to",
+    "type": "phrase",
+    "term": "what are you up to?",
+    "level": "A2",
+    "topic": "daily",
+    "freq": 5,
+    "ipa": "/ˈwʌt ər ju ˈʌp tu/",
+    "es": "¿qué haces?; ¿en qué andas?",
+    "def": "a casual question about what someone is doing now",
+    "note": "Respuesta típica: not much (nada), just cooking (aquí cocinando). Con planes: what are you up to this weekend?",
+    "areas": [
+      "conversacion",
+      "relaciones",
+      "hogar"
+    ],
+    "tags": [
+      "casa",
+      "pareja"
+    ],
+    "ex": [
+      {
+        "en": "Hey, [what are you up to]? Want to watch something?",
+        "es": "Oye, ¿qué haces? ¿Quieres ver algo?"
+      },
+      {
+        "en": "[What are you up to]? You're very quiet.",
+        "es": "¿En qué andas? Estás muy calladito."
+      }
+    ]
+  },
+  {
+    "id": "phr-im-beat",
+    "type": "phrase",
+    "term": "I'm beat",
+    "level": "B1",
+    "topic": "feelings",
+    "freq": 4,
+    "ipa": "/aɪm ˈbit/",
+    "es": "estoy muerto (de cansancio)",
+    "def": "an informal way to say you are very tired",
+    "note": "Informal. Parecido: I'm exhausted, I'm wiped out.",
+    "areas": [
+      "conversacion",
+      "relaciones",
+      "hogar"
+    ],
+    "tags": [
+      "casa",
+      "pareja",
+      "informal"
+    ],
+    "register": "informal",
+    "ex": [
+      {
+        "en": "[I'm beat], I'm going to bed early.",
+        "es": "Estoy muerto, me voy a dormir temprano."
+      },
+      {
+        "en": "Long day at work. [I'm beat].",
+        "es": "Día largo en el trabajo. Estoy muerta."
+      }
+    ]
+  },
+  {
+    "id": "phr-were-going-to-be-late",
+    "type": "phrase",
+    "term": "we're going to be late",
+    "level": "A2",
+    "topic": "daily",
+    "freq": 5,
+    "ipa": "/wɪr ˈɡoʊɪŋ tə bi ˈleɪt/",
+    "es": "vamos a llegar tarde",
+    "def": "a warning to hurry because there is not much time",
+    "note": "Casi siempre suena «we're gonna be late». Hurry up! = ¡apúrate!",
+    "areas": [
+      "hogar",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "familia"
+    ],
+    "ex": [
+      {
+        "en": "Hurry up, [we're going to be late]!",
+        "es": "¡Apúrate, vamos a llegar tarde!"
+      },
+      {
+        "en": "If we don't leave now, [we're going to be late].",
+        "es": "Si no nos vamos ya, vamos a llegar tarde."
+      }
+    ]
+  },
+  {
+    "id": "phr-did-you-lock-the-door",
+    "type": "phrase",
+    "term": "did you lock the door?",
+    "level": "A2",
+    "topic": "home",
+    "freq": 5,
+    "ipa": "/dɪd ju ˈlɑk ðə ˈdɔr/",
+    "es": "¿cerraste con llave?",
+    "def": "a question to check that the door is locked",
+    "note": "Lock = cerrar con llave; close o shut = solo cerrar.",
+    "areas": [
+      "hogar",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "pareja"
+    ],
+    "ex": [
+      {
+        "en": "Wait, [did you lock the door]?",
+        "es": "Espérate, ¿cerraste con llave?"
+      },
+      {
+        "en": "[Did you lock the door] before we left?",
+        "es": "¿Cerraste con llave antes de salir?"
+      }
+    ]
+  },
+  {
+    "id": "col-turn-off-the-lights",
+    "type": "collocation",
+    "term": "turn off the lights",
+    "level": "A1",
+    "topic": "home",
+    "freq": 5,
+    "ipa": "/ˌtɜrn ˈɔf ðə ˈlaɪts/",
+    "es": "apagar las luces",
+    "def": "to switch the lights so they are not on",
+    "note": "Separable: turn them off. Lo contrario: turn on the lights.",
+    "areas": [
+      "hogar",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "familia"
+    ],
+    "ex": [
+      {
+        "en": "[Turn off the lights] when you leave the room.",
+        "es": "Apaga las luces cuando salgas del cuarto."
+      },
+      {
+        "en": "Did you [turn off the lights] downstairs?",
+        "es": "¿Apagaste las luces de abajo?"
+      }
+    ]
+  },
+  {
+    "id": "phr-can-you-grab-me",
+    "type": "phrase",
+    "term": "can you grab me…?",
+    "level": "A2",
+    "topic": "daily",
+    "freq": 5,
+    "ipa": "/kən ju ˈɡræb mi/",
+    "es": "¿me pasas…?; ¿me traes…?",
+    "def": "a casual request to bring or get something for you",
+    "note": "Grab = agarrar. Muy natural en casa: can you grab me a towel? Más formal: could you get me…?",
+    "areas": [
+      "conversacion",
+      "relaciones",
+      "hogar"
+    ],
+    "tags": [
+      "casa",
+      "pareja"
+    ],
+    "ex": [
+      {
+        "en": "[Can you grab me] a water from the fridge?",
+        "es": "¿Me pasas un agua del refri?"
+      },
+      {
+        "en": "While you're up, [can you grab me] a blanket?",
+        "es": "Ya que estás parado, ¿me traes una cobija?"
+      }
+    ]
+  },
+  {
+    "id": "phr-im-heading-out",
+    "type": "phrase",
+    "term": "I'm heading out",
+    "level": "A2",
+    "topic": "daily",
+    "freq": 5,
+    "ipa": "/aɪm ˌhɛdɪŋ ˈaʊt/",
+    "es": "ya me voy; voy saliendo",
+    "def": "a casual way to say you are leaving now",
+    "note": "Muy común al despedirse en casa o en el trabajo.",
+    "areas": [
+      "conversacion",
+      "relaciones",
+      "hogar"
+    ],
+    "tags": [
+      "casa",
+      "pareja"
+    ],
+    "ex": [
+      {
+        "en": "[I'm heading out], see you tonight!",
+        "es": "Ya me voy, ¡nos vemos en la noche!"
+      },
+      {
+        "en": "Okay, [I'm heading out]. Need anything from the store?",
+        "es": "Bueno, voy saliendo. ¿Necesitas algo de la tienda?"
+      }
+    ]
+  },
+  {
+    "id": "phr-text-me-when-you-get-there",
+    "type": "phrase",
+    "term": "text me when you get there",
+    "level": "A2",
+    "topic": "daily",
+    "freq": 5,
+    "ipa": "/ˈtɛkst mi wɛn ju ˈɡɛt ðɛr/",
+    "es": "mándame mensaje cuando llegues",
+    "def": "a request to send a message so you know someone arrived safely",
+    "note": "Text = mandar mensaje (verbo). Get there = llegar allá; get home = llegar a casa.",
+    "areas": [
+      "conversacion",
+      "relaciones",
+      "hogar"
+    ],
+    "tags": [
+      "casa",
+      "pareja"
+    ],
+    "ex": [
+      {
+        "en": "Drive safe and [text me when you get there].",
+        "es": "Maneja con cuidado y mándame mensaje cuando llegues."
+      },
+      {
+        "en": "It's snowing a lot. [Text me when you get there].",
+        "es": "Está nevando mucho. Mándame mensaje cuando llegues."
+      }
+    ]
+  },
+  {
+    "id": "phr-whats-the-plan-for-the-weekend",
+    "type": "phrase",
+    "term": "what's the plan for the weekend?",
+    "level": "A2",
+    "topic": "daily",
+    "freq": 4,
+    "ipa": "/ˈwʌts ðə ˈplæn fər ðə ˈwikɛnd/",
+    "es": "¿qué planes hay para el fin?",
+    "def": "a question about what you and others will do on Saturday and Sunday",
+    "note": "En Canadá y EE. UU. se dice on the weekend (no «in the weekend»).",
+    "areas": [
+      "conversacion",
+      "relaciones",
+      "hogar"
+    ],
+    "tags": [
+      "casa",
+      "pareja"
+    ],
+    "ex": [
+      {
+        "en": "So, [what's the plan for the weekend]?",
+        "es": "Entonces, ¿qué planes hay para el fin?"
+      },
+      {
+        "en": "[What's the plan for the weekend]? Are we going to your mom's?",
+        "es": "¿Qué planes hay para el fin? ¿Vamos con tu mamá?"
+      }
+    ]
+  },
+  {
+    "id": "phr-pick-a-show",
+    "type": "phrase",
+    "term": "pick a show",
+    "level": "A2",
+    "topic": "daily",
+    "freq": 4,
+    "ipa": "/ˈpɪk ə ˈʃoʊ/",
+    "es": "escoge una serie",
+    "def": "a request to choose what to watch on TV",
+    "note": "Show = programa o serie. Pick = escoger (informal).",
+    "areas": [
+      "hogar",
+      "relaciones",
+      "series"
+    ],
+    "tags": [
+      "casa",
+      "pareja"
+    ],
+    "ex": [
+      {
+        "en": "You [pick a show] tonight, I picked yesterday.",
+        "es": "Hoy escoge tú una serie, yo escogí ayer."
+      },
+      {
+        "en": "Just [pick a show], we've been scrolling for half an hour.",
+        "es": "Ya escoge una serie, llevamos media hora buscando."
+      }
+    ]
+  },
+  {
+    "id": "phr-im-home",
+    "type": "phrase",
+    "term": "I'm home!",
+    "level": "A1",
+    "topic": "home",
+    "freq": 5,
+    "ipa": "/aɪm ˈhoʊm/",
+    "es": "¡ya llegué!",
+    "def": "what you shout when you arrive at your house",
+    "note": "Sin «to»: I'm home, I got home, I'm going home.",
+    "areas": [
+      "hogar",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "familia"
+    ],
+    "ex": [
+      {
+        "en": "[I'm home]! Where is everybody?",
+        "es": "¡Ya llegué! ¿Dónde están todos?"
+      },
+      {
+        "en": "Hi, honey, [I'm home]!",
+        "es": "¡Hola, amor, ya llegué!"
+      }
+    ]
+  },
+  {
+    "id": "phr-welcome-home",
+    "type": "phrase",
+    "term": "welcome home",
+    "level": "A1",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ˈwɛlkəm ˈhoʊm/",
+    "es": "bienvenido a casa; qué bueno que ya llegaste",
+    "def": "a warm greeting for someone arriving home",
+    "areas": [
+      "hogar",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "familia"
+    ],
+    "ex": [
+      {
+        "en": "[Welcome home]! How was the trip?",
+        "es": "¡Bienvenida a casa! ¿Qué tal el viaje?"
+      },
+      {
+        "en": "[Welcome home], I made your favorite dinner.",
+        "es": "Qué bueno que ya llegaste, hice tu cena favorita."
+      }
+    ]
+  },
+  {
+    "id": "phr-how-did-it-go",
+    "type": "phrase",
+    "term": "how did it go?",
+    "level": "A2",
+    "topic": "daily",
+    "freq": 5,
+    "ipa": "/ˈhaʊ dɪd ɪt ˈɡoʊ/",
+    "es": "¿cómo te fue?",
+    "def": "a question about the result of an event like an exam or an interview",
+    "note": "Para algo específico: how did the interview go? Respuesta: it went well / it didn't go well.",
+    "areas": [
+      "conversacion",
+      "relaciones",
+      "hogar"
+    ],
+    "tags": [
+      "casa",
+      "pareja"
+    ],
+    "ex": [
+      {
+        "en": "You had the interview today! [How did it go]?",
+        "es": "¡Hoy fue tu entrevista! ¿Cómo te fue?"
+      },
+      {
+        "en": "[How did it go] at the doctor's?",
+        "es": "¿Cómo te fue con el doctor?"
+      }
+    ]
+  },
+  {
+    "id": "phr-did-you-eat",
+    "type": "phrase",
+    "term": "did you eat?",
+    "level": "A1",
+    "topic": "food",
+    "freq": 4,
+    "ipa": "/dɪd ju ˈit/",
+    "es": "¿ya comiste?",
+    "def": "a caring question to check if someone has had a meal",
+    "note": "Más completo: have you eaten yet? Muy de mamá y de pareja.",
+    "areas": [
+      "hogar",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "familia"
+    ],
+    "ex": [
+      {
+        "en": "You look tired. [Did you eat]?",
+        "es": "Te ves cansado. ¿Ya comiste?"
+      },
+      {
+        "en": "[Did you eat]? There's soup in the fridge.",
+        "es": "¿Ya comiste? Hay sopa en el refri."
+      }
+    ]
+  },
+  {
+    "id": "phr-drive-safe",
+    "type": "phrase",
+    "term": "drive safe",
+    "level": "A2",
+    "topic": "daily",
+    "freq": 5,
+    "ipa": "/ˈdraɪv ˈseɪf/",
+    "es": "maneja con cuidado",
+    "def": "a friendly goodbye to someone who is going to drive",
+    "note": "Lo «correcto» sería drive safely, pero todo mundo dice drive safe.",
+    "areas": [
+      "relaciones",
+      "transporte",
+      "hogar"
+    ],
+    "tags": [
+      "casa",
+      "pareja"
+    ],
+    "ex": [
+      {
+        "en": "Bye! [Drive safe], the roads are icy.",
+        "es": "¡Adiós! Maneja con cuidado, las calles están congeladas."
+      },
+      {
+        "en": "[Drive safe] and call me when you're home.",
+        "es": "Maneja con cuidado y llámame cuando llegues."
+      }
+    ]
+  },
+  {
+    "id": "phr-call-me-if-you-need-anything",
+    "type": "phrase",
+    "term": "call me if you need anything",
+    "level": "A2",
+    "topic": "daily",
+    "freq": 4,
+    "ipa": "/ˈkɔl mi ɪf ju ˈnid ˈɛniθɪŋ/",
+    "es": "llámame si necesitas algo",
+    "def": "an offer of help before someone leaves or stays alone",
+    "areas": [
+      "conversacion",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "pareja"
+    ],
+    "ex": [
+      {
+        "en": "I'm at work till six. [Call me if you need anything].",
+        "es": "Estoy en el trabajo hasta las seis. Llámame si necesitas algo."
+      },
+      {
+        "en": "Feel better, and [call me if you need anything].",
+        "es": "Que te mejores, y llámame si necesitas algo."
+      }
+    ]
+  },
+  {
+    "id": "phr-give-me-five-minutes",
+    "type": "phrase",
+    "term": "give me five minutes",
+    "level": "A2",
+    "topic": "daily",
+    "freq": 5,
+    "ipa": "/ˈɡɪv mi ˈfaɪv ˈmɪnɪts/",
+    "es": "dame cinco minutos",
+    "def": "a request for a little more time before you are ready",
+    "note": "Casi siempre suena «gimme five minutes». También: give me a sec.",
+    "areas": [
+      "conversacion",
+      "relaciones",
+      "hogar"
+    ],
+    "tags": [
+      "casa",
+      "pareja"
+    ],
+    "ex": [
+      {
+        "en": "[Give me five minutes], I'm almost dressed.",
+        "es": "Dame cinco minutos, ya casi me visto."
+      },
+      {
+        "en": "Can you [give me five minutes]? I'm on the phone.",
+        "es": "¿Me das cinco minutos? Estoy en el teléfono."
+      }
+    ]
+  },
+  {
+    "id": "phr-im-almost-ready",
+    "type": "phrase",
+    "term": "I'm almost ready",
+    "level": "A2",
+    "topic": "daily",
+    "freq": 5,
+    "ipa": "/aɪm ˈɔlmoʊst ˈrɛdi/",
+    "es": "ya casi estoy (lista, listo)",
+    "def": "said when you need just a little more time to get ready",
+    "areas": [
+      "conversacion",
+      "relaciones",
+      "hogar"
+    ],
+    "tags": [
+      "casa",
+      "pareja"
+    ],
+    "ex": [
+      {
+        "en": "Don't wait in the car, [I'm almost ready]!",
+        "es": "No me esperes en el carro, ¡ya casi estoy!"
+      },
+      {
+        "en": "[I'm almost ready], I just need my shoes.",
+        "es": "Ya casi estoy, nomás me faltan los zapatos."
+      }
+    ]
+  },
+  {
+    "id": "phr-wheres-the-remote",
+    "type": "phrase",
+    "term": "where's the remote?",
+    "level": "A2",
+    "topic": "home",
+    "freq": 5,
+    "ipa": "/ˈwɛrz ðə rɪˈmoʊt/",
+    "es": "¿dónde está el control?",
+    "def": "a question when you cannot find the TV controller",
+    "note": "Remote = control remoto. Casi siempre está entre los cojines del sillón.",
+    "areas": [
+      "hogar",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "pareja"
+    ],
+    "ex": [
+      {
+        "en": "[Where's the remote]? I want to change the channel.",
+        "es": "¿Dónde está el control? Quiero cambiarle."
+      },
+      {
+        "en": "[Where's the remote]? It was right here!",
+        "es": "¿Dónde está el control? ¡Estaba aquí!"
+      }
+    ]
+  },
+  {
+    "id": "phr-the-tv-is-too-loud",
+    "type": "phrase",
+    "term": "the TV is too loud",
+    "level": "A2",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ðə ˌtiˈvi ɪz ˈtu ˈlaʊd/",
+    "es": "la tele está muy fuerte",
+    "def": "a complaint that the TV volume is too high",
+    "note": "Loud = fuerte (volumen). Turn it down = bájale.",
+    "areas": [
+      "hogar",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "familia"
+    ],
+    "ex": [
+      {
+        "en": "[The TV is too loud], the baby is sleeping.",
+        "es": "La tele está muy fuerte, el bebé está dormido."
+      },
+      {
+        "en": "Can you turn it down? [The TV is too loud].",
+        "es": "¿Le bajas? La tele está muy fuerte."
+      }
+    ]
+  },
+  {
+    "id": "col-hop-in-the-shower",
+    "type": "collocation",
+    "term": "hop in the shower",
+    "level": "B1",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ˈhɑp ɪn ðə ˈʃaʊər/",
+    "es": "meterse a bañar (rápido)",
+    "def": "an informal way to say take a quick shower",
+    "note": "Hop = brincar; da idea de algo rápido. Hop in the car = súbete al carro.",
+    "areas": [
+      "hogar"
+    ],
+    "tags": [
+      "casa",
+      "informal"
+    ],
+    "register": "informal",
+    "ex": [
+      {
+        "en": "I'm going to [hop in the shower] before dinner.",
+        "es": "Me voy a meter a bañar antes de la cena."
+      },
+      {
+        "en": "She [hopped in the shower] and got ready in ten minutes.",
+        "es": "Se metió a bañar y se arregló en diez minutos."
+      }
+    ]
+  },
+  {
+    "id": "phr-sleep-tight",
+    "type": "phrase",
+    "term": "sleep tight",
+    "level": "A2",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ˈslip ˈtaɪt/",
+    "es": "que descanses; duerme bien",
+    "def": "a warm way to say good night",
+    "note": "Se dice mucho a niños y a la pareja: good night, sleep tight!",
+    "areas": [
+      "hogar",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "familia"
+    ],
+    "ex": [
+      {
+        "en": "Good night, [sleep tight]!",
+        "es": "¡Buenas noches, que descanses!"
+      },
+      {
+        "en": "[Sleep tight], sweetie. See you in the morning.",
+        "es": "Que descanses, mi amor. Nos vemos en la mañana."
+      }
+    ]
+  },
+  {
+    "id": "phr-i-couldnt-sleep",
+    "type": "phrase",
+    "term": "I couldn't sleep",
+    "level": "A2",
+    "topic": "health",
+    "freq": 4,
+    "ipa": "/aɪ ˈkʊdənt ˈslip/",
+    "es": "no pude dormir",
+    "def": "said when you had a bad night without much sleep",
+    "note": "I couldn't fall asleep = no me podía dormir.",
+    "areas": [
+      "hogar",
+      "salud",
+      "conversacion"
+    ],
+    "tags": [
+      "casa",
+      "pareja"
+    ],
+    "ex": [
+      {
+        "en": "[I couldn't sleep], the neighbors were so loud.",
+        "es": "No pude dormir, los vecinos hicieron mucho ruido."
+      },
+      {
+        "en": "Sorry I'm grumpy, [I couldn't sleep] last night.",
+        "es": "Perdón por andar de malas, no pude dormir anoche."
+      }
+    ]
+  },
+  {
+    "id": "phr-im-running-late",
+    "type": "phrase",
+    "term": "I'm running late",
+    "level": "A2",
+    "topic": "daily",
+    "freq": 5,
+    "ipa": "/aɪm ˈrʌnɪŋ ˈleɪt/",
+    "es": "voy tarde; se me hizo tarde",
+    "def": "said when you will arrive later than planned",
+    "note": "Muy útil por mensaje: running late, be there in 10.",
+    "areas": [
+      "conversacion",
+      "relaciones",
+      "hogar"
+    ],
+    "tags": [
+      "casa",
+      "pareja"
+    ],
+    "ex": [
+      {
+        "en": "Sorry, [I'm running late], start without me.",
+        "es": "Perdón, voy tarde, empiecen sin mí."
+      },
+      {
+        "en": "[I'm running late], the bus didn't come.",
+        "es": "Se me hizo tarde, no pasó el camión."
+      }
+    ]
+  },
+  {
+    "id": "phr-ill-be-home-late",
+    "type": "phrase",
+    "term": "I'll be home late",
+    "level": "A2",
+    "topic": "daily",
+    "freq": 4,
+    "ipa": "/aɪl bi ˈhoʊm ˈleɪt/",
+    "es": "voy a llegar tarde a la casa",
+    "def": "said to warn your family you will arrive late tonight",
+    "note": "Sin «to»: be home, get home.",
+    "areas": [
+      "hogar",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "pareja"
+    ],
+    "ex": [
+      {
+        "en": "Don't wait for me, [I'll be home late].",
+        "es": "No me esperes, voy a llegar tarde."
+      },
+      {
+        "en": "[I'll be home late] tonight, I have a meeting.",
+        "es": "Hoy voy a llegar tarde a la casa, tengo junta."
+      }
+    ]
+  },
+  {
+    "id": "phr-what-time-will-you-be-home",
+    "type": "phrase",
+    "term": "what time will you be home?",
+    "level": "A2",
+    "topic": "daily",
+    "freq": 4,
+    "ipa": "/ˈwʌt ˈtaɪm wɪl ju bi ˈhoʊm/",
+    "es": "¿a qué hora llegas?",
+    "def": "a question about when someone will arrive at the house",
+    "areas": [
+      "hogar",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "pareja"
+    ],
+    "ex": [
+      {
+        "en": "[What time will you be home]? I'll start dinner.",
+        "es": "¿A qué hora llegas? Para empezar la cena."
+      },
+      {
+        "en": "Hey, [what time will you be home] tonight?",
+        "es": "Oye, ¿a qué hora llegas hoy?"
+      }
+    ]
+  },
+  {
+    "id": "phr-is-everything-okay",
+    "type": "phrase",
+    "term": "is everything okay?",
+    "level": "A2",
+    "topic": "feelings",
+    "freq": 5,
+    "ipa": "/ɪz ˈɛvriθɪŋ oʊˈkeɪ/",
+    "es": "¿todo bien?",
+    "def": "a caring question when someone looks worried or upset",
+    "note": "Respuesta honesta: not really (la verdad, no). Respuesta rápida: yeah, all good.",
+    "areas": [
+      "conversacion",
+      "relaciones",
+      "hogar"
+    ],
+    "tags": [
+      "casa",
+      "pareja"
+    ],
+    "ex": [
+      {
+        "en": "You're quiet today. [Is everything okay]?",
+        "es": "Estás muy callado hoy. ¿Todo bien?"
+      },
+      {
+        "en": "[Is everything okay] at work?",
+        "es": "¿Todo bien en el trabajo?"
+      }
+    ]
+  },
+  {
+    "id": "phr-you-look-tired",
+    "type": "phrase",
+    "term": "you look tired",
+    "level": "A2",
+    "topic": "feelings",
+    "freq": 4,
+    "ipa": "/ju ˈlʊk ˈtaɪərd/",
+    "es": "te ves cansado; te ves cansada",
+    "def": "a caring comment when someone seems to need rest",
+    "note": "Look + adjetivo = verse: you look great, you look sick.",
+    "areas": [
+      "conversacion",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "pareja"
+    ],
+    "ex": [
+      {
+        "en": "[You look tired], go lie down.",
+        "es": "Te ves cansada, ve a acostarte."
+      },
+      {
+        "en": "Are you okay? [You look tired].",
+        "es": "¿Estás bien? Te ves cansado."
+      }
+    ]
+  },
+  {
+    "id": "phr-leave-it-ill-do-it",
+    "type": "phrase",
+    "term": "leave it, I'll do it",
+    "level": "B1",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ˈliv ɪt aɪl ˈdu ɪt/",
+    "es": "déjalo, yo lo hago",
+    "def": "said to tell someone to stop a task because you will do it",
+    "note": "Con buen tono suena amable; con mal tono, a reclamo.",
+    "areas": [
+      "hogar",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "pareja"
+    ],
+    "ex": [
+      {
+        "en": "You cooked. [Leave it, I'll do it].",
+        "es": "Tú cocinaste. Déjalo, yo lo hago."
+      },
+      {
+        "en": "[Leave it, I'll do it] after my shower.",
+        "es": "Déjalo, yo lo hago después de bañarme."
+      }
+    ]
+  },
+  {
+    "id": "phr-thanks-for-doing-the-dishes",
+    "type": "phrase",
+    "term": "thanks for doing the dishes",
+    "level": "A2",
+    "topic": "social",
+    "freq": 4,
+    "ipa": "/ˈθæŋks fər ˈduɪŋ ðə ˈdɪʃɪz/",
+    "es": "gracias por lavar los trastes",
+    "def": "a way to thank someone for washing the dishes",
+    "note": "Thanks for + -ing: thanks for cooking, thanks for picking me up.",
+    "areas": [
+      "hogar",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "pareja"
+    ],
+    "ex": [
+      {
+        "en": "[Thanks for doing the dishes], babe.",
+        "es": "Gracias por lavar los trastes, amor."
+      },
+      {
+        "en": "Oh, [thanks for doing the dishes]! You're the best.",
+        "es": "¡Ay, gracias por lavar los trastes! Eres lo máximo."
+      }
+    ]
+  },
+  {
+    "id": "phr-im-bored",
+    "type": "phrase",
+    "term": "I'm bored",
+    "level": "A1",
+    "topic": "feelings",
+    "freq": 5,
+    "ipa": "/aɪm ˈbɔrd/",
+    "es": "estoy aburrido; me aburro",
+    "def": "said when you have nothing interesting to do",
+    "note": "Ojo: I'm boring = soy aburrido. I'm bored = estoy aburrido. Error muy común.",
+    "areas": [
+      "conversacion",
+      "relaciones",
+      "hogar"
+    ],
+    "tags": [
+      "casa",
+      "familia"
+    ],
+    "ex": [
+      {
+        "en": "Mom, [I'm bored]. Can I play outside?",
+        "es": "Mamá, estoy aburrido. ¿Puedo salir a jugar?"
+      },
+      {
+        "en": "[I'm bored], let's go do something.",
+        "es": "Me aburro, vamos a hacer algo."
+      }
+    ]
+  },
+  {
+    "id": "phr-my-parents-are-coming-over",
+    "type": "phrase",
+    "term": "my parents are coming over",
+    "level": "A2",
+    "topic": "social",
+    "freq": 4,
+    "ipa": "/maɪ ˈpɛrənts ər ˌkʌmɪŋ ˈoʊvər/",
+    "es": "van a venir mis papás",
+    "def": "said when your mother and father will visit your home",
+    "note": "Parents = papás (mamá y papá), no «parientes» (relatives). Come over = venir de visita.",
+    "areas": [
+      "hogar",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "pareja"
+    ],
+    "ex": [
+      {
+        "en": "Clean up a little, [my parents are coming over].",
+        "es": "Recoge tantito, van a venir mis papás."
+      },
+      {
+        "en": "[My parents are coming over] for dinner on Sunday.",
+        "es": "Mis papás vienen a cenar el domingo."
+      }
+    ]
+  },
+  {
+    "id": "phr-were-having-people-over",
+    "type": "phrase",
+    "term": "we're having people over",
+    "level": "B1",
+    "topic": "social",
+    "freq": 4,
+    "ipa": "/wɪr ˈhævɪŋ ˈpipəl ˈoʊvər/",
+    "es": "vamos a tener visitas",
+    "def": "said when you have invited guests to your home",
+    "note": "Have people over = invitar gente a la casa. We have company = tenemos visitas.",
+    "areas": [
+      "hogar",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "pareja"
+    ],
+    "ex": [
+      {
+        "en": "Buy more chips, [we're having people over] tonight.",
+        "es": "Compra más papitas, hoy vamos a tener visitas."
+      },
+      {
+        "en": "[We're having people over] on Saturday, are you free?",
+        "es": "El sábado vamos a tener visitas, ¿estás libre?"
+      }
+    ]
+  },
+  {
+    "id": "col-check-the-mail",
+    "type": "collocation",
+    "term": "check the mail",
+    "level": "A2",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ˈtʃɛk ðə ˈmeɪl/",
+    "es": "revisar el buzón; ver si llegó correo",
+    "def": "to look in the mailbox for letters and packages",
+    "note": "En Canadá muchos fraccionamientos tienen community mailbox con llave.",
+    "areas": [
+      "hogar",
+      "vivienda",
+      "canada"
+    ],
+    "tags": [
+      "casa",
+      "ca"
+    ],
+    "ex": [
+      {
+        "en": "Can you [check the mail] on your way in?",
+        "es": "¿Revisas el buzón cuando entres?"
+      },
+      {
+        "en": "I [checked the mail], just bills.",
+        "es": "Revisé el buzón, puras facturas."
+      }
+    ]
+  },
+  {
+    "id": "phr-can-you-get-the-door",
+    "type": "phrase",
+    "term": "can you get the door?",
+    "level": "A2",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/kən ju ˈɡɛt ðə ˈdɔr/",
+    "es": "¿puedes abrir la puerta?",
+    "def": "a request to open the door for someone who knocked or rang",
+    "note": "Get the door = abrir a quien toca. Get the phone = contestar.",
+    "areas": [
+      "hogar",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "pareja"
+    ],
+    "ex": [
+      {
+        "en": "Someone's knocking. [Can you get the door]?",
+        "es": "Alguien está tocando. ¿Puedes abrir?"
+      },
+      {
+        "en": "My hands are full, [can you get the door]?",
+        "es": "Tengo las manos ocupadas, ¿me abres la puerta?"
+      }
+    ]
+  },
+  {
+    "id": "phr-someones-at-the-door",
+    "type": "phrase",
+    "term": "someone's at the door",
+    "level": "A2",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ˈsʌmwʌnz ət ðə ˈdɔr/",
+    "es": "alguien está tocando; hay alguien en la puerta",
+    "def": "said when you hear a knock or the doorbell",
+    "areas": [
+      "hogar",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "familia"
+    ],
+    "ex": [
+      {
+        "en": "Shh, [someone's at the door].",
+        "es": "Shh, hay alguien en la puerta."
+      },
+      {
+        "en": "I think [someone's at the door], did you order food?",
+        "es": "Creo que alguien está tocando, ¿pediste comida?"
+      }
+    ]
+  },
+  {
+    "id": "phr-ill-get-it",
+    "type": "phrase",
+    "term": "I'll get it",
+    "level": "A2",
+    "topic": "home",
+    "freq": 5,
+    "ipa": "/aɪl ˈɡɛt ɪt/",
+    "es": "yo abro; yo contesto",
+    "def": "said when you will answer the door or the phone",
+    "note": "Get it = atender (puerta o teléfono). También: I got it.",
+    "areas": [
+      "hogar",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "familia"
+    ],
+    "ex": [
+      {
+        "en": "The doorbell! [I'll get it]!",
+        "es": "¡El timbre! ¡Yo abro!"
+      },
+      {
+        "en": "Don't get up, [I'll get it].",
+        "es": "No te pares, yo contesto."
+      }
+    ]
+  },
+  {
+    "id": "phr-my-phone-is-dying",
+    "type": "phrase",
+    "term": "my phone is dying",
+    "level": "A2",
+    "topic": "daily",
+    "freq": 5,
+    "ipa": "/maɪ ˈfoʊn ɪz ˈdaɪɪŋ/",
+    "es": "se me está acabando la pila del cel",
+    "def": "said when your phone battery is almost empty",
+    "note": "Dead = sin pila: my phone died. Charger = cargador.",
+    "areas": [
+      "conversacion",
+      "relaciones",
+      "hogar"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "I have to go, [my phone is dying].",
+        "es": "Me tengo que ir, se me está acabando la pila."
+      },
+      {
+        "en": "Can I use your charger? [My phone is dying].",
+        "es": "¿Me prestas tu cargador? Se me está muriendo el cel."
+      }
+    ]
+  },
+  {
+    "id": "phr-i-overslept",
+    "type": "phrase",
+    "term": "I overslept",
+    "level": "B1",
+    "topic": "daily",
+    "freq": 4,
+    "ipa": "/aɪ ˌoʊvərˈslɛpt/",
+    "es": "me quedé dormido",
+    "def": "said when you slept too long and woke up late",
+    "note": "Oversleep, overslept. No es lo mismo que sleep in (dormir hasta tarde a propósito).",
+    "areas": [
+      "conversacion",
+      "relaciones",
+      "hogar"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "Sorry I'm late, [I overslept].",
+        "es": "Perdón por llegar tarde, me quedé dormida."
+      },
+      {
+        "en": "[I overslept] and missed the bus.",
+        "es": "Me quedé dormido y se me fue el camión."
+      }
+    ]
+  },
+  {
+    "id": "col-hit-snooze",
+    "type": "collocation",
+    "term": "hit snooze",
+    "level": "B1",
+    "topic": "daily",
+    "freq": 3,
+    "ipa": "/ˈhɪt ˈsnuz/",
+    "es": "posponer la alarma",
+    "def": "to press the button that stops the alarm for a few more minutes",
+    "note": "Snooze = dormitar. Hit snooze three times = posponerla tres veces.",
+    "areas": [
+      "hogar",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "pareja"
+    ],
+    "ex": [
+      {
+        "en": "Don't [hit snooze] again, get up!",
+        "es": "No pospongas otra vez la alarma, ¡levántate!"
+      },
+      {
+        "en": "I [hit snooze] five times this morning.",
+        "es": "Pospuse la alarma cinco veces hoy en la mañana."
+      }
+    ]
+  },
+  {
+    "id": "phr-did-you-make-it-home-okay",
+    "type": "phrase",
+    "term": "did you make it home okay?",
+    "level": "B1",
+    "topic": "daily",
+    "freq": 4,
+    "ipa": "/dɪd ju ˈmeɪk ɪt ˈhoʊm oʊˈkeɪ/",
+    "es": "¿llegaste bien a tu casa?",
+    "def": "a caring question to check that someone arrived home safely",
+    "note": "Make it = lograr llegar. Respuesta: yep, made it! = ¡sí, ya llegué!",
+    "areas": [
+      "relaciones",
+      "conversacion",
+      "transporte"
+    ],
+    "tags": [
+      "casa",
+      "pareja"
+    ],
+    "ex": [
+      {
+        "en": "Hey, [did you make it home okay]?",
+        "es": "Oye, ¿llegaste bien a tu casa?"
+      },
+      {
+        "en": "The roads were bad. [Did you make it home okay]?",
+        "es": "Las calles estaban feas. ¿Llegaste bien?"
+      }
+    ]
+  },
+  {
+    "id": "pv-head-home",
+    "type": "phrasal",
+    "term": "head home",
+    "level": "A2",
+    "topic": "daily",
+    "freq": 4,
+    "ipa": "/ˌhɛd ˈhoʊm/",
+    "es": "irse a la casa",
+    "def": "to start going back to your house",
+    "note": "Sin «to»: head home (no «head to home»). Igual: go home, get home.",
+    "areas": [
+      "conversacion",
+      "relaciones",
+      "hogar"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "It's late, let's [head home].",
+        "es": "Ya es tarde, vámonos a la casa."
+      },
+      {
+        "en": "We [headed home] after the movie.",
+        "es": "Nos fuimos a la casa después de la película."
+      }
+    ]
+  },
+  {
+    "id": "phr-dont-forget-your-keys",
+    "type": "phrase",
+    "term": "don't forget your keys",
+    "level": "A2",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ˈdoʊnt fərˈɡɛt jər ˈkiz/",
+    "es": "no se te olviden las llaves",
+    "def": "a reminder before someone leaves the house",
+    "areas": [
+      "hogar",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "familia"
+    ],
+    "ex": [
+      {
+        "en": "[Don't forget your keys], I won't be home.",
+        "es": "No se te olviden las llaves, no voy a estar."
+      },
+      {
+        "en": "Bye! And [don't forget your keys] this time.",
+        "es": "¡Adiós! Y esta vez no se te olviden las llaves."
+      }
+    ]
+  },
+  {
+    "id": "phr-do-you-have-everything",
+    "type": "phrase",
+    "term": "do you have everything?",
+    "level": "A2",
+    "topic": "daily",
+    "freq": 4,
+    "ipa": "/du ju ˈhæv ˈɛvriθɪŋ/",
+    "es": "¿ya llevas todo?",
+    "def": "a question to check that someone has what they need before leaving",
+    "note": "Con niños: do you have your lunch? your backpack?",
+    "areas": [
+      "hogar",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "familia"
+    ],
+    "ex": [
+      {
+        "en": "[Do you have everything]? Wallet, phone, keys?",
+        "es": "¿Ya llevas todo? ¿Cartera, cel, llaves?"
+      },
+      {
+        "en": "Before we go, [do you have everything]?",
+        "es": "Antes de irnos, ¿ya llevas todo?"
+      }
+    ]
+  },
+  {
+    "id": "phr-love-you",
+    "type": "phrase",
+    "term": "love you",
+    "level": "A1",
+    "topic": "social",
+    "freq": 5,
+    "ipa": "/ˈlʌv ju/",
+    "es": "te quiero; te amo",
+    "def": "a short, warm way to say I love you, often when saying goodbye",
+    "note": "En inglés (I) love you sirve con pareja, hijos y papás; no hay diferencia entre querer y amar.",
+    "areas": [
+      "conversacion",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "familia"
+    ],
+    "ex": [
+      {
+        "en": "Bye, Mom! [Love you]!",
+        "es": "¡Adiós, mamá! ¡Te quiero!"
+      },
+      {
+        "en": "Good night, babe. [Love you].",
+        "es": "Buenas noches, amor. Te amo."
+      }
+    ]
+  },
+  {
+    "id": "phr-ill-be-right-there",
+    "type": "phrase",
+    "term": "I'll be right there",
+    "level": "A2",
+    "topic": "daily",
+    "freq": 5,
+    "ipa": "/aɪl bi ˈraɪt ˈðɛr/",
+    "es": "ahorita voy; ya voy",
+    "def": "said to tell someone you are coming very soon",
+    "note": "En inglés sí significa enseguida (no como algunos «ahoritas»).",
+    "areas": [
+      "conversacion",
+      "relaciones",
+      "hogar"
+    ],
+    "tags": [
+      "casa",
+      "pareja"
+    ],
+    "ex": [
+      {
+        "en": "— Dinner's ready! — [I'll be right there]!",
+        "es": "— ¡Ya está la cena! — ¡Ahorita voy!"
+      },
+      {
+        "en": "Hang on, [I'll be right there].",
+        "es": "Espérame, ya voy."
+      }
+    ]
+  },
+  {
+    "id": "phr-im-in-a-bad-mood",
+    "type": "phrase",
+    "term": "I'm in a bad mood",
+    "level": "A2",
+    "topic": "feelings",
+    "freq": 4,
+    "ipa": "/aɪm ɪn ə ˈbæd ˈmud/",
+    "es": "ando de malas",
+    "def": "said when you feel annoyed or unhappy",
+    "note": "Mood = humor, estado de ánimo. I'm not in the mood = no tengo ganas.",
+    "areas": [
+      "conversacion",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "pareja"
+    ],
+    "ex": [
+      {
+        "en": "Sorry, [I'm in a bad mood] today.",
+        "es": "Perdón, hoy ando de malas."
+      },
+      {
+        "en": "Leave me alone, [I'm in a bad mood].",
+        "es": "Déjame en paz, ando de malas."
+      }
+    ]
+  },
+  {
+    "id": "phr-its-my-day-off",
+    "type": "phrase",
+    "term": "it's my day off",
+    "level": "A2",
+    "topic": "daily",
+    "freq": 4,
+    "ipa": "/ɪts maɪ ˈdeɪ ˈɔf/",
+    "es": "es mi día de descanso",
+    "def": "said when you do not have to work today",
+    "note": "Day off = día libre. Take a day off = tomarse un día.",
+    "areas": [
+      "conversacion",
+      "relaciones",
+      "hogar"
+    ],
+    "tags": [
+      "casa",
+      "pareja"
+    ],
+    "ex": [
+      {
+        "en": "I'm sleeping in, [it's my day off].",
+        "es": "Voy a dormir hasta tarde, es mi día de descanso."
+      },
+      {
+        "en": "Don't call me about work, [it's my day off].",
+        "es": "No me llames del trabajo, es mi día libre."
+      }
+    ]
+  },
+  {
+    "id": "col-me-time",
+    "type": "collocation",
+    "term": "me time",
+    "level": "B1",
+    "topic": "feelings",
+    "freq": 4,
+    "ipa": "/ˈmi ˌtaɪm/",
+    "es": "tiempo para mí",
+    "def": "time you spend alone doing things you enjoy",
+    "note": "Informal. I need some me time = necesito tiempo para mí.",
+    "areas": [
+      "conversacion",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "pareja",
+      "informal"
+    ],
+    "ex": [
+      {
+        "en": "The kids are asleep, finally some [me time].",
+        "es": "Los niños ya se durmieron, por fin un rato para mí."
+      },
+      {
+        "en": "I need a little [me time] after work.",
+        "es": "Necesito un ratito para mí después del trabajo."
+      }
+    ]
+  },
+  {
+    "id": "phr-time-for-bed",
+    "type": "phrase",
+    "term": "time for bed",
+    "level": "A1",
+    "topic": "home",
+    "freq": 5,
+    "ipa": "/ˈtaɪm fər ˈbɛd/",
+    "es": "a la cama; hora de dormir",
+    "def": "said to tell children it is time to sleep",
+    "note": "También: it's bedtime. Bedtime = hora de dormir.",
+    "areas": [
+      "hogar",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "familia"
+    ],
+    "ex": [
+      {
+        "en": "Okay, kids, [time for bed]!",
+        "es": "¡Bueno, niños, a la cama!"
+      },
+      {
+        "en": "Brush your teeth, it's [time for bed].",
+        "es": "Lávate los dientes, ya es hora de dormir."
+      }
+    ]
+  },
+  {
+    "id": "phr-clean-up-your-toys",
+    "type": "phrase",
+    "term": "clean up your toys",
+    "level": "A2",
+    "topic": "home",
+    "freq": 5,
+    "ipa": "/ˈklin ʌp jər ˈtɔɪz/",
+    "es": "recoge tus juguetes",
+    "def": "a request to a child to put their toys away",
+    "note": "Clean up = recoger el tiradero. Separable: clean them up.",
+    "areas": [
+      "hogar",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "familia"
+    ],
+    "ex": [
+      {
+        "en": "[Clean up your toys] before dinner.",
+        "es": "Recoge tus juguetes antes de cenar."
+      },
+      {
+        "en": "If you don't [clean up your toys], no TV.",
+        "es": "Si no recoges tus juguetes, no hay tele."
+      }
+    ]
+  },
+  {
+    "id": "phr-put-your-pajamas-on",
+    "type": "phrase",
+    "term": "put your pajamas on",
+    "level": "A2",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ˈpʊt jər pəˈdʒɑməz ˌɑn/",
+    "es": "ponte la pijama",
+    "def": "a request to change into sleeping clothes",
+    "note": "En Canadá también se escribe pyjamas. Informal: PJs. Separable: put them on.",
+    "areas": [
+      "hogar",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "familia"
+    ],
+    "ex": [
+      {
+        "en": "Bath's done, [put your pajamas on].",
+        "es": "Ya te bañaste, ponte la pijama."
+      },
+      {
+        "en": "[Put your pajamas on] and pick a book.",
+        "es": "Ponte la pijama y escoge un libro."
+      }
+    ]
+  },
+  {
+    "id": "phr-put-your-shoes-on",
+    "type": "phrase",
+    "term": "put your shoes on",
+    "level": "A1",
+    "topic": "home",
+    "freq": 5,
+    "ipa": "/ˈpʊt jər ˈʃuz ˌɑn/",
+    "es": "ponte los zapatos",
+    "def": "a request to wear your shoes, usually before going out",
+    "note": "Lo contrario: take your shoes off. En invierno, mejor: put your boots on.",
+    "areas": [
+      "hogar",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "familia"
+    ],
+    "ex": [
+      {
+        "en": "[Put your shoes on], we're leaving.",
+        "es": "Ponte los zapatos, ya nos vamos."
+      },
+      {
+        "en": "Why aren't you ready? [Put your shoes on]!",
+        "es": "¿Por qué no estás listo? ¡Ponte los zapatos!"
+      }
+    ]
+  },
+  {
+    "id": "phr-five-more-minutes",
+    "type": "phrase",
+    "term": "five more minutes",
+    "level": "A2",
+    "topic": "home",
+    "freq": 5,
+    "ipa": "/ˈfaɪv ˈmɔr ˈmɪnɪts/",
+    "es": "cinco minutitos más",
+    "def": "a request for a little more time, often to keep playing or sleeping",
+    "areas": [
+      "hogar",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "familia"
+    ],
+    "ex": [
+      {
+        "en": "Mom, [five more minutes], please!",
+        "es": "¡Mamá, cinco minutitos más, porfa!"
+      },
+      {
+        "en": "Okay, [five more minutes], then bed.",
+        "es": "Va, cinco minutos más y a la cama."
+      }
+    ]
+  },
+  {
+    "id": "phr-because-i-said-so",
+    "type": "phrase",
+    "term": "because I said so",
+    "level": "B1",
+    "topic": "home",
+    "freq": 3,
+    "ipa": "/bɪˈkɔz aɪ ˈsɛd ˌsoʊ/",
+    "es": "porque lo digo yo; porque sí",
+    "def": "what a parent says when they do not want to explain a rule",
+    "note": "Clásico de papás y mamás. Con adultos suena muy autoritario.",
+    "areas": [
+      "hogar",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "familia"
+    ],
+    "ex": [
+      {
+        "en": "— Why do I have to go to bed? — [Because I said so].",
+        "es": "— ¿Por qué me tengo que dormir? — Porque lo digo yo."
+      },
+      {
+        "en": "No more candy, [because I said so].",
+        "es": "Ya no hay dulces, porque lo digo yo."
+      }
+    ]
+  },
+  {
+    "id": "phr-use-your-inside-voice",
+    "type": "phrase",
+    "term": "use your inside voice",
+    "level": "B1",
+    "topic": "home",
+    "freq": 3,
+    "ipa": "/ˈjuz jər ˈɪnˌsaɪd ˈvɔɪs/",
+    "es": "no grites adentro; habla más bajito",
+    "def": "a request to a child to speak quietly indoors",
+    "note": "Muy usado en escuelas y guarderías de Canadá. Outside voice = voz para afuera.",
+    "areas": [
+      "hogar",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "familia",
+      "ca"
+    ],
+    "ex": [
+      {
+        "en": "Sweetie, [use your inside voice], please.",
+        "es": "Mi amor, habla más bajito, por favor."
+      },
+      {
+        "en": "We're in the library, [use your inside voice].",
+        "es": "Estamos en la biblioteca, no grites."
+      }
+    ]
+  },
+  {
+    "id": "phr-stop-fighting",
+    "type": "phrase",
+    "term": "stop fighting",
+    "level": "A2",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ˈstɑp ˈfaɪtɪŋ/",
+    "es": "ya dejen de pelear",
+    "def": "a request to stop arguing or hitting",
+    "note": "Fight = pelear (también de palabra). Stop + -ing: stop yelling, stop crying.",
+    "areas": [
+      "hogar",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "familia"
+    ],
+    "ex": [
+      {
+        "en": "You two, [stop fighting]!",
+        "es": "¡Ustedes dos, ya dejen de pelear!"
+      },
+      {
+        "en": "[Stop fighting] over the tablet and share.",
+        "es": "Dejen de pelearse por la tablet y compartan."
+      }
+    ]
+  },
+  {
+    "id": "phr-eat-your-vegetables",
+    "type": "phrase",
+    "term": "eat your vegetables",
+    "level": "A1",
+    "topic": "food",
+    "freq": 4,
+    "ipa": "/ˈit jər ˈvɛdʒtəbəlz/",
+    "es": "cómete las verduras",
+    "def": "what parents say so children eat the healthy food on their plate",
+    "note": "Vegetables suena en tres sílabas: /ˈvɛdʒtəbəlz/. Informal: veggies.",
+    "areas": [
+      "hogar",
+      "restaurantes"
+    ],
+    "tags": [
+      "casa",
+      "familia"
+    ],
+    "ex": [
+      {
+        "en": "[Eat your vegetables] if you want dessert.",
+        "es": "Cómete las verduras si quieres postre."
+      },
+      {
+        "en": "Come on, [eat your vegetables], just three more bites.",
+        "es": "Ándale, cómete las verduras, nada más tres bocados."
+      }
+    ]
+  },
+  {
+    "id": "col-take-a-bath",
+    "type": "collocation",
+    "term": "take a bath",
+    "level": "A1",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ˈteɪk ə ˈbæθ/",
+    "es": "bañarse (en tina)",
+    "def": "to wash your body sitting in a tub of water",
+    "note": "Take a shower = bañarse en regadera. Con niños: bath time = hora del baño.",
+    "areas": [
+      "hogar",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "familia"
+    ],
+    "ex": [
+      {
+        "en": "You're so dirty! Go [take a bath].",
+        "es": "¡Estás bien sucio! Ve a bañarte."
+      },
+      {
+        "en": "She [took a bath] and went straight to bed.",
+        "es": "Se bañó y se fue directo a la cama."
+      }
+    ]
+  },
+  {
+    "id": "col-bedtime-story",
+    "type": "collocation",
+    "term": "bedtime story",
+    "level": "A2",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ˈbɛdˌtaɪm ˌstɔri/",
+    "es": "cuento para dormir",
+    "def": "a story you read to a child before they sleep",
+    "areas": [
+      "hogar",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "familia"
+    ],
+    "ex": [
+      {
+        "en": "One more [bedtime story] and then lights out.",
+        "es": "Un cuento más y luego se apaga la luz."
+      },
+      {
+        "en": "Dad reads a [bedtime story] every night.",
+        "es": "Papá lee un cuento para dormir todas las noches."
+      }
+    ]
+  },
+  {
+    "id": "phr-clean-your-room",
+    "type": "phrase",
+    "term": "clean your room",
+    "level": "A1",
+    "topic": "home",
+    "freq": 5,
+    "ipa": "/ˈklin jər ˈrum/",
+    "es": "arregla tu cuarto",
+    "def": "a request to tidy your bedroom",
+    "note": "Room = cuarto; bedroom = recámara.",
+    "areas": [
+      "hogar",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "familia"
+    ],
+    "ex": [
+      {
+        "en": "[Clean your room] before you go out.",
+        "es": "Arregla tu cuarto antes de salir."
+      },
+      {
+        "en": "I asked you to [clean your room] this morning!",
+        "es": "¡Te pedí que arreglaras tu cuarto en la mañana!"
+      }
+    ]
+  },
+  {
+    "id": "col-throw-a-tantrum",
+    "type": "collocation",
+    "term": "throw a tantrum",
+    "level": "B1",
+    "topic": "home",
+    "freq": 3,
+    "ipa": "/ˈθroʊ ə ˈtæntrəm/",
+    "es": "hacer berrinche",
+    "def": "when a child cries and screams because they are angry",
+    "note": "Tantrum = berrinche. Meltdown = berrinche fuerte o crisis.",
+    "areas": [
+      "hogar",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "familia"
+    ],
+    "ex": [
+      {
+        "en": "He [threw a tantrum] in the middle of the store.",
+        "es": "Hizo berrinche en medio de la tienda."
+      },
+      {
+        "en": "Don't [throw a tantrum], we'll go to the park tomorrow.",
+        "es": "No hagas berrinche, mañana vamos al parque."
+      }
+    ]
+  },
+  {
+    "id": "voc-grounded",
+    "type": "vocab",
+    "term": "grounded",
+    "level": "B1",
+    "topic": "home",
+    "freq": 3,
+    "ipa": "/ˈɡraʊndɪd/",
+    "es": "castigado (sin salir)",
+    "def": "not allowed to go out or have fun, as a punishment",
+    "note": "You're grounded = estás castigado. Grounded for a week = castigado una semana.",
+    "areas": [
+      "hogar",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "familia"
+    ],
+    "ex": [
+      {
+        "en": "You lied to me, so you're [grounded].",
+        "es": "Me mentiste, así que estás castigado."
+      },
+      {
+        "en": "I can't go, I'm [grounded] this weekend.",
+        "es": "No puedo ir, estoy castigada este fin."
+      }
+    ]
+  },
+  {
+    "id": "voc-allowance",
+    "type": "vocab",
+    "term": "allowance",
+    "level": "B1",
+    "topic": "money",
+    "freq": 3,
+    "ipa": "/əˈlaʊəns/",
+    "es": "domingo; mesada",
+    "def": "money parents give their children regularly",
+    "note": "En México, «el domingo». Muchas familias lo dan a cambio de hacer chores.",
+    "areas": [
+      "hogar",
+      "relaciones",
+      "bancos"
+    ],
+    "tags": [
+      "casa",
+      "familia"
+    ],
+    "ex": [
+      {
+        "en": "If you do your chores, you get your [allowance].",
+        "es": "Si haces tus quehaceres, te toca tu domingo."
+      },
+      {
+        "en": "He spent his whole [allowance] on candy.",
+        "es": "Se gastó todo su domingo en dulces."
+      }
+    ]
+  },
+  {
+    "id": "voc-babysitter",
+    "type": "vocab",
+    "term": "babysitter",
+    "level": "A2",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ˈbeɪbiˌsɪtər/",
+    "es": "niñera (por horas)",
+    "def": "a person paid to look after children for a few hours",
+    "note": "Babysit = cuidar niños. Nanny = niñera de tiempo completo.",
+    "areas": [
+      "hogar",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "familia"
+    ],
+    "ex": [
+      {
+        "en": "We need a [babysitter] for Friday night.",
+        "es": "Necesitamos niñera para el viernes en la noche."
+      },
+      {
+        "en": "Our [babysitter] is a student from the neighborhood.",
+        "es": "Nuestra niñera es una estudiante de la colonia."
+      }
+    ]
+  },
+  {
+    "id": "voc-daycare",
+    "type": "vocab",
+    "term": "daycare",
+    "level": "A2",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ˈdeɪˌkɛr/",
+    "es": "guardería",
+    "def": "a place that looks after young children while their parents work",
+    "note": "En Canadá hay guarderías con subsidio, pero las listas de espera son largas: get on the waitlist early.",
+    "areas": [
+      "hogar",
+      "relaciones",
+      "canada"
+    ],
+    "tags": [
+      "casa",
+      "familia",
+      "ca"
+    ],
+    "ex": [
+      {
+        "en": "I drop her off at [daycare] at eight.",
+        "es": "La dejo en la guardería a las ocho."
+      },
+      {
+        "en": "Is there a [daycare] near your work?",
+        "es": "¿Hay guardería cerca de tu trabajo?"
+      }
+    ]
+  },
+  {
+    "id": "col-change-a-diaper",
+    "type": "collocation",
+    "term": "change a diaper",
+    "level": "A2",
+    "topic": "home",
+    "freq": 3,
+    "ipa": "/ˈtʃeɪndʒ ə ˈdaɪpər/",
+    "es": "cambiar un pañal",
+    "def": "to take off a baby's dirty diaper and put on a clean one",
+    "note": "Diaper suena /ˈdaɪpər/. En Reino Unido: nappy.",
+    "areas": [
+      "hogar",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "familia"
+    ],
+    "ex": [
+      {
+        "en": "He learned to [change a diaper] in one day.",
+        "es": "Aprendió a cambiar un pañal en un día."
+      },
+      {
+        "en": "Have you ever [changed a diaper]?",
+        "es": "¿Alguna vez has cambiado un pañal?"
+      }
+    ]
+  },
+  {
+    "id": "col-nap-time",
+    "type": "collocation",
+    "term": "nap time",
+    "level": "A2",
+    "topic": "home",
+    "freq": 3,
+    "ipa": "/ˈnæp ˌtaɪm/",
+    "es": "hora de la siesta",
+    "def": "the time of day when a small child sleeps",
+    "areas": [
+      "hogar",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "familia"
+    ],
+    "ex": [
+      {
+        "en": "Shh, it's [nap time].",
+        "es": "Shh, es hora de la siesta."
+      },
+      {
+        "en": "Right after lunch is [nap time] for the baby.",
+        "es": "Justo después de comer es la hora de la siesta del bebé."
+      }
+    ]
+  },
+  {
+    "id": "phr-sit-still",
+    "type": "phrase",
+    "term": "sit still",
+    "level": "A2",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ˈsɪt ˈstɪl/",
+    "es": "quédate quieto",
+    "def": "a request to stop moving while sitting",
+    "areas": [
+      "hogar",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "familia"
+    ],
+    "ex": [
+      {
+        "en": "[Sit still], I'm cutting your hair.",
+        "es": "Quédate quieto, te estoy cortando el pelo."
+      },
+      {
+        "en": "He can't [sit still] for five minutes.",
+        "es": "No se puede estar quieto ni cinco minutos."
+      }
+    ]
+  },
+  {
+    "id": "col-screen-time",
+    "type": "collocation",
+    "term": "screen time",
+    "level": "B1",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ˈskrin ˌtaɪm/",
+    "es": "tiempo de pantalla",
+    "def": "the time someone spends using phones, tablets or TV",
+    "note": "Screen time is over = se acabó la tele o la tablet. Muy común entre papás.",
+    "areas": [
+      "hogar",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "familia"
+    ],
+    "ex": [
+      {
+        "en": "[Screen time] is over, go play outside.",
+        "es": "Se acabó el tiempo de pantalla, ve a jugar afuera."
+      },
+      {
+        "en": "We limit [screen time] to one hour a day.",
+        "es": "Limitamos el tiempo de pantalla a una hora al día."
+      }
+    ]
+  },
+  {
+    "id": "voc-hand-me-downs",
+    "type": "vocab",
+    "term": "hand-me-downs",
+    "level": "B1",
+    "topic": "home",
+    "freq": 3,
+    "ipa": "/ˈhænd mi ˌdaʊnz/",
+    "es": "ropa heredada (de hermanos o primos)",
+    "def": "clothes that older children wore before giving them to younger ones",
+    "areas": [
+      "hogar",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "familia"
+    ],
+    "ex": [
+      {
+        "en": "Most of his clothes are [hand-me-downs] from his cousin.",
+        "es": "Casi toda su ropa es heredada de su primo."
+      },
+      {
+        "en": "I always got my sister's [hand-me-downs].",
+        "es": "Siempre me tocaba la ropa heredada de mi hermana."
+      }
+    ]
+  },
+  {
+    "id": "col-pack-your-backpack",
+    "type": "collocation",
+    "term": "pack your backpack",
+    "level": "A2",
+    "topic": "home",
+    "freq": 3,
+    "ipa": "/ˈpæk jər ˈbækˌpæk/",
+    "es": "prepara tu mochila",
+    "def": "to put your school things in your bag, often the night before",
+    "areas": [
+      "hogar",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "familia"
+    ],
+    "ex": [
+      {
+        "en": "[Pack your backpack] tonight so we're not late.",
+        "es": "Prepara tu mochila hoy para no llegar tarde."
+      },
+      {
+        "en": "Did you [pack your backpack]? Where's your lunch?",
+        "es": "¿Ya preparaste tu mochila? ¿Dónde está tu lunch?"
+      }
+    ]
+  },
+  {
+    "id": "col-walk-the-dog",
+    "type": "collocation",
+    "term": "walk the dog",
+    "level": "A1",
+    "topic": "home",
+    "freq": 5,
+    "ipa": "/ˈwɔk ðə ˈdɔɡ/",
+    "es": "sacar a pasear al perro",
+    "def": "to take the dog outside for a walk",
+    "note": "También: take the dog for a walk. Dog walker = paseador de perros.",
+    "areas": [
+      "hogar",
+      "vivienda"
+    ],
+    "tags": [
+      "casa",
+      "mascotas"
+    ],
+    "ex": [
+      {
+        "en": "Whose turn is it to [walk the dog]?",
+        "es": "¿A quién le toca sacar a pasear al perro?"
+      },
+      {
+        "en": "I [walked the dog] in the snow this morning.",
+        "es": "Saqué a pasear al perro en la nieve hoy en la mañana."
+      }
+    ]
+  },
+  {
+    "id": "phr-the-dog-needs-to-go-out",
+    "type": "phrase",
+    "term": "the dog needs to go out",
+    "level": "A2",
+    "topic": "home",
+    "freq": 5,
+    "ipa": "/ðə ˈdɔɡ ˈnidz tə ˌɡoʊ ˈaʊt/",
+    "es": "el perro necesita salir (a hacer del baño)",
+    "def": "said when the dog has to go outside to pee or poop",
+    "note": "Go out = salir; se entiende «al baño». Al perro: do you need to go out?",
+    "areas": [
+      "hogar",
+      "vivienda"
+    ],
+    "tags": [
+      "casa",
+      "mascotas"
+    ],
+    "ex": [
+      {
+        "en": "He's at the door, [the dog needs to go out].",
+        "es": "Está en la puerta, el perro necesita salir."
+      },
+      {
+        "en": "Can you take him? [The dog needs to go out].",
+        "es": "¿Lo sacas? El perro necesita salir."
+      }
+    ]
+  },
+  {
+    "id": "phr-the-dog-had-an-accident",
+    "type": "phrase",
+    "term": "the dog had an accident",
+    "level": "B1",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ðə ˈdɔɡ ˈhæd ən ˈæksɪdənt/",
+    "es": "el perro se hizo en la casa",
+    "def": "a polite way to say the dog peed or pooped inside",
+    "note": "Accident = se hizo pipí o popó donde no debía; también con niños pequeños.",
+    "areas": [
+      "hogar",
+      "vivienda"
+    ],
+    "tags": [
+      "casa",
+      "mascotas"
+    ],
+    "ex": [
+      {
+        "en": "Watch your step, [the dog had an accident].",
+        "es": "Cuidado dónde pisas, el perro se hizo en la casa."
+      },
+      {
+        "en": "I think [the dog had an accident] on the rug.",
+        "es": "Creo que el perro se hizo en el tapete."
+      }
+    ]
+  },
+  {
+    "id": "phr-the-dog-wont-stop-barking",
+    "type": "phrase",
+    "term": "the dog won't stop barking",
+    "level": "B1",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ðə ˈdɔɡ ˈwoʊnt ˈstɑp ˈbɑrkɪŋ/",
+    "es": "el perro no deja de ladrar",
+    "def": "a complaint that a dog keeps making noise",
+    "note": "Won't stop + -ing = no deja de: the baby won't stop crying.",
+    "areas": [
+      "hogar",
+      "vivienda"
+    ],
+    "tags": [
+      "casa",
+      "mascotas"
+    ],
+    "ex": [
+      {
+        "en": "[The dog won't stop barking], who's outside?",
+        "es": "El perro no deja de ladrar, ¿quién está afuera?"
+      },
+      {
+        "en": "The neighbors complained because [the dog won't stop barking].",
+        "es": "Los vecinos se quejaron porque el perro no deja de ladrar."
+      }
+    ]
+  },
+  {
+    "id": "col-put-the-leash-on",
+    "type": "collocation",
+    "term": "put the leash on",
+    "level": "A2",
+    "topic": "home",
+    "freq": 3,
+    "ipa": "/ˈpʊt ðə ˈliʃ ˌɑn/",
+    "es": "ponerle la correa",
+    "def": "to attach the strap that you use to walk a dog",
+    "note": "Leash = correa. En muchos parques de Canadá es obligatoria: dogs must be on a leash.",
+    "areas": [
+      "hogar",
+      "vivienda"
+    ],
+    "tags": [
+      "casa",
+      "mascotas"
+    ],
+    "ex": [
+      {
+        "en": "[Put the leash on], he gets excited outside.",
+        "es": "Ponle la correa, afuera se emociona."
+      },
+      {
+        "en": "I [put the leash on] and he ran to the door.",
+        "es": "Le puse la correa y corrió a la puerta."
+      }
+    ]
+  },
+  {
+    "id": "phr-good-boy",
+    "type": "phrase",
+    "term": "good boy!",
+    "level": "A1",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ˈɡʊd ˈbɔɪ/",
+    "es": "¡buen perro!; ¡así se hace!",
+    "def": "praise for a male dog that did something well",
+    "note": "Para hembra: good girl! También se les dice a niños pequeños, con cariño.",
+    "areas": [
+      "hogar"
+    ],
+    "tags": [
+      "casa",
+      "mascotas"
+    ],
+    "ex": [
+      {
+        "en": "Sit... [good boy]! Here's your treat.",
+        "es": "Sentado... ¡buen perro! Aquí está tu premio."
+      },
+      {
+        "en": "Who's a [good boy]?",
+        "es": "¿Quién es un buen perrito?"
+      }
+    ]
+  },
+  {
+    "id": "col-dog-park",
+    "type": "collocation",
+    "term": "dog park",
+    "level": "A2",
+    "topic": "home",
+    "freq": 3,
+    "ipa": "/ˈdɔɡ ˌpɑrk/",
+    "es": "parque para perros",
+    "def": "a fenced park where dogs can run without a leash",
+    "note": "Off-leash area = zona donde pueden andar sin correa.",
+    "areas": [
+      "hogar",
+      "vivienda"
+    ],
+    "tags": [
+      "casa",
+      "mascotas",
+      "ca"
+    ],
+    "ex": [
+      {
+        "en": "Let's take him to the [dog park] after lunch.",
+        "es": "Llevémoslo al parque para perros después de comer."
+      },
+      {
+        "en": "The [dog park] is full of mud in the spring.",
+        "es": "El parque para perros se llena de lodo en primavera."
+      }
+    ]
+  },
+  {
+    "id": "col-poop-bags",
+    "type": "collocation",
+    "term": "poop bags",
+    "level": "A2",
+    "topic": "home",
+    "freq": 3,
+    "ipa": "/ˈpup ˌbæɡz/",
+    "es": "bolsitas para la popó (del perro)",
+    "def": "small plastic bags for picking up dog waste on walks",
+    "note": "Pick up after your dog = recoge lo que haga tu perro; si no, puede haber multa.",
+    "areas": [
+      "hogar",
+      "vivienda"
+    ],
+    "tags": [
+      "casa",
+      "mascotas"
+    ],
+    "ex": [
+      {
+        "en": "Don't forget the [poop bags]!",
+        "es": "¡No se te olviden las bolsitas para la popó!"
+      },
+      {
+        "en": "We're out of [poop bags], add them to the list.",
+        "es": "Ya no hay bolsitas para la popó, apúntalas en la lista."
+      }
+    ]
+  },
+  {
+    "id": "phr-dont-feed-him-from-the-table",
+    "type": "phrase",
+    "term": "don't feed him from the table",
+    "level": "B1",
+    "topic": "home",
+    "freq": 3,
+    "ipa": "/ˈdoʊnt ˈfid hɪm frəm ðə ˈteɪbəl/",
+    "es": "no le des comida de la mesa",
+    "def": "a request not to give the dog food while people are eating",
+    "note": "Beg = pedir comida (un perro): he's begging = está pidiendo.",
+    "areas": [
+      "hogar",
+      "vivienda"
+    ],
+    "tags": [
+      "casa",
+      "mascotas"
+    ],
+    "ex": [
+      {
+        "en": "Look at his face, but [don't feed him from the table].",
+        "es": "Mira su carita, pero no le des comida de la mesa."
+      },
+      {
+        "en": "Please [don't feed him from the table], he gets sick.",
+        "es": "Por favor no le des comida de la mesa, le hace daño."
+      }
+    ]
+  },
+  {
+    "id": "voc-totally",
+    "type": "vocab",
+    "term": "totally",
+    "level": "A2",
+    "topic": "informal",
+    "freq": 5,
+    "ipa": "/ˈtoʊtəli/",
+    "es": "totalmente; claro que sí; obvio",
+    "def": "used as a short answer to strongly agree",
+    "note": "Informal como respuesta. También intensifica: I totally forgot = se me olvidó por completo.",
+    "areas": [
+      "conversacion",
+      "relaciones"
+    ],
+    "tags": [
+      "informal"
+    ],
+    "register": "informal",
+    "ex": [
+      {
+        "en": "— Want to stay in tonight? — [Totally].",
+        "es": "— ¿Nos quedamos en casa hoy? — Obvio."
+      },
+      {
+        "en": "I [totally] forgot to take out the garbage.",
+        "es": "Se me olvidó por completo sacar la basura."
+      }
+    ]
+  },
+  {
+    "id": "voc-chill",
+    "type": "vocab",
+    "term": "chill",
+    "level": "B1",
+    "topic": "informal",
+    "freq": 4,
+    "ipa": "/tʃɪl/",
+    "es": "relajado; tranquilo; buena onda",
+    "def": "relaxed and easy-going, not stressed",
+    "note": "Slang muy común. A chill night = una noche tranquila. Chill out = relájate.",
+    "areas": [
+      "conversacion",
+      "relaciones",
+      "hogar"
+    ],
+    "tags": [
+      "slang",
+      "informal"
+    ],
+    "register": "slang",
+    "ex": [
+      {
+        "en": "Let's just have a [chill] night at home.",
+        "es": "Hagamos una noche tranquila en casa."
+      },
+      {
+        "en": "Your roommate is so [chill].",
+        "es": "Tu roomie es muy buena onda."
+      }
+    ]
+  },
+  {
+    "id": "phr-ugh",
+    "type": "phrase",
+    "term": "ugh",
+    "level": "A2",
+    "topic": "informal",
+    "freq": 5,
+    "ipa": "/ʌɡ/",
+    "es": "¡uf!; ¡ay, no!",
+    "def": "a sound that shows you are annoyed, tired or disgusted",
+    "note": "Se alarga según el fastidio: ughhh. Muy común en series y mensajes.",
+    "areas": [
+      "conversacion",
+      "relaciones"
+    ],
+    "tags": [
+      "informal"
+    ],
+    "register": "informal",
+    "ex": [
+      {
+        "en": "[Ugh], it's Monday again.",
+        "es": "Uf, otra vez lunes."
+      },
+      {
+        "en": "[Ugh], I forgot to buy milk.",
+        "es": "Ay, no, se me olvidó comprar leche."
+      }
+    ]
+  },
+  {
+    "id": "phr-whatever-works",
+    "type": "phrase",
+    "term": "whatever works",
+    "level": "B1",
+    "topic": "informal",
+    "freq": 4,
+    "ipa": "/wʌˈtɛvər ˈwɜrks/",
+    "es": "lo que te acomode; como sea mejor",
+    "def": "a relaxed way to say you are fine with any option",
+    "note": "Suena flexible y amable. Más completo: whatever works for you.",
+    "areas": [
+      "conversacion",
+      "relaciones"
+    ],
+    "tags": [
+      "informal"
+    ],
+    "syn": [
+      "either is fine"
+    ],
+    "ex": [
+      {
+        "en": "— Six or seven? — [Whatever works].",
+        "es": "— ¿A las seis o a las siete? — Lo que te acomode."
+      },
+      {
+        "en": "Pizza, tacos, [whatever works], I'm just hungry.",
+        "es": "Pizza, tacos, lo que sea, nomás tengo hambre."
+      }
+    ]
+  },
+  {
+    "id": "phr-my-place",
+    "type": "phrase",
+    "term": "my place",
+    "level": "A2",
+    "topic": "informal",
+    "freq": 4,
+    "ipa": "/maɪ ˈpleɪs/",
+    "es": "mi casa; mi depa",
+    "def": "an informal way to say the house or apartment where you live",
+    "note": "Your place, his place. At my place = en mi casa. My place or yours? = ¿en tu casa o en la mía?",
+    "areas": [
+      "conversacion",
+      "relaciones",
+      "hogar"
+    ],
+    "tags": [
+      "informal"
+    ],
+    "ex": [
+      {
+        "en": "Do you want to watch the game at [my place]?",
+        "es": "¿Quieres ver el partido en mi casa?"
+      },
+      {
+        "en": "Come over to [my place] after work.",
+        "es": "Ven a mi depa saliendo del trabajo."
+      }
+    ]
+  },
+  {
+    "id": "phr-the-usual",
+    "type": "phrase",
+    "term": "the usual",
+    "level": "A2",
+    "topic": "informal",
+    "freq": 4,
+    "ipa": "/ðə ˈjuʒuəl/",
+    "es": "lo de siempre",
+    "def": "the thing someone normally orders, does or has",
+    "note": "En un café: the usual? = ¿lo de siempre? En casa: what did you do today? — Oh, the usual.",
+    "areas": [
+      "conversacion",
+      "relaciones",
+      "hogar"
+    ],
+    "tags": [
+      "informal"
+    ],
+    "ex": [
+      {
+        "en": "— What do you want? — [The usual].",
+        "es": "— ¿Qué quieres? — Lo de siempre."
+      },
+      {
+        "en": "Nothing special, just [the usual]: work, gym, dinner.",
+        "es": "Nada especial, lo de siempre: trabajo, gym, cena."
+      }
+    ]
+  },
+  {
+    "id": "phr-all-good",
+    "type": "phrase",
+    "term": "all good",
+    "level": "A2",
+    "topic": "informal",
+    "freq": 5,
+    "ipa": "/ˈɔl ˈɡʊd/",
+    "es": "todo bien; no pasa nada",
+    "def": "a relaxed answer that means everything is fine or there is no problem",
+    "note": "Como respuesta a una disculpa: — Sorry I'm late! — All good.",
+    "areas": [
+      "conversacion",
+      "relaciones"
+    ],
+    "tags": [
+      "informal"
+    ],
+    "ex": [
+      {
+        "en": "— Sorry I'm late! — [All good], we just started.",
+        "es": "— ¡Perdón por llegar tarde! — No pasa nada, apenas empezamos."
+      },
+      {
+        "en": "— Everything okay at home? — Yeah, [all good].",
+        "es": "— ¿Todo bien en la casa? — Sí, todo bien."
+      }
+    ]
+  },
+  {
+    "id": "phr-no-biggie",
+    "type": "phrase",
+    "term": "no biggie",
+    "level": "B1",
+    "topic": "informal",
+    "freq": 4,
+    "ipa": "/ˈnoʊ ˈbɪɡi/",
+    "es": "no pasa nada; no hay bronca",
+    "def": "a very casual way to say something is not a problem",
+    "note": "Más informal que no big deal. Suena relajado y amistoso.",
+    "areas": [
+      "conversacion",
+      "relaciones"
+    ],
+    "tags": [
+      "slang",
+      "informal"
+    ],
+    "register": "slang",
+    "syn": [
+      "no big deal",
+      "no worries"
+    ],
+    "ex": [
+      {
+        "en": "You forgot the bread? [No biggie], I'll get it.",
+        "es": "¿Se te olvidó el pan? No hay bronca, yo voy."
+      },
+      {
+        "en": "[No biggie], we can watch it tomorrow.",
+        "es": "No pasa nada, la vemos mañana."
+      }
+    ]
+  },
+  {
+    "id": "phr-my-treat",
+    "type": "phrase",
+    "term": "my treat",
+    "level": "A2",
+    "topic": "informal",
+    "freq": 4,
+    "ipa": "/maɪ ˈtrit/",
+    "es": "yo invito",
+    "def": "a way to say you will pay for something for another person",
+    "note": "También: it's on me. Treat = invitación, gusto.",
+    "areas": [
+      "conversacion",
+      "relaciones",
+      "restaurantes"
+    ],
+    "tags": [
+      "informal"
+    ],
+    "ex": [
+      {
+        "en": "Put your wallet away, [my treat].",
+        "es": "Guarda tu cartera, yo invito."
+      },
+      {
+        "en": "Let's get ice cream, [my treat]!",
+        "es": "Vamos por un helado, ¡yo invito!"
+      }
+    ]
+  },
+  {
+    "id": "phr-youre-good",
+    "type": "phrase",
+    "term": "you're good",
+    "level": "B1",
+    "topic": "informal",
+    "freq": 4,
+    "ipa": "/jʊr ˈɡʊd/",
+    "es": "no te preocupes; estás bien (no pasa nada)",
+    "def": "a friendly answer when someone apologizes for something small",
+    "note": "Muy común en Canadá: si chocas con alguien y dices sorry, te contestan you're good.",
+    "areas": [
+      "conversacion",
+      "relaciones",
+      "canada"
+    ],
+    "tags": [
+      "informal",
+      "ca"
+    ],
+    "ex": [
+      {
+        "en": "— Oh, sorry, was I in your way? — [You're good].",
+        "es": "— Ay, perdón, ¿te estorbaba? — No te preocupes."
+      },
+      {
+        "en": "[You're good], no need to apologize.",
+        "es": "Estás bien, no tienes que disculparte."
+      }
+    ]
+  },
+  {
+    "id": "phr-got-it",
+    "type": "phrase",
+    "term": "got it",
+    "level": "A2",
+    "topic": "informal",
+    "freq": 5,
+    "ipa": "/ˈɡɑt ɪt/",
+    "es": "entendido; va",
+    "def": "a short way to say you understand",
+    "note": "Más corto que I understand. Got it? = ¿entendiste? Gotcha es todavía más informal.",
+    "areas": [
+      "conversacion",
+      "relaciones"
+    ],
+    "tags": [
+      "informal"
+    ],
+    "syn": [
+      "gotcha"
+    ],
+    "ex": [
+      {
+        "en": "— The garbage goes out on Tuesday. — [Got it].",
+        "es": "— La basura se saca el martes. — Entendido."
+      },
+      {
+        "en": "Okay, [got it], I'll call you at six.",
+        "es": "Va, entendido, te llamo a las seis."
+      }
+    ]
+  },
+  {
+    "id": "phr-or-whatever",
+    "type": "phrase",
+    "term": "or whatever",
+    "level": "B1",
+    "topic": "informal",
+    "freq": 4,
+    "ipa": "/ɔr wʌˈtɛvər/",
+    "es": "o lo que sea; o algo así",
+    "def": "added at the end of a sentence to mean any similar thing",
+    "note": "Muy común al hablar rápido. Según el tono puede sonar desinteresado.",
+    "areas": [
+      "conversacion",
+      "relaciones"
+    ],
+    "tags": [
+      "informal"
+    ],
+    "register": "informal",
+    "ex": [
+      {
+        "en": "We can watch a movie [or whatever].",
+        "es": "Podemos ver una película o lo que sea."
+      },
+      {
+        "en": "Bring chips, drinks, [or whatever] you want.",
+        "es": "Trae papitas, bebidas o lo que quieras."
+      }
+    ]
+  },
+  {
+    "id": "col-wiped-out",
+    "type": "collocation",
+    "term": "wiped out",
+    "level": "B1",
+    "topic": "feelings",
+    "freq": 4,
+    "ipa": "/ˌwaɪpt ˈaʊt/",
+    "es": "agotado; molido",
+    "def": "extremely tired",
+    "note": "Informal: I'm wiped out, I'm wiped. Parecido: I'm beat, I'm exhausted.",
+    "areas": [
+      "conversacion",
+      "relaciones",
+      "hogar"
+    ],
+    "tags": [
+      "informal"
+    ],
+    "register": "informal",
+    "syn": [
+      "I'm beat",
+      "exhausted"
+    ],
+    "ex": [
+      {
+        "en": "After moving all day, I'm [wiped out].",
+        "es": "Después de mudarnos todo el día, estoy molido."
+      },
+      {
+        "en": "The kids were [wiped out] after the park.",
+        "es": "Los niños quedaron agotados después del parque."
+      }
+    ]
+  },
+  {
+    "id": "voc-hangry",
+    "type": "vocab",
+    "term": "hangry",
+    "level": "B1",
+    "topic": "feelings",
+    "freq": 4,
+    "ipa": "/ˈhæŋɡri/",
+    "es": "de malas por el hambre",
+    "def": "angry or in a bad mood because you are hungry",
+    "note": "Mezcla de hungry + angry. Muy usado en pareja: don't talk to me, I'm hangry.",
+    "areas": [
+      "conversacion",
+      "relaciones",
+      "hogar"
+    ],
+    "tags": [
+      "slang",
+      "informal"
+    ],
+    "register": "slang",
+    "ex": [
+      {
+        "en": "Sorry I snapped, I'm just [hangry].",
+        "es": "Perdón por contestarte feo, nomás ando de malas por el hambre."
+      },
+      {
+        "en": "Feed him before he gets [hangry].",
+        "es": "Dale de comer antes de que se ponga de malas."
+      }
+    ]
+  },
+  {
+    "id": "voc-bummed",
+    "type": "vocab",
+    "term": "bummed",
+    "level": "B1",
+    "topic": "feelings",
+    "freq": 4,
+    "ipa": "/bʌmd/",
+    "es": "agüitado; desanimado",
+    "def": "sad or disappointed about something",
+    "note": "Slang suave: I'm bummed = estoy agüitado. También: bummed out.",
+    "areas": [
+      "conversacion",
+      "relaciones"
+    ],
+    "tags": [
+      "slang",
+      "informal"
+    ],
+    "register": "slang",
+    "ex": [
+      {
+        "en": "I'm [bummed] we can't go camping.",
+        "es": "Estoy agüitado porque no podemos ir a acampar."
+      },
+      {
+        "en": "She was [bummed] about missing the party.",
+        "es": "Andaba desanimada por perderse la fiesta."
+      }
+    ]
+  },
+  {
+    "id": "voc-stoked",
+    "type": "vocab",
+    "term": "stoked",
+    "level": "B1",
+    "topic": "feelings",
+    "freq": 4,
+    "ipa": "/stoʊkt/",
+    "es": "emocionadísimo",
+    "def": "very excited and happy about something",
+    "note": "Slang muy común en Canadá y en la costa oeste. Parecido: pumped, psyched.",
+    "areas": [
+      "conversacion",
+      "relaciones",
+      "canada"
+    ],
+    "tags": [
+      "slang",
+      "informal",
+      "ca"
+    ],
+    "register": "slang",
+    "ex": [
+      {
+        "en": "I'm so [stoked] for the long weekend!",
+        "es": "¡Estoy emocionadísimo por el puente!"
+      },
+      {
+        "en": "The kids are [stoked] about the snow.",
+        "es": "Los niños están felices con la nieve."
+      }
+    ]
+  },
+  {
+    "id": "phr-oops",
+    "type": "phrase",
+    "term": "oops",
+    "level": "A1",
+    "topic": "informal",
+    "freq": 5,
+    "ipa": "/ʊps/",
+    "es": "¡ups!",
+    "def": "said when you make a small mistake",
+    "areas": [
+      "conversacion",
+      "relaciones",
+      "hogar"
+    ],
+    "tags": [
+      "informal"
+    ],
+    "ex": [
+      {
+        "en": "[Oops], I dropped your keys.",
+        "es": "Ups, se me cayeron tus llaves."
+      },
+      {
+        "en": "[Oops], I opened the wrong drawer.",
+        "es": "Ups, abrí el cajón equivocado."
+      }
+    ]
+  },
+  {
+    "id": "phr-yikes",
+    "type": "phrase",
+    "term": "yikes",
+    "level": "B1",
+    "topic": "informal",
+    "freq": 4,
+    "ipa": "/jaɪks/",
+    "es": "¡híjole!; ¡uy!",
+    "def": "a word that shows surprise and worry about something bad",
+    "note": "Informal y suave. También reacciona a algo incómodo.",
+    "areas": [
+      "conversacion",
+      "relaciones"
+    ],
+    "tags": [
+      "informal"
+    ],
+    "register": "informal",
+    "ex": [
+      {
+        "en": "[Yikes], the heating bill is huge this month.",
+        "es": "Híjole, el recibo de la calefacción viene altísimo este mes."
+      },
+      {
+        "en": "[Yikes], look at all that snow!",
+        "es": "¡Uy, mira toda esa nieve!"
+      }
+    ]
+  },
+  {
+    "id": "phr-meh",
+    "type": "phrase",
+    "term": "meh",
+    "level": "B1",
+    "topic": "informal",
+    "freq": 3,
+    "ipa": "/mɛ/",
+    "es": "equis; ahí nomás",
+    "def": "a sound that shows you do not care much or think something is just okay",
+    "note": "Para opinar sin emoción: — How was the movie? — Meh.",
+    "areas": [
+      "conversacion",
+      "relaciones"
+    ],
+    "tags": [
+      "slang",
+      "informal"
+    ],
+    "register": "slang",
+    "ex": [
+      {
+        "en": "— Did you like the soup? — [Meh], it was okay.",
+        "es": "— ¿Te gustó la sopa? — Equis, estuvo bien."
+      },
+      {
+        "en": "[Meh], I don't really feel like going out.",
+        "es": "Equis, la verdad no se me antoja salir."
+      }
+    ]
+  },
+  {
+    "id": "phr-whoa",
+    "type": "phrase",
+    "term": "whoa",
+    "level": "A2",
+    "topic": "informal",
+    "freq": 4,
+    "ipa": "/woʊ/",
+    "es": "¡órale!; ¡wow!; ¡aguanta!",
+    "def": "a word for surprise, or to tell someone to slow down",
+    "areas": [
+      "conversacion",
+      "relaciones"
+    ],
+    "tags": [
+      "informal"
+    ],
+    "ex": [
+      {
+        "en": "[Whoa], you cleaned the whole house?",
+        "es": "¡Órale! ¿Limpiaste toda la casa?"
+      },
+      {
+        "en": "[Whoa], slow down, it's slippery!",
+        "es": "¡Aguanta, más despacio, está resbaloso!"
+      }
+    ]
+  },
+  {
+    "id": "phr-oh-my-gosh",
+    "type": "phrase",
+    "term": "oh my gosh",
+    "level": "A2",
+    "topic": "informal",
+    "freq": 5,
+    "ipa": "/ˈoʊ maɪ ˈɡɑʃ/",
+    "es": "¡ay, Dios mío!; ¡no manches!",
+    "def": "an expression of surprise, used instead of saying God",
+    "note": "Versión suave de oh my God, buena frente a niños. En mensajes: OMG.",
+    "areas": [
+      "conversacion",
+      "relaciones"
+    ],
+    "tags": [
+      "informal"
+    ],
+    "ex": [
+      {
+        "en": "[Oh my gosh], the cake looks amazing!",
+        "es": "¡Ay, Dios mío, el pastel se ve increíble!"
+      },
+      {
+        "en": "[Oh my gosh], I left the stove on!",
+        "es": "¡No manches, dejé la estufa prendida!"
+      }
+    ]
+  },
+  {
+    "id": "phr-jeez",
+    "type": "phrase",
+    "term": "jeez",
+    "level": "B1",
+    "topic": "informal",
+    "freq": 4,
+    "ipa": "/dʒiz/",
+    "es": "¡caray!; ¡chin!",
+    "def": "a mild word that shows surprise or annoyance",
+    "note": "También se escribe geez. Más suave que una grosería; se oye mucho en Canadá.",
+    "areas": [
+      "conversacion",
+      "relaciones"
+    ],
+    "tags": [
+      "informal"
+    ],
+    "ex": [
+      {
+        "en": "[Jeez], it's cold today.",
+        "es": "¡Caray, qué frío hace hoy!"
+      },
+      {
+        "en": "[Jeez], calm down, it's just a cup.",
+        "es": "Chin, cálmate, nomás es una taza."
+      }
+    ]
+  },
+  {
+    "id": "phr-shoot",
+    "type": "phrase",
+    "term": "shoot!",
+    "level": "A2",
+    "topic": "informal",
+    "freq": 4,
+    "ipa": "/ʃut/",
+    "es": "¡chin!; ¡rayos!",
+    "def": "a mild word you say when something small goes wrong",
+    "note": "Versión suave de shit: se puede decir frente a niños o en el trabajo.",
+    "areas": [
+      "conversacion",
+      "relaciones"
+    ],
+    "tags": [
+      "informal"
+    ],
+    "ex": [
+      {
+        "en": "[Shoot], I forgot my lunch at home.",
+        "es": "Chin, olvidé mi lunch en la casa."
+      },
+      {
+        "en": "Oh, [shoot], we're out of eggs.",
+        "es": "Ay, rayos, ya no hay huevos."
+      }
+    ]
+  },
+  {
+    "id": "phr-wait-what",
+    "type": "phrase",
+    "term": "wait, what?",
+    "level": "B1",
+    "topic": "informal",
+    "freq": 4,
+    "ipa": "/ˈweɪt ˈwʌt/",
+    "es": "¿cómo?; espérate, ¿qué?",
+    "def": "said when you are surprised or did not understand something",
+    "areas": [
+      "conversacion",
+      "relaciones"
+    ],
+    "tags": [
+      "informal"
+    ],
+    "ex": [
+      {
+        "en": "[Wait, what]? Your parents are coming today?",
+        "es": "¿Cómo? ¿Tus papás vienen hoy?"
+      },
+      {
+        "en": "— We're out of coffee. — [Wait, what]?",
+        "es": "— Se acabó el café. — Espérate, ¿qué?"
+      }
+    ]
+  },
+  {
+    "id": "phr-you-know-what",
+    "type": "phrase",
+    "term": "you know what?",
+    "level": "A2",
+    "topic": "informal",
+    "freq": 4,
+    "ipa": "/ju ˈnoʊ ˌwʌt/",
+    "es": "¿sabes qué?",
+    "def": "said before you share a new idea or decision",
+    "note": "Suena casi «ya know what?». Muy útil para cambiar de plan.",
+    "areas": [
+      "conversacion",
+      "relaciones",
+      "hogar"
+    ],
+    "tags": [
+      "informal"
+    ],
+    "ex": [
+      {
+        "en": "[You know what]? Let's just order pizza.",
+        "es": "¿Sabes qué? Mejor pidamos pizza."
+      },
+      {
+        "en": "[You know what]? I'm going to bed early.",
+        "es": "¿Sabes qué? Me voy a dormir temprano."
+      }
+    ]
+  },
+  {
+    "id": "phr-uh-huh",
+    "type": "phrase",
+    "term": "uh-huh",
+    "level": "A2",
+    "topic": "informal",
+    "freq": 4,
+    "ipa": "/əˈhʌ/",
+    "es": "ajá",
+    "def": "a sound that means yes or that you are listening",
+    "note": "Uh-uh (con corte en medio) = no. Mm-hmm = sí.",
+    "areas": [
+      "conversacion",
+      "relaciones"
+    ],
+    "tags": [
+      "informal"
+    ],
+    "ex": [
+      {
+        "en": "— Did you feed the cat? — [Uh-huh].",
+        "es": "— ¿Le diste de comer al gato? — Ajá."
+      },
+      {
+        "en": "[Uh-huh], I'm listening, keep going.",
+        "es": "Ajá, te estoy escuchando, sigue."
+      }
+    ]
+  },
+  {
+    "id": "phr-count-me-out",
+    "type": "phrase",
+    "term": "count me out",
+    "level": "B1",
+    "topic": "informal",
+    "freq": 4,
+    "ipa": "/ˈkaʊnt mi ˈaʊt/",
+    "es": "no cuenten conmigo; yo paso",
+    "def": "a way to say you do not want to join a plan",
+    "note": "Lo contrario: count me in.",
+    "areas": [
+      "conversacion",
+      "relaciones"
+    ],
+    "tags": [
+      "informal"
+    ],
+    "ex": [
+      {
+        "en": "Camping in the rain? [Count me out].",
+        "es": "¿Acampar con lluvia? No cuenten conmigo."
+      },
+      {
+        "en": "If it's at six a.m., [count me out].",
+        "es": "Si es a las seis de la mañana, yo paso."
+      }
+    ]
+  },
+  {
+    "id": "phr-i-dont-mind",
+    "type": "phrase",
+    "term": "I don't mind",
+    "level": "A2",
+    "topic": "social",
+    "freq": 5,
+    "ipa": "/aɪ ˈdoʊnt ˈmaɪnd/",
+    "es": "me da igual; no me molesta",
+    "def": "a polite way to say you are happy with any choice or that something is okay",
+    "note": "Amable, no grosero (a diferencia de I don't care). Do you mind? = ¿te molesta?",
+    "areas": [
+      "conversacion",
+      "relaciones",
+      "hogar"
+    ],
+    "tags": [
+      "casa",
+      "pareja"
+    ],
+    "ex": [
+      {
+        "en": "— Pizza or tacos? — [I don't mind], you pick.",
+        "es": "— ¿Pizza o tacos? — Me da igual, tú escoge."
+      },
+      {
+        "en": "[I don't mind] if you open the window.",
+        "es": "No me molesta que abras la ventana."
+      }
+    ]
+  },
+  {
+    "id": "phr-either-is-fine",
+    "type": "phrase",
+    "term": "either is fine",
+    "level": "A2",
+    "topic": "social",
+    "freq": 4,
+    "ipa": "/ˈiðər ɪz ˈfaɪn/",
+    "es": "cualquiera está bien",
+    "def": "said when you are happy with either of two options",
+    "note": "Either = cualquiera de los dos. Suena /ˈiðər/ o /ˈaɪðər/.",
+    "areas": [
+      "conversacion",
+      "relaciones",
+      "hogar"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "— Coffee or tea? — [Either is fine], thanks.",
+        "es": "— ¿Café o té? — Cualquiera está bien, gracias."
+      },
+      {
+        "en": "Red or blue? Honestly, [either is fine].",
+        "es": "¿Rojo o azul? La verdad, cualquiera está bien."
+      }
+    ]
+  },
+  {
+    "id": "phr-suit-yourself",
+    "type": "phrase",
+    "term": "suit yourself",
+    "level": "B1",
+    "topic": "informal",
+    "freq": 3,
+    "ipa": "/ˈsut jərˈsɛlf/",
+    "es": "como quieras",
+    "def": "said when someone says no to your offer and you accept it",
+    "note": "Según el tono puede sonar seco o un poco molesto.",
+    "areas": [
+      "conversacion",
+      "relaciones"
+    ],
+    "tags": [
+      "informal"
+    ],
+    "ex": [
+      {
+        "en": "You don't want any cake? [Suit yourself].",
+        "es": "¿No quieres pastel? Como quieras."
+      },
+      {
+        "en": "[Suit yourself], but it's really cold out.",
+        "es": "Como quieras, pero hace mucho frío afuera."
+      }
+    ]
+  },
+  {
+    "id": "phr-be-my-guest",
+    "type": "phrase",
+    "term": "be my guest",
+    "level": "B1",
+    "topic": "social",
+    "freq": 3,
+    "ipa": "/ˈbi maɪ ˈɡɛst/",
+    "es": "adelante; con confianza",
+    "def": "a friendly way to say someone can do or use something",
+    "areas": [
+      "conversacion",
+      "relaciones",
+      "hogar"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "— Can I use the shower first? — [Be my guest].",
+        "es": "— ¿Me puedo bañar primero? — Adelante."
+      },
+      {
+        "en": "You want to fix the sink? [Be my guest].",
+        "es": "¿Quieres arreglar el lavabo? Adelante, con confianza."
+      }
+    ]
+  },
+  {
+    "id": "phr-nice-one",
+    "type": "phrase",
+    "term": "nice one",
+    "level": "B1",
+    "topic": "informal",
+    "freq": 4,
+    "ipa": "/ˈnaɪs ˈwʌn/",
+    "es": "¡buena esa!; ¡bien hecho!",
+    "def": "a casual way to praise someone for something they did well",
+    "areas": [
+      "conversacion",
+      "relaciones"
+    ],
+    "tags": [
+      "informal"
+    ],
+    "ex": [
+      {
+        "en": "You fixed the toilet? [Nice one]!",
+        "es": "¿Arreglaste el baño? ¡Buena esa!"
+      },
+      {
+        "en": "[Nice one], you found the remote.",
+        "es": "Bien hecho, encontraste el control."
+      }
+    ]
+  },
+  {
+    "id": "phr-my-pleasure",
+    "type": "phrase",
+    "term": "my pleasure",
+    "level": "A2",
+    "topic": "social",
+    "freq": 4,
+    "ipa": "/maɪ ˈplɛʒər/",
+    "es": "con gusto; es un placer",
+    "def": "a polite answer when someone thanks you",
+    "note": "Más cálido que you're welcome. Se oye mucho en restaurantes y tiendas.",
+    "areas": [
+      "conversacion",
+      "relaciones",
+      "restaurantes"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "— Thanks for dinner! — [My pleasure].",
+        "es": "— ¡Gracias por la cena! — Con gusto."
+      },
+      {
+        "en": "[My pleasure], come back anytime.",
+        "es": "Con gusto, vuelve cuando quieras."
+      }
+    ]
+  },
+  {
+    "id": "phr-easy-peasy",
+    "type": "phrase",
+    "term": "easy peasy",
+    "level": "B1",
+    "topic": "informal",
+    "freq": 3,
+    "ipa": "/ˈizi ˈpizi/",
+    "es": "pan comido; facilito",
+    "def": "a playful way to say something is very easy",
+    "note": "Suena juguetón; muy común con niños. Parecido: a piece of cake.",
+    "areas": [
+      "conversacion",
+      "relaciones",
+      "hogar"
+    ],
+    "tags": [
+      "informal"
+    ],
+    "syn": [
+      "a piece of cake"
+    ],
+    "ex": [
+      {
+        "en": "Just plug it in and press start. [Easy peasy].",
+        "es": "Nomás lo conectas y le picas a start. Pan comido."
+      },
+      {
+        "en": "Making pancakes is [easy peasy].",
+        "es": "Hacer hot cakes es facilito."
+      }
+    ]
+  },
+  {
+    "id": "phr-you-got-this",
+    "type": "phrase",
+    "term": "you got this",
+    "level": "A2",
+    "topic": "informal",
+    "freq": 5,
+    "ipa": "/ju ˈɡɑt ˈðɪs/",
+    "es": "tú puedes",
+    "def": "words of support before someone does something hard",
+    "note": "Muy común para animar. Gramaticalmente: you've got this.",
+    "areas": [
+      "conversacion",
+      "relaciones"
+    ],
+    "tags": [
+      "informal"
+    ],
+    "ex": [
+      {
+        "en": "Big day tomorrow. [You got this]!",
+        "es": "Mañana es tu gran día. ¡Tú puedes!"
+      },
+      {
+        "en": "Don't be nervous, [you got this].",
+        "es": "No te pongas nervioso, tú puedes."
+      }
+    ]
+  },
+  {
+    "id": "phr-its-a-deal",
+    "type": "phrase",
+    "term": "it's a deal",
+    "level": "A2",
+    "topic": "social",
+    "freq": 4,
+    "ipa": "/ɪts ə ˈdil/",
+    "es": "trato hecho",
+    "def": "said to accept an agreement",
+    "note": "Más corto: deal! = ¡trato!",
+    "areas": [
+      "conversacion",
+      "relaciones",
+      "hogar"
+    ],
+    "tags": [
+      "casa",
+      "pareja"
+    ],
+    "ex": [
+      {
+        "en": "You cook, I clean? [It's a deal].",
+        "es": "¿Tú cocinas y yo limpio? Trato hecho."
+      },
+      {
+        "en": "One more episode and then bed. [It's a deal]?",
+        "es": "Un capítulo más y a dormir. ¿Trato hecho?"
+      }
+    ]
+  },
+  {
+    "id": "voc-vibe",
+    "type": "vocab",
+    "term": "vibe",
+    "level": "B1",
+    "topic": "informal",
+    "freq": 4,
+    "ipa": "/vaɪb/",
+    "es": "vibra; ambiente; onda",
+    "def": "the feeling a place, person or situation gives you",
+    "note": "Slang común: good vibes = buena vibra. I like the vibe here = me gusta el ambiente.",
+    "areas": [
+      "conversacion",
+      "relaciones"
+    ],
+    "tags": [
+      "slang",
+      "informal"
+    ],
+    "register": "slang",
+    "ex": [
+      {
+        "en": "I love the [vibe] of this neighborhood.",
+        "es": "Me encanta la vibra de esta colonia."
+      },
+      {
+        "en": "The party had a really chill [vibe].",
+        "es": "La fiesta tenía un ambiente bien tranquilo."
+      }
+    ]
+  },
+  {
+    "id": "voc-comfy",
+    "type": "vocab",
+    "term": "comfy",
+    "level": "A2",
+    "topic": "informal",
+    "freq": 4,
+    "ipa": "/ˈkʌmfi/",
+    "es": "cómodo; a gusto",
+    "def": "an informal way to say comfortable",
+    "note": "Muy usado con ropa y muebles: comfy clothes, a comfy couch.",
+    "areas": [
+      "conversacion",
+      "relaciones",
+      "hogar"
+    ],
+    "tags": [
+      "informal"
+    ],
+    "ex": [
+      {
+        "en": "This couch is so [comfy].",
+        "es": "Este sillón está bien cómodo."
+      },
+      {
+        "en": "I'm putting on something [comfy] and staying home.",
+        "es": "Me voy a poner algo cómodo y quedarme en casa."
+      }
+    ]
+  },
+  {
+    "id": "phr-im-not-feeling-it",
+    "type": "phrase",
+    "term": "I'm not feeling it",
+    "level": "B1",
+    "topic": "informal",
+    "freq": 3,
+    "ipa": "/aɪm ˈnɑt ˈfilɪŋ ɪt/",
+    "es": "no se me antoja; no estoy de humor",
+    "def": "a casual way to say you do not want to do something right now",
+    "note": "Feel it = tener ganas o entusiasmo.",
+    "areas": [
+      "conversacion",
+      "relaciones",
+      "hogar"
+    ],
+    "tags": [
+      "informal"
+    ],
+    "register": "informal",
+    "ex": [
+      {
+        "en": "I was going to work out, but [I'm not feeling it].",
+        "es": "Iba a hacer ejercicio, pero no se me antoja."
+      },
+      {
+        "en": "Sorry, [I'm not feeling it] tonight, let's stay in.",
+        "es": "Perdón, hoy no estoy de humor, quedémonos en casa."
+      }
+    ]
+  },
+  {
+    "id": "phr-cool",
+    "type": "phrase",
+    "term": "cool",
+    "level": "A1",
+    "topic": "informal",
+    "freq": 5,
+    "ipa": "/kul/",
+    "es": "va; sale; qué padre",
+    "def": "a casual way to say okay or that you like something",
+    "note": "Como respuesta: — I'll be there at six. — Cool. Como opinión: that's cool = qué padre.",
+    "areas": [
+      "conversacion",
+      "relaciones"
+    ],
+    "tags": [
+      "informal"
+    ],
+    "ex": [
+      {
+        "en": "— I'll pick you up at five. — [Cool], see you then.",
+        "es": "— Paso por ti a las cinco. — Va, nos vemos."
+      },
+      {
+        "en": "Your new apartment is really [cool].",
+        "es": "Tu depa nuevo está bien padre."
+      }
+    ]
+  },
+  {
+    "id": "voc-awesome",
+    "type": "vocab",
+    "term": "awesome",
+    "level": "A2",
+    "topic": "informal",
+    "freq": 5,
+    "ipa": "/ˈɔsəm/",
+    "es": "padrísimo; genial",
+    "def": "very good, great",
+    "note": "Muy común en Canadá y EE. UU., hasta para cosas pequeñas: — Here's your coffee. — Awesome, thanks!",
+    "areas": [
+      "conversacion",
+      "relaciones"
+    ],
+    "tags": [
+      "informal"
+    ],
+    "ex": [
+      {
+        "en": "Thanks for making dinner, you're [awesome].",
+        "es": "Gracias por hacer la cena, eres lo máximo."
+      },
+      {
+        "en": "— I fixed the Wi-Fi. — [Awesome]!",
+        "es": "— Ya arreglé el wifi. — ¡Genial!"
+      }
+    ]
+  },
+  {
+    "id": "phr-sweet",
+    "type": "phrase",
+    "term": "sweet!",
+    "level": "B1",
+    "topic": "informal",
+    "freq": 4,
+    "ipa": "/swit/",
+    "es": "¡qué padre!; ¡va!",
+    "def": "a casual way to show you are happy about some news",
+    "note": "Aquí no es «dulce»: es slang para algo bueno.",
+    "areas": [
+      "conversacion",
+      "relaciones"
+    ],
+    "tags": [
+      "slang",
+      "informal"
+    ],
+    "register": "slang",
+    "ex": [
+      {
+        "en": "— We got the apartment! — [Sweet]!",
+        "es": "— ¡Nos dieron el depa! — ¡Qué padre!"
+      },
+      {
+        "en": "We're having pizza tonight? [Sweet]!",
+        "es": "¿Vamos a cenar pizza? ¡Qué padre!"
+      }
+    ]
+  },
+  {
+    "id": "pv-clear-off",
+    "type": "phrasal",
+    "term": "clear off",
+    "level": "B1",
+    "topic": "home",
+    "freq": 3,
+    "ipa": "/ˌklɪr ˈɔf/",
+    "sep": true,
+    "es": "despejar; quitar todo de (una superficie)",
+    "def": "to remove everything from a table, desk or counter",
+    "note": "Separable: clear it off. Clear the table = levantar la mesa después de comer.",
+    "areas": [
+      "hogar"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "[Clear off] the table, we need space for the puzzle.",
+        "es": "Despeja la mesa, necesitamos espacio para el rompecabezas."
+      },
+      {
+        "en": "I [cleared off] the counter so you can cook.",
+        "es": "Despejé la barra para que puedas cocinar."
+      }
+    ]
+  },
+  {
+    "id": "pv-slip-on",
+    "type": "phrasal",
+    "term": "slip on",
+    "level": "B1",
+    "topic": "home",
+    "freq": 3,
+    "ipa": "/ˌslɪp ˈɑn/",
+    "sep": true,
+    "es": "ponerse rápido (zapatos, chamarra)",
+    "def": "to put on clothes or shoes quickly and easily",
+    "note": "Separable: slip them on. Slip-ons = zapatos sin agujetas.",
+    "areas": [
+      "hogar"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "syn": [
+      "throw on"
+    ],
+    "ex": [
+      {
+        "en": "Just [slip on] your boots, we're only going out for a minute.",
+        "es": "Ponte las botas rápido, nomás salimos un momento."
+      },
+      {
+        "en": "She [slipped on] a sweater and opened the door.",
+        "es": "Se puso un suéter rápido y abrió la puerta."
+      }
+    ]
+  },
+  {
+    "id": "pv-change-into",
+    "type": "phrasal",
+    "term": "change into",
+    "level": "B1",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ˈtʃeɪndʒ ˌɪntu/",
+    "sep": false,
+    "es": "cambiarse a; ponerse (otra ropa)",
+    "def": "to take off your clothes and put on different ones",
+    "note": "Inseparable: change into something comfy. Get changed = cambiarse de ropa.",
+    "areas": [
+      "hogar"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "Let me [change into] something comfy first.",
+        "es": "Déjame ponerme algo cómodo primero."
+      },
+      {
+        "en": "He [changed into] his pajamas after dinner.",
+        "es": "Se puso la pijama después de cenar."
+      }
+    ]
+  },
+  {
+    "id": "pv-stay-put",
+    "type": "phrasal",
+    "term": "stay put",
+    "level": "B1",
+    "topic": "daily",
+    "freq": 3,
+    "ipa": "/ˌsteɪ ˈpʊt/",
+    "es": "quedarse donde está; no moverse",
+    "def": "to stay in the same place and not go anywhere",
+    "note": "Muy usado con niños o en tormentas: stay put until I get there.",
+    "areas": [
+      "hogar",
+      "relaciones"
+    ],
+    "tags": [
+      "casa",
+      "familia"
+    ],
+    "ex": [
+      {
+        "en": "[Stay put], I'll come pick you up.",
+        "es": "No te muevas de ahí, voy por ti."
+      },
+      {
+        "en": "With this storm, we're [staying put] tonight.",
+        "es": "Con esta tormenta, hoy no salimos."
+      }
+    ]
+  },
+  {
+    "id": "pv-stretch-out",
+    "type": "phrasal",
+    "term": "stretch out",
+    "level": "B1",
+    "topic": "home",
+    "freq": 3,
+    "ipa": "/ˌstrɛtʃ ˈaʊt/",
+    "es": "echarse (a lo largo); estirarse",
+    "def": "to lie down with your body and legs straight to relax",
+    "note": "Stretch = estirarse. Stretch out on the couch = echarse en el sillón.",
+    "areas": [
+      "hogar"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "I'm going to [stretch out] on the couch for a bit.",
+        "es": "Me voy a echar en el sillón un rato."
+      },
+      {
+        "en": "The dog [stretched out] in front of the fireplace.",
+        "es": "El perro se echó frente a la chimenea."
+      }
+    ]
+  },
+  {
+    "id": "pv-clog-up",
+    "type": "phrasal",
+    "term": "clog up",
+    "level": "B1",
+    "topic": "home",
+    "freq": 3,
+    "ipa": "/ˌklɑɡ ˈʌp/",
+    "sep": true,
+    "es": "tapar (un drenaje, una tubería)",
+    "def": "to block a pipe or drain so water cannot pass",
+    "note": "Separable: clog it up. Clogged = tapado.",
+    "areas": [
+      "hogar",
+      "vivienda"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "Hair [clogs up] the shower drain.",
+        "es": "El pelo tapa la coladera de la regadera."
+      },
+      {
+        "en": "Don't pour grease in the sink, it'll [clog up] the pipes.",
+        "es": "No tires grasa al fregadero, va a tapar la tubería."
+      }
+    ]
+  },
+  {
+    "id": "voc-unplug",
+    "type": "vocab",
+    "term": "unplug",
+    "level": "A2",
+    "topic": "home",
+    "freq": 4,
+    "ipa": "/ʌnˈplʌɡ/",
+    "es": "desconectar; desenchufar",
+    "def": "to take a cable out of the wall so a machine has no power",
+    "note": "Lo contrario: plug in. También = desconectarse (descansar de pantallas): I need to unplug.",
+    "areas": [
+      "hogar",
+      "vivienda"
+    ],
+    "tags": [
+      "casa"
+    ],
+    "ex": [
+      {
+        "en": "[Unplug] the iron before you leave.",
+        "es": "Desconecta la plancha antes de salir."
+      },
+      {
+        "en": "I [unplugged] the router and plugged it back in.",
+        "es": "Desconecté el módem y lo volví a conectar."
+      }
+    ]
+  }
+]

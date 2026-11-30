@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { and, asc, desc, eq, gt, gte, inArray, lte, sql } from "drizzle-orm";
+import { and, asc, desc, eq, gt, gte, inArray, like, lte, or, sql } from "drizzle-orm";
+import { WORD_CURATED_IDS } from "@/lib/words";
 import { db, schema } from "@/db";
 import { requireProfile, settingsOf } from "@/lib/user";
 import { getItem } from "@/lib/content";
@@ -30,6 +31,7 @@ export default async function Review({ searchParams }: PageProps<"/repaso">) {
   // «adelantar=1» (enlaces viejos) equivale a «todo».
   const view = (["nuevas", "todo"].includes(str("ver")) ? str("ver") : str("adelantar") === "1" ? "todo" : "pendientes") as "pendientes" | "nuevas" | "todo";
   const [col, cols] = await Promise.all([str("coleccion") ? collectionOf(profile.userId, str("coleccion")) : null, collectionsOf(profile.userId)]);
+  const onlyWords = str("solo") === "palabras";
   const now = new Date();
   const retention = settingsOf(profile).retention;
   const base = and(
@@ -37,6 +39,8 @@ export default async function Review({ searchParams }: PageProps<"/repaso">) {
     eq(schema.cards.suspended, 0),
     ...(mode ? [eq(schema.cards.mode, mode)] : []),
     ...(col ? [inArray(schema.cards.itemId, col.items.length ? col.items : ["-"])] : []),
+    // «Solo palabras»: el vocabulario esencial (catálogo de frecuencia), sin frases ni phrasal verbs.
+    ...(onlyWords ? [or(like(schema.cards.itemId, "lex-%"), inArray(schema.cards.itemId, WORD_CURATED_IDS))!] : []),
   );
   const weekAgo = new Date(now.getTime() - 7 * 86_400_000);
   const where = view === "pendientes" ? and(base, lte(schema.cards.due, now)) : view === "nuevas" ? and(base, gte(schema.cards.createdAt, weekAgo)) : base;
@@ -59,7 +63,7 @@ export default async function Review({ searchParams }: PageProps<"/repaso">) {
   }
   const link = (patch: Record<string, string>) => {
     const u = new URLSearchParams();
-    for (const [k, v] of Object.entries({ coleccion: col?.id ?? "", modo: mode, ver: view === "pendientes" ? "" : view, ...patch })) if (v) u.set(k, v);
+    for (const [k, v] of Object.entries({ coleccion: col?.id ?? "", modo: mode, ver: view === "pendientes" ? "" : view, solo: onlyWords ? "palabras" : "", ...patch })) if (v) u.set(k, v);
     return `/repaso${u.size ? `?${u}` : ""}`;
   };
 
@@ -86,8 +90,11 @@ export default async function Review({ searchParams }: PageProps<"/repaso">) {
         ))}
       </nav>
       <div className="flex flex-wrap items-center gap-2 text-sm font-bold">
-        <Link href={link({ coleccion: "" })} className={`chip-btn ${!col ? "is-on" : ""}`}>
+        <Link href={link({ coleccion: "", solo: "" })} className={`chip-btn ${!col && !onlyWords ? "is-on" : ""}`}>
           Todas mis tarjetas
+        </Link>
+        <Link href={link({ coleccion: "", solo: "palabras" })} className={`chip-btn ${onlyWords ? "is-on" : ""}`} aria-current={onlyWords ? "true" : undefined}>
+          Solo palabras
         </Link>
         {cols.map((c) => (
           <Link key={c.id} href={link({ coleccion: c.id })} className={`chip-btn ${col?.id === c.id ? "is-on" : ""}`}>
@@ -109,7 +116,7 @@ export default async function Review({ searchParams }: PageProps<"/repaso">) {
           <EmptyArt kind={col && !col.items.length ? "vacio-colecciones" : "vacio-repasos"} mood={col && !col.items.length ? "think" : "cheer"} />
           <h2 className="font-display text-2xl font-extrabold">{col && !col.items.length ? "Esta colección está vacía" : "Aquí estás al día"}</h2>
           <p className="max-w-sm text-muted">
-            {next ? `La siguiente tarjeta de este filtro vence en ${fmtInterval(next.due.getTime() - now.getTime())}. Mientras, puedes repasar lo nuevo o todo lo que ya estudiaste.` : col ? "Aún no activas entradas de esta colección. Estúdiala para crear sus tarjetas." : "Todavía no tienes tarjetas con este filtro."}
+            {next ? `La siguiente tarjeta de este filtro vence en ${fmtInterval(next.due.getTime() - now.getTime())}. Mientras, puedes repasar lo nuevo o todo lo que ya estudiaste.` : col ? "Aún no activas entradas de esta colección. Estúdiala para crear sus tarjetas." : onlyWords ? "Aún no estudias palabras del vocabulario esencial. Empieza por un lote." : "Todavía no tienes tarjetas con este filtro."}
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             {view === "pendientes" && counts.nuevas > 0 && (
@@ -127,8 +134,8 @@ export default async function Review({ searchParams }: PageProps<"/repaso">) {
                 Estudiar «{col.name}»
               </Link>
             )}
-            <Link href={col ? `/biblioteca/colecciones/${col.id}` : "/biblioteca"} className="btn btn-ghost">
-              {col ? "Ver la colección" : "Ir a la biblioteca"}
+            <Link href={col ? `/biblioteca/colecciones/${col.id}` : onlyWords ? "/palabras" : "/biblioteca"} className="btn btn-ghost">
+              {col ? "Ver la colección" : onlyWords ? "Ir al vocabulario esencial" : "Ir a la biblioteca"}
             </Link>
           </div>
         </div>

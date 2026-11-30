@@ -7,6 +7,7 @@ import { clubReading } from "./readings";
 import type { Profile } from "./user";
 import { inGrace, GRACE_DAYS } from "./economy";
 import { leagueView } from "./league";
+import { wordProgress } from "./words";
 
 export type Notice = { id: string; kind: "gift" | "friend" | "league" | "journal" | "reading" | "reaction" | "streak" | "review" | "info"; title: string; text: string; href: string };
 
@@ -57,6 +58,10 @@ export async function noticesOf(profile: Profile): Promise<Notice[]> {
   if (!(todayRow[0]?.xp ?? 0) && profile.streak > 0) out.push({ id: `streak:${today}`, kind: "streak", title: `Cuida tu racha de ${profile.streak} ${profile.streak === 1 ? "día" : "días"}`, text: "Aún no estudias hoy: una sesión corta basta.", href: "/sesion?min=5" });
   const due = dueRows[0]?.n ?? 0;
   if (due >= 5) out.push({ id: `review:${today}`, kind: "review", title: `${due} repasos pendientes`, text: "Repasar a tiempo es lo que hace que no se te olviden.", href: "/repaso" });
+  // Regalo de vocabulario listo para cobrar.
+  const wp = await wordProgress(profile).catch(() => null);
+  const ready = wp?.gifts.find((g) => g.state === "ready");
+  if (ready) out.push({ id: `words:${ready.n}`, kind: "gift", title: `¡${ready.n.toLocaleString("es-MX")} palabras dominadas!`, text: `Cobra tu regalo: +${ready.gems} gemas${"chest" in ready ? " y un cofre" : ""}.`, href: "/palabras" });
   if (inGrace(profile.onboardedAt)) out.push({ id: "grace", kind: "info", title: `Tus primeros ${GRACE_DAYS} días no pierdes vidas`, text: "Equivócate sin miedo mientras conoces la app.", href: "/hoy?tour=1" });
   if (!journal.length) out.push({ id: `journal:${today}`, kind: "journal", title: "Registra tu día", text: "Un minuto: cómo te sentiste y una frase en inglés.", href: "/diario" });
   if (club && !clubDone.length) out.push({ id: `club:${club.id}`, kind: "reading", title: "Lectura del club de esta semana", text: club.title_es, href: `/lecturas/${club.id}` });
