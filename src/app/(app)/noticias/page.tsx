@@ -7,6 +7,7 @@ import { newsOf, recentNews, todayNews } from "@/lib/news";
 import { vocabIn } from "@/lib/dictionary";
 import { Reader } from "@/components/reading/Reader";
 import { ReadingQuiz } from "@/components/reading/ReadingClient";
+import { SectionHeader } from "@/components/ux/SectionHeader";
 
 export const metadata = { title: "Noticia de Canadá" };
 const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
@@ -47,11 +48,12 @@ export default async function NewsPage({ searchParams }: PageProps<"/noticias">)
 
   return (
     <article className="mx-auto flex max-w-2xl flex-col gap-5">
+      <SectionHeader art="noticias" title="Noticia de Canadá" />
       <header className="flex flex-col gap-1">
         <p className="eyebrow">Noticia de Canadá · {new Date(`${news.day}T12:00:00Z`).toLocaleDateString("es-MX", { day: "numeric", month: "long" })}</p>
-        <h1 className="font-display text-3xl font-extrabold leading-tight" lang="en">
+        <h2 className="font-display text-3xl font-extrabold leading-tight" lang="en">
           {news.title}
-        </h1>
+        </h2>
         <p className="text-sm text-muted">
           {news.source}
           {"stale" in news && news.stale ? " · No pudimos traer la de hoy; esta es la más reciente." : ""}

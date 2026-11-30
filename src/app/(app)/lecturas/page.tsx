@@ -11,6 +11,7 @@ import { friendsOf } from "@/lib/social";
 import { lookOf, wearOf } from "@/lib/look";
 import { Mascot } from "@/components/Mascot";
 import { ReactButtons } from "@/components/reading/ReadingClient";
+import { SectionHeader } from "@/components/ux/SectionHeader";
 
 export const metadata = { title: "Lecturas" };
 const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
@@ -38,10 +39,9 @@ export default async function ReadingsPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <header>
-        <h1 className="font-display text-4xl font-extrabold">Lecturas</h1>
-        <p className="mt-1 max-w-prose text-muted">Textos sobre la vida y el trabajo en Canadá. Toca cualquier palabra para ver qué significa; las del glosario van resaltadas.</p>
-      </header>
+      <SectionHeader art="lecturas" title="Lecturas">
+        <p className="max-w-prose text-muted">Textos sobre la vida y el trabajo en Canadá. Toca cualquier palabra para ver qué significa; las del glosario van resaltadas.</p>
+      </SectionHeader>
 
       {club && (
         <section className="hero-card flex flex-col gap-3 p-5" aria-labelledby="club">

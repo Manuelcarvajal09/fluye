@@ -670,5 +670,47 @@
     "sense_es": null,
     "provenance": "Ilustración generada para Fluye con Codex a partir de una descripción propia (Fase 3, escenas tanda A, 2026), revisada a mano.",
     "license": "CC BY 4.0 (mismo autor que el proyecto)"
+  },
+  {
+    "id": "scene-direcciones",
+    "file": "/scenes/scene-direcciones.webp",
+    "title_es": "Pedir direcciones",
+    "alt_es": "Una mujer con el celular en la mano pregunta por una dirección a un hombre en una esquina de una ciudad canadiense en otoño; él señala la calle, junto a una parada de autobús y un semáforo.",
+    "long_es": "Una mujer con el celular en la mano pregunta por una dirección a un hombre en una esquina de una ciudad canadiense en otoño; él señala la calle, junto a una parada de autobús y un semáforo. Ilustración fija.",
+    "caption_en": "Excuse me, how do I get to the train station?",
+    "caption_es": "Disculpe, ¿cómo llego a la estación del tren?",
+    "route": "direcciones",
+    "items": [],
+    "sense_es": null,
+    "provenance": "Ilustración generada para Fluye con ChatGPT a partir de una descripción propia (tanda K, 2026), revisada a mano.",
+    "license": "CC BY 4.0 (mismo autor que el proyecto)"
+  },
+  {
+    "id": "scene-urgencias-medicas",
+    "file": "/scenes/scene-urgencias-medicas.webp",
+    "title_es": "Clínica sin cita",
+    "alt_es": "Una paciente con el brazo vendado habla con el recepcionista de una clínica sin cita, en una sala de espera luminosa con sillas y plantas.",
+    "long_es": "Una paciente con el brazo vendado habla con el recepcionista de una clínica sin cita, en una sala de espera luminosa con sillas y plantas. Ilustración fija.",
+    "caption_en": "I hurt my arm. How long is the wait?",
+    "caption_es": "Me lastimé el brazo. ¿Cuánto hay que esperar?",
+    "route": "urgencias-medicas",
+    "items": [],
+    "sense_es": null,
+    "provenance": "Ilustración generada para Fluye con ChatGPT a partir de una descripción propia (tanda K, 2026), revisada a mano.",
+    "license": "CC BY 4.0 (mismo autor que el proyecto)"
+  },
+  {
+    "id": "scene-robo-y-policia",
+    "file": "/scenes/scene-robo-y-policia.webp",
+    "title_es": "Reportar un robo",
+    "alt_es": "Un hombre cuenta en la estación de policía que le robaron; una agente toma nota junto a una mochila abierta y una cartera vacía.",
+    "long_es": "Un hombre cuenta en la estación de policía que le robaron; una agente toma nota junto a una mochila abierta y una cartera vacía. Ilustración fija.",
+    "caption_en": "Someone stole my wallet. I need to file a report.",
+    "caption_es": "Me robaron la cartera. Necesito levantar una denuncia.",
+    "route": "robo-y-policia",
+    "items": [],
+    "sense_es": null,
+    "provenance": "Ilustración generada para Fluye con ChatGPT a partir de una descripción propia (tanda K, 2026), revisada a mano.",
+    "license": "CC BY 4.0 (mismo autor que el proyecto)"
   }
 ]

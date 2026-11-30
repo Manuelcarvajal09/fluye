@@ -26,7 +26,7 @@ function lastSeen(day: string | null, today: string) {
 type Scene = { mode: "send" | "receive"; kind: GiftKind; amount: number; message: string; pet: Pet; other: string; mail?: Mail; demo?: boolean };
 
 /** Amigos: código para agregar, solicitudes, clasificación semanal, regalos y buzón. */
-export function Friends({ code, friends, ranking, inbox: initialInbox, sent, me, wallet, today, league, prefill = "", demo = false }: { prefill?: string; demo?: boolean; code: string; friends: Card[]; ranking: Card[]; inbox: Mail[]; sent: Mail[]; me: Pet; wallet: Omit<Wallet, "streak">; today: string; league?: LeagueData }) {
+export function Friends({ code, friends, ranking, inbox: initialInbox, sent, me, wallet, today, league, prefill = "", demo = false, header }: { header?: React.ReactNode; prefill?: string; demo?: boolean; code: string; friends: Card[]; ranking: Card[]; inbox: Mail[]; sent: Mail[]; me: Pet; wallet: Omit<Wallet, "streak">; today: string; league?: LeagueData }) {
   const router = useRouter();
   const w = useWallet({ ...wallet, streak: 0 });
   const [inbox, setInbox] = useState(initialInbox);
@@ -76,10 +76,12 @@ export function Friends({ code, friends, ranking, inbox: initialInbox, sent, me,
 
   return (
     <div className="flex flex-col gap-6">
-      <header>
-        <p className="eyebrow">Estudiar acompañado</p>
-        <h1 className="font-display text-4xl font-extrabold">Amigos</h1>
-      </header>
+      {header ?? (
+        <header>
+          <p className="eyebrow">Estudiar acompañado</p>
+          <h1 className="font-display text-4xl font-extrabold">Amigos</h1>
+        </header>
+      )}
 
       <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <div className="module flex flex-col gap-2 p-5">

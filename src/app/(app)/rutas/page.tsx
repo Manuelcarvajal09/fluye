@@ -25,7 +25,7 @@ export default async function Routes() {
         <li>
           <Link href="/practicar/entrevistas" className="module flex h-full gap-4 p-5 ring-2 ring-accent/40">
             <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-accent-soft text-accent">
-              <RouteIcon name="briefcase" size={26} />
+              <RouteIcon name="briefcase" route="entrevistas" size={26} />
             </span>
             <span className="min-w-0 flex-1">
               <span className="block text-lg font-black">Entrevistas por puesto</span>
@@ -37,7 +37,7 @@ export default async function Routes() {
           <li key={r.id}>
             <Link href={`/rutas/${r.id}`} className="module flex h-full gap-4 p-5">
               <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-brand-soft text-brand-ink">
-                <RouteIcon name={r.icon} size={26} />
+                <RouteIcon name={r.icon} route={r.id} size={26} />
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block text-lg font-black">{r.title_es}</span>

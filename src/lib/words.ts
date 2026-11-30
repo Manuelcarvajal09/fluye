@@ -8,9 +8,10 @@ import { openChest } from "./economy";
 import type { Profile } from "./user";
 import { BATCH, WORD_GIFTS, WORD_LEVELS, batchSlice, giftStates, levelOfBand, type WordLevel } from "./words-rules";
 import art from "../../content/lists/word-art.json";
+import { imgOf } from "./word-art";
 
 const ART = art as Record<string, string>;
-export type Word = { id: string; studyId: string; term: string; es: string; ipa?: string; pos: string; rank: number; level: WordLevel; art?: string; ex?: { en: string; es: string } };
+export type Word = { id: string; studyId: string; term: string; es: string; ipa?: string; pos: string; rank: number; level: WordLevel; art?: string; img?: string; ex?: { en: string; es: string } };
 
 /**
  * Lista de vocabulario esencial por frecuencia, una tarjeta por palabra: el catálogo guarda una entrada por palabra y
@@ -18,22 +19,23 @@ export type Word = { id: string; studyId: string; term: string; es: string; ipa?
  * frecuente (las duplicadas de un ítem curado se estudian con ese ítem).
  */
 /** Temas delicados: útiles (p. ej. para una denuncia) y siguen en el catálogo, pero no en la cuadrícula de vocabulario. */
-const SENSITIVE = new Set(["rape", "suicide"]);
+const SENSITIVE = new Set(["rape", "rapist", "suicide", "orgasm", "masturbate", "intercourse", "pedophile", "threesome"]);
 /** Con varias funciones de una misma palabra, primero la más útil al aprender («in»: preposición antes que adverbio). */
 const POS_ORDER = ["prep", "det", "pron", "conj", "aux", "verb", "noun", "adj", "adv", "interj", "num", "other"];
 const WORDS: Word[] = (() => {
   // Sin groserías ni insultos: el vocabulario esencial es para todos (siguen en el catálogo y en «Inglés real»).
   const sorted = (CATALOG as CatalogEntry[]).filter((c) => c.status === "complete" && !c.explicit && c.register !== "vulgar" && c.register !== "offensive" && !SENSITIVE.has(c.term.toLowerCase())).sort((a, b) => a.rank - b.rank || POS_ORDER.indexOf(a.pos) - POS_ORDER.indexOf(b.pos));
-  const byTerm = new Map<string, { first: CatalogEntry; es: string[]; art?: string }>();
+  const byTerm = new Map<string, { first: CatalogEntry; es: string[]; art?: string; img?: string }>();
   for (const c of sorted) {
     const k = c.term.toLowerCase();
-    const g = byTerm.get(k) ?? { first: c, es: [] as string[], art: undefined as string | undefined };
+    const g = byTerm.get(k) ?? { first: c, es: [] as string[], art: undefined as string | undefined, img: undefined as string | undefined };
     // Se omiten los sentidos marcados como raros: la tarjeta muestra lo que más se usa.
     for (const m of c.es.split(/[,;]\s*/)) if (m && !/uso raro/.test(m) && !g.es.includes(m) && g.es.length < 4) g.es.push(m);
     g.art ??= ART[c.id] ?? ART[c.dupOf ?? ""];
+    g.img ??= imgOf(c.id) ?? imgOf(c.dupOf ?? "");
     byTerm.set(k, g);
   }
-  return [...byTerm.values()].map(({ first: c, es, art: a }, i) => ({
+  return [...byTerm.values()].map(({ first: c, es, art: a, img: im }, i) => ({
     id: c.id,
     studyId: c.dupOf ?? c.id,
     term: c.term,
@@ -43,6 +45,7 @@ const WORDS: Word[] = (() => {
     rank: i + 1,
     level: levelOfBand(c.band),
     art: a,
+    img: im,
     // Los ejemplos del catálogo marcan la palabra con [ ]: en la tarjeta se muestran sin corchetes.
     ex: c.ex?.[0] ? { en: c.ex[0].en.replace(/[[\]]/g, ""), es: c.ex[0].es } : undefined,
   }));

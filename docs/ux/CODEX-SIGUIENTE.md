@@ -87,3 +87,54 @@ Además, tres iconos de misión (PNG RGBA 256 × 256, mismo estilo que los icono
 
 Detente y avísame al terminar.
 ```
+
+---
+
+## Mensaje 4 · Ilustraciones del vocabulario esencial
+
+```text
+Nuevo encargo, en el mismo estilo que los iconos de la tienda de la tanda J (ilustración plana, contorno suave, luz cálida, colores de Fluye, sin texto ni letras ni marcas).
+
+La lista está en el repositorio: docs/ux/vocabulario-ilustraciones.json (299 palabras de las 2,000 más usadas del inglés que se pueden dibujar). Cada elemento tiene id, word (inglés), es (su significado) y emoji (solo como pista de la idea; no lo copies).
+
+Para cada palabra, un icono que la represente de forma clara para alguien que aprende inglés:
+- PNG RGBA 256 × 256 con transparencia real, el objeto centrado y con margen de 16 px.
+- Nombre del archivo: <id>.png (por ejemplo lex-apple-noun.png).
+- Verbos y acciones: una persona genérica (adulta, diversa, sin parecido con nadie real) haciendo la acción.
+- Adjetivos: algo que muestre la cualidad (por ejemplo «cold» = alguien tiritando).
+- Números: el número dibujado como objeto (dados, dedos, monedas…), sin cifras escritas.
+- Coherencia: mismo grosor de línea, misma paleta y mismo punto de vista en toda la serie.
+
+Entrega en tandas de 100 (fluye-vocabulario-tanda1.zip, …tanda2.zip, …tanda3.zip) en Descargas, con manifest.json y una hoja de contacto en claro y oscuro. No modifiques el código ni el repositorio. Detente y avísame al terminar cada tanda.
+```
+
+---
+
+## Mensaje único · Interfaces y fotos que faltan (sustituye a los mensajes 3 y 4; sin mascotas)
+
+```text
+Nuevo encargo de arte para Fluye (las mascotas siguen en el otro chat; aquí nada de mascotas). Mismo estilo que lo ya entregado: ilustración plana, contorno suave, luz cálida, colores de Fluye, sin texto, letras, logotipos ni marcas, personas adultas genéricas y diversas sin parecido con nadie real. No modifiques el código ni el repositorio: entrega cada tanda como ZIP en Descargas con manifest.json (id, archivo, tamaño, uso), LEEME.md y hoja de contacto en claro y oscuro. Detente y avísame al terminar cada tanda.
+
+Tanda K · Misiones nuevas (fluye-arte-K.zip)
+- 3 escenas, PNG 1600 × 900 sin transparencia + versión cuadrada 900 × 900 del mismo encuadre, como las escenas de misión existentes:
+  · scene-direcciones: alguien con el celular pregunta a otra persona en una esquina de una ciudad canadiense en otoño (semáforo, parada de autobús); la otra señala la calle.
+  · scene-urgencias-medicas: sala de espera de una clínica sin cita: recepcionista tras el mostrador, una paciente con el brazo vendado, pantalla de turnos sin texto legible.
+  · scene-robo-y-policia: mostrador de una estación de policía; un agente amable toma nota mientras una persona cuenta que le robaron (mochila abierta, cartera vacía). Nada violento.
+- 3 iconos de misión, PNG RGBA 256 × 256: mapa con alfiler (direcciones), botiquín con cruz (urgencias), escudo de policía sin letras (robo y policía).
+
+Tanda L · Cabeceras de sección (fluye-arte-L.zip)
+Mismo formato exacto que content/ux-art/cab-*.svg del repositorio (léelo: SVG de 1200 × 360 para escritorio y 780 × 360 para móvil, motivo dentro del recorte central de 600 × 300, lado izquierdo libre para el título, capas animables como <g id> con su comentario «origen: x,y», versión clara y oscura si aplica). Una por sección:
+  cab-vocabulario (tarjetas de palabras, un libro abierto, burbujas de audio), cab-ligas (podio con insignias de hoja y arce, banderines), cab-diario (cuaderno abierto, taza, foto pegada), cab-lecturas (pila de libros, lámpara, ventana con nieve), cab-explorar (brújula, mapa, caminos), cab-amigos (dos tazas, sobre de carta, corazones), cab-entrevistas (escritorio de entrevista, portafolio, apretón de manos), cab-noticias (periódico doblado, hoja de maple, café).
+
+Tanda M · Insignias de vocabulario (fluye-arte-M.zip)
+11 insignias PNG RGBA 512 × 512 para los regalos por palabras dominadas: 50, 100, 200, 300, 500, 750, 1000, 1500, 2000, 3000 y 5000. Una serie coherente que suba de categoría (madera → bronce → plata → oro → cristal/aurora), con un libro o una burbuja de diálogo como motivo y el número representado sin cifras (por ejemplo con estrellas o gemas que aumentan). Además, cada una en gris para el estado «bloqueada».
+
+Tandas N1–N3 · Ilustraciones del vocabulario esencial (fluye-vocabulario-tanda1.zip, …2, …3)
+La lista está en el repositorio: docs/ux/vocabulario-ilustraciones.json (299 palabras de las 2,000 más usadas que se pueden dibujar; cada una con id, word, es y un emoji solo como pista de la idea, no lo copies). Para cada palabra, un icono claro para quien aprende inglés:
+- PNG RGBA 256 × 256, objeto centrado con margen de 16 px; archivo <id>.png (p. ej. lex-apple-noun.png).
+- Verbos: una persona genérica haciendo la acción. Adjetivos: algo que muestre la cualidad («cold» = alguien tiritando). Números: el número como objeto (dados, dedos, monedas), sin cifras escritas.
+- Coherencia en toda la serie: mismo grosor de línea, paleta y punto de vista.
+- 100 por tanda, en el orden de la lista.
+
+Orden: K, L, M, N1, N2, N3.
+```

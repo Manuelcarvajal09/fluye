@@ -1,0 +1,1796 @@
+[
+ {
+  "id": "lex-one-noun",
+  "word": "one",
+  "es": "uno",
+  "emoji": "1️⃣"
+ },
+ {
+  "id": "lex-up-adj",
+  "word": "up",
+  "es": "levantado",
+  "emoji": "⬆️"
+ },
+ {
+  "id": "lex-say-verb",
+  "word": "say",
+  "es": "decir",
+  "emoji": "💬"
+ },
+ {
+  "id": "lex-time-noun",
+  "word": "time",
+  "es": "tiempo",
+  "emoji": "⏰"
+ },
+ {
+  "id": "lex-year-noun",
+  "word": "year",
+  "es": "año",
+  "emoji": "📅"
+ },
+ {
+  "id": "lex-people-noun",
+  "word": "people",
+  "es": "gente",
+  "emoji": "👥"
+ },
+ {
+  "id": "lex-work-noun",
+  "word": "work",
+  "es": "trabajo",
+  "emoji": "💼"
+ },
+ {
+  "id": "lex-day-noun",
+  "word": "day",
+  "es": "día",
+  "emoji": "☀️"
+ },
+ {
+  "id": "lex-two-noun",
+  "word": "two",
+  "es": "dos",
+  "emoji": "2️⃣"
+ },
+ {
+  "id": "lex-man-noun",
+  "word": "man",
+  "es": "hombre",
+  "emoji": "👨"
+ },
+ {
+  "id": "lex-call-noun",
+  "word": "call",
+  "es": "llamada",
+  "emoji": "📞"
+ },
+ {
+  "id": "lex-love-noun",
+  "word": "love",
+  "es": "amor",
+  "emoji": "❤️"
+ },
+ {
+  "id": "lex-game-noun",
+  "word": "game",
+  "es": "juego",
+  "emoji": "🎮"
+ },
+ {
+  "id": "lex-world-noun",
+  "word": "world",
+  "es": "mundo",
+  "emoji": "🌍"
+ },
+ {
+  "id": "lex-down-adj",
+  "word": "down",
+  "es": "triste",
+  "emoji": "⬇️"
+ },
+ {
+  "id": "lex-home-adv",
+  "word": "home",
+  "es": "a casa",
+  "emoji": "🏠"
+ },
+ {
+  "id": "lex-school-noun",
+  "word": "school",
+  "es": "escuela",
+  "emoji": "🏫"
+ },
+ {
+  "id": "lex-three-noun",
+  "word": "three",
+  "es": "tres",
+  "emoji": "3️⃣"
+ },
+ {
+  "id": "lex-house-noun",
+  "word": "house",
+  "es": "casa",
+  "emoji": "🏠"
+ },
+ {
+  "id": "lex-woman-noun",
+  "word": "woman",
+  "es": "mujer",
+  "emoji": "👩"
+ },
+ {
+  "id": "lex-win-verb",
+  "word": "win",
+  "es": "ganar",
+  "emoji": "🏆"
+ },
+ {
+  "id": "lex-family-noun",
+  "word": "family",
+  "es": "familia",
+  "emoji": "👪"
+ },
+ {
+  "id": "lex-talk-verb",
+  "word": "talk",
+  "es": "hablar",
+  "emoji": "🗣️"
+ },
+ {
+  "id": "lex-run-noun",
+  "word": "run",
+  "es": "carrera",
+  "emoji": "🏃"
+ },
+ {
+  "id": "lex-week-noun",
+  "word": "week",
+  "es": "semana",
+  "emoji": "📅"
+ },
+ {
+  "id": "lex-friend-noun",
+  "word": "friend",
+  "es": "amigo",
+  "emoji": "🧑‍🤝‍🧑"
+ },
+ {
+  "id": "lex-child-noun",
+  "word": "child",
+  "es": "niño",
+  "emoji": "🧒"
+ },
+ {
+  "id": "lex-city-noun",
+  "word": "city",
+  "es": "ciudad",
+  "emoji": "🏙️"
+ },
+ {
+  "id": "lex-stop-noun",
+  "word": "stop",
+  "es": "parada",
+  "emoji": "🛑"
+ },
+ {
+  "id": "lex-money-noun",
+  "word": "money",
+  "es": "dinero",
+  "emoji": "💵"
+ },
+ {
+  "id": "lex-night-noun",
+  "word": "night",
+  "es": "noche",
+  "emoji": "🌙"
+ },
+ {
+  "id": "lex-country-noun",
+  "word": "country",
+  "es": "país",
+  "emoji": "🗺️"
+ },
+ {
+  "id": "lex-hand-noun",
+  "word": "hand",
+  "es": "mano",
+  "emoji": "✋"
+ },
+ {
+  "id": "lex-read-verb",
+  "word": "read",
+  "es": "leer",
+  "emoji": "📖"
+ },
+ {
+  "id": "lex-book-noun",
+  "word": "book",
+  "es": "libro",
+  "emoji": "📖"
+ },
+ {
+  "id": "lex-write-verb",
+  "word": "write",
+  "es": "escribir",
+  "emoji": "✍️"
+ },
+ {
+  "id": "lex-head-noun",
+  "word": "head",
+  "es": "cabeza",
+  "emoji": "🗣️"
+ },
+ {
+  "id": "lex-job-noun",
+  "word": "job",
+  "es": "trabajo",
+  "emoji": "💼"
+ },
+ {
+  "id": "lex-month-noun",
+  "word": "month",
+  "es": "mes",
+  "emoji": "📅"
+ },
+ {
+  "id": "lex-pay-verb",
+  "word": "pay",
+  "es": "pagar",
+  "emoji": "💳"
+ },
+ {
+  "id": "lex-party-noun",
+  "word": "party",
+  "es": "fiesta",
+  "emoji": "🎉"
+ },
+ {
+  "id": "lex-girl-noun",
+  "word": "girl",
+  "es": "chica",
+  "emoji": "👧"
+ },
+ {
+  "id": "lex-face-noun",
+  "word": "face",
+  "es": "cara",
+  "emoji": "🙂"
+ },
+ {
+  "id": "lex-person-noun",
+  "word": "person",
+  "es": "persona",
+  "emoji": "🧑"
+ },
+ {
+  "id": "lex-question-noun",
+  "word": "question",
+  "es": "pregunta",
+  "emoji": "❓"
+ },
+ {
+  "id": "lex-water-noun",
+  "word": "water",
+  "es": "agua",
+  "emoji": "💧"
+ },
+ {
+  "id": "lex-car-noun",
+  "word": "car",
+  "es": "carro",
+  "emoji": "🚗"
+ },
+ {
+  "id": "lex-buy-verb",
+  "word": "buy",
+  "es": "comprar",
+  "emoji": "🛒"
+ },
+ {
+  "id": "lex-four-noun",
+  "word": "four",
+  "es": "cuatro",
+  "emoji": "4️⃣"
+ },
+ {
+  "id": "lex-white-adj",
+  "word": "white",
+  "es": "blanco",
+  "emoji": "⬜"
+ },
+ {
+  "id": "lex-music-noun",
+  "word": "music",
+  "es": "música",
+  "emoji": "🎵"
+ },
+ {
+  "id": "lex-lose-verb",
+  "word": "lose",
+  "es": "perder",
+  "emoji": "😞"
+ },
+ {
+  "id": "lex-die-verb",
+  "word": "die",
+  "es": "morir",
+  "emoji": "🎲"
+ },
+ {
+  "id": "lex-number-noun",
+  "word": "number",
+  "es": "número",
+  "emoji": "🔢"
+ },
+ {
+  "id": "lex-fall-noun",
+  "word": "fall",
+  "es": "otoño",
+  "emoji": "🍂"
+ },
+ {
+  "id": "lex-black-adj",
+  "word": "black",
+  "es": "negro",
+  "emoji": "⬛"
+ },
+ {
+  "id": "lex-kid-noun",
+  "word": "kid",
+  "es": "niño",
+  "emoji": "🧒"
+ },
+ {
+  "id": "lex-body-noun",
+  "word": "body",
+  "es": "cuerpo",
+  "emoji": "🧍"
+ },
+ {
+  "id": "lex-idea-noun",
+  "word": "idea",
+  "es": "idea",
+  "emoji": "💡"
+ },
+ {
+  "id": "lex-light-adj",
+  "word": "light",
+  "es": "ligero",
+  "emoji": "💡"
+ },
+ {
+  "id": "lex-student-noun",
+  "word": "student",
+  "es": "estudiante",
+  "emoji": "🧑‍🎓"
+ },
+ {
+  "id": "lex-five-noun",
+  "word": "five",
+  "es": "cinco",
+  "emoji": "5️⃣"
+ },
+ {
+  "id": "lex-office-noun",
+  "word": "office",
+  "es": "oficina",
+  "emoji": "🏢"
+ },
+ {
+  "id": "lex-eye-noun",
+  "word": "eye",
+  "es": "ojo",
+  "emoji": "👁️"
+ },
+ {
+  "id": "lex-food-noun",
+  "word": "food",
+  "es": "comida",
+  "emoji": "🍽️"
+ },
+ {
+  "id": "lex-fire-noun",
+  "word": "fire",
+  "es": "fuego",
+  "emoji": "🔥"
+ },
+ {
+  "id": "lex-health-noun",
+  "word": "health",
+  "es": "salud",
+  "emoji": "🩺"
+ },
+ {
+  "id": "lex-news-noun",
+  "word": "news",
+  "es": "noticias",
+  "emoji": "📰"
+ },
+ {
+  "id": "lex-market-noun",
+  "word": "market",
+  "es": "mercado",
+  "emoji": "🛒"
+ },
+ {
+  "id": "lex-information-noun",
+  "word": "information",
+  "es": "información",
+  "emoji": "ℹ️"
+ },
+ {
+  "id": "lex-price-noun",
+  "word": "price",
+  "es": "precio",
+  "emoji": "🏷️"
+ },
+ {
+  "id": "lex-boy-noun",
+  "word": "boy",
+  "es": "niño",
+  "emoji": "👦"
+ },
+ {
+  "id": "lex-song-noun",
+  "word": "song",
+  "es": "canción",
+  "emoji": "🎵"
+ },
+ {
+  "id": "lex-eat-verb",
+  "word": "eat",
+  "es": "comer",
+  "emoji": "🍽️"
+ },
+ {
+  "id": "lex-star-noun",
+  "word": "star",
+  "es": "estrella",
+  "emoji": "⭐"
+ },
+ {
+  "id": "lex-drive-noun",
+  "word": "drive",
+  "es": "paseo en carro",
+  "emoji": "🚗"
+ },
+ {
+  "id": "lex-happy-adj",
+  "word": "happy",
+  "es": "feliz",
+  "emoji": "😊"
+ },
+ {
+  "id": "lex-street-noun",
+  "word": "street",
+  "es": "calle",
+  "emoji": "🛣️"
+ },
+ {
+  "id": "lex-date-noun",
+  "word": "date",
+  "es": "fecha",
+  "emoji": "📅"
+ },
+ {
+  "id": "lex-heart-noun",
+  "word": "heart",
+  "es": "corazón",
+  "emoji": "❤️"
+ },
+ {
+  "id": "lex-phone-noun",
+  "word": "phone",
+  "es": "teléfono",
+  "emoji": "📱"
+ },
+ {
+  "id": "lex-film-noun",
+  "word": "film",
+  "es": "película",
+  "emoji": "🎬"
+ },
+ {
+  "id": "lex-claim-noun",
+  "word": "claim",
+  "es": "reclamo",
+  "emoji": "🛄"
+ },
+ {
+  "id": "lex-picture-noun",
+  "word": "picture",
+  "es": "foto",
+  "emoji": "🖼️"
+ },
+ {
+  "id": "lex-walk-noun",
+  "word": "walk",
+  "es": "paseo",
+  "emoji": "🚶"
+ },
+ {
+  "id": "lex-train-noun",
+  "word": "train",
+  "es": "tren",
+  "emoji": "🚆"
+ },
+ {
+  "id": "lex-answer-noun",
+  "word": "answer",
+  "es": "respuesta",
+  "emoji": "💬"
+ },
+ {
+  "id": "lex-red-adj",
+  "word": "red",
+  "es": "rojo",
+  "emoji": "🟥"
+ },
+ {
+  "id": "lex-police-noun",
+  "word": "police",
+  "es": "policía",
+  "emoji": "👮"
+ },
+ {
+  "id": "lex-baby-noun",
+  "word": "baby",
+  "es": "bebé",
+  "emoji": "👶"
+ },
+ {
+  "id": "lex-road-noun",
+  "word": "road",
+  "es": "camino",
+  "emoji": "🛣️"
+ },
+ {
+  "id": "lex-speak-verb",
+  "word": "speak",
+  "es": "hablar",
+  "emoji": "🗣️"
+ },
+ {
+  "id": "lex-left-adj",
+  "word": "left",
+  "es": "izquierdo",
+  "emoji": "⬅️"
+ },
+ {
+  "id": "lex-movie-noun",
+  "word": "movie",
+  "es": "película",
+  "emoji": "🎬"
+ },
+ {
+  "id": "lex-bank-noun",
+  "word": "bank",
+  "es": "banco",
+  "emoji": "🏦"
+ },
+ {
+  "id": "lex-park-noun",
+  "word": "park",
+  "es": "parque",
+  "emoji": "🏞️"
+ },
+ {
+  "id": "lex-town-noun",
+  "word": "town",
+  "es": "pueblo",
+  "emoji": "🏘️"
+ },
+ {
+  "id": "lex-mother-noun",
+  "word": "mother",
+  "es": "madre",
+  "emoji": "👩‍👧"
+ },
+ {
+  "id": "lex-father-noun",
+  "word": "father",
+  "es": "padre",
+  "emoji": "👨‍👦"
+ },
+ {
+  "id": "lex-six-noun",
+  "word": "six",
+  "es": "seis",
+  "emoji": "6️⃣"
+ },
+ {
+  "id": "lex-link-noun",
+  "word": "link",
+  "es": "enlace",
+  "emoji": "🔗"
+ },
+ {
+  "id": "lex-drink-noun",
+  "word": "drink",
+  "es": "bebida",
+  "emoji": "🥤"
+ },
+ {
+  "id": "lex-dog-noun",
+  "word": "dog",
+  "es": "perro",
+  "emoji": "🐕"
+ },
+ {
+  "id": "lex-officer-noun",
+  "word": "officer",
+  "es": "oficial",
+  "emoji": "👮"
+ },
+ {
+  "id": "lex-foot-noun",
+  "word": "foot",
+  "es": "pie",
+  "emoji": "🦶"
+ },
+ {
+  "id": "lex-summer-noun",
+  "word": "summer",
+  "es": "verano",
+  "emoji": "☀️"
+ },
+ {
+  "id": "lex-king-noun",
+  "word": "king",
+  "es": "rey",
+  "emoji": "🤴"
+ },
+ {
+  "id": "lex-sleep-noun",
+  "word": "sleep",
+  "es": "sueño",
+  "emoji": "😴"
+ },
+ {
+  "id": "lex-card-noun",
+  "word": "card",
+  "es": "tarjeta",
+  "emoji": "💳"
+ },
+ {
+  "id": "lex-store-noun",
+  "word": "store",
+  "es": "tienda",
+  "emoji": "🏬"
+ },
+ {
+  "id": "lex-church-noun",
+  "word": "church",
+  "es": "iglesia",
+  "emoji": "⛪"
+ },
+ {
+  "id": "lex-piece-noun",
+  "word": "piece",
+  "es": "trozo",
+  "emoji": "🧩"
+ },
+ {
+  "id": "lex-photo-verb",
+  "word": "photo",
+  "es": "fotografiar",
+  "emoji": "📷"
+ },
+ {
+  "id": "lex-score-noun",
+  "word": "score",
+  "es": "puntaje",
+  "emoji": "🎼"
+ },
+ {
+  "id": "lex-paper-noun",
+  "word": "paper",
+  "es": "papel",
+  "emoji": "📄"
+ },
+ {
+  "id": "lex-key-noun",
+  "word": "key",
+  "es": "llave",
+  "emoji": "🔑"
+ },
+ {
+  "id": "lex-hot-adj",
+  "word": "hot",
+  "es": "caliente",
+  "emoji": "🥵"
+ },
+ {
+  "id": "lex-blue-adj",
+  "word": "blue",
+  "es": "azul",
+  "emoji": "🟦"
+ },
+ {
+  "id": "lex-travel-noun",
+  "word": "travel",
+  "es": "viaje",
+  "emoji": "🧳"
+ },
+ {
+  "id": "lex-door-noun",
+  "word": "door",
+  "es": "puerta",
+  "emoji": "🚪"
+ },
+ {
+  "id": "lex-gold-adj",
+  "word": "gold",
+  "es": "de oro",
+  "emoji": "🥇"
+ },
+ {
+  "id": "lex-sport-noun",
+  "word": "sport",
+  "es": "deporte",
+  "emoji": "🏅"
+ },
+ {
+  "id": "lex-ship-noun",
+  "word": "ship",
+  "es": "barco",
+  "emoji": "🚢"
+ },
+ {
+  "id": "lex-building-noun",
+  "word": "building",
+  "es": "edificio",
+  "emoji": "🏢"
+ },
+ {
+  "id": "lex-green-adj",
+  "word": "green",
+  "es": "verde",
+  "emoji": "🟩"
+ },
+ {
+  "id": "lex-ball-noun",
+  "word": "ball",
+  "es": "pelota",
+  "emoji": "⚽"
+ },
+ {
+  "id": "lex-message-noun",
+  "word": "message",
+  "es": "mensaje",
+  "emoji": "💬"
+ },
+ {
+  "id": "lex-box-noun",
+  "word": "box",
+  "es": "caja",
+  "emoji": "📦"
+ },
+ {
+  "id": "lex-arm-noun",
+  "word": "arm",
+  "es": "brazo",
+  "emoji": "💪"
+ },
+ {
+  "id": "lex-mom-noun",
+  "word": "mom",
+  "es": "mamá",
+  "emoji": "👩‍👧"
+ },
+ {
+  "id": "lex-station-noun",
+  "word": "station",
+  "es": "estación",
+  "emoji": "🚉"
+ },
+ {
+  "id": "lex-clean-adj",
+  "word": "clean",
+  "es": "limpio",
+  "emoji": "🧹"
+ },
+ {
+  "id": "lex-letter-noun",
+  "word": "letter",
+  "es": "carta",
+  "emoji": "✉️"
+ },
+ {
+  "id": "lex-judge-noun",
+  "word": "judge",
+  "es": "juez",
+  "emoji": "🧑‍⚖️"
+ },
+ {
+  "id": "lex-island-noun",
+  "word": "island",
+  "es": "isla",
+  "emoji": "🏝️"
+ },
+ {
+  "id": "lex-bed-noun",
+  "word": "bed",
+  "es": "cama",
+  "emoji": "🛏️"
+ },
+ {
+  "id": "lex-table-noun",
+  "word": "table",
+  "es": "mesa",
+  "emoji": "🍽️"
+ },
+ {
+  "id": "lex-teacher-noun",
+  "word": "teacher",
+  "es": "maestro",
+  "emoji": "🧑‍🏫"
+ },
+ {
+  "id": "lex-football-noun",
+  "word": "football",
+  "es": "fútbol",
+  "emoji": "🏈"
+ },
+ {
+  "id": "lex-poor-adj",
+  "word": "poor",
+  "es": "pobre",
+  "emoji": "🪙"
+ },
+ {
+  "id": "lex-blood-noun",
+  "word": "blood",
+  "es": "sangre",
+  "emoji": "🩸"
+ },
+ {
+  "id": "lex-dance-noun",
+  "word": "dance",
+  "es": "baile",
+  "emoji": "💃"
+ },
+ {
+  "id": "lex-river-noun",
+  "word": "river",
+  "es": "río",
+  "emoji": "🏞️"
+ },
+ {
+  "id": "lex-hair-noun",
+  "word": "hair",
+  "es": "pelo",
+  "emoji": "💇"
+ },
+ {
+  "id": "lex-sea-noun",
+  "word": "sea",
+  "es": "mar",
+  "emoji": "🌊"
+ },
+ {
+  "id": "lex-shop-noun",
+  "word": "shop",
+  "es": "tienda",
+  "emoji": "🏬"
+ },
+ {
+  "id": "lex-seven-noun",
+  "word": "seven",
+  "es": "siete",
+  "emoji": "7️⃣"
+ },
+ {
+  "id": "lex-tree-noun",
+  "word": "tree",
+  "es": "árbol",
+  "emoji": "🌳"
+ },
+ {
+  "id": "lex-fear-noun",
+  "word": "fear",
+  "es": "miedo",
+  "emoji": "😱"
+ },
+ {
+  "id": "lex-worker-noun",
+  "word": "worker",
+  "es": "trabajador",
+  "emoji": "🧑‍⚕️"
+ },
+ {
+  "id": "lex-laugh-noun",
+  "word": "laugh",
+  "es": "risa",
+  "emoji": "😂"
+ },
+ {
+  "id": "lex-window-noun",
+  "word": "window",
+  "es": "ventana",
+  "emoji": "🪟"
+ },
+ {
+  "id": "lex-doctor-noun",
+  "word": "doctor",
+  "es": "doctor",
+  "emoji": "🧑‍⚕️"
+ },
+ {
+  "id": "lex-fly-noun",
+  "word": "fly",
+  "es": "mosca",
+  "emoji": "✈️"
+ },
+ {
+  "id": "lex-internet-noun",
+  "word": "internet",
+  "es": "internet",
+  "emoji": "🌐"
+ },
+ {
+  "id": "lex-computer-noun",
+  "word": "computer",
+  "es": "computadora",
+  "emoji": "💻"
+ },
+ {
+  "id": "lex-seat-noun",
+  "word": "seat",
+  "es": "asiento",
+  "emoji": "💺"
+ },
+ {
+  "id": "lex-brown-adj",
+  "word": "brown",
+  "es": "café",
+  "emoji": "🟫"
+ },
+ {
+  "id": "lex-ten-noun",
+  "word": "ten",
+  "es": "diez",
+  "emoji": "🔟"
+ },
+ {
+  "id": "lex-cold-adj",
+  "word": "cold",
+  "es": "frío",
+  "emoji": "🥶"
+ },
+ {
+  "id": "lex-machine-noun",
+  "word": "machine",
+  "es": "máquina",
+  "emoji": "🎰"
+ },
+ {
+  "id": "lex-artist-noun",
+  "word": "artist",
+  "es": "artista",
+  "emoji": "🧑‍🎨"
+ },
+ {
+  "id": "lex-wind-noun",
+  "word": "wind",
+  "es": "viento",
+  "emoji": "💨"
+ },
+ {
+  "id": "lex-hotel-noun",
+  "word": "hotel",
+  "es": "hotel",
+  "emoji": "🏨"
+ },
+ {
+  "id": "lex-eight-noun",
+  "word": "eight",
+  "es": "ocho",
+  "emoji": "8️⃣"
+ },
+ {
+  "id": "lex-radio-noun",
+  "word": "radio",
+  "es": "radio",
+  "emoji": "📻️"
+ },
+ {
+  "id": "lex-ice-noun",
+  "word": "ice",
+  "es": "hielo",
+  "emoji": "🧊"
+ },
+ {
+  "id": "lex-spring-noun",
+  "word": "spring",
+  "es": "primavera",
+  "emoji": "🌷"
+ },
+ {
+  "id": "lex-dress-noun",
+  "word": "dress",
+  "es": "vestido",
+  "emoji": "👗"
+ },
+ {
+  "id": "lex-trip-noun",
+  "word": "trip",
+  "es": "viaje",
+  "emoji": "🧳"
+ },
+ {
+  "id": "lex-ground-noun",
+  "word": "ground",
+  "es": "suelo",
+  "emoji": "⛱️"
+ },
+ {
+  "id": "lex-brain-noun",
+  "word": "brain",
+  "es": "cerebro",
+  "emoji": "🧠"
+ },
+ {
+  "id": "lex-cry-verb",
+  "word": "cry",
+  "es": "llorar",
+  "emoji": "😢"
+ },
+ {
+  "id": "lex-vehicle-noun",
+  "word": "vehicle",
+  "es": "vehículo",
+  "emoji": "🚙"
+ },
+ {
+  "id": "lex-handle-noun",
+  "word": "handle",
+  "es": "manija",
+  "emoji": "🍵"
+ },
+ {
+  "id": "lex-fish-noun",
+  "word": "fish",
+  "es": "pescado",
+  "emoji": "🐟"
+ },
+ {
+  "id": "lex-sun-noun",
+  "word": "sun",
+  "es": "sol",
+  "emoji": "☀️"
+ },
+ {
+  "id": "lex-ring-noun",
+  "word": "ring",
+  "es": "anillo",
+  "emoji": "💍"
+ },
+ {
+  "id": "lex-camera-noun",
+  "word": "camera",
+  "es": "cámara",
+  "emoji": "📷"
+ },
+ {
+  "id": "lex-construction-noun",
+  "word": "construction",
+  "es": "construcción",
+  "emoji": "🚧"
+ },
+ {
+  "id": "lex-dad-noun",
+  "word": "dad",
+  "es": "papá",
+  "emoji": "👨‍👦"
+ },
+ {
+  "id": "lex-gift-noun",
+  "word": "gift",
+  "es": "regalo",
+  "emoji": "🎁"
+ },
+ {
+  "id": "lex-glass-noun",
+  "word": "glass",
+  "es": "vaso",
+  "emoji": "🍷"
+ },
+ {
+  "id": "lex-beach-noun",
+  "word": "beach",
+  "es": "playa",
+  "emoji": "🏖️"
+ },
+ {
+  "id": "lex-leg-noun",
+  "word": "leg",
+  "es": "pierna",
+  "emoji": "🦵"
+ },
+ {
+  "id": "lex-hundred-noun",
+  "word": "hundred",
+  "es": "cien",
+  "emoji": "💯"
+ },
+ {
+  "id": "lex-engine-noun",
+  "word": "engine",
+  "es": "motor",
+  "emoji": "🚒"
+ },
+ {
+  "id": "lex-rich-adj",
+  "word": "rich",
+  "es": "rico",
+  "emoji": "💰"
+ },
+ {
+  "id": "lex-bag-noun",
+  "word": "bag",
+  "es": "bolsa",
+  "emoji": "👜"
+ },
+ {
+  "id": "lex-wood-noun",
+  "word": "wood",
+  "es": "madera",
+  "emoji": "🪵"
+ },
+ {
+  "id": "lex-map-noun",
+  "word": "map",
+  "es": "mapa",
+  "emoji": "🗺️"
+ },
+ {
+  "id": "lex-sweet-adj",
+  "word": "sweet",
+  "es": "dulce",
+  "emoji": "🍬"
+ },
+ {
+  "id": "lex-plus-adj",
+  "word": "plus",
+  "es": "positivo",
+  "emoji": "➕️"
+ },
+ {
+  "id": "lex-cat-noun",
+  "word": "cat",
+  "es": "gato",
+  "emoji": "🐈"
+ },
+ {
+  "id": "lex-cancer-noun",
+  "word": "cancer",
+  "es": "cáncer",
+  "emoji": "♋️"
+ },
+ {
+  "id": "lex-horse-noun",
+  "word": "horse",
+  "es": "caballo",
+  "emoji": "🐎"
+ },
+ {
+  "id": "lex-stone-noun",
+  "word": "stone",
+  "es": "piedra",
+  "emoji": "🥌"
+ },
+ {
+  "id": "lex-mountain-noun",
+  "word": "mountain",
+  "es": "montaña",
+  "emoji": "⛰️"
+ },
+ {
+  "id": "lex-scale-noun",
+  "word": "scale",
+  "es": "escala",
+  "emoji": "⚖️"
+ },
+ {
+  "id": "lex-queen-noun",
+  "word": "queen",
+  "es": "reina",
+  "emoji": "👸"
+ },
+ {
+  "id": "lex-sing-verb",
+  "word": "sing",
+  "es": "cantar",
+  "emoji": "🎤"
+ },
+ {
+  "id": "lex-bird-noun",
+  "word": "bird",
+  "es": "pájaro",
+  "emoji": "🐦"
+ },
+ {
+  "id": "lex-winter-noun",
+  "word": "winter",
+  "es": "invierno",
+  "emoji": "❄️"
+ },
+ {
+  "id": "lex-ticket-noun",
+  "word": "ticket",
+  "es": "boleto",
+  "emoji": "🎫"
+ },
+ {
+  "id": "lex-guard-noun",
+  "word": "guard",
+  "es": "guardia",
+  "emoji": "💂"
+ },
+ {
+  "id": "lex-garden-noun",
+  "word": "garden",
+  "es": "jardín",
+  "emoji": "🌻"
+ },
+ {
+  "id": "lex-bus-noun",
+  "word": "bus",
+  "es": "autobús",
+  "emoji": "🚌"
+ },
+ {
+  "id": "lex-suit-noun",
+  "word": "suit",
+  "es": "traje",
+  "emoji": "♠️"
+ },
+ {
+  "id": "lex-sick-adj",
+  "word": "sick",
+  "es": "enfermo",
+  "emoji": "🤒"
+ },
+ {
+  "id": "lex-weather-noun",
+  "word": "weather",
+  "es": "clima",
+  "emoji": "⛅"
+ },
+ {
+  "id": "lex-tool-noun",
+  "word": "tool",
+  "es": "herramienta",
+  "emoji": "🔧"
+ },
+ {
+  "id": "lex-mouth-noun",
+  "word": "mouth",
+  "es": "boca",
+  "emoji": "👄"
+ },
+ {
+  "id": "lex-wave-noun",
+  "word": "wave",
+  "es": "ola",
+  "emoji": "🌊"
+ },
+ {
+  "id": "lex-nine-noun",
+  "word": "nine",
+  "es": "nueve",
+  "emoji": "9️⃣"
+ },
+ {
+  "id": "lex-flower-noun",
+  "word": "flower",
+  "es": "flor",
+  "emoji": "🌸"
+ },
+ {
+  "id": "lex-lock-noun",
+  "word": "lock",
+  "es": "cerradura",
+  "emoji": "🔒"
+ },
+ {
+  "id": "lex-cheap-adj",
+  "word": "cheap",
+  "es": "barato",
+  "emoji": "🏷️"
+ },
+ {
+  "id": "lex-coffee-noun",
+  "word": "coffee",
+  "es": "café",
+  "emoji": "☕"
+ },
+ {
+  "id": "lex-volume-noun",
+  "word": "volume",
+  "es": "volumen",
+  "emoji": "🔈️"
+ },
+ {
+  "id": "lex-smile-noun",
+  "word": "smile",
+  "es": "sonrisa",
+  "emoji": "😊"
+ },
+ {
+  "id": "lex-sad-adj",
+  "word": "sad",
+  "es": "triste",
+  "emoji": "😢"
+ },
+ {
+  "id": "lex-boat-noun",
+  "word": "boat",
+  "es": "barco",
+  "emoji": "🛥️"
+ },
+ {
+  "id": "lex-restaurant-noun",
+  "word": "restaurant",
+  "es": "restaurante",
+  "emoji": "🍽️"
+ },
+ {
+  "id": "lex-cook-noun",
+  "word": "cook",
+  "es": "cocinero",
+  "emoji": "🧑‍🍳"
+ },
+ {
+  "id": "lex-email-noun",
+  "word": "email",
+  "es": "correo",
+  "emoji": "📧"
+ },
+ {
+  "id": "lex-hole-noun",
+  "word": "hole",
+  "es": "hoyo",
+  "emoji": "🕳️"
+ },
+ {
+  "id": "lex-plane-noun",
+  "word": "plane",
+  "es": "avión",
+  "emoji": "✈️"
+ },
+ {
+  "id": "lex-net-noun",
+  "word": "net",
+  "es": "red",
+  "emoji": "🥅"
+ },
+ {
+  "id": "lex-apple-noun",
+  "word": "apple",
+  "es": "manzana",
+  "emoji": "🍎"
+ },
+ {
+  "id": "lex-rain-noun",
+  "word": "rain",
+  "es": "lluvia",
+  "emoji": "🌧️"
+ },
+ {
+  "id": "lex-shoe-noun",
+  "word": "shoe",
+  "es": "zapato",
+  "emoji": "👟"
+ },
+ {
+  "id": "lex-mail-noun",
+  "word": "mail",
+  "es": "correo",
+  "emoji": "📧"
+ },
+ {
+  "id": "lex-finger-noun",
+  "word": "finger",
+  "es": "dedo",
+  "emoji": "🖕"
+ },
+ {
+  "id": "lex-television-noun",
+  "word": "television",
+  "es": "televisión",
+  "emoji": "📺"
+ },
+ {
+  "id": "lex-chair-noun",
+  "word": "chair",
+  "es": "silla",
+  "emoji": "🪑"
+ },
+ {
+  "id": "lex-truck-noun",
+  "word": "truck",
+  "es": "camión",
+  "emoji": "🛻"
+ },
+ {
+  "id": "lex-kiss-noun",
+  "word": "kiss",
+  "es": "beso",
+  "emoji": "💋"
+ },
+ {
+  "id": "lex-wine-noun",
+  "word": "wine",
+  "es": "vino",
+  "emoji": "🍷"
+ },
+ {
+  "id": "lex-egg-noun",
+  "word": "egg",
+  "es": "huevo",
+  "emoji": "🥚"
+ },
+ {
+  "id": "lex-sky-noun",
+  "word": "sky",
+  "es": "cielo",
+  "emoji": "🌤️"
+ },
+ {
+  "id": "lex-birthday-noun",
+  "word": "birthday",
+  "es": "cumpleaños",
+  "emoji": "🎂"
+ },
+ {
+  "id": "lex-medicine-noun",
+  "word": "medicine",
+  "es": "medicina",
+  "emoji": "💊"
+ },
+ {
+  "id": "lex-shirt-noun",
+  "word": "shirt",
+  "es": "camisa",
+  "emoji": "👕"
+ },
+ {
+  "id": "lex-gray-adj",
+  "word": "gray",
+  "es": "gris",
+  "emoji": "🩶"
+ },
+ {
+  "id": "lex-entry-noun",
+  "word": "entry",
+  "es": "entrada",
+  "emoji": "⛔️"
+ },
+ {
+  "id": "lex-planet-noun",
+  "word": "planet",
+  "es": "planeta",
+  "emoji": "🪐"
+ },
+ {
+  "id": "lex-beer-noun",
+  "word": "beer",
+  "es": "cerveza",
+  "emoji": "🍺"
+ },
+ {
+  "id": "lex-newspaper-noun",
+  "word": "newspaper",
+  "es": "periódico",
+  "emoji": "📰"
+ },
+ {
+  "id": "lex-prince-noun",
+  "word": "prince",
+  "es": "príncipe",
+  "emoji": "🤴"
+ },
+ {
+  "id": "lex-bottle-noun",
+  "word": "bottle",
+  "es": "botella",
+  "emoji": "🍼"
+ },
+ {
+  "id": "lex-web-noun",
+  "word": "web",
+  "es": "red",
+  "emoji": "🕸️"
+ },
+ {
+  "id": "lex-bowl-noun",
+  "word": "bowl",
+  "es": "tazón",
+  "emoji": "🍜"
+ },
+ {
+  "id": "lex-plate-noun",
+  "word": "plate",
+  "es": "plato",
+  "emoji": "🍽️"
+ },
+ {
+  "id": "lex-tea-noun",
+  "word": "tea",
+  "es": "té",
+  "emoji": "🍵"
+ },
+ {
+  "id": "lex-flag-noun",
+  "word": "flag",
+  "es": "bandera",
+  "emoji": "🏁"
+ },
+ {
+  "id": "lex-moon-noun",
+  "word": "moon",
+  "es": "luna",
+  "emoji": "🌙"
+ },
+ {
+  "id": "lex-circle-noun",
+  "word": "circle",
+  "es": "círculo",
+  "emoji": "🔴"
+ },
+ {
+  "id": "lex-cap-noun",
+  "word": "cap",
+  "es": "gorra",
+  "emoji": "🧢"
+ },
+ {
+  "id": "lex-label-noun",
+  "word": "label",
+  "es": "etiqueta",
+  "emoji": "🏷️"
+ },
+ {
+  "id": "lex-mode-noun",
+  "word": "mode",
+  "es": "modo",
+  "emoji": "📳"
+ },
+ {
+  "id": "lex-bone-noun",
+  "word": "bone",
+  "es": "hueso",
+  "emoji": "🦴"
+ },
+ {
+  "id": "lex-sugar-noun",
+  "word": "sugar",
+  "es": "azúcar",
+  "emoji": "🍬"
+ },
+ {
+  "id": "lex-ear-noun",
+  "word": "ear",
+  "es": "oreja",
+  "emoji": "👂"
+ },
+ {
+  "id": "lex-yellow-adj",
+  "word": "yellow",
+  "es": "amarillo",
+  "emoji": "🟨"
+ },
+ {
+  "id": "lex-wash-noun",
+  "word": "wash",
+  "es": "lavado",
+  "emoji": "🧼"
+ },
+ {
+  "id": "lex-tooth-noun",
+  "word": "tooth",
+  "es": "diente",
+  "emoji": "🦷"
+ },
+ {
+  "id": "lex-chicken-noun",
+  "word": "chicken",
+  "es": "pollo",
+  "emoji": "🐔"
+ },
+ {
+  "id": "lex-fruit-noun",
+  "word": "fruit",
+  "es": "fruta",
+  "emoji": "🍎"
+ },
+ {
+  "id": "lex-mate-noun",
+  "word": "mate",
+  "es": "compañero",
+  "emoji": "🧉"
+ },
+ {
+  "id": "lex-expensive-adj",
+  "word": "expensive",
+  "es": "caro",
+  "emoji": "💰"
+ },
+ {
+  "id": "lex-snow-noun",
+  "word": "snow",
+  "es": "nieve",
+  "emoji": "❄️"
+ },
+ {
+  "id": "lex-pilot-noun",
+  "word": "pilot",
+  "es": "piloto",
+  "emoji": "🧑‍✈️"
+ },
+ {
+  "id": "lex-fox-noun",
+  "word": "fox",
+  "es": "zorro",
+  "emoji": "🦊"
+ },
+ {
+  "id": "lex-speaker-noun",
+  "word": "speaker",
+  "es": "hablante",
+  "emoji": "🔇"
+ },
+ {
+  "id": "lex-milk-noun",
+  "word": "milk",
+  "es": "leche",
+  "emoji": "🥛"
+ },
+ {
+  "id": "lex-scientist-noun",
+  "word": "scientist",
+  "es": "científico",
+  "emoji": "🧑‍🔬"
+ },
+ {
+  "id": "lex-kitchen-noun",
+  "word": "kitchen",
+  "es": "cocina",
+  "emoji": "🍳"
+ },
+ {
+  "id": "lex-package-noun",
+  "word": "package",
+  "es": "paquete",
+  "emoji": "📦️"
+ },
+ {
+  "id": "lex-bell-noun",
+  "word": "bell",
+  "es": "campana",
+  "emoji": "🔔"
+ },
+ {
+  "id": "lex-danger-noun",
+  "word": "danger",
+  "es": "peligro",
+  "emoji": "⚠️"
+ },
+ {
+  "id": "lex-swim-verb",
+  "word": "swim",
+  "es": "nadar",
+  "emoji": "🏊"
+ },
+ {
+  "id": "lex-button-noun",
+  "word": "button",
+  "es": "botón",
+  "emoji": "🔁"
+ },
+ {
+  "id": "lex-stadium-noun",
+  "word": "stadium",
+  "es": "estadio",
+  "emoji": "🏟️"
+ },
+ {
+  "id": "lex-angry-adj",
+  "word": "angry",
+  "es": "enojado",
+  "emoji": "😠"
+ },
+ {
+  "id": "lex-chart-noun",
+  "word": "chart",
+  "es": "gráfica",
+  "emoji": "📊"
+ },
+ {
+  "id": "lex-angel-noun",
+  "word": "angel",
+  "es": "ángel",
+  "emoji": "👼"
+ },
+ {
+  "id": "lex-meat-noun",
+  "word": "meat",
+  "es": "carne",
+  "emoji": "🥩"
+ },
+ {
+  "id": "lex-monster-noun",
+  "word": "monster",
+  "es": "monstruo",
+  "emoji": "👾"
+ },
+ {
+  "id": "lex-trap-noun",
+  "word": "trap",
+  "es": "trampa",
+  "emoji": "🪤"
+ },
+ {
+  "id": "lex-orange-noun",
+  "word": "orange",
+  "es": "naranja",
+  "emoji": "🟧"
+ },
+ {
+  "id": "lex-cloud-noun",
+  "word": "cloud",
+  "es": "nube",
+  "emoji": "☁️"
+ },
+ {
+  "id": "lex-battery-noun",
+  "word": "battery",
+  "es": "batería",
+  "emoji": "🔋"
+ },
+ {
+  "id": "lex-salt-adj",
+  "word": "salt",
+  "es": "salado",
+  "emoji": "🧂"
+ },
+ {
+  "id": "lex-factory-noun",
+  "word": "factory",
+  "es": "fábrica",
+  "emoji": "🏭️"
+ },
+ {
+  "id": "lex-tower-noun",
+  "word": "tower",
+  "es": "torre",
+  "emoji": "🗼"
+ },
+ {
+  "id": "lex-hat-noun",
+  "word": "hat",
+  "es": "sombrero",
+  "emoji": "🧢"
+ },
+ {
+  "id": "lex-cream-noun",
+  "word": "cream",
+  "es": "crema",
+  "emoji": "🍨"
+ },
+ {
+  "id": "lex-rose-noun",
+  "word": "rose",
+  "es": "rosa",
+  "emoji": "🌹"
+ },
+ {
+  "id": "lex-shower-noun",
+  "word": "shower",
+  "es": "regadera",
+  "emoji": "🚿"
+ }
+]

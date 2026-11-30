@@ -139,7 +139,7 @@ export default async function Today({ searchParams }: PageProps<"/hoy">) {
             <div className="flex min-w-0 flex-col gap-4 p-5 sm:p-6">
               <div>
                 <p className="eyebrow flex items-center gap-2 text-brand-ink">
-                  {rec ? <RouteIcon name={rec.route.icon} size={15} /> : <Sparkles size={16} aria-hidden />}
+                  {rec ? <RouteIcon name={rec.route.icon} route={rec.route.id} size={15} /> : <Sparkles size={16} aria-hidden />}
                   {rec ? "Inglés para la vida real" : due > 0 ? "Repaso y expresiones nuevas" : "Tu sesión"}
                 </p>
                 <h2 id="mision" className="mt-1 text-[1.6rem] font-black leading-tight sm:text-3xl">
@@ -528,7 +528,7 @@ async function HoyMore({ extra, profile, mods, cols, themed, season }: { extra: 
         {mods.theme && themed && (
           <Link href={`/rutas/${themed.id}`} className="module flex items-center gap-4 p-5">
             <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand-soft text-brand-ink">
-              <RouteIcon name={themed.icon} size={22} />
+              <RouteIcon name={themed.icon} route={themed.id} size={22} />
             </span>
             <span className="min-w-0 flex-1">
               <span className="block text-xs font-bold text-muted">{themed.id === seasonRoute(season) ? `Para esta temporada (${seasonLabel(season).toLowerCase()})` : "También para ti"}</span>

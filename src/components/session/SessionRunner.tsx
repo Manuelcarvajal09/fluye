@@ -16,7 +16,7 @@ import { Celebration } from "../ux/Celebration";
 import { quoteOfDay } from "@/lib/quotes";
 import { wearOf } from "@/lib/look";
 import { playSfx } from "@/lib/audio/sfx";
-import { artOf } from "@/lib/word-art";
+import { artOf, imgOf } from "@/lib/word-art";
 import { correctSay, doneSay, wrongSay, type Say } from "@/lib/motivation";
 import { levelFromXp, levelTitle } from "@/lib/game";
 import { SpeakPanel, type SpeakResult } from "../SpeakPanel";
@@ -583,10 +583,15 @@ function Intro({ step, onNext }: { step: Extract<Step, { kind: "intro" }>; onNex
           </div>
         </div>
         <p className="flex items-center gap-3 text-2xl font-extrabold text-brand-ink">
-          {artOf(it.id) && (
-            <span className="text-4xl leading-none" aria-hidden>
-              {artOf(it.id)}
-            </span>
+          {imgOf(it.id) ? (
+            // eslint-disable-next-line @next/next/no-img-element -- ilustración de la palabra
+            <img src={imgOf(it.id)} alt="" width={56} height={56} className="shrink-0" />
+          ) : (
+            artOf(it.id) && (
+              <span className="text-4xl leading-none" aria-hidden>
+                {artOf(it.id)}
+              </span>
+            )
           )}
           {it.es}
         </p>

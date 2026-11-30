@@ -5,6 +5,7 @@ import { db, schema } from "@/db";
 import { requireProfile } from "@/lib/user";
 import { ROUTES, getScene } from "@/lib/content";
 import { bandFor } from "@/lib/recommend";
+import { SectionHeader } from "@/components/ux/SectionHeader";
 
 export const metadata = { title: "Entrevistas de trabajo" };
 
@@ -36,12 +37,11 @@ export default async function InterviewsPage() {
       <Link href="/practicar" className="flex items-center gap-2 text-sm font-extrabold text-muted hover:text-text">
         <ArrowLeft size={18} aria-hidden /> Practicar
       </Link>
-      <header>
-        <h1 className="font-display text-4xl font-extrabold">Entrevistas de trabajo</h1>
-        <p className="mt-1 max-w-prose text-muted">
+      <SectionHeader art="entrevistas" title="Entrevistas de trabajo">
+        <p className="max-w-prose text-muted">
           Simulaciones de entrevistas en Edmonton por puesto, de una entrevista sencilla a una detallada con preguntas técnicas y negociación. Tu nivel sugerido está marcado.
         </p>
-      </header>
+      </SectionHeader>
       {GROUPS.map((g) => {
         const routes = g.routes.map((id) => byId.get(id)).filter((r) => !!r);
         if (!routes.length) return null;

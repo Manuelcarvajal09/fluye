@@ -5,6 +5,7 @@ import { leaguesOverview } from "@/lib/league";
 import { GROUP_SIZE, LEAGUES, PROMOTE_GEMS, PROMOTE_XP, STAY_XP } from "@/lib/league-rules";
 import { LeagueBadge } from "@/components/amigos/LeagueBadge";
 import { LEAGUE_TINT } from "@/components/amigos/LeaguePanel";
+import { SectionHeader } from "@/components/ux/SectionHeader";
 
 export const metadata = { title: "Ligas" };
 
@@ -19,13 +20,11 @@ export default async function LeaguesPage() {
       <Link href="/amigos" className="flex w-fit items-center gap-1 font-bold text-muted hover:text-text">
         <ArrowLeft size={18} aria-hidden /> Amigos
       </Link>
-      <header>
-        <p className="eyebrow">Competencia semanal</p>
-        <h1 className="font-display text-4xl font-extrabold">Ligas</h1>
-        <p className="mt-1 max-w-prose text-muted">
+      <SectionHeader art="ligas" title="Ligas">
+        <p className="max-w-prose text-muted">
           Cada semana (de lunes a domingo) compites en un grupo de hasta {GROUP_SIZE} cuentas de tu misma liga. Con 5 o más activas, sube el 30 % de arriba y baja el 20 % de abajo; en grupos pequeños se sube o se baja por XP.
         </p>
-      </header>
+      </SectionHeader>
 
       <section className="grid grid-cols-3 gap-3" aria-label="Tu historial">
         {[

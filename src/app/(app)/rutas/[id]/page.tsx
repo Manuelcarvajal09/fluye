@@ -32,7 +32,7 @@ export default async function RoutePage({ params }: PageProps<"/rutas/[id]">) {
       <header className="hero-card grid items-center gap-5 p-6 md:grid-cols-[1fr_auto]">
         <div>
           <p className="flex items-center gap-2 font-black text-brand-ink">
-            <RouteIcon name={route.icon} size={18} /> Misión temática
+            <RouteIcon name={route.icon} route={route.id} size={18} /> Misión temática
           </p>
           <h1 className="font-display text-4xl font-extrabold">{route.title_es}</h1>
           <p className="mt-2 max-w-prose text-muted">{route.objective_es}</p>

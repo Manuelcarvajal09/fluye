@@ -5,6 +5,7 @@ import { walletOf } from "@/lib/economy";
 import { lookOf, wearOf } from "@/lib/look";
 import { localDay } from "@/lib/game";
 import { Friends } from "@/components/amigos/Friends";
+import { SectionHeader } from "@/components/ux/SectionHeader";
 import { leagueView, markLeagueSeen } from "@/lib/league";
 
 export const metadata = { title: "Amigos" };
@@ -19,6 +20,11 @@ export default async function FriendsPage({ searchParams }: PageProps<"/amigos">
   if (league.last && !league.last.seen) await markLeagueSeen(profile.userId, league.last.week);
   return (
     <Friends
+      header={
+        <SectionHeader art="amigos" title="Amigos">
+          <p className="max-w-prose text-muted">Estudiar acompañado: liga semanal, regalos y tu buzón.</p>
+        </SectionHeader>
+      }
       prefill={typeof sp.codigo === "string" ? sp.codigo : ""}
       demo={isOwner(profile.userId)}
       code={code}

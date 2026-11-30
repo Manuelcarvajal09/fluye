@@ -5,6 +5,7 @@ import { wordProgress, wordsOf } from "@/lib/words";
 import { BATCH, WORD_LEVELS, batchCount, batchSlice, nextGift, type WordLevel } from "@/lib/words-rules";
 import { AudioButton, Bar } from "@/components/ui";
 import { WordGifts } from "@/components/words/WordGifts";
+import { SectionHeader } from "@/components/ux/SectionHeader";
 
 export const metadata = { title: "Vocabulario esencial" };
 /** Lo que enseña una sesión de 15 minutos con una lista concreta (ver buildSession, rama «only»). */
@@ -44,11 +45,9 @@ export default async function WordsPage({ searchParams }: PageProps<"/palabras">
 
   return (
     <div className="flex flex-col gap-6">
-      <header>
-        <p className="eyebrow">Explorar · Vocabulario</p>
-        <h1 className="font-display text-4xl font-extrabold">Vocabulario esencial</h1>
-        <p className="mt-1 max-w-prose text-muted">Las palabras más usadas del inglés, de la más común a la menos, en lotes de {BATCH}. Escucha cada una, mira su imagen o su ejemplo y estúdiala: entra en tu repaso como todo lo demás.</p>
-      </header>
+      <SectionHeader art="vocabulario" title="Vocabulario esencial">
+        <p className="max-w-prose text-muted">Las palabras más usadas del inglés, de la más común a la menos, en lotes de {BATCH}. Escucha cada una, mira su imagen o su ejemplo y estúdiala: entra en tu repaso como todo lo demás.</p>
+      </SectionHeader>
 
       <section className="hero-card flex flex-col gap-3 p-5" aria-labelledby="mis-palabras">
         <div className="flex flex-wrap items-end justify-between gap-3">
@@ -125,7 +124,10 @@ export default async function WordsPage({ searchParams }: PageProps<"/palabras">
             return (
               <li key={w.id} className={`word-card ${STATE[st].cls}`}>
                 <Link href={`/biblioteca/${w.studyId}`} className="word-card-link" aria-label={`${w.term}: ${w.es}. ${STATE[st].label}`}>
-                  {w.art ? (
+                  {w.img ? (
+                    // eslint-disable-next-line @next/next/no-img-element -- ilustración de la palabra
+                    <img src={w.img} alt="" width={56} height={56} loading="lazy" className="word-img" />
+                  ) : w.art ? (
                     <span className="word-art" aria-hidden>
                       {w.art}
                     </span>

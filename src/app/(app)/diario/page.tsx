@@ -9,6 +9,7 @@ import { promptsForDay } from "@/lib/journal-prompts";
 import { quoteOfDay } from "@/lib/quotes";
 import { JournalToday } from "@/components/journal/JournalToday";
 import { MoodFace } from "@/components/journal/MoodFace";
+import { SectionHeader } from "@/components/ux/SectionHeader";
 
 export const metadata = { title: "Diario" };
 
@@ -45,10 +46,9 @@ export default async function JournalPage({ searchParams }: PageProps<"/diario">
 
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-5">
-      <header>
-        <h1 className="font-display text-4xl font-extrabold">Diario</h1>
+      <SectionHeader art="diario" title="Diario">
         <p className="text-muted">Un minuto al día para ver cómo vas con tu inglés y con tu vida.</p>
-      </header>
+      </SectionHeader>
 
       <figure className="hero-card flex flex-col gap-1 p-5">
         <blockquote lang="en" className="font-display text-xl font-extrabold leading-snug">

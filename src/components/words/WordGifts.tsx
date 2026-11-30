@@ -5,7 +5,6 @@ import { Check, Lock } from "lucide-react";
 import { ChestScene, type Outcome } from "../armario/Chests";
 import { centerOf, post } from "../armario/api";
 import { useLook } from "../Coach";
-import { IcoGem } from "../Icons";
 import { playSfx } from "@/lib/audio/sfx";
 import { CHESTS } from "@/lib/wardrobe";
 
@@ -36,16 +35,13 @@ export function WordGifts({ gifts }: { gifts: Gift[] }) {
         {gifts.map((g) => (
           <li key={g.n} className={`words-gift is-${g.state}`}>
             <span className="words-gift-icon" aria-hidden>
-              {g.chest ? (
-                // eslint-disable-next-line @next/next/no-img-element -- miniatura del cofre
-                <img src={`/ui/cofres/cofre-${g.chest}-tienda.webp`} alt="" width={40} height={40} />
-              ) : (
-                <IcoGem size={26} />
-              )}
+              {/* Insignia del hito (arte de Codex, tanda M): a color si ya la ganaste, en gris si aún no. */}
+              {/* eslint-disable-next-line @next/next/no-img-element -- insignia */}
+              <img src={`/ui/insignias/insignia-vocabulario-${g.n}${g.state === "locked" ? "-bloqueada" : ""}.webp`} alt="" width={52} height={52} />
             </span>
             <b className="font-display text-lg leading-none">{g.n.toLocaleString("es-MX")}</b>
             <span className="text-[0.7rem] font-bold text-muted">
-              +{g.gems} {g.chest ? "· cofre" : ""}
+              +{g.gems} gemas{g.chest ? " · cofre" : ""}
             </span>
             {g.state === "ready" ? (
               <button type="button" className="btn btn-accent h-8 min-h-8 px-2 text-xs" disabled={busy !== null} onClick={(e) => void claim(g, e.currentTarget)}>

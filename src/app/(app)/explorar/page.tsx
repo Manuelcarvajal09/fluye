@@ -8,6 +8,7 @@ import { ITEMS, ROUTES, MUSIC, ROLEPLAYS, SOUNDS, SERIES, getScene } from "@/lib
 import { dueCount } from "@/lib/stats";
 import { trackFor } from "@/lib/recommend";
 import { RouteIcon } from "@/components/RouteIcon";
+import { SectionHeader } from "@/components/ux/SectionHeader";
 
 export const metadata = { title: "Explorar" };
 
@@ -22,8 +23,7 @@ export default async function Explore() {
 
   return (
     <div className="flex flex-col gap-8">
-      <header className="flex flex-col gap-4">
-        <h1 className="font-display text-4xl font-extrabold">Explorar</h1>
+      <SectionHeader art="explorar" title="Explorar">
         <form action="/biblioteca" className="relative max-w-xl">
           <Search size={20} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted" aria-hidden />
           <label htmlFor="q" className="sr-only">
@@ -31,7 +31,7 @@ export default async function Explore() {
           </label>
           <input id="q" name="q" placeholder="Busca: give up, I'm down…" className="h-13 w-full rounded-full border border-line bg-surface pl-12 pr-4 font-bold outline-none focus:border-accent" />
         </form>
-      </header>
+      </SectionHeader>
 
       {/* Accesos agrupados por intención: aprender, practicar y lo tuyo (antes, una nube de botones sin orden). */}
       <nav aria-label="Accesos directos" className="-mt-3 grid gap-3 md:grid-cols-3">
@@ -110,14 +110,14 @@ export default async function Explore() {
                         <img src={sc.file} alt="" width={400} height={250} loading={featured ? "eager" : "lazy"} className="h-full w-full object-cover" />
                       ) : (
                         <span className="grid h-full min-h-20 place-items-center text-brand-ink">
-                          <RouteIcon name={r.icon} size={32} />
+                          <RouteIcon name={r.icon} route={r.id} size={32} />
                         </span>
                       )}
                     </span>
                     <span className="flex min-w-0 flex-1 flex-col gap-1 py-0.5">
                       {featured && <span className="text-xs font-black text-accent">Sugerida para ti</span>}
                       <span className={`flex items-center gap-2 font-black ${featured ? "font-display text-xl sm:text-2xl" : ""}`}>
-                        <RouteIcon name={r.icon} size={16} className="shrink-0 text-brand-ink" /> <span className="line-clamp-2">{r.title_es}</span>
+                        <RouteIcon name={r.icon} route={r.id} size={16} className="shrink-0 text-brand-ink" /> <span className="line-clamp-2">{r.title_es}</span>
                       </span>
                       <span className={`text-sm text-muted ${featured ? "line-clamp-3" : "line-clamp-2"}`}>{t.objective_es}</span>
                       <span className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 text-xs font-bold text-muted">
