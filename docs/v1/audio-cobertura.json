@@ -13,15 +13,15 @@
     }
   ],
   "total": {
-    "required": 49918,
-    "ok": 49918
+    "required": 53558,
+    "ok": 53558
   },
   "groups": [
     {
       "voice": "af_heart",
       "group": "catalog",
-      "required": 29418,
-      "ok": 29418,
+      "required": 33058,
+      "ok": 33058,
       "missing": 0,
       "invalid": 0
     },
