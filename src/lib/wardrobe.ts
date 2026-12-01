@@ -35,10 +35,10 @@ const ALL_PETS = [
  * Arte en regeneración (docs/ux/CODEX-FASE3-REGENERACION.md): las prendas de la entrega anterior venían pegadas.
  * - Las cuatro especies de la Fase 3 ya se venden. Las que aún no tienen su tanda redibujada (BARE_PETS) se muestran
  *   sin ropa: solo llevan pines (capa compartida). Al integrar su tanda con import-regen.mjs, se quitan de aquí.
- * - La colección navideña nueva sigue oculta hasta que esté redibujada en las 12 originales (tanda 6): pon
- *   XMAS_ART_READY en `true` entonces.
+ * - La colección navideña ya está redibujada en las 12 originales (tanda 6, integrada con import-merge.mjs) y en el
+ *   dragón (tanda 2): se vende y sale en cofres.
  */
-export const XMAS_ART_READY = false;
+export const XMAS_ART_READY = true;
 export const BARE_PETS = new Set<string>(["tlacuache", "mapache", "unicornio"]);
 export const PETS = ALL_PETS;
 export type PetId = (typeof PETS)[number]["id"];
