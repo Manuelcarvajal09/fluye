@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { eq } from "drizzle-orm";
-import { ArrowLeft, Briefcase, ClipboardCheck, MessagesSquare, PenLine, BookMarked, Tv, Quote, GraduationCap } from "lucide-react";
+import { Briefcase, ClipboardCheck, MessagesSquare, PenLine, BookMarked, Tv, Quote, GraduationCap } from "lucide-react";
 import { db, schema } from "@/db";
 import { requireProfile, settingsOf } from "@/lib/user";
 import { ITEMS, ROLEPLAYS, ROUTES, TENSES, ERRORS, PLACEMENT } from "@/lib/content";
@@ -20,9 +20,6 @@ export default async function Practice() {
 
   return (
     <div className="flex flex-col gap-6">
-      <Link href="/explorar" className="flex w-fit items-center gap-1 font-bold text-muted hover:text-text">
-        <ArrowLeft size={18} aria-hidden /> Practicar
-      </Link>
       <header>
         <h1 className="text-3xl font-black">Conversaciones</h1>
         <p className="text-muted">El personaje te habla; respondes hablando o escribiendo. Recibes corrección, versión natural y un resumen. Evaluación por reglas (no es un chat con IA).</p>

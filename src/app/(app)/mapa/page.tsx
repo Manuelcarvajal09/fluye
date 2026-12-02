@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, ChevronDown } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { requireProfile } from "@/lib/user";
 import { mapOf } from "@/lib/map";
 import { MAP_LEVELS, nextStop, pct, type Island, type MapLevel } from "@/lib/map-rules";
@@ -36,9 +36,6 @@ export default async function MapPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <Link href="/hoy" className="flex w-fit items-center gap-1 font-bold text-muted hover:text-text">
-        <ArrowLeft size={18} aria-hidden /> Inicio
-      </Link>
       <header>
         <h1 className="font-display text-4xl font-extrabold">Tu viaje</h1>
         <p className="mt-1 max-w-prose text-muted">

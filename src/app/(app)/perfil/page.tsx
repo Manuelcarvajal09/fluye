@@ -52,13 +52,22 @@ export default async function ProfilePage() {
   return (
     <div className="flex flex-col gap-6">
       <header className="hero-card flex flex-col items-center gap-4 p-6 text-center sm:flex-row sm:text-left">
-        {settingsOf(profile).background ? (
-          <span className="grid shrink-0 place-items-end overflow-hidden rounded-[var(--r-lg)] bg-cover bg-center px-4 pt-3" style={{ backgroundImage: `url(${bgImage(settingsOf(profile).background, "square")})` }}>
-            <MyMascot size={140} mood="happy" />
-          </span>
-        ) : (
-          <MyMascot size={140} mood="happy" />
-        )}
+        {/* Tu mascota abre el armario; la percha lo dice con palabras (como en Duolingo). */}
+        <div className="profile-pet">
+          <Link href="/tienda" className="profile-pet-link" aria-label="Personalizar tu mascota en el armario">
+            {settingsOf(profile).background ? (
+              <span className="grid shrink-0 place-items-end overflow-hidden rounded-[var(--r-lg)] bg-cover bg-center px-4 pt-3" style={{ backgroundImage: `url(${bgImage(settingsOf(profile).background, "square")})` }}>
+                <MyMascot size={140} mood="happy" />
+              </span>
+            ) : (
+              <MyMascot size={140} mood="happy" />
+            )}
+          </Link>
+          <Link href="/tienda" className="profile-pet-hanger" aria-label="Armario: vestir y personalizar">
+            <Shirt size={20} strokeWidth={2.6} aria-hidden />
+            <span>Personalizar</span>
+          </Link>
+        </div>
         <div className="min-w-0 flex-1">
           <h1 className="font-display text-4xl font-extrabold">{profile.name || "Tu perfil"}</h1>
           <p className="text-muted">

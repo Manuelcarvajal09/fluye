@@ -148,9 +148,9 @@ test("amistad y los tres regalos entre dos cuentas, cobrados y entregados una so
   test.setTimeout(300_000);
   const a = await login(browser, TEST_EMAIL);
   const b = await login(browser, FRIEND_EMAIL, { width: 390, height: 844 });
-  await a.goto("/amigos");
+  await a.goto("/amigos?tab=amigos");
   const code = (await a.locator("code").first().textContent())!.trim();
-  await b.goto("/amigos");
+  await b.goto("/amigos?tab=amigos");
   await b.getByLabel("Agregar una amistad").fill(code);
   await b.getByRole("button", { name: "Agregar" }).click();
   await expect(b.getByText(/Solicitud enviada/)).toBeVisible();
@@ -182,7 +182,7 @@ test("amistad y los tres regalos entre dos cuentas, cobrados y entregados una so
   expect((await profile(A)).gems).toBe(gemsA0 - 4);
   expect((await profile(A)).boosts).toBe(boostsA0 - 1);
   // Envío animado desde la interfaz (carta).
-  await a.goto("/amigos");
+  await a.goto("/amigos?tab=amigos");
   await a.getByRole("button", { name: "Enviar regalo a Amiga" }).click();
   await a.getByLabel("Tu carta").fill("Nos vemos en la clasificación.");
   await a.getByRole("button", { name: "Enviar", exact: true }).click();
@@ -192,7 +192,7 @@ test("amistad y los tres regalos entre dos cuentas, cobrados y entregados una so
   await a.getByRole("button", { name: "Seguir" }).click();
 
   // B abre los tres regalos de la API en su buzón (móvil) y agradece.
-  await b.goto("/amigos");
+  await b.goto("/amigos?tab=buzon");
   const ids = (await sql().query("select id, kind from gifts where to_user = $1 order by sent_at", [B])) as { id: string; kind: string }[];
   expect(ids).toHaveLength(4);
   for (const label of ["Carta de Prueba", "Gemas de Prueba", "Potenciador de Prueba"]) {
@@ -216,7 +216,7 @@ test("amistad y los tres regalos entre dos cuentas, cobrados y entregados una so
   await api(b, "/api/gifts", { action: "thank", id: ids[0].id, thanks: "fiesta" });
   expect((await api(b, "/api/gifts", { action: "thank", id: ids[0].id, thanks: "abrazo" })).ok).toBe(false);
   // El remitente ve la reacción.
-  await a.goto("/amigos");
+  await a.goto("/amigos?tab=buzon");
   await expect(a.getByText("Amiga: ¡Gracias!").first()).toBeVisible();
   await a.screenshot({ path: `${SHOTS}/pc_amigos.png`, fullPage: true });
   await b.screenshot({ path: `${SHOTS}/iphone_amigos.png`, fullPage: true });

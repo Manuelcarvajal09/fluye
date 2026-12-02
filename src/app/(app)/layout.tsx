@@ -13,6 +13,7 @@ import { seasonFor } from "@/lib/seasons";
 import { goalXp, localDay, visibleStreak } from "@/lib/game";
 import { lastDays } from "@/lib/stats";
 import { StatBar } from "@/components/StatBar";
+import { BackBar } from "@/components/ux/BackBar";
 import { ThemeGarland, ThemeParticles } from "@/components/theme/ThemeDecor";
 import { perksOf } from "@/lib/perks";
 
@@ -35,7 +36,7 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
       <div className="flex min-h-dvh" data-season-palette={sp?.palette === false || settingsOf(profile).themePack ? undefined : season}>
         <ThemeParticles />
         <Nav due={due} gems={profile.gems} />
-        <div className="relative z-10 min-w-0 flex-1 pb-[calc(5.6rem+env(safe-area-inset-bottom))] lg:pb-0">
+        <div className="relative z-10 min-w-0 flex-1 pb-[calc(4.6rem+env(safe-area-inset-bottom))] lg:pb-0">
           <div className="mx-auto w-full max-w-6xl px-4 pt-[max(env(safe-area-inset-top),1.25rem)] pb-8 sm:px-6 lg:px-10 lg:pt-6 3xl:max-w-[100rem]">
             <StatBar goal={{ xp: todayRow.xp, target: goalXp(profile.goalMinutes) }} wallet={{ ...walletOf(profile), streak: visibleStreak(profile.streak, profile.lastGoalDay, today) }} unlimited={perks.unlimitedLives}>
               {/* La campana llega por partes: no retrasa la página. */}
@@ -43,6 +44,7 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
                 <NoticeBell profile={profile} />
               </Suspense>
             </StatBar>
+            <BackBar />
             <ThemeGarland />
             {children}
           </div>

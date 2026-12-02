@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { ArrowLeft, ArrowUp, Crown, Trophy } from "lucide-react";
+import { ArrowUp, Crown, Trophy } from "lucide-react";
 import { requireProfile } from "@/lib/user";
 import { leaguesOverview } from "@/lib/league";
 import { GROUP_SIZE, LEAGUES, PROMOTE_GEMS, PROMOTE_XP, STAY_XP } from "@/lib/league-rules";
@@ -17,9 +16,6 @@ export default async function LeaguesPage() {
   const best = Math.max(o.tier, ...o.history.filter((h) => h.weeks > 0).map((h) => h.tier));
   return (
     <div className="flex flex-col gap-6">
-      <Link href="/amigos" className="flex w-fit items-center gap-1 font-bold text-muted hover:text-text">
-        <ArrowLeft size={18} aria-hidden /> Amigos
-      </Link>
       <SectionHeader art="ligas" title="Ligas">
         <p className="max-w-prose text-muted">
           Cada semana (de lunes a domingo) compites en un grupo de hasta {GROUP_SIZE} cuentas de tu misma liga. Con 5 o más activas, sube el 30 % de arriba y baja el 20 % de abajo; en grupos pequeños se sube o se baja por XP.

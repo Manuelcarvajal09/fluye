@@ -21,10 +21,11 @@ export default async function FriendsPage({ searchParams }: PageProps<"/amigos">
   return (
     <Friends
       header={
-        <SectionHeader art="amigos" title="Amigos">
-          <p className="max-w-prose text-muted">Estudiar acompañado: liga semanal, regalos y tu buzón.</p>
+        <SectionHeader art="amigos" title="Amigos" compact>
+          <p className="max-w-prose text-muted">Compite en la liga de la semana, estudia con tus amistades y abre los regalos que te envían.</p>
         </SectionHeader>
       }
+      tab={sp.tab === "amigos" || sp.tab === "buzon" ? sp.tab : "liga"}
       prefill={typeof sp.codigo === "string" ? sp.codigo : ""}
       demo={isOwner(profile.userId)}
       code={code}

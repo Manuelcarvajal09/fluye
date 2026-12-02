@@ -23,10 +23,17 @@ function lastSeen(day: string | null, today: string) {
   return d <= 0 ? "Estudió hoy" : d === 1 ? "Estudió ayer" : `Estudió hace ${d} días`;
 }
 
+export type FriendsTab = "liga" | "amigos" | "buzon";
+const TABS: [FriendsTab, string][] = [
+  ["liga", "Liga"],
+  ["amigos", "Amigos"],
+  ["buzon", "Buzón"],
+];
+
 type Scene = { mode: "send" | "receive"; kind: GiftKind; amount: number; message: string; pet: Pet; other: string; mail?: Mail; demo?: boolean };
 
 /** Amigos: código para agregar, solicitudes, clasificación semanal, regalos y buzón. */
-export function Friends({ code, friends, ranking, inbox: initialInbox, sent, me, wallet, today, league, prefill = "", demo = false, header }: { header?: React.ReactNode; prefill?: string; demo?: boolean; code: string; friends: Card[]; ranking: Card[]; inbox: Mail[]; sent: Mail[]; me: Pet; wallet: Omit<Wallet, "streak">; today: string; league?: LeagueData }) {
+export function Friends({ code, friends, ranking, inbox: initialInbox, sent, me, wallet, today, league, prefill = "", demo = false, header, tab: initialTab = "liga" }: { tab?: FriendsTab; header?: React.ReactNode; prefill?: string; demo?: boolean; code: string; friends: Card[]; ranking: Card[]; inbox: Mail[]; sent: Mail[]; me: Pet; wallet: Omit<Wallet, "streak">; today: string; league?: LeagueData }) {
   const router = useRouter();
   const w = useWallet({ ...wallet, streak: 0 });
   const [inbox, setInbox] = useState(initialInbox);
@@ -37,6 +44,7 @@ export function Friends({ code, friends, ranking, inbox: initialInbox, sent, me,
   const [copied, setCopied] = useState(false);
   const [composer, setComposer] = useState<Card | null>(null);
   const [scene, setScene] = useState<Scene | null>(null);
+  const [tab, setTab] = useState<FriendsTab>(prefill ? "amigos" : initialTab);
   const accepted = friends.filter((f) => f.status === "accepted");
   const incoming = friends.filter((f) => f.status === "incoming");
   const outgoing = friends.filter((f) => f.status === "outgoing");
@@ -74,8 +82,23 @@ export function Friends({ code, friends, ranking, inbox: initialInbox, sent, me,
     }
   }
 
+  const unread = inbox.filter((m) => !m.openedAt).length;
+  // Cambiar de pestaña no recarga la página: solo actualiza ?tab= (para que «atrás» y los enlaces lleguen a la misma).
+  function go(t: FriendsTab) {
+    setTab(t);
+    window.history.replaceState(window.history.state, "", `/amigos?tab=${t}`);
+  }
+  function onTabKey(e: React.KeyboardEvent) {
+    const i = TABS.findIndex(([id]) => id === tab);
+    const next = e.key === "ArrowRight" ? TABS[(i + 1) % TABS.length] : e.key === "ArrowLeft" ? TABS[(i + TABS.length - 1) % TABS.length] : null;
+    if (!next) return;
+    e.preventDefault();
+    go(next[0]);
+    document.getElementById(`tab-${next[0]}`)?.focus();
+  }
+
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-5">
       {header ?? (
         <header>
           <p className="eyebrow">Estudiar acompañado</p>
@@ -83,7 +106,106 @@ export function Friends({ code, friends, ranking, inbox: initialInbox, sent, me,
         </header>
       )}
 
-      <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
+      {/* Tres pestañas en lugar de una página larga: la liga, tus amistades y tu buzón. */}
+      <div role="tablist" aria-label="Amigos" className="friends-tabs" onKeyDown={onTabKey}>
+        {TABS.map(([id, label]) => (
+          <button key={id} id={`tab-${id}`} type="button" role="tab" aria-selected={tab === id} aria-controls={`panel-${id}`} tabIndex={tab === id ? 0 : -1} onClick={() => go(id)}>
+            {label}
+            {id === "amigos" && incoming.length > 0 && <span className="friends-tab-dot" aria-label={`${incoming.length} solicitudes`}>{incoming.length}</span>}
+            {id === "buzon" && unread > 0 && <span className="friends-tab-dot" aria-label={`${unread} sin abrir`}>{unread}</span>}
+          </button>
+        ))}
+      </div>
+
+      {tab === "liga" && (
+        <div role="tabpanel" id="panel-liga" aria-labelledby="tab-liga" className="flex flex-col gap-4">
+          {league ? (
+            <LeaguePanel league={league} />
+          ) : (
+        <div className="module flex flex-col gap-3 p-5">
+          <h2 className="flex items-center gap-2 font-display text-2xl font-black">
+            <IcoTrophy size={28} /> Clasificación de la semana
+          </h2>
+          <p className="text-xs text-muted">Por XP de estudio desde el lunes. Se reinicia cada semana.</p>
+          <ol className="flex flex-col gap-2">
+            {ranking.map((r, i) => (
+              <li key={r.id} className={`flex items-center gap-3 rounded-[var(--r-md)] p-2 ${r.me ? "bg-brand-soft" : ""}`}>
+                <span className={`grid h-8 w-8 place-items-center rounded-full font-black ${i === 0 ? "bg-[var(--gold)] text-white" : "bg-surface-2"}`}>{i + 1}</span>
+                <Mascot species={r.species} wear={r.wear} size={44} decorative />
+                <div className="min-w-0 flex-1">
+                  <p className="truncate font-black">{r.me ? `${r.name} (tú)` : r.name}</p>
+                  <div className="rank-bar" aria-hidden>
+                    <span style={{ width: `${(r.weekXp / top) * 100}%`, animationDelay: `${i * 80}ms` }} />
+                  </div>
+                </div>
+                <span className="font-black tabular-nums">{r.weekXp} XP</span>
+              </li>
+            ))}
+          </ol>
+          {accepted.length === 0 && <p className="text-sm text-muted">Agrega una amistad para competir esta semana.</p>}
+        </div>
+          )}
+        </div>
+      )}
+
+      {tab === "amigos" && (
+        <div role="tabpanel" id="panel-amigos" aria-labelledby="tab-amigos" className="flex flex-col gap-5">
+      {(incoming.length > 0 || outgoing.length > 0) && (
+        <section className="module flex flex-col gap-3 p-5">
+          <h2 className="font-black">Solicitudes</h2>
+          {incoming.map((f) => (
+            <div key={f.id} className="flex items-center gap-3">
+              <Mascot species={f.species} wear={f.wear} size={48} decorative />
+              <p className="flex-1 font-bold">{f.name} quiere ser tu amistad</p>
+              <button type="button" className="btn btn-primary h-10 min-h-10" disabled={busy} onClick={() => respond(f.id, true)}>
+                <Check size={16} /> Aceptar
+              </button>
+              <button type="button" className="btn btn-ghost h-10 min-h-10" disabled={busy} onClick={() => respond(f.id, false)} aria-label={`Rechazar a ${f.name}`}>
+                <X size={16} />
+              </button>
+            </div>
+          ))}
+          {outgoing.map((f) => (
+            <p key={f.id} className="flex items-center gap-3 text-sm text-muted">
+              <Mascot species={f.species} wear={f.wear} size={40} decorative /> Esperando a que {f.name} acepte.
+            </p>
+          ))}
+        </section>
+      )}
+      <section className="flex flex-col gap-3">
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="font-display text-2xl font-black">Tus amistades{accepted.length > 0 ? ` (${accepted.length})` : ""}</h2>
+          <a href="#agregar" className="btn btn-ghost h-10 min-h-10 text-sm" onClick={() => setTimeout(() => document.getElementById("friend-code")?.focus(), 250)}>
+            <UserPlus size={16} aria-hidden /> Agregar
+          </a>
+        </div>
+        {accepted.length === 0 && (
+          <div className="module flex flex-col items-center gap-2 p-5 text-center">
+            <EmptyArt kind="vacio-amigos" mood="encourage" />
+            <p className="text-muted">Todavía no hay nadie. Comparte tu código o escribe el de alguien.</p>
+          </div>
+        )}
+        <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          {accepted.map((f) => (
+            <li key={f.id} className="module flex items-center gap-3 p-4">
+              <Mascot species={f.species} wear={f.wear} size={76} animate="none" decorative />
+              <div className="min-w-0 flex-1">
+                <p className="truncate font-display text-xl font-black">{f.name}</p>
+                <p className="flex items-center gap-1 text-sm font-bold text-fire">
+                  <IcoFlame size={16} /> {f.streak} {f.streak === 1 ? "día" : "días"}
+                </p>
+                <p className="text-xs text-muted">
+                  {lastSeen(f.lastDay, today)} · {f.weekXp} XP esta semana
+                </p>
+              </div>
+              <button type="button" className="btn btn-accent h-11 min-h-11" onClick={() => setComposer(f)} aria-label={`Enviar regalo a ${f.name}`}>
+                <IcoGift size={20} />
+              </button>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section id="agregar" className="grid scroll-mt-24 grid-cols-1 gap-4 md:grid-cols-2">
         <div className="module flex flex-col gap-2 p-5">
           <h2 className="font-black">Tu código de amistad</h2>
           <div className="flex flex-wrap items-center gap-2">
@@ -137,58 +259,11 @@ export function Friends({ code, friends, ranking, inbox: initialInbox, sent, me,
           )}
         </form>
       </section>
-
-      {(incoming.length > 0 || outgoing.length > 0) && (
-        <section className="module flex flex-col gap-3 p-5">
-          <h2 className="font-black">Solicitudes</h2>
-          {incoming.map((f) => (
-            <div key={f.id} className="flex items-center gap-3">
-              <Mascot species={f.species} wear={f.wear} size={48} decorative />
-              <p className="flex-1 font-bold">{f.name} quiere ser tu amistad</p>
-              <button type="button" className="btn btn-primary h-10 min-h-10" disabled={busy} onClick={() => respond(f.id, true)}>
-                <Check size={16} /> Aceptar
-              </button>
-              <button type="button" className="btn btn-ghost h-10 min-h-10" disabled={busy} onClick={() => respond(f.id, false)} aria-label={`Rechazar a ${f.name}`}>
-                <X size={16} />
-              </button>
-            </div>
-          ))}
-          {outgoing.map((f) => (
-            <p key={f.id} className="flex items-center gap-3 text-sm text-muted">
-              <Mascot species={f.species} wear={f.wear} size={40} decorative /> Esperando a que {f.name} acepte.
-            </p>
-          ))}
-        </section>
+        </div>
       )}
 
-      <section className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        {league ? (
-          <LeaguePanel league={league} />
-        ) : (
-        <div className="module flex flex-col gap-3 p-5">
-          <h2 className="flex items-center gap-2 font-display text-2xl font-black">
-            <IcoTrophy size={28} /> Clasificación de la semana
-          </h2>
-          <p className="text-xs text-muted">Por XP de estudio desde el lunes. Se reinicia cada semana.</p>
-          <ol className="flex flex-col gap-2">
-            {ranking.map((r, i) => (
-              <li key={r.id} className={`flex items-center gap-3 rounded-[var(--r-md)] p-2 ${r.me ? "bg-brand-soft" : ""}`}>
-                <span className={`grid h-8 w-8 place-items-center rounded-full font-black ${i === 0 ? "bg-[var(--gold)] text-white" : "bg-surface-2"}`}>{i + 1}</span>
-                <Mascot species={r.species} wear={r.wear} size={44} decorative />
-                <div className="min-w-0 flex-1">
-                  <p className="truncate font-black">{r.me ? `${r.name} (tú)` : r.name}</p>
-                  <div className="rank-bar" aria-hidden>
-                    <span style={{ width: `${(r.weekXp / top) * 100}%`, animationDelay: `${i * 80}ms` }} />
-                  </div>
-                </div>
-                <span className="font-black tabular-nums">{r.weekXp} XP</span>
-              </li>
-            ))}
-          </ol>
-          {accepted.length === 0 && <p className="text-sm text-muted">Agrega una amistad para competir esta semana.</p>}
-        </div>
-        )}
-
+      {tab === "buzon" && (
+        <div role="tabpanel" id="panel-buzon" aria-labelledby="tab-buzon" className="flex flex-col gap-5">
         <div className="module flex flex-col gap-3 p-5">
           <h2 className="flex items-center gap-2 font-display text-2xl font-black">
             <IcoMail size={28} /> Buzón
@@ -216,37 +291,6 @@ export function Friends({ code, friends, ranking, inbox: initialInbox, sent, me,
             ))}
           </ul>
         </div>
-      </section>
-
-      <section className="flex flex-col gap-3">
-        <h2 className="font-display text-2xl font-black">Tus amistades</h2>
-        {accepted.length === 0 && (
-          <div className="module flex flex-col items-center gap-2 p-5 text-center">
-            <EmptyArt kind="vacio-amigos" mood="encourage" />
-            <p className="text-muted">Todavía no hay nadie. Comparte tu código o escribe el de alguien.</p>
-          </div>
-        )}
-        <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-          {accepted.map((f) => (
-            <li key={f.id} className="module flex items-center gap-3 p-4">
-              <Mascot species={f.species} wear={f.wear} size={76} animate="none" decorative />
-              <div className="min-w-0 flex-1">
-                <p className="truncate font-display text-xl font-black">{f.name}</p>
-                <p className="flex items-center gap-1 text-sm font-bold text-fire">
-                  <IcoFlame size={16} /> {f.streak} {f.streak === 1 ? "día" : "días"}
-                </p>
-                <p className="text-xs text-muted">
-                  {lastSeen(f.lastDay, today)} · {f.weekXp} XP esta semana
-                </p>
-              </div>
-              <button type="button" className="btn btn-accent h-11 min-h-11" onClick={() => setComposer(f)} aria-label={`Enviar regalo a ${f.name}`}>
-                <IcoGift size={20} />
-              </button>
-            </li>
-          ))}
-        </ul>
-      </section>
-
       {sent.length > 0 && (
         <section className="module flex flex-col gap-2 p-5">
           <h2 className="font-black">Enviados</h2>
@@ -263,6 +307,8 @@ export function Friends({ code, friends, ranking, inbox: initialInbox, sent, me,
             ))}
           </ul>
         </section>
+      )}
+        </div>
       )}
 
       {demo && (

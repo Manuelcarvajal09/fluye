@@ -298,7 +298,20 @@ export function SessionRunner({ initial, lessonId, streak: initialStreak, goal, 
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col px-4 pt-[max(env(safe-area-inset-top),1rem)] 2xl:max-w-3xl">
       <header className="flex items-center gap-3 py-2">
-        <Link href="/hoy" aria-label="Salir de la sesión" className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-surface-2 text-text hover:bg-line">
+        <Link
+          href="/hoy"
+          aria-label="Salir de la sesión"
+          className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-surface-2 text-text hover:bg-line"
+          onClick={(e) => {
+            // Si llegaste desde otra pantalla de la app (Practicar, Repaso, una misión…), vuelves a ella; si no, a Inicio.
+            try {
+              if (window.history.length > 1 && sessionStorage.getItem("fluye:inapp")) {
+                e.preventDefault();
+                window.history.back();
+              }
+            } catch {}
+          }}
+        >
           <X size={22} strokeWidth={2.6} aria-hidden />
         </Link>
         <Bar value={progress} max={1} label="Progreso de la sesión" className="h-3" />

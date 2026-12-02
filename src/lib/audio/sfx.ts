@@ -203,26 +203,34 @@ function play(kind: Sfx) {
   } catch {}
 }
 
+/** Controles que suenan al pulsarlos. Las tarjetas, textos y fondos no: solo lo que hace algo. */
+const TAP_TARGET = "button, a[href], [role='tab'], [role='switch'], [role='radio'], [role='button'], summary";
+
 /**
- * Sonido de toque para toda la app: escucha una sola vez en el documento y suena al pulsar un control.
- * No suena en campos de texto ni en controles deshabilitados; las opciones de respuesta ya tienen su propio sonido.
+ * Sonido de toque para toda la app: suena al pulsar un botón, un enlace o una pestaña, nunca al tocar texto o un fondo.
+ * Escucha «click» (no «pointerdown»): el click no llega cuando deslizas para hacer scroll, así que arrastrar el dedo
+ * sobre una tarjeta ya no suena. Las opciones de respuesta tienen su propio sonido; los enlaces dentro de un texto, tampoco.
  */
 export function installTapSound() {
   if (typeof document === "undefined") return () => {};
-  const onDown = (e: PointerEvent) => {
-    const el = (e.target as Element | null)?.closest?.("button, a.btn, .chip-btn, .nav-link, .tabbar a, .module, .card, [role='tab'], [role='radio'], [role='switch'], summary");
-    if (!el || (el as HTMLButtonElement).disabled || el.getAttribute("aria-disabled") === "true" || el.classList.contains("option")) return;
-    if (el.matches("div, section, li")) return; // tarjetas que no son enlaces ni botones
+  const onClick = (e: MouseEvent) => {
+    const el = (e.target as Element | null)?.closest?.(TAP_TARGET) as HTMLElement | null;
+    if (!el || (el as HTMLButtonElement).disabled || el.getAttribute("aria-disabled") === "true") return;
+    if (el.classList.contains("option") || el.closest(".option") || el.closest("p, li > span") && el.matches("a:not(.btn)")) return;
+    tapLog?.push(1);
     playSfx("tap");
   };
-  document.addEventListener("pointerdown", onDown, { passive: true });
-  // Un solo toque en cualquier parte deja el audio listo: el primer acierto o error ya suena.
+  document.addEventListener("click", onClick, { passive: true });
+  // Un solo toque en cualquier parte deja el audio listo (sin sonar): el primer acierto o error ya se oye.
   const onFirst = () => unlock();
   document.addEventListener("pointerdown", onFirst, { passive: true });
   document.addEventListener("keydown", onFirst);
   return () => {
-    document.removeEventListener("pointerdown", onDown);
+    document.removeEventListener("click", onClick);
     document.removeEventListener("pointerdown", onFirst);
     document.removeEventListener("keydown", onFirst);
   };
 }
+
+/** Solo en pruebas: si existe window.__tapLog (un arreglo), cada «tic» se anota ahí. */
+const tapLog = typeof window !== "undefined" ? (window as Window & { __tapLog?: number[] }).__tapLog : undefined;

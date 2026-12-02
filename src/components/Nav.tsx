@@ -1,5 +1,5 @@
 "use client";
-import { Fragment, type ComponentType } from "react";
+import { Fragment, useEffect, type ComponentType } from "react";
 import Link, { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
 import { Repeat2 } from "lucide-react";
@@ -41,6 +41,7 @@ export function Nav({ due, gems }: { due: number; gems: number }) {
   const look = useLook();
   const active = (m: string[]) => m.some((h) => path === h || path.startsWith(h + "/"));
   const perfilOn = active(["/perfil", "/ajustes", "/admin"]);
+  useKeyboardFlag();
   return (
     <>
       <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r border-line bg-surface/70 px-4 py-6 backdrop-blur lg:flex 3xl:w-76">
@@ -97,6 +98,41 @@ export function Nav({ due, gems }: { due: number; gems: number }) {
       </nav>
     </>
   );
+}
+
+/**
+ * Mientras escribes en un campo de texto, la barra de abajo se esconde (data-kb en <html>). En iPhone, al abrir y cerrar el
+ * teclado, las barras fijas pueden quedarse a media pantalla; escondida no estorba ni se descoloca, y vuelve al cerrar.
+ */
+const TYPING = "input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=submit]):not([type=file]), textarea, [contenteditable='true']";
+function useKeyboardFlag() {
+  useEffect(() => {
+    const root = document.documentElement;
+    // Marca que esta pestaña ya pasó por la app: «salir» de una sesión puede volver atrás en vez de ir siempre a Inicio.
+    try {
+      sessionStorage.setItem("fluye:inapp", "1");
+    } catch {}
+    const isTyping = (el: Element | null) => !!el && el instanceof HTMLElement && el.matches(TYPING);
+    const onIn = (e: FocusEvent) => {
+      if (isTyping(e.target as Element)) root.dataset.kb = "1";
+    };
+    let t: ReturnType<typeof setTimeout> | undefined;
+    const onOut = () => {
+      clearTimeout(t);
+      // Al pasar de un campo a otro, el foco sale y entra: se espera un instante para no parpadear.
+      t = setTimeout(() => {
+        if (!isTyping(document.activeElement)) delete root.dataset.kb;
+      }, 80);
+    };
+    document.addEventListener("focusin", onIn);
+    document.addEventListener("focusout", onOut);
+    return () => {
+      clearTimeout(t);
+      document.removeEventListener("focusin", onIn);
+      document.removeEventListener("focusout", onOut);
+      delete root.dataset.kb;
+    };
+  }, []);
 }
 
 function Tab({ s, on }: { s: Section; on: boolean }) {

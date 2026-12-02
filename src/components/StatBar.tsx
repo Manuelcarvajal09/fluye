@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { IcoFlame, IcoFlameOff, IcoGem, IcoHeart, IcoShield } from "./Icons";
 import { MyMascot, useLook } from "./Coach";
 import { LIVES } from "@/lib/wardrobe";
@@ -61,9 +62,12 @@ export function StatBar({ wallet: initial, unlimited = false, goal, children }: 
       </button>
     );
   };
+  // Perfil, Ajustes y Armario no son pestañas de abajo: lo que se enciende es tu mascota (de ahí se abren).
+  const path = usePathname();
+  const meOn = ["/perfil", "/ajustes", "/tienda", "/admin"].some((h) => path === h || path.startsWith(h + "/"));
   return (
     <div className="statbar">
-      <Link href="/perfil" className="statbar-pet mr-auto" aria-label={`${look.name}, tu mascota. Ver tu perfil`}>
+      <Link href="/perfil" className="statbar-pet mr-auto" aria-current={meOn ? "page" : undefined} aria-label={`${look.name}, tu mascota. Ver tu perfil`}>
         <MyMascot size={40} animate="none" mood="happy" />
       </Link>
       <div className="flex items-center gap-0.5" role="group" aria-label="Tus contadores">

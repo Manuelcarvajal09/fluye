@@ -55,3 +55,40 @@ test("responder suena: se programan notas al acertar o fallar", async ({ page })
   }
   throw new Error("no se encontró una pregunta de opciones");
 });
+
+test("el «tic» solo suena en botones y enlaces; la barra se esconde al escribir y vuelve a su sitio", async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.addInitScript(() => {
+    (window as unknown as { __tapLog: number[] }).__tapLog = [];
+  });
+  await setupClerkTestingToken({ page });
+  await page.goto("/");
+  await clerk.signIn({ page, emailAddress: TEST_EMAIL });
+  await page.goto("/amigos?tab=amigos");
+  const taps = () => page.evaluate(() => (window as unknown as { __tapLog: number[] }).__tapLog.length);
+  await expect(page.getByRole("tab", { name: /Amigos/ })).toHaveAttribute("aria-selected", "true");
+  // Tocar texto o el fondo: nada.
+  await page.getByText("Compártelo con quien quieras", { exact: false }).click();
+  await page.mouse.click(4, 400);
+  expect(await taps()).toBe(0);
+  // Una pestaña sí suena (y cambia la dirección sin recargar).
+  await page.getByRole("tab", { name: /Buzón/ }).click();
+  expect(await taps()).toBe(1);
+  await expect(page).toHaveURL(/tab=buzon/);
+  await page.getByRole("tab", { name: /Amigos/ }).click();
+
+  // Al escribir, la barra de abajo se esconde; al salir del campo vuelve pegada al borde.
+  const bar = page.locator("nav.tabbar");
+  await page.locator("#friend-code").focus();
+  await expect(page.locator("html")).toHaveAttribute("data-kb", "1");
+  await page.locator("#friend-code").blur();
+  await expect(page.locator("html")).not.toHaveAttribute("data-kb", "1");
+  await page.mouse.wheel(0, 600);
+  await page.waitForTimeout(400);
+  const box = await bar.boundingBox();
+  expect(box).not.toBeNull();
+  expect(Math.round(box!.y + box!.height)).toBe(844);
+  // Y es baja: unos 60 px (antes ~75).
+  expect(box!.height).toBeLessThan(66);
+});
