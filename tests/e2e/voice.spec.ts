@@ -50,11 +50,11 @@ test.describe("voz, dictado y personalización", () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await signIn(page);
     // Todo lo de aspecto vive en el Armario: nombre en Mascotas, color en Estilo (se guarda solo).
-    await page.goto("/tienda?tab=mascotas");
+    await page.goto("/armario?tab=mascotas");
     // Next 16 conserva ocultas las pantallas visitadas: se usa solo el campo visible.
     await page.locator("input[aria-label='Nombre de tu compañero']:visible").fill("Chispa");
     await expect(page.getByText("Guardado", { exact: true })).toBeVisible();
-    await page.goto("/tienda?tab=temas");
+    await page.goto("/armario?tab=temas");
     await page.locator("[role=radio]:visible", { hasText: "Océano" }).click();
     await expect(page.locator("html")).toHaveAttribute("data-accent", "oceano");
     await expect(page.getByText("Guardado.", { exact: true })).toBeVisible();

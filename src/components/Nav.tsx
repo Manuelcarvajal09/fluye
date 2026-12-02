@@ -1,10 +1,11 @@
 "use client";
-import { Fragment, useEffect, type ComponentType } from "react";
+import { Fragment, useEffect, useRef, type ComponentType } from "react";
 import Link, { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
 import { Repeat2 } from "lucide-react";
 import { MyMascot, useLook } from "./Coach";
-import { IcoBook, IcoChart, IcoCompass, IcoGem, IcoHome, IcoPeople, IcoShop } from "./Icons";
+import { PROFILE_FAMILY, PROFILE_FROM } from "./ux/BackBar";
+import { IcoBook, IcoChart, IcoChest, IcoCompass, IcoGem, IcoHome, IcoPeople, IcoShop } from "./Icons";
 
 type Ico = ComponentType<{ size?: number; className?: string }>;
 type Section = { href: string; label: string; icon: Ico; match: string[]; group?: string };
@@ -23,7 +24,8 @@ const SIDE: Section[] = [
   { href: "/biblioteca", label: "Biblioteca", icon: IcoBook, match: ["/biblioteca"] },
   { href: "/amigos", label: "Amigos", icon: IcoPeople, match: ["/amigos", "/ligas"], group: "Tú" },
   { href: "/progreso", label: "Progreso", icon: IcoChart, match: ["/progreso"] },
-  { href: "/tienda", label: "Armario", icon: IcoShop, match: ["/tienda"] },
+  { href: "/armario", label: "Armario", icon: IcoShop, match: ["/armario"] },
+  { href: "/tienda", label: "Tienda", icon: IcoChest, match: ["/tienda"] },
 ];
 /** Móvil: cuatro destinos + Repasar al centro. Perfil, Armario y Ajustes se abren desde la mascota de arriba (y las gemas). */
 const TABS: Section[] = [
@@ -42,6 +44,7 @@ export function Nav({ due, gems }: { due: number; gems: number }) {
   const active = (m: string[]) => m.some((h) => path === h || path.startsWith(h + "/"));
   const perfilOn = active(["/perfil", "/ajustes", "/admin"]);
   useKeyboardFlag();
+  useProfileOrigin(path);
   return (
     <>
       <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r border-line bg-surface/70 px-4 py-6 backdrop-blur lg:flex 3xl:w-76">
@@ -133,6 +136,24 @@ function useKeyboardFlag() {
       delete root.dataset.kb;
     };
   }, []);
+}
+
+/**
+ * Recuerda desde dónde abriste el perfil: al entrar a él (o a Ajustes/Armario) desde otra pantalla se guarda esa pantalla,
+ * y el ✕ del perfil vuelve ahí aunque en medio hayas ido a Ajustes y regresado.
+ */
+function useProfileOrigin(path: string) {
+  const prev = useRef<string | null>(null);
+  useEffect(() => {
+    const here = location.pathname + location.search;
+    try {
+      if (PROFILE_FAMILY.test(path)) {
+        if (prev.current && !PROFILE_FAMILY.test(prev.current)) sessionStorage.setItem(PROFILE_FROM, prev.current);
+        else if (!prev.current) sessionStorage.removeItem(PROFILE_FROM);
+      }
+    } catch {}
+    prev.current = here;
+  }, [path]);
 }
 
 function Tab({ s, on }: { s: Section; on: boolean }) {

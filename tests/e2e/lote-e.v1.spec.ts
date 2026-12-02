@@ -19,7 +19,7 @@ async function login(page: Page, email: string) {
 test("propietario: aplica una temática (todas desbloqueadas) y se mantiene al recargar", async ({ page }) => {
   test.setTimeout(150_000);
   await login(page, TEST_EMAIL);
-  await page.goto("/tienda?tab=temas");
+  await page.goto("/armario?tab=temas");
   await expect(page.getByText("Tienes todas desbloqueadas.")).toBeVisible();
   const card = page.locator("li", { hasText: "Halloween" }).first();
   await card.getByRole("button", { name: "Aplicar" }).click();
@@ -27,7 +27,7 @@ test("propietario: aplica una temática (todas desbloqueadas) y se mantiene al r
   await page.goto("/hoy");
   await expect(page.locator("html")).toHaveAttribute("data-theme-pack", "halloween");
   // Quitarla deja la app como siempre.
-  await page.goto("/tienda?tab=temas");
+  await page.goto("/armario?tab=temas");
   await page.locator("li", { hasText: "Halloween" }).first().getByRole("button", { name: /En uso/ }).click();
   await expect(page.locator("html")).not.toHaveAttribute("data-theme-pack", /.+/);
 });
@@ -45,7 +45,7 @@ test("miembro: sin comprarla no puede aplicar una temática; compra un fondo y l
     await login(page, GUEST_EMAIL);
     const denied = await page.request.post("/api/shop", { data: { action: "appearance", themePack: "neon" } });
     expect(denied.status()).toBe(403);
-    await page.goto("/tienda?tab=temas");
+    await page.goto("/armario?tab=temas");
     await page.getByRole("button", { name: `Comprar fondo Rincón de café por ${PRICE[0]} gemas` }).click();
     await expect(page.getByText(/Fondo Rincón de café es tuya/)).toBeVisible();
     await page.locator("li", { hasText: "Rincón de café" }).first().getByRole("button", { name: "Usar" }).click();

@@ -18,7 +18,7 @@ export const metadata = { title: "Ajustes" };
 export default async function SettingsPage({ searchParams }: PageProps<"/ajustes">) {
   const sp = await searchParams;
   // La pestaña Apariencia se mudó al Armario: los enlaces viejos llegan allí.
-  if (sp.tab === "apariencia") redirect("/tienda?tab=temas");
+  if (sp.tab === "apariencia") redirect("/armario?tab=temas");
   const profile = await requireProfile();
   const tab = (SETTINGS_TABS.find((t) => t.id === sp.tab)?.id ?? "estudio") as SettingsTab;
   const s = settingsOf(profile);
@@ -29,7 +29,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/ajustes
         <h1 className="font-display text-4xl font-extrabold">Ajustes</h1>
         <p className="mt-1 text-muted">Se guardan solos al cambiar algo.</p>
       </header>
-      <Link href="/tienda?tab=temas" className="module flex items-center gap-4 p-4">
+      <Link href="/armario?tab=temas" className="module flex items-center gap-4 p-4">
         <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-accent-soft text-accent">
           <Palette size={22} aria-hidden />
         </span>

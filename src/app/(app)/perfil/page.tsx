@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { asc, eq } from "drizzle-orm";
 import { Settings, ShieldCheck, ChevronRight, Download, Shirt, Users } from "lucide-react";
-import { IcoGem, IcoHeart, IcoIce } from "@/components/Icons";
+import { IcoChest, IcoGem, IcoHeart, IcoIce } from "@/components/Icons";
 import { UserButton } from "@clerk/nextjs";
 import { requireProfile, settingsOf } from "@/lib/user";
 import { isOwner } from "@/lib/access";
@@ -14,6 +14,7 @@ import { LEAGUE_TINT } from "@/components/amigos/LeaguePanel";
 import { LeagueBadge } from "@/components/amigos/LeagueBadge";
 import { levelFromXp, levelTitle, localDay, visibleStreak } from "@/lib/game";
 import { MyMascot } from "@/components/Coach";
+import { ProfileCorners } from "@/components/ux/BackBar";
 import { AREA_LABEL } from "@/lib/areas";
 import { db, schema } from "@/db";
 import { ITEMS } from "@/lib/content";
@@ -51,10 +52,11 @@ export default async function ProfilePage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <header className="hero-card flex flex-col items-center gap-4 p-6 text-center sm:flex-row sm:text-left">
+      <header className="hero-card relative flex flex-col items-center gap-4 p-6 text-center sm:flex-row sm:text-left">
+        <ProfileCorners />
         {/* Tu mascota abre el armario; la percha lo dice con palabras (como en Duolingo). */}
         <div className="profile-pet">
-          <Link href="/tienda" className="profile-pet-link" aria-label="Personalizar tu mascota en el armario">
+          <Link href="/armario" className="profile-pet-link" aria-label="Personalizar tu mascota en el armario">
             {settingsOf(profile).background ? (
               <span className="grid shrink-0 place-items-end overflow-hidden rounded-[var(--r-lg)] bg-cover bg-center px-4 pt-3" style={{ backgroundImage: `url(${bgImage(settingsOf(profile).background, "square")})` }}>
                 <MyMascot size={140} mood="happy" />
@@ -63,7 +65,7 @@ export default async function ProfilePage() {
               <MyMascot size={140} mood="happy" />
             )}
           </Link>
-          <Link href="/tienda" className="profile-pet-hanger" aria-label="Armario: vestir y personalizar">
+          <Link href="/armario" className="profile-pet-hanger" aria-label="Armario: vestir y personalizar">
             <Shirt size={20} strokeWidth={2.6} aria-hidden />
             <span>Personalizar</span>
           </Link>
@@ -90,7 +92,7 @@ export default async function ProfilePage() {
               <b className="profile-stat-val">Inglés {profile.level}</b>
               <span className="profile-stat-lbl">{settingsOf(profile).placement ? "Según tu test" : "Lo elegiste tú"}</span>
             </Link>
-            <Link href="/tienda?tab=vidas" className="profile-stat" aria-label={`${profile.gems} gemas. Ver vidas y extras`}>
+            <Link href="/tienda" className="profile-stat" aria-label={`${profile.gems} gemas. Ir a la tienda`}>
               <span className="profile-stat-ico bg-accent-soft">
                 <IcoGem size={22} />
               </span>
@@ -110,7 +112,8 @@ export default async function ProfilePage() {
       <StudyStats days={days} today={today} streak={visibleStreak(profile.streak, profile.lastGoalDay, today)} bestStreak={profile.bestStreak} totalXp={profile.xp} />
 
       <ul className="grid gap-3 sm:grid-cols-2">
-        <Row href="/tienda" icon={<Shirt size={22} />} title="Armario y tu estilo" text="Mascotas, ropa, colores, temáticas, fondos, cofres y vidas." />
+        <Row href="/armario" icon={<Shirt size={22} />} title="Armario y tu estilo" text="Ropa, mascotas, colores, temáticas y fondos." />
+        <Row href="/tienda" icon={<IcoChest size={22} />} title="Tienda" text="Cofres, vidas, protector de racha y en qué gastaste tus gemas." />
         <Row href="/amigos" icon={<Users size={22} />} title="Amigos" text="Clasificación semanal, regalos y buzón." />
         <Row href="/progreso" icon={<ChevronRight size={22} />} title="Progreso detallado" text="Retención, errores frecuentes, pronunciación y carga de repasos." />
         <Row href="/ajustes" icon={<Settings size={22} />} title="Ajustes" text="Meta diaria, nivel, voz, sonidos, recordatorio y privacidad." />

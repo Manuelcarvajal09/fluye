@@ -1,52 +1,13 @@
-import { and, eq, sql } from "drizzle-orm";
-import { requireProfile, settingsOf } from "@/lib/user";
-import { lookOf } from "@/lib/look";
-import { ownedSet, recentMoves, settleAwards, walletOf } from "@/lib/economy";
-import { localDay } from "@/lib/game";
-import { db, schema } from "@/db";
-import { LIVES } from "@/lib/wardrobe";
-import { Armario } from "@/components/armario/Armario";
-import { perksOf } from "@/lib/perks";
-import { seasonFor } from "@/lib/seasons";
+import { redirect } from "next/navigation";
+import { SHOP_TABS, ShopOrWardrobe, WARDROBE_TABS } from "./shop-data";
 
-export const metadata = { title: "Armario y tienda" };
+export const metadata = { title: "Tienda" };
 
-const TABS = ["armario", "mascotas", "temas", "cofres", "vidas", "movimientos"] as const;
-type Tab = (typeof TABS)[number];
-
+/** Tienda: cofres, vidas y extras, y el historial de gemas. La ropa y las mascotas están en /armario. */
 export default async function ShopPage({ searchParams }: { searchParams: Promise<{ tab?: string }> }) {
-  const profile = await requireProfile();
-  const newly = await settleAwards(profile);
-  const [owned, moves, practice, perks] = await Promise.all([
-    ownedSet(profile.userId),
-    recentMoves(profile.userId, 30),
-    db()
-      .select({ n: schema.walletEvents.amount })
-      .from(schema.walletEvents)
-      .where(and(eq(schema.walletEvents.userId, profile.userId), eq(schema.walletEvents.key, `practice:${localDay(profile.tz)}`))),
-    perksOf(profile.userId),
-  ]);
-  const [hasFriend] = await db()
-    .select({ one: sql<number>`1` })
-    .from(schema.friendships)
-    .where(and(eq(schema.friendships.status, "accepted"), sql`(${schema.friendships.userA} = ${profile.userId} or ${schema.friendships.userB} = ${profile.userId})`))
-    .limit(1);
-  const [hasReview] = await db().select({ one: sql<number>`1` }).from(schema.reviewLogs).where(eq(schema.reviewLogs.userId, profile.userId)).limit(1);
-  const tab = (TABS as readonly string[]).includes((await searchParams).tab ?? "") ? ((await searchParams).tab as Tab) : "armario";
-  const n = practice[0]?.n ?? 0;
-  return (
-    <Armario
-      tab={tab}
-      owned={[...owned]}
-      look={lookOf(settingsOf(profile).look)}
-      wallet={walletOf(profile)}
-      freezes={profile.freezes}
-      newAwards={newly}
-      progress={{ streak: Math.max(profile.bestStreak, profile.streak), review: hasReview ? 1 : 0, friend: hasFriend ? 1 : 0 }}
-      practice={{ today: n % LIVES.practiceGoal, earned: Math.min(LIVES.practicePerDay, Math.floor(n / LIVES.practiceGoal)) }}
-      moves={moves.map((m) => ({ ...m, at: m.at.toISOString() }))}
-      appearance={{ allThemes: perks.allThemes, themePack: settingsOf(profile).themePack ?? null, background: settingsOf(profile).background ?? null }}
-      style={{ mode: (settingsOf(profile).theme as "system" | "light" | "dark" | undefined) ?? "system", season: settingsOf(profile).season, currentSeason: seasonFor(localDay(profile.tz), settingsOf(profile).season) }}
-    />
-  );
+  const t = (await searchParams).tab ?? "";
+  // Enlaces viejos (/tienda, /tienda?tab=mascotas…) llevaban al armario.
+  if ((WARDROBE_TABS as readonly string[]).includes(t)) redirect(t === "armario" ? "/armario" : `/armario?tab=${t}`);
+  const tab = (SHOP_TABS as readonly string[]).includes(t) ? (t as (typeof SHOP_TABS)[number]) : "cofres";
+  return <ShopOrWardrobe mode="tienda" tab={tab} />;
 }

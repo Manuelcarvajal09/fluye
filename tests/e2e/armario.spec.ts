@@ -52,7 +52,7 @@ test.beforeAll(async () => {
 test("armario: probar, comprar, guardar un conjunto por mascota y validar en el servidor", async ({ browser }) => {
   test.setTimeout(240_000);
   const page = await login(browser, TEST_EMAIL);
-  await page.goto("/tienda");
+  await page.goto("/armario");
   await expect(page.getByRole("heading", { name: "Armario" })).toBeVisible();
   // Flor y lentes son de inicio.
   await page.getByRole("button", { name: "Cara", exact: true }).click();
@@ -91,7 +91,7 @@ test("armario: probar, comprar, guardar un conjunto por mascota y validar en el 
   const sets = (await profile(A)).settings.look?.sets ?? {};
   expect(sets.conejo).toEqual(["flower"]);
   expect(sets.zorro?.sort()).toEqual(["cap", "glasses"]);
-  await page.goto("/tienda?tab=mascotas");
+  await page.goto("/armario?tab=mascotas");
   await page.screenshot({ path: `${SHOTS}/pc_mascotas.png` });
   await page.context().close();
 });
@@ -253,7 +253,7 @@ test("vidas: protección con gemas, pérdida de vidas y recuperación practicand
     { name: "pc", width: 1440, height: 900 },
   ]) {
     await page.setViewportSize(vp);
-    for (const path of ["/tienda", "/tienda?tab=vidas", "/tienda?tab=cofres", "/tienda?tab=movimientos", "/perfil", "/hoy"]) {
+    for (const path of ["/armario", "/armario?tab=temas", "/tienda", "/tienda?tab=vidas", "/tienda?tab=movimientos", "/perfil", "/hoy"]) {
       await page.goto(path);
       await page.waitForTimeout(900);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);

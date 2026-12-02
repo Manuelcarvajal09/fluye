@@ -53,7 +53,7 @@ export function MascotStudio({ look, setLook, onSpecies, ownedPets }: { look: Lo
             </button>
           ))}
         </div>
-        <Link href="/tienda" className="flex items-center gap-2 self-start text-sm font-extrabold text-brand-ink underline-offset-4 hover:underline">
+        <Link href="/armario" className="flex items-center gap-2 self-start text-sm font-extrabold text-brand-ink underline-offset-4 hover:underline">
           <Shirt size={16} aria-hidden /> Ropa, accesorios y más mascotas en el Armario
         </Link>
       </div>

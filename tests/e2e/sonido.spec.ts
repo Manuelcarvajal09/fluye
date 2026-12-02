@@ -88,7 +88,48 @@ test("el «tic» solo suena en botones y enlaces; la barra se esconde al escribi
   await page.waitForTimeout(400);
   const box = await bar.boundingBox();
   expect(box).not.toBeNull();
-  expect(Math.round(box!.y + box!.height)).toBe(844);
+  // Flota a medio rem del borde (sin teclado).
+  expect(Math.round(box!.y + box!.height)).toBeGreaterThanOrEqual(832);
+  expect(Math.round(box!.y + box!.height)).toBeLessThanOrEqual(840);
   // Y es baja: unos 60 px (antes ~75).
   expect(box!.height).toBeLessThan(66);
+});
+
+test("cerrar el perfil vuelve a donde lo abriste, aunque pases por Ajustes", async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await setupClerkTestingToken({ page });
+  await page.goto("/");
+  await clerk.signIn({ page, emailAddress: TEST_EMAIL });
+  await page.goto("/explorar");
+  await page.locator("a.statbar-pet").click();
+  await expect(page).toHaveURL(/\/perfil$/);
+  await page.getByRole("link", { name: "Ajustes", exact: true }).click();
+  await expect(page).toHaveURL(/\/ajustes$/);
+  await page.locator("a.back-link", { hasText: "Perfil" }).click();
+  await expect(page).toHaveURL(/\/perfil$/);
+  await page.getByRole("button", { name: "Cerrar perfil" }).click();
+  await expect(page).toHaveURL(/\/explorar$/);
+});
+
+test("las gemas llevan a la tienda (cofres, vidas) y «Volver» regresa; el armario solo viste", async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await setupClerkTestingToken({ page });
+  await page.goto("/");
+  await clerk.signIn({ page, emailAddress: TEST_EMAIL });
+  await page.goto("/explorar");
+  await page.locator("a.stat-gem").click();
+  await expect(page).toHaveURL(/\/tienda$/);
+  await expect(page.getByRole("heading", { name: "Tienda" })).toBeVisible();
+  const shopTabs = page.getByRole("tablist", { name: "Secciones de la tienda" }).getByRole("tab");
+  await expect(shopTabs).toHaveText(["Cofres", "Vidas y extras", "Movimientos"]);
+  await page.locator("a.back-link", { hasText: "Volver" }).click();
+  await expect(page).toHaveURL(/\/explorar$/);
+  // El armario: ropa, mascotas y estilo, sin cofres ni vidas.
+  await page.goto("/armario");
+  await expect(page.getByRole("tablist", { name: "Secciones del armario" }).getByRole("tab")).toHaveText(["Ropa", "Mascotas", "Estilo"]);
+  // Enlaces viejos al armario siguen funcionando.
+  await page.goto("/tienda?tab=mascotas");
+  await expect(page).toHaveURL(/\/armario\?tab=mascotas$/);
 });

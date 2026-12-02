@@ -225,7 +225,7 @@ async function HoyAside({ extra, profile, mods, week, goal, today, streak, seed,
   return (
     <aside className="flex min-w-0 flex-col gap-5 lg:col-span-5" aria-label="Tu día">
       {showGift && s.welcomeGift && (
-        <Link href="/tienda" className="module flex items-center gap-4 p-4 ring-2 ring-accent/40">
+        <Link href="/armario" className="module flex items-center gap-4 p-4 ring-2 ring-accent/40">
           <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-accent-soft text-accent">
             <Sparkles size={24} aria-hidden />
           </span>

@@ -27,7 +27,7 @@ export function StatBar({ wallet: initial, unlimited = false, goal, children }: 
   }, [sig]);
   const [bumps, setBumps] = useState<Partial<Record<Field, { d: number; n: number; reason?: string; shielded?: boolean }>>>({});
   const [said, setSaid] = useState("");
-  const refs = useRef<Partial<Record<Field, HTMLButtonElement | null>>>({});
+  const refs = useRef<Partial<Record<Field, HTMLElement | null>>>({});
   useEffect(
     () =>
       onWalletChange((c: Change) => {
@@ -41,11 +41,11 @@ export function StatBar({ wallet: initial, unlimited = false, goal, children }: 
     [],
   );
   const lives = w.lives;
-  const stat = (f: Field, label: string, value: number | string, cls: string, extra?: React.ReactNode) => {
+  const stat = (f: Field, label: string, value: number | string, cls: string, extra?: React.ReactNode, href?: string) => {
     const Icon = f === "streak" && w.streak <= 0 ? IcoFlameOff : ICON[f];
     const b = bumps[f];
-    return (
-      <button ref={(el) => void (refs.current[f] = el)} type="button" popoverTarget={`pop-${f}`} className={`stat ${cls} relative`} aria-label={label} title={b?.reason}>
+    const inner = (
+      <>
         <span key={b?.n} className={b ? (b.shielded ? "stat-shield" : b.d > 0 ? "stat-up" : "stat-down") : ""}>
           <Icon size={f === "streak" || f === "lives" ? 24 : 22} className={f === "streak" && w.streak > 0 ? "flame" : ""} />
         </span>
@@ -59,12 +59,22 @@ export function StatBar({ wallet: initial, unlimited = false, goal, children }: 
             {Math.abs(b.d)}
           </span>
         )}
+      </>
+    );
+    // Las gemas llevan directo a la tienda (ahí se gastan); racha y vidas abren su explicación.
+    return href ? (
+      <Link ref={(el) => void (refs.current[f] = el)} href={href} className={`stat ${cls} relative`} aria-label={label} title={b?.reason}>
+        {inner}
+      </Link>
+    ) : (
+      <button ref={(el) => void (refs.current[f] = el)} type="button" popoverTarget={`pop-${f}`} className={`stat ${cls} relative`} aria-label={label} title={b?.reason}>
+        {inner}
       </button>
     );
   };
   // Perfil, Ajustes y Armario no son pestañas de abajo: lo que se enciende es tu mascota (de ahí se abren).
   const path = usePathname();
-  const meOn = ["/perfil", "/ajustes", "/tienda", "/admin"].some((h) => path === h || path.startsWith(h + "/"));
+  const meOn = ["/perfil", "/ajustes", "/armario", "/admin"].some((h) => path === h || path.startsWith(h + "/"));
   return (
     <div className="statbar">
       <Link href="/perfil" className="statbar-pet mr-auto" aria-current={meOn ? "page" : undefined} aria-label={`${look.name}, tu mascota. Ver tu perfil`}>
@@ -72,7 +82,7 @@ export function StatBar({ wallet: initial, unlimited = false, goal, children }: 
       </Link>
       <div className="flex items-center gap-0.5" role="group" aria-label="Tus contadores">
         {stat("streak", `${w.streak} ${w.streak === 1 ? "día" : "días"} de racha`, w.streak, "stat-fire")}
-        {stat("gems", `${w.gems} gemas`, w.gems, "stat-gem")}
+        {stat("gems", `${w.gems} gemas. Ir a la tienda`, w.gems, "stat-gem", null, "/tienda")}
         {stat(
           "lives",
           unlimited ? "Vidas ilimitadas" : `${lives} vidas${w.shield ? ", con protección activa" : ""}`,
@@ -100,10 +110,6 @@ export function StatBar({ wallet: initial, unlimited = false, goal, children }: 
           </div>
         )}
         <PopLink href="/progreso">Ver mi calendario</PopLink>
-      </StatPop>
-      <StatPop id="pop-gems" icon={<IcoGem size={44} />} title={`${w.gems} gemas`} tone="gem">
-        <p>Las ganas al cumplir tu meta, tus retos y al terminar secciones. Sirven para cofres, ropa para tu mascota y protectores de racha.</p>
-        <PopLink href="/tienda">Ir al armario</PopLink>
       </StatPop>
       <StatPop id="pop-lives" icon={<IcoHeart size={44} />} title={unlimited ? "Vidas ilimitadas" : `${lives} ${lives === 1 ? "vida" : "vidas"}`} tone="heart">
         {!unlimited && (

@@ -33,6 +33,8 @@ Encontramos 8 problemas. El más urgente era que 12 pantallas no tenían forma v
 2. **Todo lo demás lleva «← Sección madre» arriba.** La madre es la pestaña que se ve encendida en la barra. El mapa está en `src/components/ux/BackBar.tsx`. Una pantalla nueva se agrega ahí.
 3. **El detalle (una palabra, un sonido, una lección) trae su propia flecha** al listado del que viene.
 4. **Perfil es una hoja:** se abre desde la mascota y se cierra con ✕. De ahí cuelgan Ajustes y Armario.
+   - **Armario** (`/armario`): ropa, mascotas y estilo. Se abre con la mascota o la percha del perfil.
+   - **Tienda** (`/tienda`): cofres, vidas y extras, y movimientos. Ahí se gastan las gemas, así que se abre al tocar las gemas de arriba, desde cualquier pantalla. Su «← Volver» regresa a donde estabas.
 5. **Las pestañas internas viven en la URL** (`?tab=`): «atrás» y los enlaces llegan al mismo sitio.
 6. **Sonido de toque solo en controles.** Los aciertos, errores y cofres tienen sus propios sonidos.
 

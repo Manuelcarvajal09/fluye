@@ -110,16 +110,17 @@ a.module:active, button.module:active, a.card:active, button.card:active { trans
 .home-path .map-section-head { position: sticky; top: 0; z-index: 6; margin-inline: -0.25rem; padding: 0.45rem 0.25rem; background: var(--bg); }
 
 
-/* ── Barra inferior (móvil): todo su estilo vive aquí. Pegada de borde a borde, baja y sin desenfoque
-   (iOS dejaba descolocadas las barras fijas con backdrop-filter); se esconde mientras escribes (teclado abierto). ── */
-.tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 0.25rem 0.4rem max(env(safe-area-inset-bottom), 0.3rem); background: var(--surface); border-top: 2px solid var(--line); transform: translateZ(0); transition: transform 180ms var(--ease-out), opacity 180ms ease; }
-:root[data-kb] .tabbar { transform: translateY(110%); opacity: 0; pointer-events: none; }
-.tabbar ul { display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; max-width: 30rem; margin-inline: auto; }
-.tabbar a { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.05rem; min-height: 2.9rem; font-size: 0.64rem; font-weight: 800; color: var(--muted); transition: color 200ms ease; -webkit-tap-highlight-color: transparent; }
-.tabbar a[aria-current="page"] { color: var(--brand-ink); font-weight: 900; }
-/* La pestaña activa: solo el cuadrito tintado del icono (sin marcos extra); el icono crece y se tambalea al llegar. */
-.tabbar .ico { position: relative; display: grid; place-items: center; width: 2.75rem; height: 2rem; border-radius: 0.75rem; transition: background-color 200ms ease; }
-.tabbar a[aria-current="page"] .ico { background: var(--brand-soft); }
+/* ── Barra inferior (móvil): todo su estilo vive aquí. Flotante, redondeada y baja; sin desenfoque (iOS dejaba
+   descolocadas las barras fijas con backdrop-filter) y se esconde mientras escribes (teclado abierto). ── */
+.tabbar { position: fixed; left: 0.5rem; right: 0.5rem; bottom: max(env(safe-area-inset-bottom), 0.5rem); z-index: 40; padding: 0.25rem; border-radius: 1.4rem; border: 2px solid var(--line); background: var(--surface); box-shadow: 0 10px 28px -14px rgb(20 30 50 / 0.35), 0 2px 0 var(--line); transform: translateZ(0); transition: transform 180ms var(--ease-out), opacity 180ms ease; }
+:root[data-kb] .tabbar { transform: translateY(calc(100% + 1.5rem)); opacity: 0; pointer-events: none; }
+.tabbar ul { display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; gap: 0.2rem; max-width: 30rem; margin-inline: auto; }
+.tabbar a { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; min-height: 2.75rem; padding: 0.1rem 0; line-height: 1.1; border-radius: 1rem; border: 2px solid transparent; font-size: 0.64rem; font-weight: 800; color: var(--muted); transition: transform 220ms var(--ease-out), background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease, color 200ms ease; -webkit-tap-highlight-color: transparent; }
+/* La pestaña activa es una ficha de color que se levanta (un solo marco: el de la ficha); el icono crece y se tambalea. */
+.tabbar a[aria-current="page"] { color: var(--brand-ink); font-weight: 900; background: var(--brand-soft); border-color: color-mix(in oklab, var(--brand) 40%, var(--surface)); box-shadow: 0 3px 0 color-mix(in oklab, var(--brand) 40%, var(--line)); transform: translateY(-5px); }
+.tabbar a:active { transform: scale(0.95); }
+.tabbar a[aria-current="page"]:active { transform: translateY(-3px) scale(0.97); }
+.tabbar .ico { position: relative; display: grid; place-items: center; width: 2.6rem; height: 1.85rem; border-radius: 0.75rem; }
 .tabbar .ico > svg { transition: transform 260ms cubic-bezier(.34, 1.56, .64, 1); }
 .tabbar a[aria-current="page"] .ico > svg { transform: scale(1.14); }
 .tabbar a:active .ico > svg { transform: scale(0.9); }
@@ -127,7 +128,7 @@ a.module:active, button.module:active, a.card:active, button.card:active { trans
 @keyframes tab-wobble { 0% { transform: scale(0.86) rotate(-10deg); } 40% { transform: scale(1.2) rotate(7deg); } 70% { transform: scale(1.1) rotate(-3deg); } 100% { transform: scale(1.14); } }
 /* Repasar: botón con labio, del mismo alto que los demás. */
 .tabbar .study { color: var(--brand-ink); }
-.tabbar .study .ico { width: 3rem; height: 2.05rem; border-radius: 0.8rem; background: var(--brand); color: var(--on-brand); box-shadow: 0 3px 0 var(--brand-lip); margin-bottom: 3px; transition: transform var(--dur-1) var(--ease-out), box-shadow var(--dur-1) var(--ease-out); }
+.tabbar .study .ico { width: 3rem; height: 1.85rem; border-radius: 0.8rem; background: var(--brand); color: var(--on-brand); box-shadow: 0 3px 0 var(--brand-lip); margin-bottom: 3px; transition: transform var(--dur-1) var(--ease-out), box-shadow var(--dur-1) var(--ease-out); }
 .tabbar .study:active .ico { transform: translateY(3px); box-shadow: 0 0 0 transparent; }
 .tabbar .badge { position: absolute; top: -0.4rem; right: -0.5rem; min-width: 1.15rem; height: 1.15rem; padding: 0 0.25rem; border-radius: 999px; background: var(--fire); color: #fff; font-size: 0.62rem; font-weight: 900; line-height: 1.15rem; text-align: center; box-shadow: 0 0 0 2px var(--surface); }
 [data-theme="dark"] .tabbar .badge { color: #101722; }
@@ -270,3 +271,8 @@ a.module:active, button.module:active, a.card:active, button.card:active { trans
 .league-zone { display: flex; align-items: center; justify-content: center; gap: 0.4rem; margin: 0.4rem 0; font-size: 0.82rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.06em; }
 .league-zone.is-up { color: var(--good); }
 .league-zone.is-down { color: var(--bad); }
+
+/* Perfil: ✕ y engrane en las esquinas de la tarjeta (no ocupan una fila aparte). */
+.profile-corner { position: absolute; top: 0.5rem; z-index: 2; background: color-mix(in oklab, var(--surface) 70%, transparent); }
+.profile-corner.is-left { left: 0.5rem; }
+.profile-corner.is-right { right: 0.5rem; }

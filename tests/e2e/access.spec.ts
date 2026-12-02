@@ -29,7 +29,7 @@ test.describe.serial("acceso solo con invitación", () => {
     await signIn(page, GUEST_EMAIL);
     await page.goto("/hoy");
     await expect(page).toHaveURL(/\/sin-acceso/);
-    for (const path of ["/progreso", "/admin", "/tienda", "/sesion"]) {
+    for (const path of ["/progreso", "/admin", "/tienda", "/armario", "/sesion"]) {
       await page.goto(path);
       await expect(page).toHaveURL(/\/sin-acceso/);
     }
@@ -255,7 +255,9 @@ test.describe.serial("propietario, intentos y tienda", () => {
     await page.request.post("/api/shop", { data: { action: "buy", kind: "piece", id: "crown", key: "e2e-crown-2" } });
     const [p] = await sql().query("select gems from profiles where user_id = $1", [userId]);
     expect(p.gems).toBe(40);
-    await page.goto("/tienda");
+    await page.goto("/armario");
     await expect(page.getByRole("heading", { name: "Armario" })).toBeVisible();
+    await page.goto("/tienda");
+    await expect(page.getByRole("heading", { name: "Tienda" })).toBeVisible();
   });
 });

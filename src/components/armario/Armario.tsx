@@ -1,5 +1,6 @@
 "use client";
 import { useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Check, Lock, RotateCcw, Save, X } from "lucide-react";
 import { Mascot } from "../Mascot";
@@ -14,26 +15,32 @@ import type { SeasonId, SeasonPrefs } from "@/lib/seasons";
 import { bgImage } from "@/lib/themes";
 import { LivesPanel } from "./LivesPanel";
 import { playSfx } from "@/lib/audio/sfx";
-import { AWARDS, BARE_PETS, FREEZE, PETS, PIECES, SLOT_LABEL, SLOTS, TIERS, combine, ownsPet, ownsPiece, petPrice, type Piece, type Slot } from "@/lib/wardrobe";
+import { AWARDS, BARE_PETS, PETS, PIECES, SLOT_LABEL, SLOTS, TIERS, combine, ownsPet, ownsPiece, petPrice, type Piece, type Slot } from "@/lib/wardrobe";
 import type { Look } from "@/lib/look";
 
 type Tab = "armario" | "mascotas" | "temas" | "cofres" | "vidas" | "movimientos";
-const TAB_LABEL: Record<Tab, string> = { armario: "Armario", mascotas: "Mascotas", temas: "Estilo", cofres: "Cofres", vidas: "Vidas y extras", movimientos: "Movimientos" };
+const TAB_LABEL: Record<Tab, string> = { armario: "Ropa", mascotas: "Mascotas", temas: "Estilo", cofres: "Cofres", vidas: "Vidas y extras", movimientos: "Movimientos" };
+/** El armario es para vestir y personalizar; la tienda, para gastar gemas (cofres, vidas) y ver en qué se fueron. */
+const MODE = {
+  armario: { tabs: ["armario", "mascotas", "temas"] as Tab[], base: "/armario", first: "armario" as Tab, eyebrow: "Tu compañero", title: "Armario", aria: "Secciones del armario" },
+  tienda: { tabs: ["cofres", "vidas", "movimientos"] as Tab[], base: "/tienda", first: "cofres" as Tab, eyebrow: "Tus gemas", title: "Tienda", aria: "Secciones de la tienda" },
+};
 type Move = { key: string; currency: string; amount: number; reason: string; at: string };
 type Progress = { streak: number; review: number; friend: number };
 
 export const TIER_CLS = ["tier-0", "tier-1", "tier-2", "tier-3"] as const;
 
-/** Armario y tienda: probar cualquier pieza, comprar con gemas, guardar un conjunto por mascota, cofres y vidas. */
-export function Armario(props: { tab: Tab; owned: string[]; look: Look; wallet: Omit<Wallet, "streak">; freezes: number; newAwards: string[]; progress: Progress; practice: { today: number; earned: number }; moves: Move[]; appearance: { allThemes: boolean; themePack: string | null; background: string | null }; style: { mode: "system" | "light" | "dark"; season?: SeasonPrefs; currentSeason: SeasonId } }) {
+/** Armario (probar piezas, comprarlas, guardar un conjunto por mascota, estilo) o Tienda (cofres, vidas, movimientos). */
+export function Armario(props: { mode: "armario" | "tienda"; tab: Tab; owned: string[]; look: Look; wallet: Omit<Wallet, "streak">; freezes: number; newAwards: string[]; progress: Progress; practice: { today: number; earned: number }; moves: Move[]; appearance: { allThemes: boolean; themePack: string | null; background: string | null }; style: { mode: "system" | "light" | "dark"; season?: SeasonPrefs; currentSeason: SeasonId } }) {
   const router = useRouter();
   const [tab, setTab] = useState<Tab>(props.tab);
   const [owned, setOwned] = useState(() => new Set(props.owned));
   const [look, setLook] = useState(props.look);
   const w = useWallet({ ...props.wallet, streak: 0 });
+  const m = MODE[props.mode];
   const go = (t: Tab) => {
     setTab(t);
-    window.history.replaceState(null, "", t === "armario" ? "/tienda" : `/tienda?tab=${t}`);
+    window.history.replaceState(null, "", t === m.first ? m.base : `${m.base}?tab=${t}`);
   };
   const addOwned = (k: string) => setOwned((o) => new Set(o).add(k));
 
@@ -41,8 +48,8 @@ export function Armario(props: { tab: Tab; owned: string[]; look: Look; wallet: 
     <div className="flex flex-col gap-5">
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="eyebrow">Tu compañero</p>
-          <h1 className="font-display text-4xl font-extrabold">Armario</h1>
+          <p className="eyebrow">{m.eyebrow}</p>
+          <h1 className="font-display text-4xl font-extrabold">{m.title}</h1>
         </div>
         <p className="flex items-center gap-2 rounded-full bg-surface px-4 py-2 font-black shadow-card">
           <IcoGem size={22} /> {w.gems} gemas
@@ -53,26 +60,13 @@ export function Armario(props: { tab: Tab; owned: string[]; look: Look; wallet: 
           <IcoStar size={22} /> ¡Logro! Nuevas piezas en tu armario: {props.newAwards.map((id) => PIECES.find((p) => p.id === id)?.name ?? id).join(", ")}.
         </p>
       )}
-      <div className="seg max-w-full self-start overflow-x-auto" role="tablist" aria-label="Secciones del armario">
-        {(Object.keys(TAB_LABEL) as Tab[]).map((t) => (
+      <div className="seg max-w-full self-start overflow-x-auto" role="tablist" aria-label={m.aria}>
+        {m.tabs.map((t) => (
           <button key={t} type="button" role="tab" aria-selected={tab === t} onClick={() => go(t)}>
             {TAB_LABEL[t]}
           </button>
         ))}
       </div>
-      {tab === "armario" && (
-        <button type="button" onClick={() => go("vidas")} className="module flex items-center gap-3 p-3 text-left">
-          {/* eslint-disable-next-line @next/next/no-img-element -- icono ilustrado (tanda J) */}
-          <img src="/ui/tienda/tienda-congelador-racha.webp" alt="" width={40} height={40} className="shrink-0" />
-          <span className="min-w-0 flex-1">
-            <b className="block">Protector de racha</b>
-            <span className="text-sm text-muted">Cubre un día sin meta para que no pierdas tu racha. Puedes tener {FREEZE.max}.</span>
-          </span>
-          <span className="flex shrink-0 items-center gap-1 font-black">
-            <IcoGem size={18} /> {FREEZE.price}
-          </span>
-        </button>
-      )}
       {tab === "armario" && <Wardrobe look={look} setLook={setLook} owned={owned} addOwned={addOwned} gems={w.gems} progress={props.progress} background={props.appearance.background} />}
       {tab === "temas" && (
         <div className="flex flex-col gap-8">
@@ -89,6 +83,25 @@ export function Armario(props: { tab: Tab; owned: string[]; look: Look; wallet: 
       {tab === "cofres" && <Chests look={look} gems={w.gems} onGot={(k) => (addOwned(k), router.refresh())} />}
       {tab === "vidas" && <LivesPanel wallet={w} freezes={props.freezes} practice={props.practice} />}
       {tab === "movimientos" && <Moves moves={props.moves} />}
+      {props.mode === "armario" ? (
+        <Link href="/tienda" className="module flex items-center gap-3 p-3">
+          <IcoChest size={34} />
+          <span className="min-w-0 flex-1">
+            <b className="block">Tienda</b>
+            <span className="text-sm text-muted">Cofres, vidas y protector de racha: donde se gastan tus gemas.</span>
+          </span>
+          <span className="font-extrabold text-brand-ink" aria-hidden>→</span>
+        </Link>
+      ) : (
+        <Link href="/armario" className="module flex items-center gap-3 p-3">
+          <IcoShop size={34} />
+          <span className="min-w-0 flex-1">
+            <b className="block">Armario</b>
+            <span className="text-sm text-muted">Viste a {look.name}, cambia de mascota y el estilo de la app.</span>
+          </span>
+          <span className="font-extrabold text-brand-ink" aria-hidden>→</span>
+        </Link>
+      )}
     </div>
   );
 }
