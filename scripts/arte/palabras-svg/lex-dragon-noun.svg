@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <filter id="sh" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a996ee"/><stop offset="1" stop-color="#7f69d9"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#57b98a"/><stop offset="1" stop-color="#2f9a72"/></linearGradient>
+    <linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6de"/><stop offset="1" stop-color="#f3dcae"/></linearGradient>
+    <linearGradient id="d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9cf6b"/><stop offset="1" stop-color="#f0ab3c"/></linearGradient>
+    <linearGradient id="e" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fd16f"/><stop offset="1" stop-color="#5aa84a"/></linearGradient>
+  </defs>
+  <ellipse cx="128" cy="234" rx="78" ry="8" fill="#1a2233" opacity=".16" filter="url(#sh)"/>
+  <!-- alas -->
+  <path d="M92 116L30 74c-2 20 2 36 12 48 8-4 16-2 20 4 2 10 8 18 16 22L92 150Z" fill="url(#a)" stroke="#4b3b96" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M164 116l62-42c2 20-2 36-12 48-8-4-16-2-20 4-2 10-8 18-16 22l-14 2Z" fill="url(#a)" stroke="#4b3b96" stroke-width="5" stroke-linejoin="round"/>
+  <!-- cola -->
+  <path d="M170 196c18 16 46 12 58-14-12 6-28 4-44-8Z" fill="url(#b)" stroke="#1f6a55" stroke-width="5" stroke-linejoin="round"/>
+  <!-- cuerpo -->
+  <ellipse cx="128" cy="176" rx="54" ry="46" fill="url(#b)" stroke="#1f6a55" stroke-width="5" stroke-linejoin="round"/>
+  <ellipse cx="128" cy="188" rx="32" ry="30" fill="url(#c)" stroke="#a8692a" stroke-width="4" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="220" rx="20" ry="9" fill="url(#b)" stroke="#1f6a55" stroke-width="4" stroke-linejoin="round"/>
+  <ellipse cx="156" cy="220" rx="20" ry="9" fill="url(#b)" stroke="#1f6a55" stroke-width="4" stroke-linejoin="round"/>
+  <!-- cuernos -->
+  <path d="M98 60L84 28l30 20Z" fill="url(#d)" stroke="#a8692a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M158 60l14-32-30 20Z" fill="url(#d)" stroke="#a8692a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- cabeza -->
+  <ellipse cx="128" cy="96" rx="60" ry="50" fill="url(#b)" stroke="#1f6a55" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M82 76c6-10 14-17 24-20" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".6"/>
+  <ellipse cx="128" cy="120" rx="36" ry="21" fill="url(#e)" stroke="#2f6e2c" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="116" cy="113" r="4" fill="#2f6e2c"/>
+  <circle cx="140" cy="113" r="4" fill="#2f6e2c"/>
+  <path d="M112 126c10 7 22 7 32 0" stroke="#2f6e2c" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <circle cx="102" cy="82" r="13" fill="#fff" stroke="#1f6a55" stroke-width="4"/>
+  <circle cx="154" cy="82" r="13" fill="#fff" stroke="#1f6a55" stroke-width="4"/>
+  <circle cx="104" cy="84" r="5.500" fill="#232a45"/>
+  <circle cx="152" cy="84" r="5.500" fill="#232a45"/>
+  <path d="M214 26q2.500 11.500 14 14q-11.500 2.500-14 14q-2.500-11.500-14-14q11.500-2.500 14-14Z" fill="#f9cf6b" stroke="#c9871f" stroke-width="2.500" stroke-linejoin="round"/>
+</svg>

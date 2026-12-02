@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <filter id="sh" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fd16f"/><stop offset="1" stop-color="#5aa84a"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#939db1"/><stop offset="1" stop-color="#6c768c"/></linearGradient>
+    <linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#57b98a"/><stop offset="1" stop-color="#2f9a72"/></linearGradient>
+  </defs>
+  <ellipse cx="128" cy="234" rx="84" ry="8" fill="#1a2233" opacity=".16" filter="url(#sh)"/>
+  <circle cx="128" cy="128" r="98" fill="url(#a)" stroke="#2f6e2c" stroke-width="5" stroke-linejoin="round"/>
+  <!-- calles -->
+  <path d="M92 36.900A98 98 0 0 1 164 36.900V92H219.100A98 98 0 0 1 219.100 164H164V219.100A98 98 0 0 1 92 219.100V164H36.900A98 98 0 0 1 36.900 92H92Z" fill="url(#b)" stroke="#3f475a" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M128 42v14M128 200v14M42 128h14M200 128h14" stroke="#f9cf6b" stroke-width="5" stroke-linecap="round"/>
+  <!-- pasos de cebra -->
+  <g fill="#fff"><rect x="97" y="66" width="14" height="22" rx="3"/><rect x="121" y="66" width="14" height="22" rx="3"/><rect x="145" y="66" width="14" height="22" rx="3"/><rect x="97" y="168" width="14" height="22" rx="3"/><rect x="121" y="168" width="14" height="22" rx="3"/><rect x="145" y="168" width="14" height="22" rx="3"/><rect x="66" y="97" width="22" height="14" rx="3"/><rect x="66" y="121" width="22" height="14" rx="3"/><rect x="66" y="145" width="22" height="14" rx="3"/><rect x="168" y="97" width="22" height="14" rx="3"/><rect x="168" y="121" width="22" height="14" rx="3"/><rect x="168" y="145" width="22" height="14" rx="3"/></g>
+  <!-- árboles -->
+  <g fill="url(#c)" stroke="#1f6a55" stroke-width="4" stroke-linejoin="round"><circle cx="70" cy="70" r="14"/><circle cx="186" cy="70" r="14"/><circle cx="70" cy="186" r="14"/><circle cx="186" cy="186" r="14"/></g>
+  <path d="M44 96a90 90 0 0 1 20-34" stroke="#fff" stroke-linecap="round" fill="none" stroke-width="5" opacity=".4"/>
+  <path d="M216 22q2.500 11.500 14 14q-11.500 2.500-14 14q-2.500-11.500-14-14q11.500-2.500 14-14Z" fill="#f9cf6b" stroke="#c9871f" stroke-width="2.500" stroke-linejoin="round"/>
+</svg>

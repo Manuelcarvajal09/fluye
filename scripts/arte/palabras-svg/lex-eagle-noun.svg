@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <filter id="sh" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c98f66"/><stop offset="1" stop-color="#a56a45"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6ebf2"/></linearGradient>
+    <linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9cf6b"/><stop offset="1" stop-color="#f0ab3c"/></linearGradient>
+  </defs>
+  <ellipse cx="128" cy="230" rx="80" ry="8" fill="#1a2233" opacity=".16" filter="url(#sh)"/>
+  <!-- cuerpo -->
+  <path d="M48 228c-6-46 8-84 38-104h80c28 22 40 58 34 104Z" fill="url(#a)" stroke="#6d3f2a" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M74 190q9 10 18 0M100 190q9 10 18 0M126 190q9 10 18 0M152 190q9 10 18 0M87 208q9 10 18 0M113 208q9 10 18 0M139 208q9 10 18 0M165 208q9 10 18 0" stroke="#6d3f2a" stroke-width="4" fill="none" stroke-linecap="round" opacity=".5"/>
+  <!-- cabeza -->
+  <path d="M66 100c0-34 26-60 60-60s58 26 58 58c0 12-3 22-8 32l-12 30-14-18-12 24-14-22-14 20-12-26c-18-8-32-16-32-38Z" fill="url(#b)" stroke="#5a6578" stroke-width="5" stroke-linejoin="round"/>
+  <!-- pico -->
+  <path d="M166 80c28-8 54 4 60 28 3 12-2 22-10 28 2-14-4-22-18-22h-34Z" fill="url(#c)" stroke="#a8692a" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M170 104h32" stroke="#a8692a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M180 87c8-2 16-1 22 2" stroke="#fff" stroke-linecap="round" fill="none" stroke-width="4" opacity=".7"/>
+  <!-- ojo -->
+  <circle cx="140" cy="90" r="9" fill="#f9cf6b" stroke="#a8692a" stroke-width="3"/><circle cx="141" cy="90" r="4.500" fill="#232a45"/>
+  <path d="M122 72l36 8" stroke="#5a6578" stroke-width="6" stroke-linecap="round"/>
+  <path d="M44 44q2.500 11.500 14 14q-11.500 2.500-14 14q-2.500-11.500-14-14q11.500-2.500 14-14Z" fill="#f9cf6b" stroke="#c9871f" stroke-width="2.500" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <filter id="sh" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6ebf2"/></linearGradient>
+  </defs>
+  <ellipse cx="128" cy="234" rx="64" ry="8" fill="#1a2233" opacity=".16" filter="url(#sh)"/>
+  <ellipse cx="100" cy="72" rx="21" ry="50" transform="rotate(-10 100 72)" fill="url(#a)" stroke="#5a6578" stroke-width="5" stroke-linejoin="round"/>
+  <ellipse cx="156" cy="72" rx="21" ry="50" transform="rotate(10 156 72)" fill="url(#a)" stroke="#5a6578" stroke-width="5" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="76" rx="9" ry="34" transform="rotate(-10 100 72)" fill="#f7a9b8"/>
+  <ellipse cx="156" cy="76" rx="9" ry="34" transform="rotate(10 156 72)" fill="#f7a9b8"/>
+  <ellipse cx="128" cy="156" rx="66" ry="62" fill="url(#a)" stroke="#5a6578" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="102" cy="146" r="7" fill="#2a3040"/>
+  <circle cx="154" cy="146" r="7" fill="#2a3040"/>
+  <circle cx="99.500" cy="143.500" r="2.500" fill="#fff"/>
+  <circle cx="151.500" cy="143.500" r="2.500" fill="#fff"/>
+  <circle cx="86" cy="166" r="9" fill="#f7a9b8" opacity=".6"/>
+  <circle cx="170" cy="166" r="9" fill="#f7a9b8" opacity=".6"/>
+  <path d="M120 162h16l-8 10Z" fill="#ee7f99" stroke="#a8425f" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M128 173v7M128 180c-5 7-13 7-18 2M128 180c5 7 13 7 18 2" stroke="#5a6578" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <path d="M214 62q2.500 11.500 14 14q-11.500 2.500-14 14q-2.500-11.500-14-14q11.500-2.500 14-14Z" fill="#f9cf6b" stroke="#c9871f" stroke-width="2.500" stroke-linejoin="round"/>
+</svg>

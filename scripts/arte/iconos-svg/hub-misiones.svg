@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <filter id="sh" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fd16f"/><stop offset="1" stop-color="#5aa84a"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9a65a"/><stop offset="1" stop-color="#ee7c33"/></linearGradient>
+    <linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9cf6b"/><stop offset="1" stop-color="#f0ab3c"/></linearGradient>
+    <linearGradient id="d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6de"/><stop offset="1" stop-color="#f3dcae"/></linearGradient>
+  </defs>
+  <ellipse cx="128" cy="230" rx="100" ry="8" fill="#1a2233" opacity=".16" filter="url(#sh)"/>
+  <!-- colina -->
+  <path d="M26 210c10-60 50-106 102-106s92 46 102 106c0 4-2 6-6 6H32c-4 0-6-2-6-6Z" fill="url(#a)"/>
+  <path d="M56 176c8-22 20-38 36-48" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".55"/>
+  <!-- camino que sube -->
+  <path d="M76 215C104 196 138 190 132 170C128 156 110 146 124 110L132 110C124 142 152 150 154 172C156 196 132 204 120 215Z" fill="url(#d)" stroke="#a8692a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M26 210c10-60 50-106 102-106s92 46 102 106c0 4-2 6-6 6H32c-4 0-6-2-6-6Z" fill="none" stroke="#2f6e2c" stroke-width="5" stroke-linejoin="round"/>
+  <!-- banderín -->
+  <path d="M128 108V34" stroke="#5a6578" stroke-width="9" stroke-linecap="round"/>
+  <path d="M128 108V34" stroke="#dfe5ee" stroke-width="3.500" stroke-linecap="round"/>
+  <path d="M133 36l70 25-70 25Z" fill="url(#b)" stroke="#a84d1c" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M142 51l22 8" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".65"/>
+  <circle cx="128" cy="30" r="7" fill="url(#c)" stroke="#a8692a" stroke-width="4"/>
+  <path d="M56 46q2.500 11.500 14 14q-11.500 2.500-14 14q-2.500-11.500-14-14q11.500-2.500 14-14Z" fill="#f9cf6b" stroke="#c9871f" stroke-width="2.500" stroke-linejoin="round"/>
+</svg>

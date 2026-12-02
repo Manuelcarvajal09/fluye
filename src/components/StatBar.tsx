@@ -1,8 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { IcoFlame, IcoFlameOff, IcoGem, IcoHeart, IcoShield } from "./Icons";
-import { Logo } from "./Nav";
+import { IcoFlame, IcoFlameOff, IcoGem, IcoHeart, IcoMap, IcoShield } from "./Icons";
 import { onWalletChange, seedWallet, setWallet, useWallet, type Change, type Wallet } from "./wallet";
 
 type Field = "streak" | "gems" | "lives";
@@ -10,10 +9,10 @@ const ICON: Record<Field, (p: { size?: number; className?: string }) => React.Re
 const NAME: Record<Field, [string, string]> = { streak: ["día de racha", "días de racha"], gems: ["gema", "gemas"], lives: ["vida", "vidas"] };
 
 /**
- * Cabecera: isotipo a la izquierda (en móvil) y, pegados a la derecha, racha, gemas y vidas. El tema se cambia en Ajustes.
+ * Cabecera: a la izquierda, tu nivel (abre el mapa completo de tu viaje) y, pegados a la derecha, racha, gemas y vidas.
  * Cada cambio de saldo anima su contador, muestra cuánto cambió y por qué, y las piezas ganadas vuelan hacia él.
  */
-export function StatBar({ wallet: initial, unlimited = false, children }: { wallet: Wallet; unlimited?: boolean; children?: React.ReactNode }) {
+export function StatBar({ wallet: initial, unlimited = false, level, children }: { wallet: Wallet; unlimited?: boolean; level?: string; children?: React.ReactNode }) {
   seedWallet(initial);
   const w = useWallet(initial);
   const sig = JSON.stringify(initial);
@@ -60,9 +59,11 @@ export function StatBar({ wallet: initial, unlimited = false, children }: { wall
   };
   return (
     <div className="statbar">
-      <Link href="/hoy" className="mr-auto flex items-center lg:hidden" aria-label="Fluye, ir a Hoy">
-        <Logo size={34} />
-      </Link>
+      {level && (
+        <Link href="/mapa" className="stat-level mr-auto" aria-label={`Tu nivel: ${level}. Ver todo tu viaje, de A1 a C2`}>
+          <IcoMap size={24} /> {level}
+        </Link>
+      )}
       <div className="flex items-center gap-0.5" role="group" aria-label="Tus contadores">
         {stat("streak", "/progreso", `${w.streak} ${w.streak === 1 ? "día" : "días"} de racha. Ver calendario`, w.streak, "stat-fire")}
         {stat("gems", "/tienda", `${w.gems} gemas. Abrir el armario`, w.gems, "stat-gem")}

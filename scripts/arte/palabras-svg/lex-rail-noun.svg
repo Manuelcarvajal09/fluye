@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <filter id="sh" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c98f66"/><stop offset="1" stop-color="#a56a45"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dfe5ee"/><stop offset="1" stop-color="#aab5c6"/></linearGradient>
+  </defs>
+  <ellipse cx="128" cy="230" rx="90" ry="8" fill="#1a2233" opacity=".16" filter="url(#sh)"/>
+  <!-- durmientes -->
+  <rect x="34" y="196" width="188" height="20" rx="5" fill="url(#a)" stroke="#6d3f2a" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="55" y="156" width="146" height="17" rx="4" fill="url(#a)" stroke="#6d3f2a" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="72" y="121" width="112" height="14" rx="4" fill="url(#a)" stroke="#6d3f2a" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="85" y="92" width="86" height="12" rx="3" fill="url(#a)" stroke="#6d3f2a" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="95" y="67" width="66" height="10" rx="3" fill="url(#a)" stroke="#6d3f2a" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="103" y="46" width="50" height="8" rx="2" fill="url(#a)" stroke="#6d3f2a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- rieles -->
+  <path d="M58 228L110 30h10L80 228Z" fill="url(#b)" stroke="#5a6578" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M198 228L146 30h-10l40 198Z" fill="url(#b)" stroke="#5a6578" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M208 44q2.500 11.500 14 14q-11.500 2.500-14 14q-2.500-11.500-14-14q11.500-2.500 14-14Z" fill="#f9cf6b" stroke="#c9871f" stroke-width="2.500" stroke-linejoin="round"/>
+</svg>

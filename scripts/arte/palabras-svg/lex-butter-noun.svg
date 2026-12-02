@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <filter id="sh" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dfe5ee"/><stop offset="1" stop-color="#aab5c6"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3bd3f"/><stop offset="1" stop-color="#e2a02a"/></linearGradient>
+    <linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6c8"/><stop offset="1" stop-color="#fde58a"/></linearGradient>
+    <linearGradient id="d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde58a"/><stop offset="1" stop-color="#f7c948"/></linearGradient>
+  </defs>
+  <ellipse cx="128" cy="216" rx="96" ry="8" fill="#1a2233" opacity=".16" filter="url(#sh)"/>
+  <!-- plato -->
+  <path d="M28 180h200c0 14-10 22-24 22H52c-14 0-24-8-24-22Z" fill="url(#a)" stroke="#5a6578" stroke-width="5" stroke-linejoin="round"/>
+  <!-- rebanada -->
+  <path d="M60 108l24-28v74l-24 26Z" fill="url(#b)" stroke="#a8692a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M38 108l24-28h22l-24 28Z" fill="url(#c)" stroke="#a8692a" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="38" y="108" width="22" height="72" fill="url(#d)" stroke="#a8692a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- barra -->
+  <path d="M196 106l24-28v74l-24 28Z" fill="url(#b)" stroke="#a8692a" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M96 106l24-28h100l-24 28Z" fill="url(#c)" stroke="#a8692a" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="96" y="106" width="100" height="74" fill="url(#d)" stroke="#a8692a" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M110 120v40" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".7"/>
+  <path d="M128 92h52" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".8"/>
+  <path d="M52 34q2.500 11.500 14 14q-11.500 2.500-14 14q-2.500-11.500-14-14q11.500-2.500 14-14Z" fill="#f9cf6b" stroke="#c9871f" stroke-width="2.500" stroke-linejoin="round"/>
+</svg>

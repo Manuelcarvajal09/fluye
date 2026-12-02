@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <filter id="sh" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9cf6b"/><stop offset="1" stop-color="#f0ab3c"/></linearGradient>
+  </defs>
+  <ellipse cx="128" cy="236" rx="70" ry="8" fill="#1a2233" opacity=".16" filter="url(#sh)"/>
+  <circle cx="128" cy="126" r="90" fill="url(#a)" stroke="#a8692a" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M56 100a78 78 0 0 1 38-46" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".6"/>
+  <!-- cejas -->
+  <path d="M74 100c10-9 24-13 38-12M182 100c-10-9-24-13-38-12" stroke="#a8692a" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <!-- ojos entrecerrados -->
+  <path d="M78 124h40c0 13-9 21-20 21s-20-8-20-21Z" fill="#fff" stroke="#a8692a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M138 124h40c0 13-9 21-20 21s-20-8-20-21Z" fill="#fff" stroke="#a8692a" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="98" cy="131" r="6.500" fill="#232a45"/>
+  <circle cx="158" cy="131" r="6.500" fill="#232a45"/>
+  <path d="M76 124c0-13 10-21 22-21s22 8 22 21Z" fill="#f0ab3c" stroke="#a8692a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M136 124c0-13 10-21 22-21s22 8 22 21Z" fill="#f0ab3c" stroke="#a8692a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- ojeras -->
+  <path d="M84 154c8 5 20 5 28 0M144 154c8 5 20 5 28 0" stroke="#c9871f" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <!-- bostezo -->
+  <ellipse cx="128" cy="182" rx="16" ry="19" fill="#8f2a3a" stroke="#5e1a28" stroke-width="4"/>
+  <path d="M118 190c5-5 15-5 20 0-2 7-18 7-20 0Z" fill="#f0685f"/>
+  <path d="M214 26q2.500 11.500 14 14q-11.500 2.500-14 14q-2.500-11.500-14-14q11.500-2.500 14-14Z" fill="#f9cf6b" stroke="#c9871f" stroke-width="2.500" stroke-linejoin="round"/>
+</svg>

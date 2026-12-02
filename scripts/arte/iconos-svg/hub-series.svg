@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <filter id="sh" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9cf6b"/><stop offset="1" stop-color="#f0ab3c"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#56628a"/><stop offset="1" stop-color="#38405f"/></linearGradient>
+    <linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0685f"/><stop offset="1" stop-color="#dc4046"/></linearGradient>
+    <linearGradient id="d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6de"/><stop offset="1" stop-color="#f3dcae"/></linearGradient>
+  </defs>
+  <ellipse cx="128" cy="234" rx="88" ry="8" fill="#1a2233" opacity=".16" filter="url(#sh)"/>
+  <!-- antenas -->
+  <path d="M128 76L98 36M128 76l30-40" stroke="#5a6578" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <circle cx="98" cy="36" r="9" fill="url(#c)" stroke="#8f2a3a" stroke-width="4"/>
+  <circle cx="158" cy="36" r="9" fill="url(#c)" stroke="#8f2a3a" stroke-width="4"/>
+  <!-- patas -->
+  <path d="M74 204l-8 15M182 204l8 15" stroke="#a8692a" stroke-width="10" stroke-linecap="round"/>
+  <!-- caja -->
+  <rect x="30" y="72" width="196" height="136" rx="24" fill="url(#a)" stroke="#a8692a" stroke-width="5"/>
+  <path d="M52 82h32" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".65"/>
+  <!-- pantalla -->
+  <rect x="48" y="92" width="130" height="98" rx="14" fill="url(#b)" stroke="#232a45" stroke-width="5"/>
+  <path d="M62 116v-4c0-4 3-7 7-7h12" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".55"/>
+  <path d="M100 121v40l35-20Z" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
+  <!-- perillas -->
+  <circle cx="202" cy="118" r="10" fill="url(#d)" stroke="#a8692a" stroke-width="4"/>
+  <circle cx="202" cy="148" r="10" fill="url(#d)" stroke="#a8692a" stroke-width="4"/>
+  <path d="M193 174h18" stroke="#a8692a" stroke-width="4" stroke-linecap="round"/>
+  <path d="M214 26q2.500 11.500 14 14q-11.500 2.500-14 14q-2.500-11.500-14-14q11.500-2.500 14-14Z" fill="#f9cf6b" stroke="#c9871f" stroke-width="2.500" stroke-linejoin="round"/>
+</svg>

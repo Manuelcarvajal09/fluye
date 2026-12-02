@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <filter id="sh" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dfe5ee"/><stop offset="1" stop-color="#aab5c6"/></linearGradient>
+  </defs>
+  <ellipse cx="128" cy="232" rx="66" ry="8" fill="#1a2233" opacity=".16" filter="url(#sh)"/>
+  <path fill-rule="evenodd" d="M128 34a90 90 0 1 0 0 180a90 90 0 1 0 0-180ZM128 110a14 14 0 1 1 0 28a14 14 0 1 1 0-28Z" fill="url(#a)" stroke="#5a6578" stroke-width="5" stroke-linejoin="round"/>
+  <!-- reflejos -->
+  <g fill="none" stroke-width="46">
+  <path d="M71.600 103.500A60 60 0 0 1 107.500 67.600" stroke="#a9dcee" opacity=".9"/>
+  <path d="M107.500 67.600A60 60 0 0 1 133.200 64.200" stroke="#a996ee" opacity=".7"/>
+  <path d="M184.400 144.500A60 60 0 0 1 148.500 180.400" stroke="#f7a9b8" opacity=".85"/>
+  <path d="M148.500 180.400A60 60 0 0 1 122.800 183.800" stroke="#f9cf6b" opacity=".75"/>
+  </g>
+  <circle cx="128" cy="124" r="23" fill="none" stroke="#f4f7fb" stroke-width="14" opacity=".9"/>
+  <circle cx="128" cy="124" r="32" fill="none" stroke="#5a6578" stroke-width="4"/>
+  <circle cx="128" cy="124" r="14" fill="none" stroke="#5a6578" stroke-width="4"/>
+  <circle cx="128" cy="124" r="90" fill="none" stroke="#5a6578" stroke-width="5"/>
+  <path d="M218 30q2.500 11.500 14 14q-11.500 2.500-14 14q-2.500-11.500-14-14q11.500-2.500 14-14Z" fill="#f9cf6b" stroke="#c9871f" stroke-width="2.500" stroke-linejoin="round"/>
+</svg>

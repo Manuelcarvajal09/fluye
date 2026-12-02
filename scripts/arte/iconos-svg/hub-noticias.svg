@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <filter id="sh" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6ebf2"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dfe5ee"/><stop offset="1" stop-color="#aab5c6"/></linearGradient>
+    <linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0685f"/><stop offset="1" stop-color="#dc4046"/></linearGradient>
+  </defs>
+  <ellipse cx="128" cy="232" rx="92" ry="8" fill="#1a2233" opacity=".16" filter="url(#sh)"/>
+  <!-- doblez -->
+  <path d="M62 88H42a10 10 0 0 0-10 10v96a20 20 0 0 0 20 20h10Z" fill="url(#b)" stroke="#5a6578" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M45 106v46" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+  <!-- página -->
+  <path d="M60 52a10 10 0 0 1 10-10h144a10 10 0 0 1 10 10v142a20 20 0 0 1-20 20H52c5 0 8-9 8-20Z" fill="url(#a)" stroke="#5a6578" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M80 68h124" stroke="#56628a" stroke-width="11" stroke-linecap="round"/>
+  <g stroke="#aab5c6" stroke-width="7" stroke-linecap="round"><path d="M176 96h30"/><path d="M176 114h30"/><path d="M176 132h30"/><path d="M176 150h30"/><path d="M176 168h30"/><path d="M80 192h126"/></g>
+  <!-- hoja de maple -->
+  <path transform="translate(118 134) scale(1.150)" d="M0-38l9 16 9-5-4 18 16-8-2 10 10 4-11 12 3 6-25 3-1 16h-8l-1-16-25-3 3-6-11-12 10-4-2-10 16 8-4-18 9 5Z" fill="url(#c)" stroke="#8f2a3a" stroke-width="4.300" stroke-linejoin="round"/>
+  <path d="M38 30q2.500 11.500 14 14q-11.500 2.500-14 14q-2.500-11.500-14-14q11.500-2.500 14-14Z" fill="#f9cf6b" stroke="#c9871f" stroke-width="2.500" stroke-linejoin="round"/>
+</svg>

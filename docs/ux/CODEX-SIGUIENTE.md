@@ -138,3 +138,41 @@ La lista está en el repositorio: docs/ux/vocabulario-ilustraciones.json (299 pa
 
 Orden: K, L, M, N1, N2, N3.
 ```
+
+## Mensaje · Después de la tanda 6 (chat de las mascotas, 1 dic 2026)
+
+```text
+Tanda 6 revisada e integrada: las 576 ilustraciones quedaron muy bien y la colección navideña ya está en la app. Al integrarla tuve que corregir dos cosas; cámbialas de aquí en adelante en las 12 mascotas originales (zorro, gato, perro, castor, oso, panda, búho, conejo, nutria, ciervo, panda rojo, ajolote):
+
+1. Marco de la pose happy. En la app, la base happy de esas 12 no tiene los pies en y = 964: están entre 853 y 936 según la mascota (es la posición de mascotas/<id>/happy/base.png). Dibuja la mascota vestida en happy exactamente encima de su base, con la misma escala y los mismos pies que base.png, y pon en el manifiesto feet[pieza] = feet.base. En las otras siete poses sigue como hasta ahora (pies en 964).
+2. Capas recortadas. Para piezas que ya existen en la app no necesito lower-, top- ni front-: entrega solo whole-<pieza>.png (más ink-<pieza>.png con su caja inkPet en las piezas de cara y cabello). Los recortes los saco yo con la línea de corte que ya usa la app; con un corte distinto se abría un hueco en el cuello al combinar una prenda nueva con un gorro anterior. En las mascotas nuevas (tandas 3, 4 y 5) sí entrega todas las capas, igual que en el dragón.
+
+Siguiente trabajo, en este orden. Detente y avísame al terminar cada tanda:
+
+Tanda 3 · Unicornio (fluye-regeneracion-tanda3.zip)
+Tanda 4 · Mapache (fluye-regeneracion-tanda4.zip)
+Tanda 5 · Tlacuache (fluye-regeneracion-tanda5.zip)
+Mismo formato y manifiesto que la tanda 2 del dragón: reemplazo completo de la mascota, las 61 piezas generables × 8 poses, con todas las capas (whole, lower, top, front, fabric, ink con inkPet, inkWithHat y badges). Van primero porque son las tres mascotas que hoy se venden sin poder vestirse. Cuida esto:
+- Unicornio: los gorros van centrados sobre la cabeza, con el cuerno saliendo por delante o a través (antes quedaban corridos a un lado, flotando junto al cuerno).
+- Mapache: los lentes llevan un borde claro para que se vean sobre el antifaz oscuro.
+- En las tres: mangas siguiendo el brazo de cada pose (sin manga doble), alas, cola y orejas por fuera o por dentro según la anatomía.
+
+Tanda 7 · Mangas en las 12 originales (fluye-regeneracion-tanda7.zip)
+Revisa las 13 prendas de cuerpo en las 8 poses y regenera solo las que muestren manga doble o brazo y manga a la vez. Entrega solo whole-<prenda>.png de las que cambies, con la lista en el LEEME.md.
+
+Tanda 8 · Lentes y cabello en las 12 originales (fluye-regeneracion-tanda8.zip)
+Las 9 piezas de cara anteriores (glasses, jardin-21…jardin-28) y las 9 de cabello anteriores (flower, jardin-41…jardin-48) × 8 poses, como whole- + ink- con inkPet.
+
+Al final, o si te sobra cuota entre tandas, arte de interfaz sin mascotas:
+
+Tanda O · Cabeceras de sección que faltan (fluye-arte-O.zip)
+Mismo formato exacto que content/ux-art/cab-*.svg del repositorio (tanda L): SVG de 1200 × 360 para escritorio y 780 × 360 para móvil, motivo dentro del recorte central, lado izquierdo libre para el título, capas animables como <g id> con su comentario «origen: x,y», y versión oscura de cada una. Seis cabeceras:
+  cab-conversaciones (dos globos de diálogo, una mesa de café con dos tazas),
+  cab-series (televisor, sillón, palomitas),
+  cab-gramatica (bloques de construcción que encajan, regla y lápiz),
+  cab-misiones (banderines sobre un camino que cruza una ciudad pequeña),
+  cab-viaje (seis islas pequeñas unidas por una ruta punteada, de la playa a la cumbre nevada),
+  cab-corrige (hoja con marcas de corrección, lápiz y goma).
+
+No hagas iconos de menú ni más ilustraciones de vocabulario: eso ya se dibuja con código en el repositorio (scripts/arte/palabras-svg y scripts/arte/iconos-svg).
+```

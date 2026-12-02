@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <filter id="sh" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0685f"/><stop offset="1" stop-color="#dc4046"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a996ee"/><stop offset="1" stop-color="#7f69d9"/></linearGradient>
+    <linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8f6fc"/><stop offset="1" stop-color="#dedaec"/></linearGradient>
+    <linearGradient id="d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#56628a"/><stop offset="1" stop-color="#38405f"/></linearGradient>
+  </defs>
+  <ellipse cx="128" cy="230" rx="86" ry="8" fill="#1a2233" opacity=".16" filter="url(#sh)"/>
+  <!-- capa -->
+  <path d="M36 226L54 104l52 62h44l52-62 18 122Z" fill="url(#a)" stroke="#8f2a3a" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M62 228c0-32 26-50 66-50s66 18 66 50Z" fill="url(#b)" stroke="#4b3b96" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M128 194l-20-11v22ZM128 194l20-11v22Z" fill="url(#a)" stroke="#8f2a3a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- cabeza -->
+  <path d="M76 104l-16-20 6 38ZM180 104l16-20-6 38Z" fill="url(#c)" stroke="#5a6578" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="128" cy="116" r="56" fill="url(#c)" stroke="#5a6578" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M72 116c-6-42 18-64 56-64s62 22 56 64c-8-24-22-36-38-38l-18 22-18-22c-16 2-30 14-38 38Z" fill="url(#d)" stroke="#232a45" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M92 76c6-8 14-12 24-14" stroke="#fff" stroke-linecap="round" fill="none" stroke-width="4" opacity=".4"/>
+  <circle cx="100" cy="140" r="8" fill="#f0685f" opacity=".3"/><circle cx="156" cy="140" r="8" fill="#f0685f" opacity=".3"/>
+  <circle cx="108" cy="124" r="6" fill="#232a45"/><circle cx="148" cy="124" r="6" fill="#232a45"/>
+  <circle cx="106.500" cy="122.500" r="2" fill="#fff"/><circle cx="146.500" cy="122.500" r="2" fill="#fff"/>
+  <path d="M116 146l4 12 5-10ZM140 146l-4 12-5-10Z" fill="#fff" stroke="#5a6578" stroke-width="2.500" stroke-linejoin="round"/>
+  <path d="M110 144q18 12 36 0" stroke="#8f2a3a" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <path d="M216 40q2.500 11.500 14 14q-11.500 2.500-14 14q-2.500-11.500-14-14q11.500-2.500 14-14Z" fill="#f9cf6b" stroke="#c9871f" stroke-width="2.500" stroke-linejoin="round"/>
+</svg>

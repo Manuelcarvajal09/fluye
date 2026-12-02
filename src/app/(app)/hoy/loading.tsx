@@ -1,21 +1,19 @@
-import { Skel, SkelGrid, SkelHeader } from "@/components/Loader";
+import { Skel, SkelGrid } from "@/components/Loader";
 
-/** Espera de Hoy: misma estructura que la página (meta, misión, accesos y columna lateral). */
+/** Espera de Inicio: misma estructura que la página (lo que sigue, tres datos del día, el camino y la columna lateral). */
 export default function Loading() {
   return (
     <Skel>
-      <SkelHeader />
-      <div className="grid gap-5 lg:grid-cols-12 lg:gap-6" aria-hidden>
-        <div className="flex flex-col gap-5 lg:col-span-8">
-          <div className="skel h-80 max-lg:order-1" />
-          <div className="skel h-36 max-lg:order-2" />
-          <div className="max-lg:order-3">
-            <SkelGrid n={4} h="h-36" cols="grid-cols-2 sm:grid-cols-4" />
-          </div>
+      <div className="grid gap-6 lg:grid-cols-12 lg:gap-8" aria-hidden>
+        <div className="flex flex-col gap-5 lg:col-span-7">
+          <div className="skel h-56" />
+          <SkelGrid n={3} h="h-18" cols="grid-cols-3" />
+          <div className="skel h-10 w-40" />
+          <div className="skel h-96" />
         </div>
-        <div className="flex flex-col gap-5 lg:col-span-4">
+        <div className="flex flex-col gap-5 lg:col-span-5">
           <div className="skel h-40" />
-          <div className="skel h-48" />
+          <div className="skel h-56" />
         </div>
       </div>
     </Skel>

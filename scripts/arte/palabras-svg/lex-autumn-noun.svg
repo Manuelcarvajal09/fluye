@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <filter id="sh" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0685f"/><stop offset="1" stop-color="#dc4046"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9cf6b"/><stop offset="1" stop-color="#f0ab3c"/></linearGradient>
+    <linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9a65a"/><stop offset="1" stop-color="#ee7c33"/></linearGradient>
+  </defs>
+  <ellipse cx="128" cy="234" rx="70" ry="8" fill="#1a2233" opacity=".16" filter="url(#sh)"/>
+  <g transform="translate(128 208) rotate(-48) scale(.85)"><path d="M0 0V-28" stroke="#8f2a3a" stroke-width="7.1" stroke-linecap="round"/><path d="M0 -150C36 -122 42 -70 0 -24C-42 -70 -36 -122 0 -150Z" fill="url(#a)" stroke="#8f2a3a" stroke-width="5.9" stroke-linejoin="round"/><path d="M0 -32V-126M0 -62l17-15M0 -62l-17-15M0 -94l14-13M0 -94l-14-13" stroke="#8f2a3a" stroke-width="4.1" stroke-linecap="round" fill="none" opacity=".6"/><path d="M-16 -92c2-13 6-23 12-31" stroke="#fff" stroke-width="5.3" stroke-linecap="round" fill="none" opacity=".55"/></g>
+  <g transform="translate(128 208) rotate(48) scale(.85)"><path d="M0 0V-28" stroke="#a8692a" stroke-width="7.1" stroke-linecap="round"/><path d="M0 -150C36 -122 42 -70 0 -24C-42 -70 -36 -122 0 -150Z" fill="url(#b)" stroke="#a8692a" stroke-width="5.9" stroke-linejoin="round"/><path d="M0 -32V-126M0 -62l17-15M0 -62l-17-15M0 -94l14-13M0 -94l-14-13" stroke="#a8692a" stroke-width="4.1" stroke-linecap="round" fill="none" opacity=".6"/><path d="M-16 -92c2-13 6-23 12-31" stroke="#fff" stroke-width="5.3" stroke-linecap="round" fill="none" opacity=".55"/></g>
+  <g transform="translate(128 212) scale(1.15)"><path d="M0 0V-28" stroke="#a84d1c" stroke-width="5.2" stroke-linecap="round"/><path d="M0 -150C36 -122 42 -70 0 -24C-42 -70 -36 -122 0 -150Z" fill="url(#c)" stroke="#a84d1c" stroke-width="4.3" stroke-linejoin="round"/><path d="M0 -32V-126M0 -62l17-15M0 -62l-17-15M0 -94l14-13M0 -94l-14-13" stroke="#a84d1c" stroke-width="3.0" stroke-linecap="round" fill="none" opacity=".6"/><path d="M-16 -92c2-13 6-23 12-31" stroke="#fff" stroke-width="3.9" stroke-linecap="round" fill="none" opacity=".55"/></g>
+  <path d="M206 40q2.500 11.500 14 14q-11.500 2.500-14 14q-2.500-11.500-14-14q11.500-2.500 14-14Z" fill="#f9cf6b" stroke="#c9871f" stroke-width="2.500" stroke-linejoin="round"/>
+</svg>

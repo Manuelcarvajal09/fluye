@@ -267,7 +267,7 @@ function ResultView({ result, questions }: { result: Result; questions: PublicQ[
       )}
       <div className="flex gap-3">
         <Link href="/hoy" className="btn btn-primary grow">
-          Ir a Hoy
+          Ir al inicio
         </Link>
         <Link href="/practicar/gramatica" className="btn btn-ghost grow">
           Repasar gramática

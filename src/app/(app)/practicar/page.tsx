@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { eq } from "drizzle-orm";
-import { Briefcase, ClipboardCheck, MessagesSquare, PenLine, BookMarked, Tv, Quote, GraduationCap } from "lucide-react";
+import { ArrowLeft, Briefcase, ClipboardCheck, MessagesSquare, PenLine, BookMarked, Tv, Quote, GraduationCap } from "lucide-react";
 import { db, schema } from "@/db";
 import { requireProfile, settingsOf } from "@/lib/user";
 import { ITEMS, ROLEPLAYS, ROUTES, TENSES, ERRORS, PLACEMENT } from "@/lib/content";
 import { AREA_LABEL } from "@/lib/areas";
 
-export const metadata = { title: "Practicar" };
+export const metadata = { title: "Conversaciones" };
 
 export default async function Practice() {
   const profile = await requireProfile();
@@ -20,11 +20,16 @@ export default async function Practice() {
 
   return (
     <div className="flex flex-col gap-6">
+      <Link href="/explorar" className="flex w-fit items-center gap-1 font-bold text-muted hover:text-text">
+        <ArrowLeft size={18} aria-hidden /> Practicar
+      </Link>
       <header>
-        <h1 className="text-3xl font-black">Practicar</h1>
-        <p className="text-muted">Usar el inglés de verdad: conversaciones, corrección de errores y gramática en contexto.</p>
+        <h1 className="text-3xl font-black">Conversaciones</h1>
+        <p className="text-muted">El personaje te habla; respondes hablando o escribiendo. Recibes corrección, versión natural y un resumen. Evaluación por reglas (no es un chat con IA).</p>
       </header>
 
+      <div className="order-last flex flex-col gap-3">
+        <h2 className="eyebrow text-muted">También para hablar y escribir</h2>
       <div className="stagger grid gap-4 sm:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-5">
         <Tile href="/practicar/entrevistas" icon={<Briefcase size={24} aria-hidden />} title="Entrevistas de trabajo" text={`${interviewRoutes} puestos (soporte TI, implementación, desarrollo, marketing, clientes, laboratorio, inventarios) en 3 dificultades`} highlight />
         <Tile href="/practicar/test" icon={<ClipboardCheck size={24} aria-hidden />} title="Test de nivel completo" text={placement ? `Último: ${placement.level} (${Math.round((placement.score / placement.total) * 100)}%). Repítelo cuando quieras.` : `${PLACEMENT.length} preguntas · ≈35 min · A1–C1`} highlight={!placement} />
@@ -34,12 +39,12 @@ export default async function Practice() {
         <Tile href="/biblioteca?type=contraction" icon={<Quote size={24} aria-hidden />} title="Contracciones" text={`${conCount} formas como wanna, gonna, gotta: qué significan y cuándo usarlas`} />
         <Tile href="/biblioteca?tag=tv" icon={<Tv size={24} aria-hidden />} title="Phrasal verbs de series" text={`${tvCount} de los más frecuentes en series y películas`} />
       </div>
+      </div>
 
       <section>
-        <h2 className="mb-1 flex items-center gap-2 text-xl font-black">
-          <MessagesSquare size={22} className="text-accent" aria-hidden /> Conversaciones guiadas
+        <h2 className="mb-3 flex items-center gap-2 text-xl font-black">
+          <MessagesSquare size={22} className="text-accent" aria-hidden /> {roleplays.length} situaciones
         </h2>
-        <p className="mb-3 text-sm text-muted">El personaje te habla; respondes hablando o escribiendo. Recibes corrección, versión natural y un resumen. Evaluación por reglas (no es un chat con IA).</p>
         <ul className="stagger grid gap-3 sm:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4">
           {roleplays.map((r) => (
             <li key={r.id}>

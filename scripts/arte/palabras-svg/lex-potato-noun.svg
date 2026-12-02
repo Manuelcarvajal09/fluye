@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <filter id="sh" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6c08f"/><stop offset="1" stop-color="#c8975f"/></linearGradient>
+  </defs>
+  <ellipse cx="128" cy="226" rx="76" ry="8" fill="#1a2233" opacity=".16" filter="url(#sh)"/>
+  <path d="M40 150c-12-44 20-88 66-98 48-10 98 10 108 54 8 40-18 82-62 96-46 14-100-8-112-52Z" fill="url(#a)" stroke="#7a4f2a" stroke-width="5" stroke-linejoin="round"/>
+  <g fill="#8a5a3a" opacity=".7"><ellipse cx="98" cy="98" rx="7" ry="5"/><ellipse cx="152" cy="84" rx="6" ry="4"/><ellipse cx="176" cy="140" rx="7" ry="5"/><ellipse cx="118" cy="162" rx="6" ry="4"/><ellipse cx="72" cy="144" rx="5" ry="4"/></g>
+  <path d="M128 122q8 5 16 0M150 176q7 4 14 0" stroke="#8a5a3a" stroke-width="3.500" stroke-linecap="round" fill="none" opacity=".7"/>
+  <path d="M60 118c4-18 16-34 32-42" stroke="#fff" stroke-linecap="round" fill="none" stroke-width="6" opacity=".6"/>
+  <path d="M220 30q2.500 11.500 14 14q-11.500 2.500-14 14q-2.500-11.500-14-14q11.500-2.500 14-14Z" fill="#f9cf6b" stroke="#c9871f" stroke-width="2.500" stroke-linejoin="round"/>
+</svg>

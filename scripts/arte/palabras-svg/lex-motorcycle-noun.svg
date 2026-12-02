@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <filter id="sh" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dfe5ee"/><stop offset="1" stop-color="#aab5c6"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9cf6b"/><stop offset="1" stop-color="#f0ab3c"/></linearGradient>
+    <linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0685f"/><stop offset="1" stop-color="#dc4046"/></linearGradient>
+    <linearGradient id="d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c98f66"/><stop offset="1" stop-color="#a56a45"/></linearGradient>
+  </defs>
+  <ellipse cx="128" cy="226" rx="98" ry="8" fill="#1a2233" opacity=".16" filter="url(#sh)"/>
+  <!-- salpicadera -->
+  <path d="M28 158c6-26 28-40 54-36" stroke="#8f2a3a" stroke-width="16" fill="none" stroke-linecap="round"/>
+  <path d="M28 158c6-26 28-40 54-36" stroke="#e6545a" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <!-- ruedas -->
+  <circle cx="62" cy="176" r="38" fill="#6b7791" stroke="#38405f" stroke-width="5"/><circle cx="62" cy="176" r="19" fill="url(#a)" stroke="#5a6578" stroke-width="4" stroke-linejoin="round"/><circle cx="62" cy="176" r="5" fill="#5a6578"/>
+  <circle cx="194" cy="176" r="38" fill="#6b7791" stroke="#38405f" stroke-width="5"/><circle cx="194" cy="176" r="19" fill="url(#a)" stroke="#5a6578" stroke-width="4" stroke-linejoin="round"/><circle cx="194" cy="176" r="5" fill="#5a6578"/>
+  <!-- escape y motor -->
+  <path d="M40 198h74" stroke="#5a6578" stroke-width="15" stroke-linecap="round"/>
+  <path d="M40 198h74" stroke="#dfe5ee" stroke-width="6" stroke-linecap="round"/>
+  <rect x="102" y="142" width="54" height="46" rx="10" fill="url(#a)" stroke="#5a6578" stroke-width="5" stroke-linejoin="round"/>
+  <!-- horquilla y manubrio -->
+  <path d="M194 176L168 92M152 86h30" stroke="#5a6578" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M194 176L168 92M152 86h30" stroke="#dfe5ee" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="186" cy="112" r="11" fill="url(#b)" stroke="#a8692a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- tanque y asiento -->
+  <path d="M108 130c4-24 44-30 64-10l8 26c-24 9-52 9-76 0Z" fill="url(#c)" stroke="#8f2a3a" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M120 122c8-8 20-10 32-8" stroke="#fff" stroke-linecap="round" fill="none" stroke-width="5" opacity=".65"/>
+  <path d="M60 108h48c8 0 12 6 12 14v4H74c-8 0-14-8-14-18Z" fill="url(#d)" stroke="#6d3f2a" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M52 60q2.500 11.500 14 14q-11.500 2.500-14 14q-2.500-11.500-14-14q11.500-2.500 14-14Z" fill="#f9cf6b" stroke="#c9871f" stroke-width="2.500" stroke-linejoin="round"/>
+</svg>

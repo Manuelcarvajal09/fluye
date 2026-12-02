@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <filter id="sh" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#57b98a"/><stop offset="1" stop-color="#2f9a72"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9a65a"/><stop offset="1" stop-color="#ee7c33"/></linearGradient>
+    <linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6aa6ee"/><stop offset="1" stop-color="#3f78d0"/></linearGradient>
+    <linearGradient id="d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c98f66"/><stop offset="1" stop-color="#a56a45"/></linearGradient>
+    <linearGradient id="e" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6de"/><stop offset="1" stop-color="#f3dcae"/></linearGradient>
+    <linearGradient id="f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9cf6b"/><stop offset="1" stop-color="#f0ab3c"/></linearGradient>
+  </defs>
+  <ellipse cx="128" cy="232" rx="98" ry="8" fill="#1a2233" opacity=".16" filter="url(#sh)"/>
+  <!-- estante -->
+  <rect x="28" y="196" width="200" height="20" rx="7" fill="url(#d)" stroke="#6d3f2a" stroke-width="5"/>
+  <!-- libros -->
+  <rect x="52" y="56" width="48" height="140" rx="6" fill="url(#a)" stroke="#1f6a55" stroke-width="5"/>
+  <rect x="52" y="78" width="48" height="16" fill="url(#e)" stroke="#1f6a55" stroke-width="4"/>
+  <path d="M54 172h44" stroke="#1f6a55" stroke-width="4"/>
+  <path d="M63 108v44" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+  <rect x="100" y="86" width="40" height="110" rx="6" fill="url(#b)" stroke="#a84d1c" stroke-width="5"/>
+  <rect x="100" y="106" width="40" height="14" fill="url(#e)" stroke="#a84d1c" stroke-width="4"/>
+  <path d="M110 134v38" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+  <g transform="rotate(-12 164 196)">
+    <rect x="164" y="68" width="44" height="128" rx="6" fill="url(#c)" stroke="#27478a" stroke-width="5"/>
+    <rect x="164" y="90" width="44" height="16" fill="url(#f)" stroke="#27478a" stroke-width="4"/>
+    <path d="M166 172h40" stroke="#27478a" stroke-width="4"/>
+    <path d="M175 120v36" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+  </g>
+  <path d="M216 28q2.500 11.500 14 14q-11.500 2.500-14 14q-2.500-11.500-14-14q11.500-2.500 14-14Z" fill="#f9cf6b" stroke="#c9871f" stroke-width="2.500" stroke-linejoin="round"/>
+</svg>

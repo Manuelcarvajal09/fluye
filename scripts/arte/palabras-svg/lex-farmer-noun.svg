@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <filter id="sh" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0685f"/><stop offset="1" stop-color="#dc4046"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6aa6ee"/><stop offset="1" stop-color="#3f78d0"/></linearGradient>
+    <linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9cf6b"/><stop offset="1" stop-color="#f0ab3c"/></linearGradient>
+  </defs>
+  <ellipse cx="124" cy="230" rx="84" ry="8" fill="#1a2233" opacity=".16" filter="url(#sh)"/>
+  <!-- horca -->
+  <path d="M208 78v148" stroke="#6d3f2a" stroke-width="11" stroke-linecap="round"/>
+  <path d="M208 78v148" stroke="#c98f66" stroke-width="5" stroke-linecap="round"/>
+  <path d="M190 38v26c0 8 6 14 14 14h8c8 0 14-6 14-14V38M208 38v40" stroke="#5a6578" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <!-- camisa y overol -->
+  <path d="M44 226c0-36 28-58 72-58s72 22 72 58Z" fill="url(#a)" stroke="#8f2a3a" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M84 226v-30l-8-22 12-4 10 22h36l10-22 12 4-8 22v30Z" fill="url(#b)" stroke="#27478a" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="93" cy="202" r="4" fill="#f9cf6b"/><circle cx="139" cy="202" r="4" fill="#f9cf6b"/>
+  <!-- cabeza -->
+  <circle cx="116" cy="118" r="46" fill="#d99a6c" stroke="#8f5a36" stroke-width="5"/>
+  <circle cx="92" cy="136" r="8" fill="#f0685f" opacity=".35"/><circle cx="140" cy="136" r="8" fill="#f0685f" opacity=".35"/>
+  <circle cx="100" cy="122" r="5" fill="#232a45"/><circle cx="132" cy="122" r="5" fill="#232a45"/>
+  <path d="M102 138q14 12 28 0" stroke="#6d3f2a" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <!-- sombrero de paja -->
+  <ellipse cx="116" cy="86" rx="78" ry="17" fill="url(#c)" stroke="#a8692a" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M78 86c0-36 14-56 38-56s38 20 38 56c-24 8-52 8-76 0Z" fill="url(#c)" stroke="#a8692a" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M80 73c24 7 48 7 72 0" stroke="#dc4046" stroke-width="9" fill="none"/>
+  <path d="M92 54c4-8 10-13 17-15" stroke="#fff" stroke-linecap="round" fill="none" stroke-width="5" opacity=".7"/>
+  <path d="M40 24q2.500 11.500 14 14q-11.500 2.500-14 14q-2.500-11.500-14-14q11.500-2.500 14-14Z" fill="#f9cf6b" stroke="#c9871f" stroke-width="2.500" stroke-linejoin="round"/>
+</svg>

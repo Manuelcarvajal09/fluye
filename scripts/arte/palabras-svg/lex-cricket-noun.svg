@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <filter id="sh" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c98f66"/><stop offset="1" stop-color="#a56a45"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a6a48"/><stop offset="1" stop-color="#74482f"/></linearGradient>
+  </defs>
+  <ellipse cx="128" cy="236" rx="84" ry="8" fill="#1a2233" opacity=".16" filter="url(#sh)"/>
+  <!-- antenas -->
+  <path d="M196 110C190 70 160 46 116 42M204 108c0-38-18-64-46-78" stroke="#6d3f2a" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <!-- patas delanteras -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M170 172l-6 32 14 12M142 178l-8 28 12 12" stroke="#6d3f2a" stroke-width="10"/>
+    <path d="M170 172l-6 32 14 12M142 178l-8 28 12 12" stroke="#c98f66" stroke-width="4"/>
+  </g>
+  <!-- cuerpo -->
+  <path d="M40 160c10-24 40-36 84-36 30 0 54 8 70 22 6 6 4 16-4 20-20 12-48 18-80 18-34 0-58-8-70-24Z" fill="url(#a)" stroke="#6d3f2a" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M56 152c20-18 50-26 88-24-10 20-42 32-88 24Z" fill="url(#b)" stroke="#47281b" stroke-width="4" stroke-linejoin="round"/>
+  <!-- cabeza -->
+  <circle cx="196" cy="136" r="28" fill="url(#a)" stroke="#6d3f2a" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M176 128c2-7 7-12 14-14" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".6"/>
+  <circle cx="205" cy="128" r="9" fill="#fff" stroke="#6d3f2a" stroke-width="3"/>
+  <circle cx="207" cy="129" r="4" fill="#232a45"/>
+  <path d="M194 152c6 4 14 2 18-4" stroke="#6d3f2a" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <!-- pata trasera -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M70 92L52 210H34" stroke="#6d3f2a" stroke-width="11"/>
+    <path d="M70 92L52 210H34" stroke="#c98f66" stroke-width="4"/>
+    <path d="M114 164L70 92" stroke="#6d3f2a" stroke-width="24"/>
+    <path d="M114 164L70 92" stroke="#c98f66" stroke-width="14"/>
+  </g>
+  <!-- nota -->
+  <path d="M46 34v30M46 34c8 2 13 7 15 14" stroke="#4b3b96" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <ellipse cx="39" cy="66" rx="9" ry="7" fill="#7f69d9" stroke="#4b3b96" stroke-width="4" transform="rotate(-20 39 66)"/>
+  <path d="M216 28q2.500 11.500 14 14q-11.500 2.500-14 14q-2.500-11.500-14-14q11.500-2.500 14-14Z" fill="#f9cf6b" stroke="#c9871f" stroke-width="2.500" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <filter id="sh" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6aa6ee"/><stop offset="1" stop-color="#3f78d0"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9cf6b"/><stop offset="1" stop-color="#f0ab3c"/></linearGradient>
+    <linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dfe5ee"/><stop offset="1" stop-color="#aab5c6"/></linearGradient>
+    <linearGradient id="d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6ebf2"/></linearGradient>
+  </defs>
+  <ellipse cx="128" cy="238" rx="90" ry="8" fill="#1a2233" opacity=".16" filter="url(#sh)"/>
+  <g transform="translate(-6 0)">
+    <!-- moño -->
+    <path d="M112 84c-12-14-18-28-14-40 14 0 22 8 30 20 8-12 16-20 30-20 4 12-2 26-14 40Z" fill="url(#a)" stroke="#27478a" stroke-width="5" stroke-linejoin="round"/>
+    <!-- bolsa -->
+    <path d="M128 80c-16 0-26 8-34 18-22 26-48 52-48 86 0 26 24 36 82 36s82-10 82-36c0-34-26-60-48-86-8-10-18-18-34-18Z" fill="url(#a)" stroke="#27478a" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M110 106c-10 16-18 32-22 50M148 108c8 14 14 28 18 44M128 112v36" stroke="#27478a" stroke-width="4" stroke-linecap="round" fill="none" opacity=".5"/>
+    <path d="M68 166c2-16 10-30 20-42" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".5"/>
+    <rect x="106" y="74" width="44" height="16" rx="8" fill="url(#b)" stroke="#a8692a" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+  <!-- lata -->
+  <rect x="184" y="176" width="42" height="46" rx="6" fill="url(#c)" stroke="#5a6578" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M186 190h38M186 206h38" stroke="#5a6578" stroke-width="3" opacity=".6"/>
+  <ellipse cx="205" cy="166" rx="20" ry="8" transform="rotate(-24 205 166)" fill="url(#c)" stroke="#5a6578" stroke-width="4" stroke-linejoin="round"/>
+  <!-- bola de papel -->
+  <path d="M30 204c-2-10 6-18 14-18 4-6 14-6 18 0 8 2 12 10 8 18 4 8-2 16-10 16-6 6-16 4-20 0-8 0-12-8-10-16Z" fill="url(#d)" stroke="#5a6578" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M44 196l8 8-8 8M58 196l-4 10" stroke="#aab5c6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M206 44q2.500 11.500 14 14q-11.500 2.500-14 14q-2.500-11.500-14-14q11.500-2.500 14-14Z" fill="#f9cf6b" stroke="#c9871f" stroke-width="2.500" stroke-linejoin="round"/>
+</svg>

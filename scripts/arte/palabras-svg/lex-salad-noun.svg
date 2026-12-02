@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <filter id="sh" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fd16f"/><stop offset="1" stop-color="#5aa84a"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0685f"/><stop offset="1" stop-color="#dc4046"/></linearGradient>
+    <linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c98f66"/><stop offset="1" stop-color="#a56a45"/></linearGradient>
+  </defs>
+  <ellipse cx="128" cy="230" rx="86" ry="8" fill="#1a2233" opacity=".16" filter="url(#sh)"/>
+  <!-- lechuga -->
+  <path d="M44 136c-10-26 6-48 28-46 2-24 28-36 46-22 12-18 42-18 54 0 18-12 42 2 42 24 14 2 10 30-2 44Z" fill="url(#a)" stroke="#2f6e2c" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M74 98c4 10 4 20 0 30M120 72c-2 12 0 22 6 30M178 74c-4 12-4 22 2 32" stroke="#2f6e2c" stroke-width="3.500" fill="none" stroke-linecap="round" opacity=".5"/>
+  <!-- jitomate y pepino -->
+  <circle cx="136" cy="102" r="19" fill="#d3f0b4" stroke="#2f6e2c" stroke-width="4"/><circle cx="136" cy="102" r="9" fill="#f1fbe2"/>
+  <circle cx="96" cy="118" r="20" fill="url(#b)" stroke="#8f2a3a" stroke-width="4" stroke-linejoin="round"/><path d="M87 112c2-4 5-7 9-8" stroke="#fff" stroke-linecap="round" fill="none" stroke-width="3.500" opacity=".75"/>
+  <circle cx="174" cy="120" r="18" fill="url(#b)" stroke="#8f2a3a" stroke-width="4" stroke-linejoin="round"/><path d="M166 114c2-4 5-6 8-7" stroke="#fff" stroke-linecap="round" fill="none" stroke-width="3.500" opacity=".75"/>
+  <!-- tazón -->
+  <path d="M32 134h192c0 50-36 86-96 86s-96-36-96-86Z" fill="url(#c)" stroke="#6d3f2a" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M52 158c6 22 20 38 38 48" stroke="#fff" stroke-linecap="round" fill="none" stroke-width="6" opacity=".4"/>
+  <rect x="26" y="126" width="204" height="18" rx="9" fill="url(#c)" stroke="#6d3f2a" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M220 34q2.500 11.500 14 14q-11.500 2.500-14 14q-2.500-11.500-14-14q11.500-2.500 14-14Z" fill="#f9cf6b" stroke="#c9871f" stroke-width="2.500" stroke-linejoin="round"/>
+</svg>

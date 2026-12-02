@@ -2,32 +2,38 @@
 import { Fragment, type ComponentType } from "react";
 import Link, { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
-import { MapIcon, Play } from "lucide-react";
+import { Repeat2 } from "lucide-react";
 import { MyMascot, useLook } from "./Coach";
-import { IcoBook, IcoCards, IcoChart, IcoCompass, IcoGem, IcoHome, IcoJournal, IcoMic, IcoPeople, IcoShop } from "./Icons";
+import { IcoBook, IcoChart, IcoCompass, IcoGem, IcoHome, IcoPeople, IcoShop } from "./Icons";
 
 type Ico = ComponentType<{ size?: number; className?: string }>;
 type Section = { href: string; label: string; icon: Ico; match: string[]; group?: string };
 
-/** Escritorio: cada sección con su icono ilustrado. La acción principal sigue siendo una sola: Estudiar. */
+/**
+ * Tres lugares, tres preguntas (igual en móvil y escritorio):
+ *  - Inicio: «¿qué sigue?» → tu camino, con un solo botón para continuar.
+ *  - Practicar: «¿qué más puedo hacer?» → todo lo demás, ordenado por habilidad.
+ *  - Repasar (botón): «¿qué me toca recordar?» → lo pendiente de hoy, sin nada nuevo.
+ */
+const PRACTICE = ["/explorar", "/rutas", "/practicar", "/musica", "/series", "/sonidos", "/ritmo", "/lecturas", "/noticias", "/diario", "/palabras"];
+/** Escritorio: cada sección con su icono ilustrado. */
 const SIDE: Section[] = [
-  { href: "/hoy", label: "Hoy", icon: IcoHome, match: ["/hoy"], group: "Aprender" },
-  { href: "/mapa", label: "Tu viaje", icon: MapIcon, match: ["/mapa"] },
-  { href: "/explorar", label: "Explorar", icon: IcoCompass, match: ["/explorar", "/rutas", "/practicar", "/musica"] },
-  { href: "/repaso", label: "Repaso", icon: IcoCards, match: ["/repaso"] },
+  { href: "/hoy", label: "Inicio", icon: IcoHome, match: ["/hoy", "/mapa"], group: "Aprender" },
+  { href: "/explorar", label: "Practicar", icon: IcoCompass, match: PRACTICE },
   { href: "/biblioteca", label: "Biblioteca", icon: IcoBook, match: ["/biblioteca"] },
-  { href: "/sonidos", label: "Pronunciación", icon: IcoMic, match: ["/sonidos", "/ritmo"] },
-  { href: "/progreso", label: "Progreso", icon: IcoChart, match: ["/progreso"], group: "Tú" },
-  { href: "/diario", label: "Diario", icon: IcoJournal, match: ["/diario"] },
-  { href: "/amigos", label: "Amigos", icon: IcoPeople, match: ["/amigos"] },
+  { href: "/amigos", label: "Amigos", icon: IcoPeople, match: ["/amigos", "/ligas"], group: "Tú" },
+  { href: "/progreso", label: "Progreso", icon: IcoChart, match: ["/progreso"] },
   { href: "/tienda", label: "Armario", icon: IcoShop, match: ["/tienda"] },
 ];
-/** Móvil: cuatro destinos + Estudiar al centro. Progreso, Armario y Ajustes viven en Perfil (y en los contadores de arriba). */
+/** Móvil: cuatro destinos + Repasar al centro. Progreso, Armario y Ajustes viven en Perfil (y en los contadores de arriba). */
 const TABS: Section[] = [
-  { href: "/hoy", label: "Hoy", icon: IcoHome, match: ["/hoy"] },
-  { href: "/explorar", label: "Explorar", icon: IcoCompass, match: ["/explorar", "/mapa", "/rutas", "/biblioteca", "/practicar", "/sonidos", "/ritmo", "/repaso", "/musica"] },
-  { href: "/amigos", label: "Amigos", icon: IcoPeople, match: ["/amigos"] },
+  { href: "/hoy", label: "Inicio", icon: IcoHome, match: ["/hoy", "/mapa"] },
+  { href: "/explorar", label: "Practicar", icon: IcoCompass, match: [...PRACTICE, "/biblioteca", "/repaso"] },
+  { href: "/amigos", label: "Amigos", icon: IcoPeople, match: ["/amigos", "/ligas"] },
 ];
+/** Con repasos pendientes, el botón abre directo la sesión de repaso; al día, lleva a las tarjetas (adelantar o practicar). */
+const reviewHref = (due: number) => (due > 0 ? "/sesion?repaso=1" : "/repaso");
+const reviewLabel = (due: number) => (due > 0 ? `Repasar ahora: ${due} ${due === 1 ? "pendiente" : "pendientes"}` : "Repasar: estás al día");
 
 export function Nav({ due, gems }: { due: number; gems: number }) {
   const path = usePathname();
@@ -40,8 +46,8 @@ export function Nav({ due, gems }: { due: number; gems: number }) {
         <Link href="/hoy" className="mb-6 flex items-center gap-2.5 px-2 font-display text-[1.7rem] font-extrabold tracking-tight">
           <Logo size={34} /> Fluye
         </Link>
-        <Link href="/sesion" className="btn btn-primary mb-5 h-13 w-full justify-start gap-3 text-base">
-          <Play size={20} fill="currentColor" aria-hidden /> Estudiar ahora
+        <Link href={reviewHref(due)} className="btn btn-primary mb-5 h-13 w-full justify-start gap-3 text-base" aria-label={reviewLabel(due)}>
+          <Repeat2 size={20} strokeWidth={3} aria-hidden /> Repasar
           {due > 0 && <span className="ml-auto rounded-full bg-surface px-2 py-0.5 text-xs font-black text-text">{due > 99 ? "99+" : due}</span>}
         </Link>
         <nav aria-label="Principal" className="flex flex-col gap-0.5">
@@ -74,12 +80,12 @@ export function Nav({ due, gems }: { due: number; gems: number }) {
             <Tab key={s.href} s={s} on={active(s.match)} />
           ))}
           <li>
-            <Link href="/sesion" className="study" aria-label={due > 0 ? `Estudiar ahora, ${due} repasos pendientes` : "Estudiar ahora"}>
+            <Link href={reviewHref(due)} className="study" aria-label={reviewLabel(due)}>
               <span className="ico">
-                <Play size={19} fill="currentColor" aria-hidden />
+                <Repeat2 size={21} strokeWidth={3} aria-hidden />
                 {due > 0 && <span className="badge">{due > 99 ? "99+" : due}</span>}
               </span>
-              Estudiar
+              Repasar
               <Pending />
             </Link>
           </li>

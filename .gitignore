@@ -72,3 +72,7 @@ next-env.d.ts
 # plantilla pública de variables (sin secretos)
 !.env.example
 /docs/qa/hojas/
+
+# Capturas para revisar a ojo (tests/e2e/capturas.spec.ts)
+/.capturas/
+/.claude/

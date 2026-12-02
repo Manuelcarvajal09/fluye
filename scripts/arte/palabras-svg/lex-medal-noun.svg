@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <filter id="sh" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6aa6ee"/><stop offset="1" stop-color="#3f78d0"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0685f"/><stop offset="1" stop-color="#dc4046"/></linearGradient>
+    <linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9cf6b"/><stop offset="1" stop-color="#f0ab3c"/></linearGradient>
+    <linearGradient id="d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9a65a"/><stop offset="1" stop-color="#ee7c33"/></linearGradient>
+  </defs>
+  <ellipse cx="128" cy="232" rx="56" ry="8" fill="#1a2233" opacity=".16" filter="url(#sh)"/>
+  <!-- listón -->
+  <path d="M72 28h40l34 84h-40Z" fill="url(#a)" stroke="#27478a" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M184 28h-40l-34 84h40Z" fill="url(#b)" stroke="#8f2a3a" stroke-width="5" stroke-linejoin="round"/>
+  <!-- medalla -->
+  <circle cx="128" cy="150" r="64" fill="url(#c)" stroke="#a8692a" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="128" cy="150" r="46" fill="#fbe3a0" stroke="#a8692a" stroke-width="4"/>
+  <path d="M128 120L135.600 139.500 156.500 140.700 140.400 154 145.600 174.300 128 163 110.400 174.300 115.600 154 99.500 140.700 120.400 139.500Z" fill="url(#d)" stroke="#a84d1c" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M76 138a54 54 0 0 1 26-36" stroke="#fff" stroke-linecap="round" fill="none" stroke-width="5" opacity=".75"/>
+  <path d="M216 44q2.500 11.500 14 14q-11.500 2.500-14 14q-2.500-11.500-14-14q11.500-2.500 14-14Z" fill="#f9cf6b" stroke="#c9871f" stroke-width="2.500" stroke-linejoin="round"/>
+</svg>

@@ -27,6 +27,8 @@ export default defineConfig({
     { name: "armario", testMatch: /armario\.spec\.ts/, dependencies: ["setup"], use: { ...devices["Desktop Chrome"] } },
     { name: "qa-mascotas", testMatch: /qa-mascotas\.spec\.ts/, use: { ...devices["Desktop Chrome"] } },
     { name: "pantallas", testMatch: /screens\.spec\.ts/, dependencies: ["flujo"], use: { ...devices["Desktop Chrome"] } },
+    // Capturas sueltas para revisar a ojo (sin dependencias ni comprobaciones): ver tests/e2e/capturas.spec.ts.
+    { name: "capturas", testMatch: /capturas\.spec\.ts/, use: { ...devices["Desktop Chrome"] } },
   ],
   webServer: process.env.E2E_BASE_URL
     ? undefined

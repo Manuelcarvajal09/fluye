@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <filter id="sh" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0685f"/><stop offset="1" stop-color="#dc4046"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6de"/><stop offset="1" stop-color="#f3dcae"/></linearGradient>
+  </defs>
+  <ellipse cx="128" cy="238" rx="72" ry="8" fill="#1a2233" opacity=".16" filter="url(#sh)"/>
+  <g transform="translate(-14 2)">
+    <path d="M70 190V64c0-16 24-16 24 0v46h4V48c0-16 24-16 24 0v62h4V54c0-16 24-16 24 0v56h4V72c0-16 24-16 24 0v62l22-26c10-12 28 2 18 16l-34 46v20Z" fill="url(#a)" stroke="#8f2a3a" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M82 66v36M110 50v40M138 56v34" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".55"/>
+    <path d="M92 150c20 8 46 8 68 0" stroke="#8f2a3a" stroke-width="4" stroke-linecap="round" fill="none" opacity=".6"/>
+    <!-- puño -->
+    <rect x="62" y="184" width="130" height="38" rx="12" fill="url(#b)" stroke="#a8692a" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M88 194v18M114 194v18M140 194v18M166 194v18" stroke="#a8692a" stroke-width="4" stroke-linecap="round" opacity=".6"/>
+  </g>
+  <path d="M214 40q2.500 11.500 14 14q-11.500 2.500-14 14q-2.500-11.500-14-14q11.500-2.500 14-14Z" fill="#f9cf6b" stroke="#c9871f" stroke-width="2.500" stroke-linejoin="round"/>
+</svg>

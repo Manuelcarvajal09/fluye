@@ -103,8 +103,9 @@ test("registro → bienvenida → lección → progreso guardado → repasos al 
   expect(lessons[0].n).toBe(1);
 
   // Panel con datos reales
-  await page.getByRole("link", { name: "Volver a Hoy" }).click();
-  await expect(page.getByRole("button", { name: "Comenzar mi sesión" }).or(page.getByRole("link", { name: "Comenzar mi sesión" }))).toBeVisible();
+  await page.getByRole("link", { name: "Volver al inicio" }).click();
+  // Inicio: una sola acción principal, seguir con tu camino.
+  await expect(page.getByRole("link", { name: "Continuar", exact: true })).toBeVisible();
 
   // "Mañana": adelantamos el reloj moviendo los vencimientos 1 día hacia atrás
   await q.query("update cards set due = due - interval '1 day' where user_id = $1", [userId]);

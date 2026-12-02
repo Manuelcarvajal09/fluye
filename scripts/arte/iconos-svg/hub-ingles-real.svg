@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <filter id="sh" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a9dcee"/><stop offset="1" stop-color="#6bb5d8"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0685f"/><stop offset="1" stop-color="#dc4046"/></linearGradient>
+    <linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fd16f"/><stop offset="1" stop-color="#5aa84a"/></linearGradient>
+  </defs>
+  <ellipse cx="124" cy="234" rx="84" ry="8" fill="#1a2233" opacity=".16" filter="url(#sh)"/>
+  <!-- globo -->
+  <path d="M64 34h128a36 36 0 0 1 36 36v72a36 36 0 0 1-36 36h-82l-38 36v-36h-8a36 36 0 0 1-36-36V70a36 36 0 0 1 36-36Z" fill="url(#a)" stroke="#2f5f8a" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M50 66c2-8 8-14 16-14h22" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".65"/>
+  <!-- chile -->
+  <path d="M158 76c-2-10 2-18 10-22" fill="none" stroke="#2f6e2c" stroke-width="11" stroke-linecap="round"/>
+  <path d="M158 76c-2-10 2-18 10-22" fill="none" stroke="#8fd16f" stroke-width="4" stroke-linecap="round"/>
+  <path d="M172 78c8 28-10 58-44 66-18 4-36 2-50-6 14 0 34-4 46-16 12-12 16-28 16-46 10-8 24-8 32 2Z" fill="url(#b)" stroke="#8f2a3a" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M136 82c4-14 32-16 40-2-12 8-28 8-40 2Z" fill="url(#c)" stroke="#2f6e2c" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M158 96c0 12-6 24-16 32" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".6"/>
+  <path d="M202 190q2.500 11.500 14 14q-11.500 2.500-14 14q-2.500-11.500-14-14q11.500-2.500 14-14Z" fill="#f9cf6b" stroke="#c9871f" stroke-width="2.500" stroke-linejoin="round"/>
+</svg>

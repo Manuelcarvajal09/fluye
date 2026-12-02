@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <filter id="sh" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6aa6ee"/><stop offset="1" stop-color="#3f78d0"/></linearGradient>
+  </defs>
+  <ellipse cx="128" cy="238" rx="72" ry="8" fill="#1a2233" opacity=".16" filter="url(#sh)"/>
+  <!-- caña -->
+  <rect x="117" y="66" width="22" height="148" rx="9" fill="url(#a)" stroke="#27478a" stroke-width="5" stroke-linejoin="round"/>
+  <!-- brazos -->
+  <path d="M42 146c2 48 36 74 86 74s84-26 86-74l-24 4c-4 30-26 46-62 46s-58-16-62-46Z" fill="url(#a)" stroke="#27478a" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M30 164l20-44 28 38Z" fill="url(#a)" stroke="#27478a" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M226 164l-20-44-28 38Z" fill="url(#a)" stroke="#27478a" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M123 104v74" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".5"/>
+  <!-- cepo -->
+  <rect x="80" y="88" width="96" height="20" rx="10" fill="url(#a)" stroke="#27478a" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M92 96h30" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".6"/>
+  <!-- arganeo -->
+  <path fill-rule="evenodd" d="M128 26a25 25 0 1 0 0 50 25 25 0 0 0 0-50Zm0 15a10 10 0 1 1 0 20 10 10 0 0 1 0-20Z" fill="url(#a)" stroke="#27478a" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M210 44q2.500 11.500 14 14q-11.500 2.500-14 14q-2.500-11.500-14-14q11.500-2.500 14-14Z" fill="#f9cf6b" stroke="#c9871f" stroke-width="2.500" stroke-linejoin="round"/>
+</svg>

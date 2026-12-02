@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <filter id="sh" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a996ee"/><stop offset="1" stop-color="#7f69d9"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8d78e0"/><stop offset="1" stop-color="#6a55c8"/></linearGradient>
+    <linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6ebf2"/></linearGradient>
+    <linearGradient id="d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9cf6b"/><stop offset="1" stop-color="#f0ab3c"/></linearGradient>
+  </defs>
+  <ellipse cx="128" cy="232" rx="92" ry="8" fill="#1a2233" opacity=".16" filter="url(#sh)"/>
+  <!-- carpeta: fondo con pestaña, hoja y frente -->
+  <path d="M32 72a12 12 0 0 1 12-12h50c5 0 9 2 12 6l10 12h96a12 12 0 0 1 12 12v102a12 12 0 0 1-12 12H44a12 12 0 0 1-12-12Z" fill="url(#b)" stroke="#4b3b96" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="50" y="86" width="156" height="60" rx="6" fill="url(#c)" stroke="#5a6578" stroke-width="4"/>
+  <path d="M32 112a12 12 0 0 1 12-12h168a12 12 0 0 1 12 12v80a12 12 0 0 1-12 12H44a12 12 0 0 1-12-12Z" fill="url(#a)" stroke="#4b3b96" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M50 114h40" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+  <!-- estrella -->
+  <path transform="translate(128 154) scale(1.120)" d="M0-32L8.200-11.300 30.400-9.900 13.300 4.300 18.800 25.900 0 14-18.800 25.900-13.300 4.300-30.400-9.900-8.200-11.300Z" fill="url(#d)" stroke="#a8692a" stroke-width="4.500" stroke-linejoin="round"/>
+  <path d="M206 22q2.500 11.500 14 14q-11.500 2.500-14 14q-2.500-11.500-14-14q11.500-2.500 14-14Z" fill="#f9cf6b" stroke="#c9871f" stroke-width="2.500" stroke-linejoin="round"/>
+</svg>

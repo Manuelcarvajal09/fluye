@@ -11,6 +11,7 @@ import "./amigos.css";
 import "./botones.css";
 import "./ejercicios.css";
 import "./ux-art.css";
+import "./v2.css";
 import "./temas.css";
 
 // Títulos en Nunito (800–900) y cuerpo en Plus Jakarta Sans; next/font las sirve desde el propio dominio.

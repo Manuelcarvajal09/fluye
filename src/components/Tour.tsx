@@ -26,7 +26,7 @@ export function Tour({ auto, minutes = 5 }: { auto: boolean; minutes?: number })
       mood: "happy",
       title: `¡Hola! Soy ${look.name}`,
       text: "Te acompaño a aprender inglés para la vida real. En un minuto te enseño cómo funciona Fluye.",
-      points: [{ icon: <Play size={18} fill="currentColor" aria-hidden />, text: "El botón verde «Estudiar» siempre abre tu sesión del día. Con 5 o 10 minutos basta." }],
+      points: [{ icon: <Play size={18} fill="currentColor" aria-hidden />, text: "En Inicio está tu camino: toca «Continuar» y sigues justo donde te quedaste. Con 5 o 10 minutos basta." }],
     },
     {
       art: "repasos-que-vuelven",
@@ -34,7 +34,7 @@ export function Tour({ auto, minutes = 5 }: { auto: boolean; minutes?: number })
       title: "Tu sesión diaria",
       text: "Cada sesión mezcla expresiones nuevas con repasos. Lo que fallas vuelve pronto; lo que dominas, cada vez más espaciado.",
       points: [
-        { icon: <IcoCards size={20} />, text: "Los repasos pendientes aparecen solos: no tienes que organizarlos." },
+        { icon: <IcoCards size={20} />, text: "El botón «Repasar» junta lo que te toca recordar hoy: no tienes que organizarlo." },
         { icon: <IcoHeart size={20} />, text: "Cada error en algo nuevo cuesta una vida (tus primeros 3 días, no: equivócate sin miedo). Las recuperas repasando o al día siguiente." },
       ],
     },
@@ -52,11 +52,11 @@ export function Tour({ auto, minutes = 5 }: { auto: boolean; minutes?: number })
     {
       art: "mapa-explorar",
       mood: "wow",
-      title: "Tu viaje y Explorar",
+      title: "Tu camino y Practicar",
       text: "Todo el contenido está ordenado por nivel, de A1 a C2.",
       points: [
-        { icon: <MapIcon size={18} aria-hidden />, text: "«Tu viaje» es el mapa: lecciones, misiones, conversaciones y lecturas, con un cofre al final de cada sección." },
-        { icon: <IcoShop size={20} />, text: "En Explorar hay entrevistas de trabajo, pronunciación, gramática, lecturas, tu diario y más." },
+        { icon: <MapIcon size={18} aria-hidden />, text: "Tu camino va de A1 a C2: lecciones, misiones, conversaciones y lecturas, con un cofre al final de cada sección." },
+        { icon: <IcoShop size={20} />, text: "En Practicar eliges qué reforzar: hablar, escuchar, leer, escribir, vocabulario o gramática." },
       ],
     },
     {

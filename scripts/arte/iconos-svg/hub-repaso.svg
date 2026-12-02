@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <filter id="sh" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6aa6ee"/><stop offset="1" stop-color="#3f78d0"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a9dcee"/><stop offset="1" stop-color="#6bb5d8"/></linearGradient>
+  </defs>
+  <ellipse cx="124" cy="232" rx="80" ry="8" fill="#1a2233" opacity=".16" filter="url(#sh)"/>
+  <!-- mazo -->
+  <rect x="72" y="30" width="136" height="160" rx="16" fill="url(#b)" stroke="#2f5f8a" stroke-width="5"/>
+  <rect x="60" y="42" width="136" height="160" rx="16" fill="url(#b)" stroke="#2f5f8a" stroke-width="5"/>
+  <rect x="48" y="54" width="136" height="160" rx="16" fill="url(#a)" stroke="#27478a" stroke-width="5"/>
+  <path d="M64 72h30" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+  <!-- flechas de repetir -->
+  <g fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"><path d="M82.500 128.100A34 34 0 0 1 145.400 117"/><path d="M149.500 139.900A34 34 0 0 1 86.600 151"/></g>
+  <g fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"><path d="M153.400 130.900L156.700 110.500 134.100 123.500Z"/><path d="M78.600 137.100L75.300 157.500 97.900 144.500Z"/></g>
+  <path d="M214 198q2.500 11.500 14 14q-11.500 2.500-14 14q-2.500-11.500-14-14q11.500-2.500 14-14Z" fill="#f9cf6b" stroke="#c9871f" stroke-width="2.500" stroke-linejoin="round"/>
+</svg>

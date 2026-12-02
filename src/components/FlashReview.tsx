@@ -96,7 +96,7 @@ export function FlashReview({ cards }: { cards: Flash[] }) {
             Buscar más
           </button>
           <Link href="/hoy" className="btn btn-ghost">
-            Volver a Hoy
+            Volver al inicio
           </Link>
         </div>
       </div>

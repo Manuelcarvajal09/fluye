@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <filter id="sh" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ecd3a0"/><stop offset="1" stop-color="#d2ab6c"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6ebf2"/></linearGradient>
+  </defs>
+  <ellipse cx="128" cy="240" rx="54" ry="6" fill="#1a2233" opacity=".16" filter="url(#sh)"/>
+  <!-- cuernos -->
+  <path d="M104 72C100 46 82 28 58 26c-2 22 8 42 26 54Z" fill="url(#a)" stroke="#8a6a3a" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M152 72c4-26 22-44 46-46 2 22-8 42-26 54Z" fill="url(#a)" stroke="#8a6a3a" stroke-width="5" stroke-linejoin="round"/>
+  <!-- orejas -->
+  <path d="M80 108c-20-10-40-6-52 6 14 12 34 14 52 6Z" fill="url(#b)" stroke="#5a6578" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M72 112c-12-5-22-4-30 2 8 6 18 7 30 3Z" fill="#f7a9b8"/>
+  <path d="M176 108c20-10 40-6 52 6-14 12-34 14-52 6Z" fill="url(#b)" stroke="#5a6578" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M184 112c12-5 22-4 30 2-8 6-18 7-30 3Z" fill="#f7a9b8"/>
+  <!-- barba -->
+  <path d="M112 182c2 20 8 34 16 44 8-10 14-24 16-44Z" fill="url(#b)" stroke="#5a6578" stroke-width="5" stroke-linejoin="round"/>
+  <!-- cabeza -->
+  <path d="M128 56c32 0 54 20 54 48 0 20-8 34-14 50-6 18-18 38-40 38s-34-20-40-38c-6-16-14-30-14-50 0-28 22-48 54-48Z" fill="url(#b)" stroke="#5a6578" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M98 78c8-6 18-9 28-9" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".8"/>
+  <circle cx="106" cy="114" r="6.500" fill="#232a45"/>
+  <circle cx="150" cy="114" r="6.500" fill="#232a45"/>
+  <circle cx="90" cy="134" r="8" fill="#f7a9b8" opacity=".6"/>
+  <circle cx="166" cy="134" r="8" fill="#f7a9b8" opacity=".6"/>
+  <path d="M116 156h24l-12 12Z" fill="#f7a9b8" stroke="#a8425f" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M128 168v5c-3 5-9 5-12 1M128 173c3 5 9 5 12 1" stroke="#5a6578" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <path d="M128 24q2.500 11.500 14 14q-11.500 2.500-14 14q-2.500-11.500-14-14q11.500-2.500 14-14Z" fill="#f9cf6b" stroke="#c9871f" stroke-width="2.500" stroke-linejoin="round"/>
+</svg>

@@ -29,8 +29,10 @@ export default async function SessionPage({ searchParams }: PageProps<"/sesion">
   // Sin vidas (y sin vidas ilimitadas): nada nuevo hasta recuperarlas; el repaso y la práctica siguen abiertos.
   const perks = await perksOf(profile.userId);
   const noLives = profile.lives <= 0 && !perks.unlimitedLives;
-  if (noLives && sp.repaso !== "1" && !resume) return <NoLives profile={profile} min={min} />;
-  const [{ steps, lessonId, kind, away }, [today]] = await Promise.all([buildSession(profile, min, { trackId, lessonId: lessonPick, only: col?.items ?? wordBatch ?? undefined, noNew: noLives, qaFormat: process.env.FLUYE_QA === "1" && sp.formato === "build" ? "build" : undefined }), lastDays(profile, 1)]);
+  // «repaso=1»: sesión solo de repaso (el botón «Repasar»): lo pendiente, sin expresiones ni lecciones nuevas.
+  const onlyReview = sp.repaso === "1";
+  if (noLives && !onlyReview && !resume) return <NoLives profile={profile} min={min} />;
+  const [{ steps, lessonId, kind, away }, [today]] = await Promise.all([buildSession(profile, min, { trackId, lessonId: lessonPick, only: col?.items ?? wordBatch ?? undefined, noNew: noLives || onlyReview, qaFormat: process.env.FLUYE_QA === "1" && sp.formato === "build" ? "build" : undefined }), lastDays(profile, 1)]);
   // Bono del día: quien empieza su primera sesión del día recibe 15 minutos de doble XP (incentivo por jugar; no se acumula).
   const boosted = !!profile.boostUntil && profile.boostUntil > new Date();
   let dailyBonus = false;
@@ -48,15 +50,25 @@ export default async function SessionPage({ searchParams }: PageProps<"/sesion">
           <MyMascot mood="cheer" size={150} />
           <h1 className="text-3xl font-black">Todo al día</h1>
           <p className="text-muted">
-            {col ? `${look.name} dice: en «${col.name}» no hay nada pendiente ahora. Puedes practicarla de todos modos en modo tarjetas.` : `${look.name} dice: no hay repasos pendientes y ya llegaste a tu límite de expresiones nuevas por hoy. Elige una misión temática o practica pronunciación y conversaciones.`}
+            {col
+              ? `${look.name} dice: en «${col.name}» no hay nada pendiente ahora. Puedes practicarla de todos modos en modo tarjetas.`
+              : onlyReview
+                ? `${look.name} dice: no tienes repasos pendientes. Sigue con tu camino o adelanta tarjetas si quieres practicar más.`
+                : `${look.name} dice: no hay repasos pendientes y ya llegaste a tu límite de expresiones nuevas por hoy. Elige una misión temática o practica pronunciación y conversaciones.`}
           </p>
-          <div className="flex gap-3">
-            <Link href="/explorar" className="btn btn-primary">
-              Explorar
+          <div className="flex flex-wrap justify-center gap-3">
+            <Link href="/hoy" className="btn btn-primary">
+              Seguir mi camino
             </Link>
-            <Link href="/hoy" className="btn btn-ghost">
-              Volver
-            </Link>
+            {onlyReview ? (
+              <Link href="/repaso?ver=todo" className="btn btn-ghost">
+                Adelantar tarjetas
+              </Link>
+            ) : (
+              <Link href="/explorar" className="btn btn-ghost">
+                Practicar
+              </Link>
+            )}
           </div>
         </main>
       </ProfileProviders>
@@ -122,7 +134,7 @@ function NoLives({ profile, min }: { profile: Awaited<ReturnType<typeof requireP
             Protección y regalos de amigos
           </Link>
           <Link href="/hoy" className="text-sm font-bold text-muted underline underline-offset-4">
-            Volver a Hoy
+            Volver al inicio
           </Link>
         </div>
       </main>

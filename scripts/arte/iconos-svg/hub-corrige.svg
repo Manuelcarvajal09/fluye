@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <filter id="sh" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6ebf2"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6aa6ee"/><stop offset="1" stop-color="#3f78d0"/></linearGradient>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dfe5ee"/><stop offset="1" stop-color="#aab5c6"/></linearGradient>
+    <linearGradient id="r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7a9b8"/><stop offset="1" stop-color="#ee7f99"/></linearGradient>
+  </defs>
+  <ellipse cx="124" cy="232" rx="80" ry="8" fill="#1a2233" opacity=".16" filter="url(#sh)"/>
+  <!-- hoja -->
+  <rect x="36" y="30" width="144" height="188" rx="12" fill="url(#a)" stroke="#5a6578" stroke-width="5"/>
+  <g stroke="#aab5c6" stroke-width="8" stroke-linecap="round"><path d="M60 64h96"/><path d="M60 94h76"/><path d="M60 148h64"/><path d="M60 176h38"/></g>
+  <!-- marca de corrección -->
+  <path d="M60 119q9.500-15 19 0t19 0t19 0t19 0" fill="none" stroke="#dc4046" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- lápiz con goma -->
+  <g transform="translate(126.700 174.700) rotate(-48)">
+    <path d="M-34 0L0-12V12Z" fill="#f6c9a0" stroke="#a8692a" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M-34 0l12-4.200v8.400Z" fill="#56628a" stroke="#232a45" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="0" y="-12" width="92" height="24" fill="url(#b)" stroke="#27478a" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M10-4h66" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6"/>
+    <rect x="92" y="-12" width="14" height="24" fill="url(#g)" stroke="#5a6578" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M106-12h8c7 0 12 5 12 12s-5 12-12 12h-8Z" fill="url(#r)" stroke="#a8425f" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+  <path d="M208 22q2.500 11.500 14 14q-11.500 2.500-14 14q-2.500-11.500-14-14q11.500-2.500 14-14Z" fill="#f9cf6b" stroke="#c9871f" stroke-width="2.500" stroke-linejoin="round"/>
+</svg>

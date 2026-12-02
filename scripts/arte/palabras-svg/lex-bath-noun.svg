@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <filter id="sh" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9cf6b"/><stop offset="1" stop-color="#f0ab3c"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a9dcee"/><stop offset="1" stop-color="#6bb5d8"/></linearGradient>
+    <linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6ebf2"/></linearGradient>
+  </defs>
+  <ellipse cx="128" cy="236" rx="90" ry="8" fill="#1a2233" opacity=".16" filter="url(#sh)"/>
+  <!-- patas -->
+  <path d="M68 196h26l-5 22c-1 5-15 5-16 0Z" fill="url(#a)" stroke="#a8692a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M162 196h26l-5 22c-1 5-15 5-16 0Z" fill="url(#a)" stroke="#a8692a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- grifo -->
+  <path d="M196 112V80c0-12-8-20-20-20h-6" stroke="#5a6578" stroke-width="16" stroke-linecap="round" fill="none"/>
+  <path d="M196 112V80c0-12-8-20-20-20h-6" stroke="#cfd7e2" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <!-- burbujas -->
+  <circle cx="150" cy="50" r="10" fill="url(#b)" stroke="#2f5f8a" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="124" cy="36" r="7" fill="url(#b)" stroke="#2f5f8a" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="74" cy="98" r="19" fill="url(#b)" stroke="#2f5f8a" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="140" cy="96" r="18" fill="url(#b)" stroke="#2f5f8a" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="106" cy="84" r="23" fill="url(#b)" stroke="#2f5f8a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M94 76c2-5 6-8 11-9" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".8"/>
+  <path d="M65 92c1-3 4-6 7-7" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".8"/>
+  <!-- tina -->
+  <path d="M36 124h184v20c0 36-22 58-58 58H94c-36 0-58-22-58-58Z" fill="url(#c)" stroke="#5a6578" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M54 152c6 20 20 30 42 30h64c22 0 36-10 42-30" stroke="#a9dcee" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <rect x="26" y="110" width="204" height="20" rx="10" fill="url(#c)" stroke="#5a6578" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M48 34q2.500 11.500 14 14q-11.500 2.500-14 14q-2.500-11.500-14-14q11.500-2.500 14-14Z" fill="#f9cf6b" stroke="#c9871f" stroke-width="2.500" stroke-linejoin="round"/>
+</svg>

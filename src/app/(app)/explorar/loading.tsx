@@ -1,13 +1,14 @@
-import { Skel, SkelChips, SkelGrid, SkelHeader } from "@/components/Loader";
+import { Skel, SkelGrid, SkelHeader } from "@/components/Loader";
 
-/** Espera de Explorar: buscador, accesos directos y misiones por tema. */
+/** Espera de Practicar: buscador, sesión libre, misiones y accesos por habilidad. */
 export default function Loading() {
   return (
     <Skel>
-      <SkelHeader sub={false} />
-      <div className="skel h-12" aria-hidden />
-      <SkelChips n={5} />
-      <SkelGrid n={6} h="h-28" cols="sm:grid-cols-2 xl:grid-cols-3" />
+      <SkelHeader banner sub={false} />
+      <div className="skel h-13 max-w-xl" aria-hidden />
+      <div className="skel h-24" aria-hidden />
+      <SkelGrid n={2} h="h-52" cols="grid-cols-2 lg:grid-cols-5" />
+      <SkelGrid n={6} h="h-28" cols="grid-cols-2 md:grid-cols-3" />
     </Skel>
   );
 }

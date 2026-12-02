@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <filter id="sh" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c98f66"/><stop offset="1" stop-color="#a56a45"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0ab82"/><stop offset="1" stop-color="#c98f66"/></linearGradient>
+    <linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#57b98a"/><stop offset="1" stop-color="#2f9a72"/></linearGradient>
+  </defs>
+  <ellipse cx="128" cy="232" rx="92" ry="8" fill="#1a2233" opacity=".16" filter="url(#sh)"/>
+  <!-- asa -->
+  <path d="M96 88V66c0-11 9-20 20-20h24c11 0 20 9 20 20v22h-15V68c0-4-3-7-7-7h-20c-4 0-7 3-7 7v20Z" fill="url(#a)" stroke="#6d3f2a" stroke-width="5" stroke-linejoin="round"/>
+  <!-- cuerpo -->
+  <rect x="30" y="84" width="196" height="130" rx="20" fill="url(#a)" stroke="#6d3f2a" stroke-width="5"/>
+  <path d="M30 104a20 20 0 0 1 20-20h156a20 20 0 0 1 20 20v22c-28 16-60 24-98 24s-70-8-98-24Z" fill="url(#b)" stroke="#6d3f2a" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M52 102h40" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+  <!-- palomita -->
+  <circle cx="128" cy="150" r="33" fill="url(#c)" stroke="#1f6a55" stroke-width="5"/>
+  <path d="M112 150l12 13 21-25" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M208 28q2.500 11.500 14 14q-11.500 2.500-14 14q-2.500-11.500-14-14q11.500-2.500 14-14Z" fill="#f9cf6b" stroke="#c9871f" stroke-width="2.500" stroke-linejoin="round"/>
+</svg>

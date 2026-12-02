@@ -328,7 +328,7 @@ export function SessionRunner({ initial, lessonId, streak: initialStreak, goal, 
           )}
         </span>
         {boosted && (
-          <span className="boost-on flex items-center rounded-full bg-fire-soft px-1.5 py-0.5" title="Doble XP activo" aria-label="Doble XP activo">
+          <span className="boost-on flex items-center rounded-full bg-fire-soft px-1.5 py-0.5" role="img" title="Doble XP activo" aria-label="Doble XP activo">
             <IcoBoost size={20} />
           </span>
         )}
@@ -816,10 +816,10 @@ function Finish({ xp, stats, streak, dayXp, goal, totalXp, name, bestCombo, errs
     return () => clearInterval(id);
   }, [xp, leveled]);
   const cards = [
-    { label: "XP", value: `+${shown}`, cls: "text-accent", icon: <IcoBolt size={30} /> },
-    { label: "Precisión", value: `${Math.round(acc * 100)}%`, cls: "text-good", icon: <IcoTarget size={30} /> },
-    { label: "Racha", value: `${streak}`, cls: "text-fire", icon: <IcoFlame size={30} className="flame" /> },
-    { label: unlimited ? "Vidas ilimitadas" : grace ? "Primeros días: sin perder vidas" : lost === 0 ? "¡Sin perder vidas!" : `Vidas (−${lost})`, value: unlimited ? "∞" : `${hearts}`, cls: "text-bad", icon: <IcoHeart size={30} /> },
+    { label: "XP ganados", value: `+${shown}`, tone: "t-violet", icon: <IcoBolt size={28} /> },
+    { label: "Precisión", value: `${Math.round(acc * 100)}%`, tone: "t-green", icon: <IcoTarget size={28} /> },
+    { label: "Racha", value: `${streak}`, tone: "t-fire", icon: <IcoFlame size={28} className="flame" /> },
+    { label: unlimited ? "Vidas ilimitadas" : grace ? "Primeros días: sin perder vidas" : lost === 0 ? "¡Sin perder vidas!" : `Vidas (−${lost})`, value: unlimited ? "∞" : `${hearts}`, tone: "t-pink", icon: <IcoHeart size={28} /> },
   ];
   return (
     <main className="mx-auto flex min-h-dvh max-w-xl flex-col items-center justify-center gap-5 px-4 py-10 text-center">
@@ -862,10 +862,12 @@ function Finish({ xp, stats, streak, dayXp, goal, totalXp, name, bestCombo, errs
       </p>
       <div className="stagger grid w-full grid-cols-2 gap-3 sm:grid-cols-4">
         {cards.map((c) => (
-          <div key={c.label} className="card flex flex-col items-center gap-1 p-4">
-            <span className={c.cls}>{c.icon}</span>
-            <span className={`text-3xl font-black ${c.cls}`}>{c.value}</span>
-            <span className="text-sm font-bold text-muted">{c.label}</span>
+          <div key={c.label} className={`stat-tile is-big ${c.tone}`}>
+            <span className="stat-tile-label">{c.label}</span>
+            <span className="stat-tile-value">
+              {c.icon}
+              {c.value}
+            </span>
           </div>
         ))}
       </div>
@@ -914,7 +916,7 @@ function Finish({ xp, stats, streak, dayXp, goal, totalXp, name, bestCombo, errs
       )}
       <div className="flex w-full flex-col gap-3 sm:flex-row">
         <Link href="/hoy" className="btn btn-primary grow">
-          Volver a Hoy
+          Volver al inicio
         </Link>
         <Link href="/sesion?min=5" className="btn btn-ghost grow">
           Otra ronda de 5 min

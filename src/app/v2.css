@@ -1,0 +1,191 @@
+/* ───────── Fluye 2.0: lenguaje visual ─────────
+   Una sola regla de forma para todo lo que se toca: relleno plano, contorno de 2 px y un «labio» inferior nítido que
+   se hunde al pulsar (botones, tarjetas, opciones, fichas, pestañas). Sin sombras difusas ni degradados de relleno.
+   Va después de las demás hojas (y antes de temas.css, que solo cambia colores). */
+
+:root {
+  --bg: #ffffff;
+  --surface-2: #f0f5f3;
+  --on-brand: #ffffff; /* texto sobre relleno de marca */
+  --lip: color-mix(in oklab, var(--line) 92%, black);
+  --brand-lip: color-mix(in oklab, var(--brand) 72%, black);
+  --shadow: none;
+  --shadow-sm: none;
+  --r-xl: 1.35rem;
+  --r-lg: 1.15rem;
+}
+[data-theme="dark"] {
+  --bg: #101722;
+  --surface-2: #253145;
+  --on-brand: #0c2620;
+  --lip: color-mix(in oklab, var(--line) 80%, black);
+  --brand-lip: color-mix(in oklab, var(--brand) 62%, black);
+  --shadow: none;
+  --shadow-sm: none;
+}
+
+/* ── Tarjetas ── */
+.module, .card, .question-card, .mission-card, .hero-card, .goal-card, .tip-card {
+  border: 2px solid var(--line);
+  box-shadow: 0 2px 0 var(--lip);
+  border-radius: var(--r-lg);
+}
+.hero-card { border-color: color-mix(in oklab, var(--brand) 22%, var(--line)); box-shadow: 0 2px 0 color-mix(in oklab, var(--brand) 22%, var(--lip)); }
+.goal-card { border-color: color-mix(in oklab, var(--brand) 22%, var(--line)); box-shadow: 0 2px 0 color-mix(in oklab, var(--brand) 22%, var(--lip)); }
+.tip-card { border-color: color-mix(in oklab, var(--accent) 22%, var(--line)); box-shadow: 0 2px 0 color-mix(in oklab, var(--accent) 22%, var(--lip)); }
+a.module, button.module, a.card, button.card { transition: transform var(--dur-1) var(--ease-out), box-shadow var(--dur-1) var(--ease-out), border-color var(--dur-2) var(--ease-out); }
+@media (hover: hover) {
+  a.module:hover, button.module:hover, a.card:hover, button.card:hover { transform: none; border-color: color-mix(in oklab, var(--brand) 45%, var(--line)); box-shadow: 0 2px 0 color-mix(in oklab, var(--brand) 40%, var(--lip)); }
+}
+a.module:active, button.module:active, a.card:active, button.card:active { transform: translateY(2px); box-shadow: 0 0 0 var(--lip); }
+.module-quiet { border-radius: var(--r-lg); }
+
+/* ── Botones: labio nítido, etiqueta en mayúsculas ── */
+.btn {
+  border-radius: 1rem;
+  background-image: none;
+  text-transform: uppercase;
+  letter-spacing: 0.035em;
+  line-height: 1.15;
+  text-align: center;
+  transition: transform 0.08s var(--ease-out), box-shadow 0.08s var(--ease-out), filter 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, opacity 0.2s;
+}
+.btn::after { content: none; }
+.btn-primary { background: var(--brand); color: var(--on-brand); box-shadow: 0 4px 0 var(--brand-lip); }
+.btn-accent { box-shadow: 0 4px 0 color-mix(in oklab, var(--accent) 68%, black); }
+.btn-bad { box-shadow: 0 4px 0 color-mix(in oklab, var(--bad) 68%, black); }
+[data-theme="dark"] .btn-primary { box-shadow: 0 4px 0 var(--brand-lip); }
+[data-theme="dark"] .btn-accent { box-shadow: 0 4px 0 color-mix(in oklab, var(--accent) 60%, black); }
+[data-theme="dark"] .btn-bad { box-shadow: 0 4px 0 color-mix(in oklab, var(--bad) 60%, black); }
+.btn-ghost { border: 2px solid var(--line); background: var(--surface); color: var(--text); box-shadow: 0 2px 0 var(--lip); }
+.btn-on { box-shadow: 0 2px 0 color-mix(in oklab, var(--good) 35%, var(--lip)); }
+@media (hover: hover) {
+  .btn:hover:not(:disabled) { transform: none; filter: brightness(1.06); }
+  .btn-primary:hover:not(:disabled) { box-shadow: 0 4px 0 var(--brand-lip); }
+  .btn-accent:hover:not(:disabled) { box-shadow: 0 4px 0 color-mix(in oklab, var(--accent) 68%, black); }
+  .btn-bad:hover:not(:disabled) { box-shadow: 0 4px 0 color-mix(in oklab, var(--bad) 68%, black); }
+  .btn-ghost:hover:not(:disabled) { filter: none; background: var(--surface-2); border-color: var(--line); box-shadow: 0 2px 0 var(--lip); }
+}
+.btn:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 0 0 transparent !important; transition-duration: 0.04s; }
+.btn-ghost:active:not(:disabled) { transform: translateY(2px); }
+/* Sobre la tarjeta de color de Inicio: botón claro y secundario transparente. */
+.btn-onbrand { background: var(--surface); color: var(--brand-ink); box-shadow: 0 4px 0 color-mix(in oklab, var(--brand) 38%, var(--surface)); }
+[data-theme="dark"] .btn-onbrand { box-shadow: 0 4px 0 color-mix(in oklab, var(--surface) 70%, black); }
+.btn-onbrand-ghost { background: transparent; color: var(--on-brand); border: 2px solid color-mix(in oklab, var(--on-brand) 55%, transparent); }
+.btn-count { border-radius: 999px; padding: 0.1rem 0.5rem; background: color-mix(in oklab, currentColor 14%, transparent); font-size: 0.8em; }
+
+/* ── Opciones de respuesta y fichas ── */
+.option { border: 2px solid var(--line); box-shadow: 0 2px 0 var(--lip); border-radius: 1rem; }
+@media (hover: hover) {
+  .option:hover:not(:disabled) { transform: none; background: var(--surface-2); border-color: var(--line); box-shadow: 0 2px 0 var(--lip); }
+}
+.option:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 0 0 transparent; }
+.option[data-state="selected"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 2px 0 var(--accent); }
+.option[data-state="right"] { border-color: var(--good); background: var(--good-soft); box-shadow: 0 2px 0 var(--good); }
+.option[data-state="wrong"] { border-color: var(--bad); background: var(--bad-soft); box-shadow: 0 2px 0 var(--bad); }
+.option-n { border-width: 2px; }
+.chip-btn { border: 2px solid var(--line); box-shadow: 0 2px 0 var(--lip); border-radius: 0.9rem; }
+.chip-btn:active { transform: translateY(2px); box-shadow: 0 0 0 transparent; }
+.chip-btn.is-on { border-color: color-mix(in oklab, var(--brand) 55%, transparent); box-shadow: 0 2px 0 color-mix(in oklab, var(--brand) 55%, transparent); }
+.pick { box-shadow: 0 2px 0 var(--lip); }
+.pick.is-on { box-shadow: 0 2px 0 var(--accent); }
+.speech { border-width: 2px; box-shadow: none; }
+.speech::before { border-left-width: 2px; border-bottom-width: 2px; }
+
+/* ── Barras de progreso: gruesas, con un brillo arriba ── */
+.bar-fill { position: relative; min-width: 0.6rem; }
+.bar-fill::after { content: ""; position: absolute; left: 0.45rem; right: 0.45rem; top: 24%; height: 24%; border-radius: 999px; background: rgb(255 255 255 / 0.3); }
+.day-dot { border-radius: 999px; }
+
+/* ── Cabecera de contadores ── */
+.statbar { border-bottom: 0; padding-bottom: 0; margin-bottom: 0.9rem; }
+.stat { font-weight: 900; }
+/* Tu nivel: abre el mapa completo (donde antes iba el isotipo). */
+.stat-level { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 2.5rem; padding: 0 0.7rem 0 0.5rem; border-radius: 0.9rem; border: 2px solid var(--line); background: var(--surface); box-shadow: 0 2px 0 var(--lip); color: var(--brand-ink); font-family: var(--font-display), var(--font-sans); font-weight: 900; font-size: 1rem; transition: transform var(--dur-1) var(--ease-out), box-shadow var(--dur-1) var(--ease-out); }
+.stat-level:active { transform: translateY(2px); box-shadow: 0 0 0 transparent; }
+
+/* ── Barra inferior: pestaña activa enmarcada; Repasar es un botón con labio ── */
+.tabbar { padding-top: 0.45rem; background: var(--surface); backdrop-filter: none; border-top: 2px solid var(--line); }
+.tabbar a { gap: 0.15rem; }
+.tabbar a .ico { width: 3.1rem; height: 2.4rem; border-radius: 0.8rem; border: 2px solid transparent; }
+.tabbar a[aria-current="page"] .ico { width: 3.1rem; transform: none; background: var(--brand-soft); border-color: color-mix(in oklab, var(--brand) 45%, transparent); }
+.tabbar a[aria-current="page"]::after { content: none; }
+.tabbar .study .ico { width: 3.3rem; height: 2.35rem; border: 0; border-radius: 0.85rem; background: var(--brand); background-image: none; color: var(--on-brand); box-shadow: 0 3px 0 var(--brand-lip); margin-bottom: 3px; }
+[data-theme="dark"] .tabbar .study .ico { color: var(--on-brand); box-shadow: 0 3px 0 var(--brand-lip); }
+.tabbar .study:active .ico { transform: translateY(3px); box-shadow: 0 0 0 transparent; }
+
+/* ── Menú lateral (escritorio) ── */
+.nav-link { border: 2px solid transparent; text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.86rem; font-weight: 900; }
+.nav-link[aria-current="page"] { border-color: color-mix(in oklab, var(--brand) 40%, transparent); }
+.nav-link[aria-current="page"]::before { content: none; }
+
+/* ── Inicio: lo que sigue ── */
+.path-banner { position: relative; padding: 1.1rem 1.1rem 1.2rem 1.25rem; border-radius: var(--r-xl); background: var(--brand); color: var(--on-brand); box-shadow: 0 5px 0 var(--brand-lip); margin-bottom: 5px; }
+.path-banner h2 { color: inherit; }
+/* Texto de la tarjeta sin transparencias: sobre el color de marca cada punto de contraste cuenta. */
+.path-banner-eyebrow, .path-banner-sub { color: var(--on-brand); }
+.path-banner .path-banner-bar { background: color-mix(in oklab, var(--on-brand) 26%, transparent); }
+.path-banner .path-banner-bar .bar-fill::after { background: color-mix(in oklab, var(--brand) 30%, transparent); }
+.path-banner .goal-mascot { margin: -0.9rem -0.5rem -0.6rem 0; }
+.path-banner .mascot > span { filter: drop-shadow(0 6px 6px rgb(0 0 0 / 0.18)); }
+.path-banner :focus-visible { outline-color: var(--on-brand); }
+@media (max-width: 26rem) { .path-banner .goal-mascot { transform: scale(0.86); transform-origin: 100% 60%; margin-left: -1rem; } }
+@media (min-width: 640px) { .path-banner { padding: 1.5rem 1.6rem 1.6rem 1.75rem; } }
+
+/* Tres datos del día: marco del color del dato, etiqueta arriba y el valor en un panel claro. */
+.stat-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
+.stat-tile { --tone: var(--brand-ink); --tone-soft: var(--brand-soft); display: flex; flex-direction: column; border-radius: 1rem; border: 2px solid color-mix(in oklab, var(--tone) 42%, var(--surface)); background: var(--tone-soft); box-shadow: 0 2px 0 color-mix(in oklab, var(--tone) 42%, var(--surface)); overflow: hidden; transition: transform var(--dur-1) var(--ease-out), box-shadow var(--dur-1) var(--ease-out); }
+.stat-tile:active { transform: translateY(2px); box-shadow: 0 0 0 transparent; }
+.stat-tile.t-gold { --tone: var(--gold); --tone-soft: var(--gold-soft); }
+.stat-tile.t-violet { --tone: var(--accent); --tone-soft: var(--accent-soft); }
+.stat-tile.t-sky { --tone: var(--sky); --tone-soft: var(--sky-soft); }
+.stat-tile.t-green { --tone: var(--good); --tone-soft: var(--good-soft); }
+.stat-tile.t-fire { --tone: var(--fire); --tone-soft: var(--fire-soft); }
+.stat-tile.t-pink { --tone: var(--bad); --tone-soft: var(--bad-soft); }
+/* Resumen de sesión: fichas altas; la etiqueta puede ocupar dos líneas. */
+.stat-tile.is-big { height: 100%; }
+.stat-tile.is-big .stat-tile-label { white-space: normal; padding: 0.35rem 0.4rem 0.3rem; line-height: 1.2; }
+.stat-tile.is-big .stat-tile-value { flex: 1; min-height: 4.4rem; font-size: 1.7rem; }
+.stat-tile-label { padding: 0.22rem 0.3rem 0.18rem; text-align: center; font-size: 0.66rem; font-weight: 900; letter-spacing: 0.07em; text-transform: uppercase; color: color-mix(in oklab, var(--tone) 72%, var(--text)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stat-tile-value { display: flex; align-items: center; justify-content: center; gap: 0.35rem; min-height: 2.9rem; padding: 0.3rem 0.35rem; border-radius: 0.75rem 0.75rem 0.8rem 0.8rem; background: var(--surface); color: var(--tone); font-family: var(--font-display), var(--font-sans); font-size: 1.2rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+.stat-tile-value small { font-size: 0.72rem; font-weight: 800; color: var(--muted); }
+.home-path { display: flex; flex-direction: column; gap: 0.75rem; }
+.home-path .map-section-head:not(:first-child) { margin-top: 1rem; padding-top: 1.25rem; border-top: 2px solid var(--line); }
+
+/* ── Practicar: accesos por habilidad ── */
+.hub-group > h2 { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.6rem; font-size: 0.78rem; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.hub-group > h2::after { content: ""; flex: 1; height: 2px; border-radius: 2px; background: var(--line); }
+.hub-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
+@media (min-width: 48rem) { .hub-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 90rem) { .hub-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.hub-tile { --tone-soft: var(--brand-soft); display: flex; flex-direction: column; gap: 0.5rem; height: 100%; padding: 0.8rem; }
+.hub-tile-ico { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border-radius: 0.85rem; background: var(--tone-soft); }
+/* Con dibujo propio (scripts/arte/iconos-svg), el icono crece y deja el recuadro de color de fondo. */
+.hub-tile-ico:has(img) { width: 3.6rem; height: 3.6rem; border-radius: 1rem; }
+.hub-tile-ico img { width: 3.1rem; height: 3.1rem; }
+.hub-tile b { display: block; font-size: 0.98rem; font-weight: 900; line-height: 1.2; }
+.hub-tile small { display: block; margin-top: 0.15rem; font-size: 0.76rem; line-height: 1.3; color: var(--muted); }
+.hub-tile .count-badge { position: absolute; top: 0.6rem; right: 0.6rem; }
+.tone-green { --tone-soft: var(--brand-soft); }
+.tone-violet { --tone-soft: var(--accent-soft); }
+.tone-sky { --tone-soft: var(--sky-soft); }
+.tone-gold { --tone-soft: var(--gold-soft); }
+.tone-fire { --tone-soft: var(--fire-soft); }
+.tone-pink { --tone-soft: var(--bad-soft); }
+/* Misiones por tema: una sola fila que se desliza (antes, 25 tarjetas apiladas). */
+.hub-scroll { display: flex; gap: 0.75rem; margin-inline: -1rem; padding: 0.15rem 1rem 0.6rem; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 1rem; scrollbar-width: none; }
+.hub-scroll::-webkit-scrollbar { display: none; }
+.hub-card { flex: 0 0 11.5rem; scroll-snap-align: start; display: flex; flex-direction: column; overflow: hidden; }
+.hub-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: var(--brand-soft); }
+.hub-card > span { display: flex; flex: 1; flex-direction: column; gap: 0.25rem; padding: 0.6rem 0.7rem 0.7rem; }
+@media (min-width: 640px) { .hub-scroll { margin-inline: -1.5rem; padding-inline: 1.5rem; scroll-padding-inline: 1.5rem; } .hub-card { flex-basis: 13.5rem; } }
+@media (min-width: 64rem) { .hub-scroll { margin-inline: 0; padding-inline: 0.1rem; scroll-padding-inline: 0; } }
+.quick-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+
+@media (prefers-reduced-motion: reduce) { .btn, .stat-tile, .option, .chip-btn { transition: none; } }
+
+/* El menú lateral ya no «se funde» con el contenido: la sección activa es una ficha enmarcada, como las pestañas. */
+.nav-link[aria-current="page"] { margin-right: 0; padding-right: 0.85rem; border-radius: var(--r-md); box-shadow: none; background: var(--brand-soft); }
+.nav-link[aria-current="page"]::before, .nav-link[aria-current="page"]::after { content: none; }
+/* Con ratón, la fila de misiones enseña su barra de desplazamiento (sin ella no se nota que sigue). */
+@media (hover: hover) and (pointer: fine) { .hub-scroll { scrollbar-width: thin; scrollbar-color: var(--line) transparent; } .hub-scroll::-webkit-scrollbar { display: block; height: 8px; } .hub-scroll::-webkit-scrollbar-thumb { border-radius: 8px; background: var(--line); } }

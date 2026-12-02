@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <filter id="sh" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fd16f"/><stop offset="1" stop-color="#5aa84a"/></linearGradient>
+  </defs>
+  <ellipse cx="128" cy="232" rx="86" ry="8" fill="#1a2233" opacity=".16" filter="url(#sh)"/>
+  <!-- anillos -->
+  <ellipse cx="128" cy="198" rx="86" ry="26" fill="url(#a)" stroke="#2f6e2c" stroke-width="5" stroke-linejoin="round"/>
+  <ellipse cx="128" cy="170" rx="62" ry="24" fill="url(#a)" stroke="#2f6e2c" stroke-width="5" stroke-linejoin="round"/>
+  <g fill="#d3f0b4" opacity=".85"><circle cx="76" cy="200" r="7"/><circle cx="128" cy="208" r="7"/><circle cx="180" cy="200" r="7"/><circle cx="96" cy="172" r="6"/></g>
+  <!-- cuello -->
+  <g fill="none" stroke-linecap="round"><path d="M150 164c34-12 30-46 0-58-28-12-30-38-12-52" stroke="#2f6e2c" stroke-width="36"/><path d="M150 164c34-12 30-46 0-58-28-12-30-38-12-52" stroke="url(#a)" stroke-width="26"/></g>
+  <!-- lengua y cabeza -->
+  <path d="M86 58H62l-10-8M62 58l-10 8" stroke="#dc4046" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="118" cy="52" rx="36" ry="25" fill="url(#a)" stroke="#2f6e2c" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M100 38c6-5 14-7 22-6" stroke="#fff" stroke-linecap="round" fill="none" stroke-width="4" opacity=".7"/>
+  <circle cx="104" cy="50" r="7" fill="#fff" stroke="#2f6e2c" stroke-width="3"/><circle cx="103" cy="50" r="3" fill="#232a45"/>
+  <path d="M90 64q12 6 24 2" stroke="#2f6e2c" stroke-width="3.500" stroke-linecap="round" fill="none"/>
+  <path d="M212 40q2.500 11.500 14 14q-11.500 2.500-14 14q-2.500-11.500-14-14q11.500-2.500 14-14Z" fill="#f9cf6b" stroke="#c9871f" stroke-width="2.500" stroke-linejoin="round"/>
+</svg>

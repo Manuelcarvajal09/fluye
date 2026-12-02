@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <filter id="sh" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0685f"/><stop offset="1" stop-color="#dc4046"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9cf6b"/><stop offset="1" stop-color="#f0ab3c"/></linearGradient>
+  </defs>
+  <ellipse cx="128" cy="236" rx="80" ry="8" fill="#1a2233" opacity=".16" filter="url(#sh)"/>
+  <!-- corazón -->
+  <path d="M78 114c-28-18-42-34-42-52 0-14 10-24 22-24 8 0 16 4 20 12 4-8 12-12 20-12 12 0 22 10 22 24 0 18-14 34-42 52Z" fill="url(#a)" stroke="#8f2a3a" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M50 58c1-5 5-9 10-10" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".7"/>
+  <!-- estrella -->
+  <path d="M178 34L190.300 63 221.700 65.800 198 86.500 205 117.200 178 101 151 117.200 158 86.500 134.300 65.800 165.700 63Z" fill="url(#b)" stroke="#a8692a" stroke-width="5" stroke-linejoin="round"/>
+  <!-- numeral e infinito -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M66 138l-8 70M98 138l-8 70M42 160h72M38 186h72" stroke="#27478a" stroke-width="20"/>
+    <path d="M66 138l-8 70M98 138l-8 70M42 160h72M38 186h72" stroke="#5b95e4" stroke-width="10"/>
+    <path d="M174 174c-9-12-18-20-28-20-11 0-20 9-20 20s9 20 20 20c10 0 19-8 28-20s18-20 28-20c11 0 20 9 20 20s-9 20-20 20c-10 0-19-8-28-20Z" stroke="#4b3b96" stroke-width="19"/>
+    <path d="M174 174c-9-12-18-20-28-20-11 0-20 9-20 20s9 20 20 20c10 0 19-8 28-20s18-20 28-20c11 0 20 9 20 20s-9 20-20 20c-10 0-19-8-28-20Z" stroke="#9783e6" stroke-width="9"/>
+  </g>
+  <path d="M128 114q2.500 11.500 14 14q-11.500 2.500-14 14q-2.500-11.500-14-14q11.500-2.500 14-14Z" fill="#f9cf6b" stroke="#c9871f" stroke-width="2.500" stroke-linejoin="round"/>
+</svg>

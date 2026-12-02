@@ -86,7 +86,7 @@ export function Friends({ code, friends, ranking, inbox: initialInbox, sent, me,
       <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <div className="module flex flex-col gap-2 p-5">
           <h2 className="font-black">Tu código de amistad</h2>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <code className="rounded-[var(--r-sm)] bg-surface-2 px-4 py-2 font-display text-2xl font-black tracking-[0.25em]">{code}</code>
             <button
               type="button"

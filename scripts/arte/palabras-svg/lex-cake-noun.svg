@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <filter id="sh" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6de"/><stop offset="1" stop-color="#f3dcae"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7a9b8"/><stop offset="1" stop-color="#ee7f99"/></linearGradient>
+    <linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0685f"/><stop offset="1" stop-color="#dc4046"/></linearGradient>
+    <linearGradient id="d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dfe5ee"/><stop offset="1" stop-color="#aab5c6"/></linearGradient>
+  </defs>
+  <ellipse cx="128" cy="230" rx="80" ry="8" fill="#1a2233" opacity=".16" filter="url(#sh)"/>
+  <!-- plato -->
+  <path d="M36 196h184c0 12-10 20-24 20H60c-14 0-24-8-24-20Z" fill="url(#d)" stroke="#5a6578" stroke-width="5" stroke-linejoin="round"/>
+  <!-- bizcocho -->
+  <path d="M58 130h140v66H58Z" fill="url(#a)" stroke="#a8692a" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M62 168h132" stroke="#ee7f99" stroke-width="9" stroke-linecap="round"/>
+  <!-- betún que escurre -->
+  <path d="M54 126c0-13 9-22 22-22h104c13 0 22 9 22 22v12c0 9-13 9-13 0v-3c0-7-11-7-11 0v14c0 9-13 9-13 0v-11c0-7-11-7-11 0v5c0 9-13 9-13 0v-7c0-7-11-7-11 0v16c0 9-13 9-13 0v-13c0-7-11-7-11 0v5c0 9-13 9-13 0v-6c0-7-11-7-11 0c0 9-9 9-9 0Z" fill="url(#b)" stroke="#a8425f" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M74 116h36" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+  <!-- vela y cereza -->
+  <rect x="103" y="62" width="14" height="44" rx="5" fill="#a9dcee" stroke="#2f5f8a" stroke-width="5"/>
+  <path d="M110 30c9 10 10 19 0 27-10-8-9-17 0-27Z" fill="#f9cf6b" stroke="#a8692a" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="160" cy="92" r="13" fill="url(#c)" stroke="#8f2a3a" stroke-width="5"/>
+  <path d="M154 88c1-3 4-5 7-5" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7" fill="none"/>
+  <!-- destello -->
+  <path d="M208 52q2.500 11.500 14 14q-11.500 2.500-14 14q-2.500-11.500-14-14q11.500-2.500 14-14Z" fill="#f9cf6b" stroke="#c9871f" stroke-width="2.500" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <filter id="sh" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6ebf2"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0685f"/><stop offset="1" stop-color="#dc4046"/></linearGradient>
+  </defs>
+  <ellipse cx="128" cy="230" rx="78" ry="8" fill="#1a2233" opacity=".16" filter="url(#sh)"/>
+  <!-- palillos -->
+  <path d="M148 96l64-60M164 106l60-50" stroke="#6d3f2a" stroke-width="11" stroke-linecap="round"/>
+  <path d="M148 96l64-60M164 106l60-50" stroke="#c98f66" stroke-width="5" stroke-linecap="round"/>
+  <!-- arroz -->
+  <path d="M46 132c-6-24 8-38 24-38 2-18 22-28 40-20 10-14 36-14 46 0 18-8 38 2 40 20 16 0 30 14 24 38Z" fill="url(#a)" stroke="#5a6578" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M92 98l8-4M118 84l9 3M150 98l8-4M108 114l9 2M138 114l8-4M172 112l8 2M74 116l8-3" stroke="#aab5c6" stroke-width="4" stroke-linecap="round"/>
+  <!-- tazón -->
+  <path d="M32 128h192c0 46-30 78-68 86v10H100v-10c-38-8-68-40-68-86Z" fill="url(#b)" stroke="#8f2a3a" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M52 146c4 20 14 34 28 44" stroke="#fff" stroke-linecap="round" fill="none" stroke-width="6" opacity=".55"/>
+  <path d="M44 38q2.500 11.500 14 14q-11.500 2.500-14 14q-2.500-11.500-14-14q11.500-2.500 14-14Z" fill="#f9cf6b" stroke="#c9871f" stroke-width="2.500" stroke-linejoin="round"/>
+</svg>

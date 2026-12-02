@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <filter id="sh" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c3cbd8"/><stop offset="1" stop-color="#8d99ad"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0685f"/><stop offset="1" stop-color="#dc4046"/></linearGradient>
+    <linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6ebf2"/></linearGradient>
+  </defs>
+  <ellipse cx="128" cy="228" rx="96" ry="8" fill="#1a2233" opacity=".16" filter="url(#sh)"/>
+  <!-- pista de rodaje -->
+  <rect x="28" y="182" width="200" height="32" rx="10" fill="url(#a)" stroke="#4a5468" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M44 199h22M88 199h22M132 199h22M176 199h22" stroke="#f9cf6b" stroke-width="6" stroke-linecap="round"/>
+  <g transform="translate(0 -6)">
+    <!-- tren de aterrizaje -->
+    <path d="M196 146v24M124 148v22" stroke="#5a6578" stroke-width="7" stroke-linecap="round"/>
+    <g fill="#6b7890" stroke="#38405f" stroke-width="4">
+      <circle cx="196" cy="176" r="10"/>
+      <circle cx="114" cy="176" r="10"/>
+      <circle cx="134" cy="176" r="10"/>
+    </g>
+    <g fill="#dfe5ee">
+      <circle cx="196" cy="176" r="3"/>
+      <circle cx="114" cy="176" r="3"/>
+      <circle cx="134" cy="176" r="3"/>
+    </g>
+    <path d="M56 110L42 62h24l36 46Z" fill="url(#b)" stroke="#8f2a3a" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M36 126c0-12 12-20 30-20h100c32 0 54 10 62 22-8 12-30 22-62 22H66c-18 0-30-10-30-24Z" fill="url(#c)" stroke="#5a6578" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M70 114h44" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".9"/>
+    <path d="M52 139h146" stroke="#f9cf6b" stroke-width="5" stroke-linecap="round"/>
+    <path d="M186 116c10 1 20 5 28 10h-28Z" fill="#a9dcee" stroke="#2f5f8a" stroke-width="4" stroke-linejoin="round"/>
+    <g fill="#6bb5d8" stroke="#2f5f8a" stroke-width="3">
+      <circle cx="100" cy="122" r="6"/>
+      <circle cx="120" cy="122" r="6"/>
+      <circle cx="140" cy="122" r="6"/>
+      <circle cx="160" cy="122" r="6"/>
+    </g>
+    <path d="M44 122h28l12 10H58Z" fill="url(#b)" stroke="#8f2a3a" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M154 132l-32 34H96l18-34Z" fill="url(#b)" stroke="#8f2a3a" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+  <!-- avance -->
+  <path d="M28 96h16M26 112h10" stroke="#aab5c6" stroke-width="6" stroke-linecap="round"/>
+  <path d="M210 44q2.500 11.500 14 14q-11.500 2.500-14 14q-2.500-11.500-14-14q11.500-2.500 14-14Z" fill="#f9cf6b" stroke="#c9871f" stroke-width="2.500" stroke-linejoin="round"/>
+</svg>
