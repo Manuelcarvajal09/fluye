@@ -6,7 +6,7 @@ import { IcoBoost, IcoBolt, IcoFlame, IcoHeart, IcoShield, IcoTarget } from "../
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { GradedStep, Step, Mode } from "@/lib/types";
 import { TYPE_LABEL, bracketed, plain } from "@/lib/types";
-import { checkTyped } from "@/lib/answer";
+import { gradeAnswer } from "@/lib/answer";
 import { speak, stopSpeaking } from "@/lib/audio/tts";
 import { AudioButton, Bar, Highlight, TypeChip } from "../ui";
 import { MyMascot, useLook } from "../Coach";
@@ -456,7 +456,7 @@ function StepView({ step, feedback, onAnswer, onNext }: { step: Step; feedback: 
               sentence={plain(step.ex.en)}
               locked={!!feedback}
               onGiveUp={() => onAnswer(false, 1, { correctText: plain(step.ex.en), revealed: true, why: whyFor(step.item, step.ex) })}
-              onDone={(r: SentenceResult) => onAnswer(r.ok, r.grade, { correctText: plain(step.ex.en), close: r.close, given: r.given, ops: r.ops, why: whyFor(step.item, step.ex) })}
+              onDone={(r: SentenceResult) => onAnswer(r.ok, r.grade, { correctText: plain(step.ex.en), close: r.close, given: r.given, ops: r.ops, note: r.note, why: whyFor(step.item, step.ex) })}
             />
           </section>
         );
@@ -654,7 +654,7 @@ function Produce({ step, feedback, onAnswer }: { step: Extract<Step, { kind: "pr
           target={plain(step.ex.en)}
           locked={!!feedback}
           onDone={(r: SentenceResult) => {
-            onAnswer(r.ok, r.grade, { correctText: plain(step.ex.en), close: r.close, given: r.given, ops: r.ops, why: whyFor(step.item, step.ex) });
+            onAnswer(r.ok, r.grade, { correctText: plain(step.ex.en), close: r.close, given: r.given, ops: r.ops, note: r.note, why: whyFor(step.item, step.ex) });
             void speak(plain(step.ex.en));
           }}
         />
@@ -684,8 +684,8 @@ function Produce({ step, feedback, onAnswer }: { step: Extract<Step, { kind: "pr
         onSubmit={(e) => {
           e.preventDefault();
           if (feedback) return;
-          const r = checkTyped(value, step.answer);
-          onAnswer(r !== "wrong", r === "exact" ? 3 : r === "close" ? 2 : 1, { correctText: step.answer, close: r === "close", given: value, why: whyFor(step.item, step.ex) });
+          const { result: r, ops, note } = gradeAnswer(value, step.answer);
+          onAnswer(r !== "wrong", r === "exact" ? 3 : r === "close" ? 2 : 1, { correctText: step.answer, close: r === "close", given: value, ops: r === "exact" ? undefined : ops, note, why: whyFor(step.item, step.ex) });
           void speak(plain(step.ex.en));
         }}
       >
@@ -763,8 +763,9 @@ function FeedbackBar({ fb, gradable, onContinue }: { fb: NonNullable<Feedback>; 
           <div className="relative min-w-0 flex-1">
             {fb.ok && <FloatUp className="text-lg text-gold">+10 XP</FloatUp>}
             <p className={`text-lg font-black leading-tight ${fb.ok ? "text-good" : "text-bad"}`}>{fb.ok ? (fb.close ? "¡Casi perfecto!" : "¡Correcto!") : "No exactamente. La respuesta es:"}</p>
-            {fb.correctText && (!fb.ok || fb.close) && (
+            {fb.correctText && (!fb.ok || fb.close || fb.note) && (
               <p className="mt-0.5 font-extrabold" lang="en">
+                {fb.ok && <span className="mr-1 text-sm font-bold text-muted" lang="es">Lo correcto:</span>}
                 {fb.correctText}
               </p>
             )}

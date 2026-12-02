@@ -1,7 +1,8 @@
 "use client";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { IcoFlame, IcoFlameOff, IcoGem, IcoHeart, IcoMap, IcoShield } from "./Icons";
+import { IcoFlame, IcoFlameOff, IcoGem, IcoHeart, IcoShield } from "./Icons";
 import { onWalletChange, seedWallet, setWallet, useWallet, type Change, type Wallet } from "./wallet";
 
 type Field = "streak" | "gems" | "lives";
@@ -9,10 +10,11 @@ const ICON: Record<Field, (p: { size?: number; className?: string }) => React.Re
 const NAME: Record<Field, [string, string]> = { streak: ["día de racha", "días de racha"], gems: ["gema", "gemas"], lives: ["vida", "vidas"] };
 
 /**
- * Cabecera: a la izquierda, tu nivel (abre el mapa completo de tu viaje) y, pegados a la derecha, racha, gemas y vidas.
+ * Cabecera: a la izquierda, tu meta de hoy (anillo con los XP que llevas; se ve en cualquier pantalla y lleva a «Tu día»)
+ * y, pegados a la derecha, racha, gemas y vidas.
  * Cada cambio de saldo anima su contador, muestra cuánto cambió y por qué, y las piezas ganadas vuelan hacia él.
  */
-export function StatBar({ wallet: initial, unlimited = false, level, children }: { wallet: Wallet; unlimited?: boolean; level?: string; children?: React.ReactNode }) {
+export function StatBar({ wallet: initial, unlimited = false, goal, children }: { wallet: Wallet; unlimited?: boolean; goal?: { xp: number; target: number }; children?: React.ReactNode }) {
   seedWallet(initial);
   const w = useWallet(initial);
   const sig = JSON.stringify(initial);
@@ -36,6 +38,8 @@ export function StatBar({ wallet: initial, unlimited = false, level, children }:
     [],
   );
   const lives = w.lives;
+  // En Inicio la meta ya está en las fichas del día: el anillo solo se ve en las demás pantallas.
+  const onHome = usePathname() === "/hoy";
   const stat = (f: Field, href: string, label: string, value: number | string, cls: string, extra?: React.ReactNode) => {
     const Icon = f === "streak" && w.streak <= 0 ? IcoFlameOff : ICON[f];
     const b = bumps[f];
@@ -59,11 +63,7 @@ export function StatBar({ wallet: initial, unlimited = false, level, children }:
   };
   return (
     <div className="statbar">
-      {level && (
-        <Link href="/mapa" className="stat-level mr-auto" aria-label={`Tu nivel: ${level}. Ver todo tu viaje, de A1 a C2`}>
-          <IcoMap size={24} /> {level}
-        </Link>
-      )}
+      {goal && !onHome ? <GoalRing xp={goal.xp} target={goal.target} /> : <span className="mr-auto" />}
       <div className="flex items-center gap-0.5" role="group" aria-label="Tus contadores">
         {stat("streak", "/progreso", `${w.streak} ${w.streak === 1 ? "día" : "días"} de racha. Ver calendario`, w.streak, "stat-fire")}
         {stat("gems", "/tienda", `${w.gems} gemas. Abrir el armario`, w.gems, "stat-gem")}
@@ -112,4 +112,25 @@ function fly(f: Field, from: { x: number; y: number }, to: HTMLElement | null | 
       { duration: 700 + i * 70, easing: "cubic-bezier(.5,0,.2,1)", fill: "forwards" },
     ).onfinish = () => el.remove();
   }
+}
+
+/** Meta de hoy en la cabecera: anillo que se llena con los XP del día; cumplida, se pone verde con palomita. */
+function GoalRing({ xp, target }: { xp: number; target: number }) {
+  const done = xp >= target;
+  const p = target > 0 ? Math.min(1, xp / target) : 0;
+  const r = 15;
+  const c = 2 * Math.PI * r;
+  return (
+    <Link href="/hoy#tu-dia" className={`goal-pill mr-auto ${done ? "is-done" : ""}`} aria-label={done ? `Meta de hoy cumplida: ${xp} XP` : `Meta de hoy: ${xp} de ${target} XP. Ver tu día`}>
+      <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden>
+        <circle cx="18" cy="18" r={r} className="goal-pill-track" />
+        <circle cx="18" cy="18" r={r} className="goal-pill-fill" strokeDasharray={c} strokeDashoffset={c * (1 - p)} transform="rotate(-90 18 18)" />
+        {done && <path d="M12 18.5l4 4 8-9" className="goal-pill-check" />}
+      </svg>
+      <span>
+        {Math.min(xp, target)}
+        <small>/{target} XP</small>
+      </span>
+    </Link>
+  );
 }

@@ -8,7 +8,7 @@ import { AudioButton } from "../ui";
 import { playSfx } from "@/lib/audio/sfx";
 
 type Grade = 1 | 2 | 3 | 4;
-export type SentenceResult = { ok: boolean; grade: Grade; given: string; ops: WordOp[]; close: boolean };
+export type SentenceResult = { ok: boolean; grade: Grade; given: string; ops: WordOp[]; close: boolean; note?: string };
 
 const gradeOf = (r: "exact" | "close" | "wrong"): Grade => (r === "exact" ? 3 : r === "close" ? 2 : 1);
 
@@ -29,8 +29,8 @@ export function WordBank({ tiles, target, locked, onDone }: { tiles: string[]; t
     return () => window.removeEventListener("keydown", h);
   }, [locked]);
   const check = () => {
-    const { result, ops } = gradeSentence(text, target);
-    onDone({ ok: result !== "wrong", grade: gradeOf(result), given: text, ops, close: result === "close" });
+    const { result, ops, note } = gradeSentence(text, target);
+    onDone({ ok: result !== "wrong", grade: gradeOf(result), given: text, ops, close: result === "close", note });
   };
   return (
     <div className="flex flex-col gap-4">
@@ -72,8 +72,8 @@ export function Dictation({ sentence, locked, onDone, onGiveUp }: { sentence: st
       onSubmit={(e) => {
         e.preventDefault();
         if (locked || !value.trim()) return;
-        const { result, ops } = gradeSentence(value, sentence);
-        onDone({ ok: result !== "wrong", grade: gradeOf(result), given: value, ops, close: result === "close" });
+        const { result, ops, note } = gradeSentence(value, sentence);
+        onDone({ ok: result !== "wrong", grade: gradeOf(result), given: value, ops, close: result === "close", note });
       }}
     >
       <div className="flex justify-center gap-3 py-2">

@@ -199,6 +199,22 @@ describe("alineación de palabras", () => {
     expect(gradeSentence("I do not know", "I don't know").result).toBe("exact");
     expect(gradeSentence("I'm gonna leave", "I am going to leave").result).toBe("exact");
   });
+  it("margen de error: formas habladas y sin apóstrofo cuentan, con nota; errores de dedo y una palabra de apoyo, como casi", () => {
+    const T = "I am going to call my mom";
+    expect(gradeSentence("im going to call my mom", T)).toMatchObject({ result: "exact", note: expect.any(String) });
+    expect(gradeSentence("I'm gonna call my mom", T)).toMatchObject({ result: "exact", note: expect.any(String) });
+    expect(gradeSentence("I'm going to call my mom", T)).toMatchObject({ result: "exact", note: undefined });
+    expect(gradeSentence("im goin to call my mom", T).result).toBe("close");
+    expect(gradeSentence("in gonna call my mom", T).result).toBe("close");
+    expect(gradeSentence("I'm going call my mom", T).result).toBe("close");
+  });
+  it("sin margen para otra palabra con contenido ni para la negación", () => {
+    const T = "I am going to call my mom";
+    expect(gradeSentence("I am going to eat my mom", T).result).toBe("wrong");
+    expect(gradeSentence("I am not going to call my mom", T).result).toBe("wrong");
+    expect(gradeSentence("I don't like it", "I like it").result).toBe("wrong");
+    expect(gradeSentence("going call mom", T).result).toBe("wrong");
+  });
   it("un error de una letra cuenta como casi; otra palabra no", () => {
     expect(gradeSentence("she gave up sugr last year", "she gave up sugar last year").result).toBe("close");
     expect(gradeSentence("she gave in", "she gave up").result).toBe("wrong");
