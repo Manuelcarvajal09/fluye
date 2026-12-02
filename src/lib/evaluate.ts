@@ -1,18 +1,18 @@
 // Evaluación por reglas de respuestas libres (roleplays y "Corrige la frase").
 // No usa IA: comprueba elementos obligatorios, detecta errores típicos y compara con versiones naturales.
-import { levenshtein, normalize, words } from "./answer";
+import { isTypo, levenshtein, normalize, words } from "./answer";
 import type { CommonError, Roleplay } from "./types";
 
 /** Forma canónica: minúsculas, sin acentos ni puntuación y con contracciones expandidas. */
 export const canonical = (s: string) => words(s).join(" ");
 
-/** ¿La respuesta contiene la frase `alt` (palabra por palabra, tolerando un error de dedo en palabras largas)? */
+/** ¿La respuesta contiene la frase `alt` (palabra por palabra, tolerando un error de dedo, como «youu» por «you»)? */
 export function contains(answer: string, alt: string) {
   const a = canonical(answer).split(" ");
   const b = canonical(alt).split(" ");
   if (!b.length || !b[0]) return false;
   for (let i = 0; i + b.length <= a.length; i++) {
-    if (b.every((w, k) => a[i + k] === w || (w.length > 5 && levenshtein(a[i + k], w) <= 1))) return true;
+    if (b.every((w, k) => isTypo(w, a[i + k] ?? ""))) return true;
   }
   return false;
 }

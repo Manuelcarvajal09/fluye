@@ -57,6 +57,23 @@ const FUNCTION = new Set(["a", "an", "the", "i", "in", "am", "is", "are", "was",
 /** Nunca se pasa por alto: cambia el sentido de la frase. */
 const NEGATION = new Set(["not", "no", "never", "nothing", "nobody", "none"]);
 
+/**
+ * ¿`got` es un desliz de dedo de `want`? Una letra de más, de menos o cambiada («youu», «yuo»→no: son dos cambios) en
+ * palabras de 3 letras o más; dos en las de 7 o más. Las negaciones no tienen margen.
+ */
+export function isTypo(want: string, got: string) {
+  if (want === got) return true;
+  if (NEGATION.has(want) || NEGATION.has(got)) return false;
+  const short = Math.min(want.length, got.length);
+  // Palabras de 1–2 letras: solo una letra que sobra o falta («upp» por «up», «yu» por «you»), nunca una letra cambiada
+  // («is»/«as» son palabras distintas) ni una sola letra suelta.
+  if (short < 3) {
+    if (FUNCTION.has(want) && FUNCTION.has(got) && want !== "a" && got !== "a" && levenshtein(want, got) <= 1) return true; // «in» por «i», «on» por «in»
+    return short >= 2 && Math.abs(want.length - got.length) === 1 && levenshtein(want, got) === 1;
+  }
+  return levenshtein(want, got) <= (Math.max(want.length, got.length) >= 7 ? 2 : 1);
+}
+
 export const words = (s: string) =>
   normalize(s)
     .split(" ")
@@ -75,7 +92,7 @@ export function wordMatch(target: string, heard: string) {
   const h = words(heard);
   const pool = [...h];
   const marks = t.map((w) => {
-    const i = pool.findIndex((x) => x === w || (w.length > 4 && levenshtein(x, w) <= 1));
+    const i = pool.findIndex((x) => x === w || isTypo(w, x));
     if (i >= 0) pool.splice(i, 1);
     return { word: w, ok: i >= 0 };
   });
@@ -94,7 +111,7 @@ export function alignWords(target: string, heard: string): WordOp[] {
   const h = words(heard);
   const same = (a: string, b: string) => a === b;
   // Error de dedo: una letra en palabras cortas, dos en las largas («goin» → going, «recieve» → receive).
-  const near = (a: string, b: string) => !NEGATION.has(a) && !NEGATION.has(b) && (Math.min(a.length, b.length) >= 2 || (FUNCTION.has(a) && FUNCTION.has(b) && a !== "a")) && levenshtein(a, b) <= (a.length >= 7 ? 2 : 1);
+  const near = (a: string, b: string) => isTypo(a, b);
   const n = t.length, m = h.length;
   const D: number[][] = Array.from({ length: n + 1 }, (_, i) => Array.from({ length: m + 1 }, (_, j) => (i === 0 ? j : j === 0 ? i : 0)));
   for (let i = 1; i <= n; i++)

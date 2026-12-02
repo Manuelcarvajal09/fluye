@@ -208,6 +208,14 @@ describe("alineación de palabras", () => {
     expect(gradeSentence("in gonna call my mom", T).result).toBe("close");
     expect(gradeSentence("I'm going call my mom", T).result).toBe("close");
   });
+  it("un desliz de dedo en una palabra corta cuenta: «youu» por «you»", () => {
+    expect(checkTyped("youu", "you")).toBe("close");
+    expect(gradeSentence("I love youu", "I love you").result).toBe("close");
+    expect(gradeSentence("see yu soon", "see you soon").result).toBe("close");
+    expect(checkTyped("yes", "you")).toBe("wrong");
+    expect(contains("thank youu so much", "thank you")).toBe(true);
+    expect(contains("thank me so much", "thank you")).toBe(false);
+  });
   it("sin margen para otra palabra con contenido ni para la negación", () => {
     const T = "I am going to call my mom";
     expect(gradeSentence("I am going to eat my mom", T).result).toBe("wrong");

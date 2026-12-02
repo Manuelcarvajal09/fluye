@@ -85,9 +85,31 @@ export type Sfx =
   | "chest-empty" // salió vacío
   | "reveal-0" | "reveal-1" | "reveal-2" | "reveal-3"; // premio normal, raro, épico o legendario
 
+/**
+ * iPhone: el interruptor de silencio y las voces del lector mutean el audio «ambiente» de la web. Con la sesión de audio
+ * en «playback» (iOS 17+) los efectos suenan igual que la música y no se pierden al hablar el audio de una frase.
+ */
+function playbackSession() {
+  try {
+    const nav = navigator as Navigator & { audioSession?: { type: string } };
+    if (nav.audioSession && nav.audioSession.type !== "playback") nav.audioSession.type = "playback";
+  } catch {}
+}
+
+/** Prepara el audio en el primer toque de la página (los navegadores no dejan sonar nada antes de un gesto). */
+function unlock() {
+  if (typeof window === "undefined") return;
+  try {
+    playbackSession();
+    ctx ??= new AudioContext();
+    if (ctx.state !== "running") void ctx.resume().catch(() => {});
+  } catch {}
+}
+
 export function playSfx(kind: Sfx) {
   if (!enabled || typeof window === "undefined") return;
   try {
+    playbackSession();
     ctx ??= new AudioContext();
     // El audio del navegador arranca «suspendido» hasta el primer toque: se reanuda antes de programar las notas,
     // si no, el primer sonido se programa en un reloj parado y se pierde.
@@ -194,5 +216,13 @@ export function installTapSound() {
     playSfx("tap");
   };
   document.addEventListener("pointerdown", onDown, { passive: true });
-  return () => document.removeEventListener("pointerdown", onDown);
+  // Un solo toque en cualquier parte deja el audio listo: el primer acierto o error ya suena.
+  const onFirst = () => unlock();
+  document.addEventListener("pointerdown", onFirst, { passive: true });
+  document.addEventListener("keydown", onFirst);
+  return () => {
+    document.removeEventListener("pointerdown", onDown);
+    document.removeEventListener("pointerdown", onFirst);
+    document.removeEventListener("keydown", onFirst);
+  };
 }
