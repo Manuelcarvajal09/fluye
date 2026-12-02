@@ -25,11 +25,12 @@ const SIDE: Section[] = [
   { href: "/progreso", label: "Progreso", icon: IcoChart, match: ["/progreso"] },
   { href: "/tienda", label: "Armario", icon: IcoShop, match: ["/tienda"] },
 ];
-/** Móvil: cuatro destinos + Repasar al centro. Progreso, Armario y Ajustes viven en Perfil (y en los contadores de arriba). */
+/** Móvil: cuatro destinos + Repasar al centro. Perfil, Armario y Ajustes se abren desde la mascota de arriba (y las gemas). */
 const TABS: Section[] = [
   { href: "/hoy", label: "Inicio", icon: IcoHome, match: ["/hoy", "/mapa"] },
   { href: "/explorar", label: "Practicar", icon: IcoCompass, match: [...PRACTICE, "/biblioteca", "/repaso"] },
   { href: "/amigos", label: "Amigos", icon: IcoPeople, match: ["/amigos", "/ligas"] },
+  { href: "/progreso", label: "Progreso", icon: IcoChart, match: ["/progreso"] },
 ];
 /** Con repasos pendientes, el botón abre directo la sesión de repaso; al día, lleva a las tarjetas (adelantar o practicar). */
 const reviewHref = (due: number) => (due > 0 ? "/sesion?repaso=1" : "/repaso");
@@ -90,15 +91,8 @@ export function Nav({ due, gems }: { due: number; gems: number }) {
             </Link>
           </li>
           <Tab s={TABS[2]} on={active(TABS[2].match)} />
-          <li>
-            <Link href="/perfil" aria-current={active(["/perfil", "/ajustes", "/tienda", "/admin", "/progreso"]) ? "page" : undefined}>
-              <span className="ico">
-                <MyMascot size={30} animate="none" mood="happy" />
-              </span>
-              Perfil
-              <Pending />
-            </Link>
-          </li>
+          {/* El perfil está en la mascota de arriba a la izquierda; aquí va tu progreso (lo que aprendiste). */}
+          <Tab s={TABS[3]} on={active(TABS[3].match)} />
         </ul>
       </nav>
     </>

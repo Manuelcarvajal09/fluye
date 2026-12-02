@@ -100,15 +100,6 @@ a.module:active, button.module:active, a.card:active, button.card:active { trans
 /* ── Cabecera de contadores ── */
 .statbar { border-bottom: 0; padding-bottom: 0; margin-bottom: 0.9rem; }
 .stat { font-weight: 900; }
-/* Meta de hoy en la cabecera (a la izquierda, en todas las pantallas). */
-.goal-pill { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 2.6rem; padding: 0 0.75rem 0 0.25rem; border-radius: 999px; border: 2px solid var(--line); background: var(--surface); box-shadow: 0 2px 0 var(--lip); font-family: var(--font-display), var(--font-sans); font-weight: 900; font-size: 0.95rem; font-variant-numeric: tabular-nums; color: var(--gold); transition: transform var(--dur-1) var(--ease-out), box-shadow var(--dur-1) var(--ease-out); }
-.goal-pill small { font-size: 0.7rem; font-weight: 800; color: var(--muted); }
-.goal-pill:active { transform: translateY(2px); box-shadow: 0 0 0 transparent; }
-.goal-pill-track { fill: none; stroke: var(--surface-2); stroke-width: 4.5; }
-.goal-pill-fill { fill: none; stroke: #f5b62a; stroke-width: 4.5; stroke-linecap: round; transition: stroke-dashoffset 0.6s var(--ease-out); }
-.goal-pill.is-done { color: var(--good); border-color: color-mix(in oklab, var(--good) 40%, var(--line)); }
-.goal-pill.is-done .goal-pill-fill { stroke: var(--good); }
-.goal-pill-check { fill: none; stroke: var(--good); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Móvil: la cabecera queda fija arriba al desplazarte (como la barra de abajo) y la sección del camino se pega debajo. */
 @media (max-width: 63.98rem) {
@@ -203,3 +194,18 @@ a.module:active, button.module:active, a.card:active, button.card:active { trans
 .nav-link[aria-current="page"]::before, .nav-link[aria-current="page"]::after { content: none; }
 /* Con ratón, la fila de misiones enseña su barra de desplazamiento (sin ella no se nota que sigue). */
 @media (hover: hover) and (pointer: fine) { .hub-scroll { scrollbar-width: thin; scrollbar-color: var(--line) transparent; } .hub-scroll::-webkit-scrollbar { display: block; height: 8px; } .hub-scroll::-webkit-scrollbar-thumb { border-radius: 8px; background: var(--line); } }
+
+/* Cabecera: la mascota a la izquierda (abre tu perfil). */
+.statbar-pet { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border-radius: 999px; border: 2px solid var(--line); background: var(--brand-soft); box-shadow: 0 2px 0 var(--lip); overflow: hidden; transition: transform var(--dur-1) var(--ease-out), box-shadow var(--dur-1) var(--ease-out); }
+.statbar-pet:active { transform: translateY(2px); box-shadow: 0 0 0 transparent; }
+@media (min-width: 64rem) { .statbar-pet { display: none; } }
+/* Ventanita de racha, gemas y vidas: cae debajo de la cabecera, con su color. */
+.stat-pop { position: fixed; inset: auto; top: calc(4rem + env(safe-area-inset-top)); left: 50%; translate: -50% 0; width: min(24rem, calc(100vw - 2rem)); margin: 0; padding: 1.1rem 1.2rem 1.2rem; border-radius: 1.25rem; border: 2px solid var(--line); background: var(--surface); color: var(--text); box-shadow: 0 3px 0 var(--lip), 0 18px 40px -12px rgb(16 24 40 / 0.35); }
+.stat-pop::backdrop { background: rgb(16 24 40 / 0.18); }
+.stat-pop.is-fire { border-top: 6px solid #ff8a1f; }
+.stat-pop.is-gem { border-top: 6px solid var(--accent); }
+.stat-pop.is-heart { border-top: 6px solid var(--bad); }
+.stat-pop:popover-open { animation: pop-down 0.18s var(--ease-out); }
+@keyframes pop-down { from { opacity: 0; transform: translateY(-8px) scale(0.98); } }
+@media (min-width: 64rem) { .stat-pop { left: auto; right: 2rem; translate: none; top: 4.5rem; } }
+@media (prefers-reduced-motion: reduce) { .stat-pop:popover-open { animation: none; } }

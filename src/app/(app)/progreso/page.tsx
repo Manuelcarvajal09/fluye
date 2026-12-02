@@ -14,6 +14,7 @@ import { Bar } from "@/components/ui";
 import { SectionHeader } from "@/components/ux/SectionHeader";
 import { mapOf } from "@/lib/map";
 import { nextStop } from "@/lib/map-rules";
+import { comprehensionOf, pctLabel } from "@/lib/comprehension";
 
 export const metadata = { title: "Progreso" };
 
@@ -65,6 +66,7 @@ export default async function Progress({ searchParams }: PageProps<"/progreso">)
   const recordings = sounds.reduce((a, x) => a + x.recordings, 0);
   const pl = s.placement;
   const next7 = load.slice(0, 7).reduce((a, d) => a + d.n, 0);
+  const comp = comprehensionOf(status, s.known ?? []);
 
   // Resúmenes accionables (solo con datos que existen).
   const tips: string[] = [];
@@ -85,6 +87,32 @@ export default async function Progress({ searchParams }: PageProps<"/progreso">)
           ))}
         </nav>
       </header>
+
+      {/* Lo primero: qué parte del inglés de todos los días ya estudiaste (para eso sirve la app). */}
+      <section id="comprension" aria-labelledby="comp-h" className="module scroll-mt-24 p-5">
+        <h2 id="comp-h" className="text-xl font-black">
+          Tu vocabulario en la vida real
+        </h2>
+        <p className="mt-2 flex items-baseline gap-2">
+          <b className="shrink-0 whitespace-nowrap font-display text-5xl font-black text-brand-ink">{pctLabel(comp.pct)} %</b>
+          <span className="font-bold text-muted">de las palabras de una conversación o un texto cotidiano ya las estudiaste</span>
+        </p>
+        <Bar value={comp.pct * 100} max={100} className="mt-3" label="Palabras que ya estudiaste en un texto cotidiano" />
+        <p className="mt-3 text-sm text-muted">
+          Ya estudiaste <b className="text-text">{comp.words.toLocaleString("es-MX")}</b> {comp.words === 1 ? "palabra" : "palabras"} (sueltas o dentro de expresiones). Las que ya dominas (las recuerdas sin fallar por semanas) cubren el <b className="text-text">{pctLabel(comp.firm)} %</b>.
+        </p>
+        {comp.next.n > 0 && (
+          <Link href="/palabras" className="btn btn-primary mt-4 w-full sm:w-fit">
+            Aprende las {comp.next.n} siguientes: llegas al {pctLabel(comp.next.pct)} %
+          </Link>
+        )}
+        <details className="expand mt-3 text-sm text-muted">
+          <summary className="font-bold">¿Cómo se calcula?</summary>
+          <p className="mt-2">
+            Unas pocas palabras forman casi todo lo que se dice: las 100 más usadas son cerca de la mitad de cualquier conversación y las 1,000 más usadas, unas tres cuartas partes. Sumamos lo que «pesa» cada palabra que ya estudiaste según su frecuencia. Es una guía: cuenta las palabras que estudiaste (también las de cada expresión) y no mide la gramática ni el oído (para eso está «Lo que puedes hacer en inglés» y el test de nivel).
+          </p>
+        </details>
+      </section>
 
       {tips.length > 0 && (
         <section className="hero-card flex flex-col gap-2 p-5" aria-label="Sugerencias">

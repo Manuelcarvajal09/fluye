@@ -38,7 +38,7 @@ test("sin vidas (miembro): no hay lecciones nuevas, el repaso sigue; con el perm
     // El propietario le concede vidas ilimitadas: la sesión entra directo y el contador muestra ∞.
     await q.query("insert into member_perks (user_id, unlimited_lives) values ($1, true) on conflict (user_id) do update set unlimited_lives = true", [guestId]);
     await page.goto("/hoy");
-    await expect(page.getByRole("link", { name: "Vidas ilimitadas" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Vidas ilimitadas" })).toBeVisible();
     await page.goto("/sesion?min=5");
     await expect(page.getByRole("heading", { name: "Te quedaste sin vidas" })).toHaveCount(0);
   } finally {
@@ -61,7 +61,7 @@ test("propietario: sin vidas se bloquea como cualquiera; con el permiso activado
     await expect(page.getByRole("heading", { name: "Te quedaste sin vidas" })).toBeVisible();
     await q.query("insert into member_perks (user_id, unlimited_lives) values ($1, true)", [userId]);
     await page.goto("/hoy");
-    await expect(page.getByRole("link", { name: "Vidas ilimitadas" }).filter({ visible: true }).first()).toBeVisible();
+    await expect(page.getByRole("button", { name: "Vidas ilimitadas" }).filter({ visible: true }).first()).toBeVisible();
     await page.goto("/sesion?min=5");
     await expect(page.getByRole("heading", { name: "Te quedaste sin vidas" })).toHaveCount(0);
   } finally {

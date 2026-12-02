@@ -4,7 +4,7 @@ import { and, eq, gte } from "drizzle-orm";
 import { Check, ChevronRight, MapIcon, Sparkles } from "lucide-react";
 import { mapOf } from "@/lib/map";
 import { nextStop, type Island, type Section } from "@/lib/map-rules";
-import { IcoCards, IcoChart, IcoFlame, IcoIce, IcoTarget, IcoTrophy } from "@/components/Icons";
+import { IcoBook, IcoCards, IcoChart, IcoFlame, IcoIce, IcoTarget, IcoTrophy } from "@/components/Icons";
 import { db, schema } from "@/db";
 import { requireProfile, settingsOf } from "@/lib/user";
 import { dueCount, lastDays, forecast, achievementTotals, itemStatus } from "@/lib/stats";
@@ -66,8 +66,8 @@ export default async function Today({ searchParams }: PageProps<"/hoy">) {
   const sec: Section | undefined = isl.sections[secIdx];
   const after: Section | undefined = isl.sections[secIdx + 1];
   const missions = missionsFor(today, profile.goalMinutes);
-  const missionsDone = missions.filter((m) => todayRow.missions.includes(m.id) || m.value(todayRow) >= m.target).length;
   const goalDone = todayRow.xp >= goal;
+  const goalPct = Math.min(100, Math.round((todayRow.xp / Math.max(1, goal)) * 100));
 
   return (
     <div className="flex flex-col gap-5 lg:gap-6">
@@ -102,31 +102,16 @@ export default async function Today({ searchParams }: PageProps<"/hoy">) {
             </div>
           </section>
 
-          {/* El estado del día en tres datos; cada uno lleva a su detalle. */}
+          {/* El día en tres datos de aprendizaje (no de puntos): lo nuevo, lo que toca recordar y la constancia. */}
           <ul className="stat-tiles" aria-label="Tu día">
             <li>
-              <a href="#tu-dia" className={`stat-tile ${goalDone ? "t-green" : "t-gold"}`} aria-label={`Meta de hoy: ${Math.min(todayRow.xp, goal)} de ${goal} XP${goalDone ? ", cumplida" : ""}`}>
-                <span className="stat-tile-label">{goalDone ? "Meta cumplida" : "Meta XP"}</span>
+              <Link href="/repaso?ver=nuevas" className="stat-tile t-violet" aria-label={`Hoy aprendiste ${todayRow.newItems} ${todayRow.newItems === 1 ? "expresión nueva" : "expresiones nuevas"}`}>
+                <span className="stat-tile-label">Nuevas hoy</span>
                 <span className="stat-tile-value">
-                  <UiIcon id="dato-meta" size={26} fallback={<IcoTarget size={22} />} />
-                  <span>
-                    {Math.min(todayRow.xp, goal)}
-                    <small>/{goal}</small>
-                  </span>
+                  <UiIcon id="hub-vocabulario" size={26} fallback={<IcoBook size={22} />} />
+                  <span>{todayRow.newItems}</span>
                 </span>
-              </a>
-            </li>
-            <li>
-              <a href="#retos" className="stat-tile t-violet">
-                <span className="stat-tile-label">Retos</span>
-                <span className="stat-tile-value">
-                  <UiIcon id="dato-retos" size={26} fallback={<IcoTrophy size={22} />} />
-                  <span>
-                    {missionsDone}
-                    <small>/{missions.length}</small>
-                  </span>
-                </span>
-              </a>
+              </Link>
             </li>
             <li>
               <Link href={due > 0 ? "/sesion?repaso=1" : "/repaso"} className="stat-tile t-sky" aria-label={due > 0 ? `${due} ${due === 1 ? "repaso pendiente" : "repasos pendientes"}: repasar ahora` : "Repasos al día"}>
@@ -136,6 +121,18 @@ export default async function Today({ searchParams }: PageProps<"/hoy">) {
                   <span>{due > 0 ? due : <Check size={20} strokeWidth={4} aria-hidden />}</span>
                 </span>
               </Link>
+            </li>
+            <li>
+              <a href="#tu-dia" className={`stat-tile ${goalDone ? "t-green" : "t-gold"}`} aria-label={`Meta de hoy: ${goalPct} %${goalDone ? ", cumplida" : ""}. ${profile.goalMinutes} minutos al día`}>
+                <span className="stat-tile-label">{goalDone ? "Meta cumplida" : "Meta de hoy"}</span>
+                <span className="stat-tile-value">
+                  <UiIcon id="dato-meta" size={26} fallback={<IcoTarget size={22} />} />
+                  <span>
+                    {goalPct}
+                    <small> %</small>
+                  </span>
+                </span>
+              </a>
             </li>
           </ul>
 
