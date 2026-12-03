@@ -53,6 +53,7 @@ const Body = z.object({
         .optional(),
       celebrations: z.boolean().optional(),
       tour: z.boolean().optional(),
+      tourV: z.number().int().min(0).max(99).optional(),
       motion: z.enum(["auto", "reduced"]).optional(),
       social: z.boolean().optional(),
       explicit: z.boolean().optional(),

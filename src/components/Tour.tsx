@@ -3,9 +3,10 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import { MyMascot, useLook } from "./Coach";
-import { IcoCards, IcoFlame, IcoGem, IcoHeart, IcoPeople, IcoShop } from "./Icons";
-import { MapIcon, Play } from "lucide-react";
+import { IcoCards, IcoFlame, IcoGem, IcoPeople, IcoShop } from "./Icons";
+import { MapIcon, Moon, Play, Sun, Sunset } from "lucide-react";
 import type { Mood } from "@/lib/wardrobe";
+import { TOUR_V } from "@/lib/study-plan";
 
 /**
  * Recorrido de bienvenida: cinco tarjetas cortas la primera vez que alguien llega a Hoy (después de las preguntas
@@ -13,7 +14,8 @@ import type { Mood } from "@/lib/wardrobe";
  */
 type Slide = { art: string; mood: Mood; title: string; text: string; points: { icon: React.ReactNode; text: string }[] };
 
-export function Tour({ auto, minutes = 5 }: { auto: boolean; minutes?: number }) {
+/** `again`: ya lo había visto (versión anterior); se le muestra una vez lo nuevo y termina sin mandarlo a una sesión. */
+export function Tour({ auto, minutes = 5, again = false }: { auto: boolean; minutes?: number; again?: boolean }) {
   const router = useRouter();
   const look = useLook();
   const [open, setOpen] = useState(auto);
@@ -31,11 +33,23 @@ export function Tour({ auto, minutes = 5 }: { auto: boolean; minutes?: number })
     {
       art: "repasos-que-vuelven",
       mood: "think",
-      title: "Tu sesión diaria",
-      text: "Cada sesión mezcla expresiones nuevas con repasos. Lo que fallas vuelve pronto; lo que dominas, cada vez más espaciado.",
+      title: "Tu día en tres momentos",
+      text: "No tienes que pensar qué hacer: en Inicio, «Tu plan de hoy» te marca lo que toca y se va palomeando solo.",
       points: [
-        { icon: <IcoCards size={20} />, text: "El botón «Repasar» junta lo que te toca recordar hoy: no tienes que organizarlo." },
-        { icon: <IcoHeart size={20} />, text: "Cada error en algo nuevo cuesta una vida (tus primeros 3 días, no: equivócate sin miedo). Las recuperas repasando o al día siguiente." },
+        { icon: <Sun size={18} aria-hidden />, text: "En la mañana, tu parada del camino: palabras nuevas y un poco de repaso (5–10 min)." },
+        { icon: <Moon size={18} aria-hidden />, text: "En la noche, «Repasar» y el tema del día. Repasar nunca te quita vidas: equivócate sin miedo." },
+        { icon: <Sunset size={18} aria-hidden />, text: "Para cerrar, platica 5 minutos con tu mascota y registra tu día en el diario." },
+      ],
+    },
+    {
+      art: "mapa-explorar",
+      mood: "wow",
+      title: "Un tema distinto cada día",
+      text: "Así en una semana pasas por todo lo que tiene Fluye, sin que se te olvide nada.",
+      points: [
+        { icon: <MapIcon size={18} aria-hidden />, text: "Lunes gramática · martes inglés real (slang) · miércoles series · jueves conversación." },
+        { icon: <Play size={18} fill="currentColor" aria-hidden />, text: "Viernes música · sábado una misión (súper, médico, trabajo) · domingo una lectura tranquila." },
+        { icon: <IcoShop size={20} />, text: "¿Con ganas de más? En Practicar está todo, ordenado de A1 a C2." },
       ],
     },
     {
@@ -50,21 +64,11 @@ export function Tour({ auto, minutes = 5 }: { auto: boolean; minutes?: number })
       ],
     },
     {
-      art: "mapa-explorar",
-      mood: "wow",
-      title: "Tu camino y Practicar",
-      text: "Todo el contenido está ordenado por nivel, de A1 a C2.",
-      points: [
-        { icon: <MapIcon size={18} aria-hidden />, text: "Tu camino va de A1 a C2: lecciones, misiones, conversaciones y lecturas, con un cofre al final de cada sección." },
-        { icon: <IcoShop size={20} />, text: "En Practicar eliges qué reforzar: hablar, escuchar, leer, escribir, vocabulario o gramática." },
-      ],
-    },
-    {
       art: "campana-avisos",
       mood: "proud",
-      title: "¡Listo para empezar!",
-      text: "La campana de arriba te avisa de regalos, la liga y recordatorios. Si algo no queda claro, este recorrido está en tu Perfil.",
-      points: [{ icon: <Play size={18} fill="currentColor" aria-hidden />, text: "Empieza con tu primera sesión: hoy tienes doble XP durante 15 minutos." }],
+      title: again ? "¡Eso es todo!" : "¡Listo para empezar!",
+      text: "La campana de arriba te avisa de regalos, la liga y recordatorios. Este recorrido está siempre en tu Perfil.",
+      points: [{ icon: <IcoCards size={20} />, text: again ? "Abre «Tu plan de hoy» en Inicio y sigue el paso resaltado." : "Empieza con tu primera sesión: hoy tienes doble XP durante 15 minutos." }],
     },
   ];
   const s = slides[i];
@@ -83,7 +87,7 @@ export function Tour({ auto, minutes = 5 }: { auto: boolean; minutes?: number })
 
   function finish(start: boolean) {
     setOpen(false);
-    void fetch("/api/profile", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ settings: { tour: true } }) }).catch(() => {});
+    void fetch("/api/profile", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ settings: { tour: true, tourV: TOUR_V } }) }).catch(() => {});
     if (start) router.push(`/sesion?min=${minutes}`);
     else router.replace("/hoy");
   }
@@ -134,8 +138,8 @@ export function Tour({ auto, minutes = 5 }: { auto: boolean; minutes?: number })
             </button>
           )}
           {last ? (
-            <button ref={next} type="button" className="btn btn-primary flex-1" onClick={() => finish(true)}>
-              Empezar mi primera sesión
+            <button ref={next} type="button" className="btn btn-primary flex-1" onClick={() => finish(!again)}>
+              {again ? "Ver mi plan de hoy" : "Empezar mi primera sesión"}
             </button>
           ) : (
             <button ref={next} type="button" className="btn btn-primary flex-1" onClick={() => setI(i + 1)}>
@@ -143,7 +147,7 @@ export function Tour({ auto, minutes = 5 }: { auto: boolean; minutes?: number })
             </button>
           )}
         </div>
-        {last && (
+        {last && !again && (
           <button type="button" className="-mt-2 self-center text-sm font-extrabold text-muted underline-offset-4 hover:underline" onClick={() => finish(false)}>
             Prefiero ver la app primero
           </button>

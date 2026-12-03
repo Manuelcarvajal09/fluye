@@ -276,3 +276,29 @@ a.module:active, button.module:active, a.card:active, button.card:active { trans
 .profile-corner { position: absolute; top: 0.5rem; z-index: 2; background: color-mix(in oklab, var(--surface) 70%, transparent); }
 .profile-corner.is-left { left: 0.5rem; }
 .profile-corner.is-right { right: 0.5rem; }
+
+/* ── Plan del día (Inicio) ─────────────────────────────────────────────── */
+.plan-steps { display: flex; flex-direction: column; gap: 0.25rem; position: relative; }
+.plan-step-link {
+  display: flex; align-items: center; gap: 0.75rem; padding: 0.55rem 0.6rem; border-radius: var(--r-md);
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 160ms ease;
+}
+.plan-step-link:active { transform: scale(0.98); }
+@media (hover: hover) { .plan-step-link:hover { background: var(--surface-2); } }
+.plan-dot {
+  display: grid; place-items: center; width: 2rem; height: 2rem; flex-shrink: 0; border-radius: 999px;
+  background: var(--surface-2); color: var(--muted); border: 2px solid var(--line);
+}
+.plan-step.is-done .plan-dot { background: var(--brand); border-color: var(--brand); color: var(--on-brand, #fff); }
+.plan-step.is-done .plan-step-link > span:nth-child(2) > span:first-child { color: var(--muted); }
+.plan-step.is-next .plan-step-link { background: var(--brand-soft); color: var(--brand-ink); }
+.plan-step.is-next .plan-dot { background: var(--surface); border-color: var(--brand); color: var(--brand-ink); animation: plan-pulse 2.4s ease-in-out infinite; }
+@keyframes plan-pulse { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--brand) 35%, transparent); } 50% { box-shadow: 0 0 0 6px transparent; } }
+.plan-note { border-radius: var(--r-md); background: var(--surface-2); padding: 0.6rem 0.8rem; font-size: 0.85rem; font-weight: 600; }
+.plan-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.25rem; padding-top: 0.25rem; }
+.plan-week li { display: flex; flex-direction: column; align-items: center; gap: 0.1rem; padding: 0.35rem 0.1rem; border-radius: var(--r-sm, 0.6rem); text-align: center; color: var(--muted); }
+.plan-week b { font-size: 0.8rem; font-weight: 900; }
+.plan-week span { font-size: 0.62rem; font-weight: 700; line-height: 1.1; white-space: nowrap; }
+.plan-week li.is-today { background: var(--brand-soft); color: var(--brand-ink); }
+@media (prefers-reduced-motion: reduce) { .plan-step.is-next .plan-dot { animation: none; } }
+:root[data-motion="reduced"] .plan-step.is-next .plan-dot { animation: none; }

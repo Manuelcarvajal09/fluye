@@ -7,6 +7,7 @@ import { Nav } from "@/components/Nav";
 import { ProfileProviders } from "@/components/ProfileProviders";
 import { ActivityTracker } from "@/components/ActivityTracker";
 import { DayWatch } from "@/components/DayWatch";
+import { PlanTracker } from "@/components/PlanTracker";
 import { applyFreezes } from "@/lib/rewards";
 import { dailyLife, walletOf } from "@/lib/economy";
 import { seasonFor } from "@/lib/seasons";
@@ -33,6 +34,7 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
     <ProfileProviders profile={profile}>
       <ActivityTracker />
       <DayWatch />
+      <PlanTracker />
       <div className="flex min-h-dvh" data-season-palette={sp?.palette === false || settingsOf(profile).themePack ? undefined : season}>
         <ThemeParticles />
         <Nav due={due} gems={profile.gems} />

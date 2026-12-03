@@ -29,6 +29,8 @@ import { LEAGUES, PROMOTE_GEMS, addWeeks } from "@/lib/league-rules";
 import { LeagueBadge } from "@/components/amigos/LeagueBadge";
 import { KIND, SectionHead, SectionStops } from "@/components/map/Path";
 import { UiIcon } from "@/components/ux/UiIcon";
+import { PlanCard } from "@/components/PlanCard";
+import { dayPlan, TOUR_V } from "@/lib/study-plan";
 
 export const metadata = { title: "Inicio" };
 
@@ -49,7 +51,15 @@ export default async function Today({ searchParams }: PageProps<"/hoy">) {
   // Lo secundario (retos semanales, consejo, logro) se pide ya, pero no bloquea: llega por partes.
   const extra = loadExtra(profile, today);
   extra.catch(() => {}); // el error real lo recibe el bloque que lo espera
-  const [due, week, islands] = await Promise.all([dueCount(profile.userId), lastDays(profile, 7), mapOf(profile.userId)]);
+  const [due, week, islands, [journal]] = await Promise.all([
+    dueCount(profile.userId),
+    lastDays(profile, 7),
+    mapOf(profile.userId),
+    db()
+      .select({ mood: schema.journalEntries.mood, line: schema.journalEntries.englishLine })
+      .from(schema.journalEntries)
+      .where(and(eq(schema.journalEntries.userId, profile.userId), eq(schema.journalEntries.day, today))),
+  ]);
   const todayRow = week[week.length - 1];
   const goal = goalXp(profile.goalMinutes);
   const streak = visibleStreak(profile.streak, profile.lastGoalDay, today);
@@ -67,11 +77,27 @@ export default async function Today({ searchParams }: PageProps<"/hoy">) {
   const missions = missionsFor(today, profile.goalMinutes);
   const goalDone = todayRow.xp >= goal;
   const goalPct = Math.min(100, Math.round((todayRow.xp / Math.max(1, goal)) * 100));
+  const weekday = new Date(`${today}T12:00:00Z`).getUTCDay();
+  const plan = dayPlan({
+    weekday,
+    hour,
+    paradaHref: next?.stop.href ?? "/explorar",
+    due,
+    newToday: todayRow.newItems,
+    reviewsToday: todayRow.reviews,
+    journalDone: !!journal && (journal.mood != null || journal.line.trim().length > 0),
+    tracked: s.plan?.day === today ? s.plan.done : [],
+  });
 
   return (
     <div className="flex flex-col gap-5 lg:gap-6">
       {/* Recorrido de bienvenida: llega aquí desde las preguntas iniciales o desde el Perfil (?tour=1). */}
-      {wantTour && <Tour auto minutes={[5, 10, 15, 20].includes(Number(sp.min)) ? Number(sp.min) : 5} />}
+      {wantTour ? (
+        <Tour auto minutes={[5, 10, 15, 20].includes(Number(sp.min)) ? Number(sp.min) : 5} />
+      ) : (
+        // Quien ya vio el recorrido anterior lo ve una vez con lo nuevo (el plan del día y los temas de la semana).
+        s.tour && (s.tourV ?? 1) < TOUR_V && <Tour auto again />
+      )}
       <h1 className="sr-only">Inicio</h1>
       <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
         <div className="flex min-w-0 flex-col gap-5 lg:col-span-7">
@@ -134,6 +160,9 @@ export default async function Today({ searchParams }: PageProps<"/hoy">) {
               </a>
             </li>
           </ul>
+
+          {/* El plan del día: qué toca ahora y el tema de hoy (se palomea solo). */}
+          <PlanCard plan={plan} weekday={weekday} />
 
           {/* Tu camino: la sección en la que vas y la siguiente. */}
           {sec ? (

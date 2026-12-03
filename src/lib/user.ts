@@ -85,6 +85,10 @@ export type Settings = {
   welcomeGift?: SignupGift;
   /** Ya vio (o saltó) el recorrido de bienvenida. */
   tour?: boolean;
+  /** Versión del recorrido que ya vio (sube cuando el recorrido cambia y vale la pena volver a mostrarlo). */
+  tourV?: number;
+  /** Pasos del plan del día que se marcan solos (tema, charla): solo se guarda el día en curso. */
+  plan?: { day: string; done: string[] };
   theme?: "system" | "light" | "dark";
   voice?: string;
   rate?: number;
