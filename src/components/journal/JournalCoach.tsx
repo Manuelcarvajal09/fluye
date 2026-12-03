@@ -71,7 +71,7 @@ export function JournalCoach({ day, answers, onAnswers, quota: q0, readOnly }: {
         return (
           <div key={n} className="coach-q flex flex-col gap-2" style={{ "--i": i } as React.CSSProperties}>
             <div className="coach-bubble flex items-start gap-2">
-              <AudioButton text={answers[`c${n}en`]} size="sm" label="Escuchar la pregunta" />
+              <AudioButton pet text={answers[`c${n}en`]} size="sm" label="Escuchar la pregunta" />
               <p className="min-w-0">
                 <b lang="en" className="block leading-snug">
                   {answers[`c${n}en`]}

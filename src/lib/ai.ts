@@ -1,6 +1,6 @@
 import "server-only";
 import { createHash } from "node:crypto";
-import { and, eq, gte, sql } from "drizzle-orm";
+import { and, eq, gte, ne, sql } from "drizzle-orm";
 import type { z } from "zod";
 import { db, schema } from "@/db";
 import { isOwner } from "@/lib/owner";
@@ -37,14 +37,14 @@ export function extractJson(text: string): unknown {
   }
 }
 
-/** Usos de IA (no servidos desde caché) que lleva la persona desde las 00:00 UTC. */
+/** Usos de IA (no servidos desde caché) que lleva la persona desde las 00:00 UTC. La voz de la mascota tiene su propio tope. */
 export async function aiUsedToday(userId: string) {
   const since = new Date();
   since.setUTCHours(0, 0, 0, 0);
   const [r] = await db()
     .select({ n: sql<number>`count(*)::int` })
     .from(schema.aiUsage)
-    .where(and(eq(schema.aiUsage.userId, userId), eq(schema.aiUsage.cached, false), gte(schema.aiUsage.createdAt, since)));
+    .where(and(eq(schema.aiUsage.userId, userId), eq(schema.aiUsage.cached, false), ne(schema.aiUsage.feature, "voz"), gte(schema.aiUsage.createdAt, since)));
   return r?.n ?? 0;
 }
 

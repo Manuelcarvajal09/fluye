@@ -4,6 +4,8 @@ import { Loader2, RotateCcw, Send } from "lucide-react";
 import type { Mood } from "@/lib/wardrobe";
 import { MyMascot, useLook } from "../Coach";
 import { AudioButton } from "../ui";
+import { PET_VOICES } from "@/lib/pet-voice";
+import { petVoicePref, setPetVoicePref, speakPet } from "@/lib/audio/tts";
 
 type Quota = { left: number; limit: number; unlimited: boolean };
 type Fix = { wrong: string; right: string; why_es: string };
@@ -26,6 +28,12 @@ export function PetChat({ topics, quota: q0 }: { topics: { id: string; label: st
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [quota, setQuota] = useState(q0);
+  const [voice, setVoice] = useState<string | null>(null);
+  // La voz elegida vive en este dispositivo; se lee tras pintar (en el servidor no hay localStorage).
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setVoice(petVoicePref()));
+    return () => cancelAnimationFrame(id);
+  }, []);
   const endRef = useRef<HTMLDivElement>(null);
   const noQuota = !quota.unlimited && quota.left === 0;
   const lastPet = [...msgs].reverse().find((m) => m.role === "pet") as Extract<Msg, { role: "pet" }> | undefined;
@@ -102,7 +110,27 @@ export function PetChat({ topics, quota: q0 }: { topics: { id: string; label: st
       <div className="module flex flex-col items-center gap-2 p-4 text-center">
         <MyMascot key={mood} mood={mood} size={150} animate={busy ? "bob" : "hop"} />
         <p className="font-black">{busy ? `${look.name} está pensando…` : topic ? `Platicando con ${look.name}` : `Practica tu inglés con ${look.name}`}</p>
-        {!topic && <p className="max-w-prose text-sm text-muted">Escríbele en inglés como puedas. Te responde a tu nivel, con audio y traducción, y te corrige un error a la vez.</p>}
+        {!topic && <p className="max-w-prose text-sm text-muted">Escríbele en inglés como puedas. Te responde a tu nivel, con su propia voz y traducción, y te corrige un error a la vez.</p>}
+        {voice && (
+          <label className="flex items-center gap-2 text-sm font-bold">
+            Voz de {look.name}:
+            <select
+              value={voice}
+              onChange={(e) => {
+                setVoice(e.target.value);
+                setPetVoicePref(e.target.value);
+                void speakPet(`Hi! I'm ${look.name}. Do you like my voice?`, { voice: e.target.value });
+              }}
+              className="h-10 rounded-[var(--r-md)] border border-line bg-surface px-2 font-bold"
+            >
+              {PET_VOICES.map((v) => (
+                <option key={v.id} value={v.id}>
+                  {v.label} · {v.desc}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
       </div>
 
       {!topic ? (
@@ -144,7 +172,7 @@ export function PetChat({ topics, quota: q0 }: { topics: { id: string; label: st
                         <p lang="en" className="font-semibold">
                           {m.text}
                         </p>
-                        <AudioButton text={m.text} size="sm" label={`Escuchar a ${look.name}`} autoPlayKey={i === msgs.length - 1 ? `charla-${i}` : undefined} />
+                        <AudioButton pet text={m.text} size="sm" label={`Escuchar a ${look.name}`} autoPlayKey={i === msgs.length - 1 ? `charla-${i}` : undefined} />
                       </div>
                       <details className="mt-1 text-sm text-muted">
                         <summary className="cursor-pointer font-bold">En español</summary>

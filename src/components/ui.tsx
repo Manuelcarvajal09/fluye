@@ -1,13 +1,14 @@
 "use client";
 import { useEffect, useState, type ReactNode } from "react";
 import { Volume2, Turtle } from "lucide-react";
-import { speak, autoplayEnabled } from "@/lib/audio/tts";
+import { speak, speakPet, autoplayEnabled } from "@/lib/audio/tts";
 
-export function AudioButton({ text, slow = false, label, size = "md", className = "", autoPlayKey, speaker, partner }: { text: string; slow?: boolean; label?: string; size?: "sm" | "md" | "lg"; className?: string; autoPlayKey?: string; speaker?: string; partner?: boolean }) {
+export function AudioButton({ text, slow = false, label, size = "md", className = "", autoPlayKey, speaker, partner, pet }: { text: string; slow?: boolean; label?: string; size?: "sm" | "md" | "lg"; className?: string; autoPlayKey?: string; speaker?: string; partner?: boolean; /** Habla con la voz de tu mascota (generada al momento). */ pet?: boolean }) {
   const [playing, setPlaying] = useState(false);
+  const say = (rate = 1) => (pet ? speakPet(text, { rate }) : speak(text, { rate, speaker, partner }));
   useEffect(() => {
     if (!autoPlayKey || !autoplayEnabled()) return;
-    const t = setTimeout(() => void speak(text, { speaker, partner }), 250);
+    const t = setTimeout(() => void say(), 250);
     return () => clearTimeout(t);
     // Solo al cambiar de tarjeta.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -20,7 +21,7 @@ export function AudioButton({ text, slow = false, label, size = "md", className 
       aria-label={label ?? (slow ? "Escuchar despacio" : "Escuchar")}
       onClick={async () => {
         setPlaying(true);
-        await speak(text, { rate: slow ? 0.7 : 1, speaker, partner });
+        await say(slow ? 0.7 : 1);
         setPlaying(false);
       }}
       className={`btn ${slow ? "btn-ghost" : "btn-accent"} ${dims} shrink-0 !p-0 !rounded-2xl ${playing ? "animate-pulse" : ""} ${className}`}

@@ -193,3 +193,40 @@ export function onVoicesReady(cb: () => void) {
   speechSynthesis.addEventListener("voiceschanged", cb);
   return () => speechSynthesis.removeEventListener("voiceschanged", cb);
 }
+
+/* ───────── Voz de la mascota (Kokoro al momento, vía /api/voice) ───────── */
+const PET_KEY = "fluye:voz-mascota";
+export const petVoicePref = (): string => {
+  try {
+    return localStorage.getItem(PET_KEY) || "af_bella";
+  } catch {
+    return "af_bella";
+  }
+};
+export const setPetVoicePref = (v: string) => {
+  try {
+    localStorage.setItem(PET_KEY, v);
+  } catch {}
+};
+const petClips = new Map<string, Promise<Blob | null>>();
+function petClip(text: string, voice: string) {
+  const k = `${voice}|${text}`;
+  let p = petClips.get(k);
+  if (!p) {
+    p = fetch("/api/voice", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text, voice }) })
+      .then((r) => (r.ok ? r.blob() : null))
+      .catch(() => null);
+    petClips.set(k, p);
+    // Si falla, se olvida para poder reintentar; se guardan como mucho 60 audios en memoria.
+    void p.then((b) => !b && petClips.delete(k));
+    if (petClips.size > 60) petClips.delete(petClips.keys().next().value!);
+  }
+  return p;
+}
+/** Habla con la voz de tu mascota; si no se puede (sin conexión, tope), usa la voz normal. */
+export async function speakPet(text: string, opts: { rate?: number; voice?: string } = {}): Promise<void> {
+  stopCurrent();
+  const b = await petClip(text, opts.voice ?? petVoicePref());
+  if (b) return playBlob(b, Math.max(0.5, Math.min(1.5, (prefs.rate ?? 1) * (opts.rate ?? 1))));
+  return speak(text, { rate: opts.rate });
+}

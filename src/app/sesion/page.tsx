@@ -90,7 +90,8 @@ export default async function SessionPage({ searchParams }: PageProps<"/sesion">
         lives={profile.lives}
         unlimited={perks.unlimitedLives}
         grace={inGrace(profile.onboardedAt)}
-        practice={noLives}
+        // Repasar nunca quita vidas (es repaso: ahí se vale equivocarse); lecciones y misiones sí. Los aciertos del repaso recuperan vidas.
+        practice={noLives || onlyReview}
         shield={profile.shield}
         boostUntil={profile.boostUntil && profile.boostUntil > new Date() ? profile.boostUntil.toISOString() : null}
         resume={resume}
