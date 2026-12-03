@@ -74,3 +74,22 @@ test("noticia de Canadá del día: texto con atribución a canada.ca", async ({ 
   expect(n.url).toMatch(/^https:\/\/www\.canada\.ca\//);
   expect(Number(n.parrafos)).toBeGreaterThan(0);
 });
+
+test("noticia fácil con IA: versiones Fácil/Intermedio/Original y preguntas (solo si hay clave de OpenRouter)", async ({ page }) => {
+  test.skip(!process.env.OPENROUTER_API_KEY || process.env.AI_ENABLED === "0", "sin clave de OpenRouter");
+  test.setTimeout(120_000);
+  await login(page);
+  await page.goto("/noticias?v=facil");
+  const nav = page.getByRole("navigation", { name: "Versión de la noticia" });
+  await expect(nav.getByRole("link")).toHaveText(["Fácil", "Intermedio", "Original"]);
+  await expect(nav.getByRole("link", { name: "Fácil" })).toHaveAttribute("aria-current", "page");
+  await expect(page.getByText("En pocas palabras:")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Palabras clave" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "¿Entendiste la noticia?" })).toBeVisible();
+  await nav.getByRole("link", { name: "Original" }).click();
+  await expect(page).toHaveURL(/v=original/);
+  await expect(page.getByRole("heading", { name: "Vocabulario de la noticia" })).toBeVisible();
+  // Se generó una sola vez y quedó guardada para todos.
+  const [n] = await sql().query("select easy is not null as ok from daily_news order by day desc limit 1");
+  expect(n.ok).toBe(true);
+});

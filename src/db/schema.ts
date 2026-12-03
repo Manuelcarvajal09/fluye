@@ -398,6 +398,8 @@ export const dailyNews = pgTable("daily_news", {
   category: text("category").notNull().default(""),
   publishedAt: timestamp("published_at", { withTimezone: true }),
   fetchedAt: timestamp("fetched_at", { withTimezone: true }).notNull().defaultNow(),
+  /** Versión fácil hecha con IA (A2 y B1, glosario, preguntas y el clima). Null si aún no se ha generado. */
+  easy: jsonb("easy").$type<import("@/lib/news-easy").EasyNews>(),
 });
 
 /** Lecturas terminadas (puntuación) y reflexión opcional que ven las amistades en el club de lectura. */
@@ -425,4 +427,30 @@ export const socialReactions = pgTable(
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [primaryKey({ columns: [t.fromUser, t.toUser, t.target] }), index("reactions_to_idx").on(t.toUser, t.target)],
+);
+
+/** Respuestas de IA guardadas por hash del pedido: la misma pregunta no se paga dos veces. */
+export const aiCache = pgTable("ai_cache", {
+  key: text("key").primaryKey(),
+  feature: text("feature").notNull(),
+  response: jsonb("response").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+/** Cada llamada a la IA (o respuesta servida desde caché): para la cuota diaria y para ver el gasto en Admin. */
+export const aiUsage = pgTable(
+  "ai_usage",
+  {
+    id: bigserial("id", { mode: "number" }).primaryKey(),
+    userId: text("user_id"),
+    feature: text("feature").notNull(),
+    model: text("model").notNull().default(""),
+    promptTokens: integer("prompt_tokens").notNull().default(0),
+    completionTokens: integer("completion_tokens").notNull().default(0),
+    costUsd: real("cost_usd").notNull().default(0),
+    cached: boolean("cached").notNull().default(false),
+    ok: boolean("ok").notNull().default(true),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("ai_usage_user_idx").on(t.userId, t.createdAt)],
 );
