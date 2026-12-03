@@ -31,6 +31,11 @@ test("capturas", async ({ page }) => {
       await page.getByRole("button", { name: new RegExp(process.env.CLICK) }).first().click();
       await page.waitForTimeout(500);
     }
+    // FOCO=".map-bubble" centra ese elemento en pantalla antes de la captura (úsalo con FULL=0).
+    if (process.env.FOCO) {
+      await page.locator(process.env.FOCO).first().evaluate((el) => el.scrollIntoView({ block: "center" }));
+      await page.waitForTimeout(400);
+    }
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     if (overflow > 1) console.log(`DESBORDE ${path}: ${overflow}px`);
     await page.screenshot({ path: `.capturas/${DIR}/${process.env.VP ?? "iphone"}${path.replace(/[/?=&]/g, "_")}.png`, fullPage: process.env.FULL !== "0" });

@@ -57,7 +57,7 @@ function StorageCard({ usage }: { usage: { dbBytes: number; photoBytes: number; 
   );
 }
 
-const FEATURE: Record<string, string> = { noticia: "Noticia fácil del día" };
+const FEATURE: Record<string, string> = { noticia: "Noticia fácil del día", diario: "Corrector del diario" };
 
 /** Gasto de IA de los últimos 30 días. El tope real lo pone la clave de OpenRouter (5 USD al mes). */
 function AiCard({ rows }: { rows: { feature: string; calls: number; cached: number; failed: number; cost: number }[] }) {

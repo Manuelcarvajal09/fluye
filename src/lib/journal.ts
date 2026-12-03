@@ -1,4 +1,5 @@
 import "server-only";
+import type { JournalFeedback } from "@/lib/journal-check";
 import { and, asc, eq, gte, lte, sql } from "drizzle-orm";
 import { db, schema } from "@/db";
 
@@ -7,7 +8,7 @@ const Ph = schema.journalPhotos;
 
 export const PHOTO_LIMITS = { perDay: 3, maxBytes: 400_000, maxSide: 1280, mimes: ["image/webp", "image/jpeg"] } as const;
 
-export type JournalEntry = { day: string; mood: number | null; activities: string[]; answers: Record<string, string>; englishLine: string; learned: string; photos: { id: string; w: number; h: number }[] };
+export type JournalEntry = { day: string; mood: number | null; activities: string[]; answers: Record<string, string>; englishLine: string; learned: string; photos: { id: string; w: number; h: number }[]; feedback: JournalFeedback | null };
 
 /** Entrada de un día (o vacía) con sus fotos (solo metadatos; la imagen se sirve aparte, solo a su dueño). */
 export async function entryOf(userId: string, day: string): Promise<JournalEntry> {
@@ -15,7 +16,7 @@ export async function entryOf(userId: string, day: string): Promise<JournalEntry
     db().select().from(J).where(and(eq(J.userId, userId), eq(J.day, day))),
     db().select({ id: Ph.id, w: Ph.w, h: Ph.h }).from(Ph).where(and(eq(Ph.userId, userId), eq(Ph.day, day))).orderBy(asc(Ph.createdAt)),
   ]);
-  return { day, mood: e?.mood ?? null, activities: e?.activities ?? [], answers: e?.answers ?? {}, englishLine: e?.englishLine ?? "", learned: e?.learned ?? "", photos };
+  return { day, mood: e?.mood ?? null, activities: e?.activities ?? [], answers: e?.answers ?? {}, englishLine: e?.englishLine ?? "", learned: e?.learned ?? "", photos, feedback: e?.feedback ?? null };
 }
 
 /** Ánimo y si hay fotos, día por día, de un mes (YYYY-MM). */

@@ -48,6 +48,13 @@ export async function aiUsedToday(userId: string) {
   return r?.n ?? 0;
 }
 
+/** Cuántos usos de IA le quedan hoy a la persona (el propietario no tiene tope). */
+export async function aiQuota(userId: string) {
+  if (isOwner(userId)) return { limit: DAILY_LIMIT, used: 0, left: DAILY_LIMIT, unlimited: true };
+  const used = await aiUsedToday(userId).catch(() => 0);
+  return { limit: DAILY_LIMIT, used, left: Math.max(0, DAILY_LIMIT - used), unlimited: false };
+}
+
 type Req<T> = {
   /** Nombre corto de la función (noticia, diario, explica…): para el registro y la caché. */
   feature: string;

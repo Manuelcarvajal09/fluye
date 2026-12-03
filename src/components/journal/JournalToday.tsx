@@ -2,12 +2,15 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { Camera, Check, Loader2, Trash2 } from "lucide-react";
+import { Camera, Check, Loader2, Sparkles, Trash2 } from "lucide-react";
 import { ACTIVITIES, MOODS, type Prompt } from "@/lib/journal-prompts";
+import type { JournalFeedback } from "@/lib/journal-check";
 import { MoodFace } from "./MoodFace";
 import { MyMascot } from "../Coach";
+import { AudioButton } from "../ui";
 
-type Entry = { day: string; mood: number | null; activities: string[]; answers: Record<string, string>; englishLine: string; learned: string; photos: { id: string; w: number; h: number }[] };
+type Entry = { day: string; mood: number | null; activities: string[]; answers: Record<string, string>; englishLine: string; learned: string; photos: { id: string; w: number; h: number }[]; feedback: JournalFeedback | null };
+type Quota = { left: number; limit: number; unlimited: boolean };
 
 /** Comprime en el navegador: WebP de 1280 px como máximo y ≤ 400 KB (baja la calidad si hace falta). */
 async function compress(file: File): Promise<{ data: string; w: number; h: number; mime: "image/webp" }> {
@@ -33,7 +36,7 @@ async function compress(file: File): Promise<{ data: string; w: number; h: numbe
 }
 
 /** Entrada del diario de un día: ánimo, actividades, preguntas opcionales, inglés, lo aprendido y fotos. Se guarda sola. */
-export function JournalToday({ initial, prompts, studied, readOnly = false }: { initial: Entry; prompts: Prompt[]; studied: string; readOnly?: boolean }) {
+export function JournalToday({ initial, prompts, studied, readOnly = false, ai }: { initial: Entry; prompts: Prompt[]; studied: string; readOnly?: boolean; ai?: { on: boolean; quota: Quota } }) {
   const router = useRouter();
   const [e, setE] = useState(initial);
   const [status, setStatus] = useState<"idle" | "saving" | "saved" | "error">("idle");
@@ -45,24 +48,54 @@ export function JournalToday({ initial, prompts, studied, readOnly = false }: { 
   const isEmpty = e.mood === null && e.activities.length === 0 && e.photos.length === 0 &&
     !e.englishLine.trim() && !e.learned.trim() && !Object.values(e.answers).some((answer) => answer.trim());
 
+  const saveTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   async function persist() {
+    clearTimeout(saveTimer.current);
     setStatus("saving");
     try {
       const r = await fetch("/api/journal", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "save", day: e.day, mood: e.mood, activities: e.activities, answers: e.answers, englishLine: e.englishLine, learned: e.learned }) });
       if (!r.ok) throw new Error();
       setStatus("saved");
+      return true;
     } catch {
       setStatus("error");
+      return false;
     }
   }
+
+  // Corrector con IA: guarda lo escrito y pide la revisión (el servidor revisa el texto ya guardado).
+  const [feedback, setFeedback] = useState(initial.feedback);
+  const [quota, setQuota] = useState(ai?.quota);
+  const [checking, setChecking] = useState(false);
+  const [checkMsg, setCheckMsg] = useState<string | null>(null);
+  const words = e.englishLine.trim().split(/\s+/).filter(Boolean).length;
+  const stale = !!feedback && feedback.text !== e.englishLine.trim();
+  const noQuota = !!quota && !quota.unlimited && quota.left === 0;
+  async function check() {
+    setCheckMsg(null);
+    setChecking(true);
+    try {
+      if (!(await persist())) throw new Error("Primero hay que guardar tu texto. Revisa tu conexión.");
+      const r = await fetch("/api/journal", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "check", day: e.day }) });
+      const j = await r.json().catch(() => ({}));
+      if (j.quota) setQuota(j.quota);
+      if (!r.ok) throw new Error(j.error ?? "No pudimos revisar tu texto.");
+      setFeedback(j.feedback);
+    } catch (err) {
+      setCheckMsg(err instanceof Error ? err.message : "No pudimos revisar tu texto.");
+    } finally {
+      setChecking(false);
+    }
+  }
+
   useEffect(() => {
     if (readOnly) return;
     if (first.current) {
       first.current = false;
       return;
     }
-    const t = setTimeout(() => void persist(), 800);
-    return () => clearTimeout(t);
+    saveTimer.current = setTimeout(() => void persist(), 800);
+    return () => clearTimeout(saveTimer.current);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [e.mood, e.activities, e.answers, e.englishLine, e.learned]);
 
@@ -127,9 +160,28 @@ export function JournalToday({ initial, prompts, studied, readOnly = false }: { 
         <h2 id="ingles" className="text-lg font-black">Tu inglés de hoy</h2>
         <p className="rounded-[var(--r-md)] bg-surface-2 px-3 py-2 text-sm font-bold">{studied}</p>
         <label className="flex flex-col gap-1.5">
-          <span className="text-sm font-bold">Una frase en inglés sobre tu día</span>
-          <input lang="en" value={e.englishLine} disabled={readOnly} onChange={(x) => set({ englishLine: x.target.value })} maxLength={400} placeholder="Today I…" className="h-12 rounded-[var(--r-md)] border border-line bg-surface px-3 font-semibold outline-none focus:border-accent" />
+          <span className="text-sm font-bold">Escribe en inglés sobre tu día</span>
+          <span className="text-xs text-muted">Una frase o varias. Sin miedo a equivocarte: para eso está el corrector.</span>
+          <textarea lang="en" value={e.englishLine} disabled={readOnly} onChange={(x) => set({ englishLine: x.target.value })} maxLength={800} rows={3} placeholder="Today I…" className="rounded-[var(--r-md)] border border-line bg-surface p-3 font-semibold outline-none focus:border-accent" />
         </label>
+        {ai?.on && !readOnly && (
+          <div className="flex flex-col gap-1.5">
+            <button type="button" className="btn btn-primary self-start" onClick={() => void check()} disabled={checking || words < 2 || (!!feedback && !stale) || noQuota}>
+              {checking ? <Loader2 size={18} className="animate-spin" aria-hidden /> : <Sparkles size={18} aria-hidden />}
+              {checking ? "Revisando…" : feedback && !stale ? "Ya revisado" : "Revisar mi inglés"}
+            </button>
+            <p className="text-xs text-muted">
+              {words < 2 ? "Escribe al menos una frase para revisarla. " : ""}
+              Usa IA{quota ? (quota.unlimited ? " · sin límite para ti" : ` · te quedan ${quota.left} de ${quota.limit} usos hoy`) : ""}.
+            </p>
+            {checkMsg && (
+              <p role="alert" className="text-sm font-bold text-bad">
+                {checkMsg}
+              </p>
+            )}
+          </div>
+        )}
+        {feedback && <Feedback f={feedback} stale={stale && !readOnly} />}
         <label className="flex flex-col gap-1.5">
           <span className="text-sm font-bold">¿Qué aprendiste o qué te costó?</span>
           <textarea value={e.learned} disabled={readOnly} onChange={(x) => set({ learned: x.target.value })} maxLength={600} rows={2} className="rounded-[var(--r-md)] border border-line bg-surface p-3 font-semibold outline-none focus:border-accent" />
@@ -216,5 +268,64 @@ export function JournalToday({ initial, prompts, studied, readOnly = false }: { 
         </p>
       )}
     </div>
+  );
+}
+
+const VERDICT = {
+  great: { label: "¡Excelente!", cls: "bg-good-soft text-good" },
+  good: { label: "¡Muy bien!", cls: "bg-brand-soft text-brand-ink" },
+  needs_work: { label: "Vamos a pulirlo", cls: "bg-accent-soft" },
+} as const;
+
+/** Resultado del corrector: lo que hiciste bien, tu texto corregido, los errores explicados y cómo sonaría natural. */
+function Feedback({ f, stale }: { f: JournalFeedback; stale: boolean }) {
+  const r = f.result;
+  const v = VERDICT[r.verdict];
+  return (
+    <section className="flex flex-col gap-3 rounded-[var(--r-md)] border border-line p-4" aria-labelledby="correccion">
+      <div className="flex flex-wrap items-center gap-2">
+        <h3 id="correccion" className="font-black">
+          Corrección
+        </h3>
+        <span className={`chip ${v.cls}`}>{v.label}</span>
+      </div>
+      {stale && <p className="text-xs font-bold text-muted">Cambiaste el texto después de revisarlo. Puedes volver a revisarlo.</p>}
+      <p className="text-sm">{r.praise_es}</p>
+      {r.corrected.trim() !== f.text.trim() && (
+        <div className="flex items-start gap-2">
+          <AudioButton text={r.corrected} size="sm" label="Escuchar tu texto corregido" />
+          <p>
+            <span className="block text-xs font-bold text-muted">Tu texto corregido</span>
+            <span lang="en" className="font-semibold">
+              {r.corrected}
+            </span>
+          </p>
+        </div>
+      )}
+      {r.fixes.length > 0 && (
+        <ul className="flex flex-col gap-2">
+          {r.fixes.map((x, i) => (
+            <li key={i} className="rounded-[var(--r-sm)] bg-surface-2 p-3 text-sm">
+              <span lang="en">
+                <s className="text-bad">{x.wrong}</s> → <b className="text-good">{x.right}</b>
+              </span>
+              <span className="mt-0.5 block text-muted">{x.why_es}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+      {r.natural.trim() !== r.corrected.trim() && (
+        <div className="flex items-start gap-2">
+          <AudioButton text={r.natural} size="sm" label="Escuchar cómo suena natural" />
+          <p>
+            <span className="block text-xs font-bold text-muted">Así sonaría natural en Canadá</span>
+            <span lang="en" className="font-semibold">
+              {r.natural}
+            </span>
+          </p>
+        </div>
+      )}
+      {r.tip_es && <p className="text-sm text-muted">Consejo: {r.tip_es}</p>}
+    </section>
   );
 }

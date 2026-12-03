@@ -64,6 +64,13 @@
       "when": 1796253310279,
       "tag": "0008_ia",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796257380287,
+      "tag": "0009_diario_corrector",
+      "breakpoints": true
     }
   ]
 }

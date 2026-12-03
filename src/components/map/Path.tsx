@@ -1,6 +1,5 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Check } from "lucide-react";
 import { pct, type ContentStop, type Section } from "@/lib/map-rules";
 import { MapChest } from "@/components/map/MapGifts";
 
@@ -66,16 +65,10 @@ function StopRow({ s, row }: { s: ContentStop; row: Row }) {
       <Link href={s.href} className="group flex h-full items-center gap-4" aria-label={`${label}: ${s.title}${s.done ? " (hecha)" : row.here ? " (sigue aquí)" : ""}`}>
         <span className={`map-node k-${s.kind} ${s.done ? "is-done" : row.here ? "is-here" : ""}`} aria-hidden>
           {row.here && (
-            <span className="map-bubble">
-              <Image src="/ui/mapa/banderin-aqui.webp" alt="" width={20} height={20} unoptimized className="-ml-1 inline-block align-[-4px]" /> Empieza aquí
-            </span>
+            // El globo es la propia imagen (globo-aqui.webp) con el texto encima; no un globo dentro de otro.
+            <span className="map-bubble">Empieza aquí</span>
           )}
           <StopArt icon={icon} state={s.done ? "done" : row.here ? "here" : "todo"} />
-          {s.done && (
-            <span className="map-done">
-              <Check size={12} strokeWidth={4} />
-            </span>
-          )}
         </span>
         <span className="min-w-0">
           <b className="line-clamp-2 block leading-snug group-hover:underline">{s.title}</b>

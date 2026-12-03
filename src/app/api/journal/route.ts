@@ -4,6 +4,8 @@ import { db, schema } from "@/db";
 import { apiProfile } from "@/lib/user";
 import { localDay } from "@/lib/game";
 import { entryOf, monthOf, PHOTO_LIMITS } from "@/lib/journal";
+import { checkEnglish, type JournalFeedback } from "@/lib/journal-check";
+import { aiEnabled, aiQuota } from "@/lib/ai";
 
 /** Diario personal: solo su dueño lo lee o lo escribe. Las fotos llegan ya comprimidas desde el navegador. */
 const Day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
@@ -14,11 +16,12 @@ const Body = z.discriminatedUnion("action", [
     mood: z.number().int().min(1).max(5).nullable(),
     activities: z.array(z.string().max(30)).max(16),
     answers: z.record(z.string().max(40), z.string().max(400)),
-    englishLine: z.string().max(400),
+    englishLine: z.string().max(800),
     learned: z.string().max(600),
   }),
   z.object({ action: z.literal("photo"), day: Day, mime: z.enum(PHOTO_LIMITS.mimes), data: z.string().max(Math.ceil((PHOTO_LIMITS.maxBytes * 4) / 3) + 8), w: z.number().int().min(1).max(PHOTO_LIMITS.maxSide), h: z.number().int().min(1).max(PHOTO_LIMITS.maxSide) }),
   z.object({ action: z.literal("delete-photo"), id: z.string().max(40) }),
+  z.object({ action: z.literal("check"), day: Day }),
 ]);
 
 export async function GET(req: Request) {
@@ -45,6 +48,22 @@ export async function POST(req: Request) {
     const values = { mood: b.mood, activities: b.activities, answers: b.answers, englishLine: b.englishLine.trim(), learned: b.learned.trim(), updatedAt: new Date() };
     await d.insert(schema.journalEntries).values({ userId: profile.userId, day: b.day, ...values }).onConflictDoUpdate({ target: [schema.journalEntries.userId, schema.journalEntries.day], set: values });
     return Response.json({ ok: true });
+  }
+  if (b.action === "check") {
+    // Corrector con IA de lo escrito en inglés. Revisa el texto YA guardado (no lo que mande el navegador).
+    if (!aiEnabled()) return Response.json({ error: "El corrector no está disponible ahora." }, { status: 503 });
+    const [row] = await d.select({ text: schema.journalEntries.englishLine, feedback: schema.journalEntries.feedback }).from(schema.journalEntries).where(and(eq(schema.journalEntries.userId, profile.userId), eq(schema.journalEntries.day, b.day)));
+    const text = row?.text.trim() ?? "";
+    if (text.split(/\s+/).filter(Boolean).length < 2) return Response.json({ error: "Escribe al menos una frase en inglés para revisarla." }, { status: 400 });
+    if (row?.feedback?.text === text) return Response.json({ feedback: row.feedback, quota: await aiQuota(profile.userId) });
+    const { result, quota } = await checkEnglish(text, profile.level, profile.userId);
+    if (!result.ok) {
+      const error = result.reason === "quota" ? `Ya usaste tus ${quota.limit} revisiones con IA de hoy. Mañana tienes más.` : "No pudimos revisar tu texto. Inténtalo en un momento.";
+      return Response.json({ error, quota }, { status: result.reason === "quota" ? 429 : 502 });
+    }
+    const feedback: JournalFeedback = { text, result: result.data, at: new Date().toISOString() };
+    await d.update(schema.journalEntries).set({ feedback }).where(and(eq(schema.journalEntries.userId, profile.userId), eq(schema.journalEntries.day, b.day)));
+    return Response.json({ feedback, quota });
   }
   if (b.action === "photo") {
     if (b.day > today) return Response.json({ error: "No se puede añadir fotos a un día futuro." }, { status: 400 });

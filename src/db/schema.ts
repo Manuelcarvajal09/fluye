@@ -365,6 +365,8 @@ export const journalEntries = pgTable(
     answers: jsonb("answers").$type<Record<string, string>>().notNull().default({}),
     englishLine: text("english_line").notNull().default(""),
     learned: text("learned").notNull().default(""),
+    /** Última revisión con IA de lo escrito en inglés (y el texto exacto que se revisó). */
+    feedback: jsonb("feedback").$type<import("@/lib/journal-check").JournalFeedback>(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [primaryKey({ columns: [t.userId, t.day] })],

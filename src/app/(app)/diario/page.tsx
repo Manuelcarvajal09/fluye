@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { aiEnabled, aiQuota } from "@/lib/ai";
 import { and, eq } from "drizzle-orm";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { db, schema } from "@/db";
@@ -65,7 +66,7 @@ export default async function JournalPage({ searchParams }: PageProps<"/diario">
           </Link>
         )}
       </div>
-      <JournalToday key={day} initial={entry} prompts={promptsForDay(day, 3)} studied={studied} />
+      <JournalToday key={day} initial={entry} prompts={promptsForDay(day, 3)} studied={studied} ai={{ on: aiEnabled(), quota: await aiQuota(profile.userId) }} />
 
       <section className="module flex flex-col gap-3 p-5" aria-labelledby="mes">
         <div className="flex items-center justify-between">

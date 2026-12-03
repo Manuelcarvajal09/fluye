@@ -93,3 +93,31 @@ test("noticia fácil con IA: versiones Fácil/Intermedio/Original y preguntas (s
   const [n] = await sql().query("select easy is not null as ok from daily_news order by day desc limit 1");
   expect(n.ok).toBe(true);
 });
+
+test("corrector del diario con IA: corrige, explica, cuenta el uso y no vuelve a cobrar el mismo texto (solo con clave)", async ({ page }) => {
+  test.skip(!process.env.OPENROUTER_API_KEY || process.env.AI_ENABLED === "0", "sin clave de OpenRouter");
+  test.setTimeout(120_000);
+  await login(page);
+  await page.goto("/diario");
+  const before = await sql().query("select count(*)::int as n from ai_usage where user_id = $1 and feature = 'diario' and not cached", [userId]);
+  await page.getByPlaceholder("Today I…").fill("Yesterday I go to the store and I buyed milk and eggs. The cashier was very kind with me.");
+  await expect(page.getByText(/Usa IA · (te quedan \d+ de \d+ usos hoy|sin límite para ti)/)).toBeVisible();
+  await page.getByRole("button", { name: "Revisar mi inglés" }).click();
+  await expect(page.getByRole("heading", { name: "Corrección" })).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByText("Tu texto corregido")).toBeVisible();
+  await expect(page.locator("s.text-bad").first()).toBeVisible();
+  await expect(page.getByRole("button", { name: "Ya revisado" })).toBeDisabled();
+  // Se guardó con el texto exacto y se registró UN uso.
+  const [row] = await sql().query("select feedback from journal_entries where user_id = $1 order by day desc limit 1", [userId]);
+  expect(row.feedback.text).toContain("buyed");
+  expect(row.feedback.result.corrected).toMatch(/bought/);
+  const after = await sql().query("select count(*)::int as n from ai_usage where user_id = $1 and feature = 'diario' and not cached", [userId]);
+  expect(after[0].n).toBe(before[0].n + 1);
+  // Al volver a abrir, la corrección sigue ahí sin gastar.
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Corrección" })).toBeVisible();
+  // Si cambia el texto, se puede volver a revisar.
+  await page.getByPlaceholder("Today I…").fill("Yesterday I went to the store and bought milk.");
+  await expect(page.getByText("Cambiaste el texto después de revisarlo.", { exact: false })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Revisar mi inglés" })).toBeEnabled();
+});

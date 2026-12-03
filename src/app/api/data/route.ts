@@ -41,7 +41,7 @@ const Card = z.object({
   lastReview: z.coerce.date().nullable().optional(),
 });
 const Day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
-const JournalRow = z.object({ day: Day, mood: z.number().int().min(1).max(5).nullable(), activities: z.array(z.string().max(30)).max(16), answers: z.record(z.string().max(40), z.string().max(400)), englishLine: z.string().max(400), learned: z.string().max(600) });
+const JournalRow = z.object({ day: Day, mood: z.number().int().min(1).max(5).nullable(), activities: z.array(z.string().max(30)).max(16), answers: z.record(z.string().max(40), z.string().max(400)), englishLine: z.string().max(800), learned: z.string().max(600) });
 const PhotoRow = z.object({ id: z.string().max(40), day: Day, mime: z.enum(["image/webp", "image/jpeg"]), w: z.number().int().min(1).max(1280), h: z.number().int().min(1).max(1280), data: z.string().max(560_000) });
 const Import = z.object({ app: z.literal("fluye"), cards: z.array(Card).max(50_000), journal: z.array(JournalRow).max(5000).optional(), journalPhotos: z.array(PhotoRow).max(15_000).optional() });
 
