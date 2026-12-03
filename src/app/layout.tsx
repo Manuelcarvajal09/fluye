@@ -8,6 +8,8 @@ import { esMX } from "@clerk/localizations";
 import "./globals.css";
 import "./armario.css";
 import "./amigos.css";
+import "./cartas.css";
+import "./diario.css";
 import "./botones.css";
 import "./ejercicios.css";
 import "./ux-art.css";

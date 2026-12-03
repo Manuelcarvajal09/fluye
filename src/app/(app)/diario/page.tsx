@@ -5,11 +5,12 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { db, schema } from "@/db";
 import { requireProfile } from "@/lib/user";
 import { localDay } from "@/lib/game";
-import { entryOf, monthOf } from "@/lib/journal";
+import { albumOf, entryOf, monthOf } from "@/lib/journal";
 import { promptsForDay } from "@/lib/journal-prompts";
 import { quoteOfDay } from "@/lib/quotes";
 import { JournalToday } from "@/components/journal/JournalToday";
 import { MoodFace } from "@/components/journal/MoodFace";
+import { PhotoAlbum } from "@/components/journal/PhotoAlbum";
 import { SectionHeader } from "@/components/ux/SectionHeader";
 
 export const metadata = { title: "Diario" };
@@ -28,9 +29,10 @@ export default async function JournalPage({ searchParams }: PageProps<"/diario">
   const today = localDay(profile.tz);
   const day = typeof sp.dia === "string" && /^\d{4}-\d{2}-\d{2}$/.test(sp.dia) && sp.dia <= today ? sp.dia : today;
   const month = typeof sp.mes === "string" && /^\d{4}-\d{2}$/.test(sp.mes) ? sp.mes : day.slice(0, 7);
-  const [entry, days, [stats]] = await Promise.all([
+  const [entry, days, album, [stats]] = await Promise.all([
     entryOf(profile.userId, day),
     monthOf(profile.userId, month),
+    albumOf(profile.userId, month),
     db().select().from(schema.dailyStats).where(and(eq(schema.dailyStats.userId, profile.userId), eq(schema.dailyStats.day, day))),
   ]);
   const quote = quoteOfDay(day);
@@ -111,6 +113,16 @@ export default async function JournalPage({ searchParams }: PageProps<"/diario">
             );
           })}
         </ol>
+      </section>
+
+      <section className="module flex flex-col gap-3 p-5" aria-labelledby="album">
+        <div className="flex items-baseline justify-between gap-2">
+          <h2 id="album" className="text-lg font-black">
+            Tu álbum de <span className="capitalize">{MONTHS[m - 1]}</span>
+          </h2>
+          {album.length > 0 && <span className="text-sm font-bold text-muted">{album.length} {album.length === 1 ? "foto" : "fotos"}</span>}
+        </div>
+        <PhotoAlbum photos={album} month={month} />
       </section>
     </div>
   );

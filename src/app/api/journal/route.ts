@@ -1,11 +1,12 @@
 import { z } from "zod";
-import { and, eq, sql } from "drizzle-orm";
+import { and, desc, eq, lt, sql } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { apiProfile } from "@/lib/user";
 import { localDay } from "@/lib/game";
 import { entryOf, monthOf, PHOTO_LIMITS } from "@/lib/journal";
 import { checkEnglish, type JournalFeedback } from "@/lib/journal-check";
 import { aiEnabled, aiQuota } from "@/lib/ai";
+import { COACH_KEYS, coachHelp, coachQuestions } from "@/lib/journal-coach";
 
 /** Diario personal: solo su dueño lo lee o lo escribe. Las fotos llegan ya comprimidas desde el navegador. */
 const Day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
@@ -22,6 +23,8 @@ const Body = z.discriminatedUnion("action", [
   z.object({ action: z.literal("photo"), day: Day, mime: z.enum(PHOTO_LIMITS.mimes), data: z.string().max(Math.ceil((PHOTO_LIMITS.maxBytes * 4) / 3) + 8), w: z.number().int().min(1).max(PHOTO_LIMITS.maxSide), h: z.number().int().min(1).max(PHOTO_LIMITS.maxSide) }),
   z.object({ action: z.literal("delete-photo"), id: z.string().max(40) }),
   z.object({ action: z.literal("check"), day: Day }),
+  z.object({ action: z.literal("coach-ask"), day: Day }),
+  z.object({ action: z.literal("coach-help"), day: Day, n: z.union([z.literal(1), z.literal(2)]), draft: z.string().max(400) }),
 ]);
 
 export async function GET(req: Request) {
@@ -64,6 +67,35 @@ export async function POST(req: Request) {
     const feedback: JournalFeedback = { text, result: result.data, at: new Date().toISOString() };
     await d.update(schema.journalEntries).set({ feedback }).where(and(eq(schema.journalEntries.userId, profile.userId), eq(schema.journalEntries.day, b.day)));
     return Response.json({ feedback, quota });
+  }
+  if (b.action === "coach-ask" || b.action === "coach-help") {
+    if (!aiEnabled()) return Response.json({ error: "El acompañante no está disponible ahora." }, { status: 503 });
+    if (b.day > today) return Response.json({ error: "No se puede escribir un día futuro." }, { status: 400 });
+    const J = schema.journalEntries;
+    const [row] = await d.select().from(J).where(and(eq(J.userId, profile.userId), eq(J.day, b.day)));
+    const answers = { ...(row?.answers ?? {}) };
+    const fail = (reason: string, quota: { limit: number }) =>
+      Response.json({ error: reason === "quota" ? `Ya usaste tus ${quota.limit} usos de IA de hoy. Mañana tienes más.` : "No pudimos hablar con tu acompañante. Inténtalo en un momento.", quota }, { status: reason === "quota" ? 429 : 502 });
+    if (b.action === "coach-help") {
+      const question = answers[COACH_KEYS.q(b.n)[0]];
+      if (!question) return Response.json({ error: "Primero pide tus preguntas de hoy." }, { status: 400 });
+      const { result, quota } = await coachHelp({ userId: profile.userId, level: profile.level, question, draft: b.draft.trim() });
+      if (!result.ok) return fail(result.reason, quota);
+      return Response.json({ help: result.data, quota });
+    }
+    // Una sola tanda de preguntas por día: si ya existen, se devuelven sin gastar IA.
+    if (answers[COACH_KEYS.q(1)[0]]) return Response.json({ answers, quota: await aiQuota(profile.userId) });
+    const recent = await d.select({ day: J.day, englishLine: J.englishLine, learned: J.learned }).from(J).where(and(eq(J.userId, profile.userId), lt(J.day, b.day))).orderBy(desc(J.day)).limit(3);
+    const wrote = [row?.englishLine ?? "", row?.learned ?? ""].join(" ").trim().split(/\s+/).filter(Boolean).length;
+    const { result, quota } = await coachQuestions({ userId: profile.userId, level: profile.level, mood: row?.mood ?? null, activities: row?.activities ?? [], wroteToday: wrote, recent });
+    if (!result.ok) return fail(result.reason, quota);
+    result.data.questions.forEach((q, i) => {
+      const [en, es] = COACH_KEYS.q((i + 1) as 1 | 2);
+      answers[en] = q.en;
+      answers[es] = q.es;
+    });
+    await d.insert(J).values({ userId: profile.userId, day: b.day, answers, updatedAt: new Date() }).onConflictDoUpdate({ target: [J.userId, J.day], set: { answers, updatedAt: new Date() } });
+    return Response.json({ answers, quota });
   }
   if (b.action === "photo") {
     if (b.day > today) return Response.json({ error: "No se puede añadir fotos a un día futuro." }, { status: 400 });

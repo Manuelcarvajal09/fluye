@@ -23,6 +23,7 @@ const PARENT: Record<string, { href: string; label: string }> = {
   "/rutas": { href: "/explorar", label: "Practicar" },
   "/repaso": { href: "/explorar", label: "Practicar" },
   "/diario": { href: "/explorar", label: "Practicar" },
+  "/charla": { href: "/explorar", label: "Practicar" },
   "/lecturas": { href: "/explorar", label: "Practicar" },
   "/ligas": { href: "/amigos?tab=liga", label: "Liga" },
   "/armario": { href: "/perfil", label: "Perfil" },

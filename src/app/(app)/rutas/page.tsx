@@ -6,6 +6,7 @@ import { requireProfile } from "@/lib/user";
 import { ROUTES } from "@/lib/content";
 import { bandFor } from "@/lib/recommend";
 import { RouteIcon } from "@/components/RouteIcon";
+import { groupRoutes } from "@/lib/route-groups";
 
 export const metadata = { title: "Misiones por tema" };
 
@@ -21,19 +22,26 @@ export default async function Routes() {
         <h1 className="font-display text-4xl font-extrabold">Misiones por tema</h1>
         <p className="mt-1 max-w-prose text-muted">Cada tema tiene una pista básica (A1–A2), una intermedia (B1–B2) y, en varios, una avanzada (C1). Todas usan tus mismas tarjetas: lo que ya sabes no se repite como nuevo.</p>
       </header>
+      {groupRoutes(ROUTES).map((g) => (
+        <section key={g.id} aria-labelledby={`rg-${g.id}`} className="flex flex-col gap-3">
+          <h2 id={`rg-${g.id}`} className="text-xl font-black">
+            {g.title}
+          </h2>
       <ul className="grid gap-4 md:grid-cols-2 3xl:grid-cols-3">
+        {g.id === "trabajo" && (
         <li>
           <Link href="/practicar/entrevistas" className="module flex h-full gap-4 p-5 ring-2 ring-accent/40">
             <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-accent-soft text-accent">
               <RouteIcon name="briefcase" route="entrevistas" size={26} />
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block text-lg font-black">Entrevistas por puesto</span>
-              <span className="block text-sm text-muted">{interviews.length} puestos en Edmonton, de una entrevista sencilla a una detallada con preguntas técnicas y negociación.</span>
+              <span className="block text-lg font-black">Entrevistas de trabajo</span>
+              <span className="block text-sm text-muted">{interviews.length} puestos en Edmonton y una general para cualquier puesto, de una entrevista sencilla a una detallada.</span>
             </span>
           </Link>
         </li>
-        {ROUTES.filter((r) => !r.id.startsWith("entrevista-")).map((r) => (
+        )}
+        {g.routes.map((r) => (
           <li key={r.id}>
             <Link href={`/rutas/${r.id}`} className="module flex h-full gap-4 p-5">
               <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-brand-soft text-brand-ink">
@@ -54,6 +62,8 @@ export default async function Routes() {
           </li>
         ))}
       </ul>
+        </section>
+      ))}
       {!ROUTES.length && <p className="text-muted">Aún no hay misiones.</p>}
     </div>
   );

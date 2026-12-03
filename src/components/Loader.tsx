@@ -11,7 +11,7 @@ export function MascotLoader({ text, full = false }: { text?: string; full?: boo
   const look = useLook();
   const line = text ?? LINES[new Date().getSeconds() % LINES.length];
   return (
-    <div role="status" aria-live="polite" className={`flex flex-col items-center justify-center gap-3 ${full ? "min-h-dvh" : "min-h-[50vh]"}`}>
+    <div role="status" aria-live="polite" className={`loader-wrap flex flex-col items-center justify-center gap-3 ${full ? "min-h-dvh" : "min-h-[50vh]"}`}>
       <span className="loader-pet inline-block">
         <Mascot species={look.species} wear={wearOf(look)} size={120} animate="none" fx={false} decorative />
       </span>
@@ -31,7 +31,7 @@ export function MascotLoader({ text, full = false }: { text?: string; full?: boo
 /** Carga dentro de una sección: bloques que imitan el contenido. */
 export function SectionSkeleton({ rows = 3 }: { rows?: number }) {
   return (
-    <div className="flex flex-col gap-3" aria-hidden>
+    <div className="skel-wrap flex flex-col gap-3" aria-hidden>
       <div className="skel h-10 w-48" />
       <div className="grid gap-3 sm:grid-cols-2">
         {Array.from({ length: rows * 2 }, (_, i) => (
@@ -45,7 +45,7 @@ export function SectionSkeleton({ rows = 3 }: { rows?: number }) {
 /* Piezas de esqueleto: cada pantalla de carga imita la estructura real de su sección. */
 export function Skel({ children }: { children: ReactNode }) {
   return (
-    <div className="flex flex-col gap-5" aria-busy="true">
+    <div className="skel-wrap flex flex-col gap-5" aria-busy="true">
       <span role="status" className="sr-only">
         Cargando…
       </span>

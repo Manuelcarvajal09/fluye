@@ -6,6 +6,7 @@ import { Camera, Check, Loader2, Sparkles, Trash2 } from "lucide-react";
 import { ACTIVITIES, MOODS, type Prompt } from "@/lib/journal-prompts";
 import type { JournalFeedback } from "@/lib/journal-check";
 import { MoodFace } from "./MoodFace";
+import { JournalCoach } from "./JournalCoach";
 import { MyMascot } from "../Coach";
 import { AudioButton } from "../ui";
 
@@ -188,12 +189,15 @@ export function JournalToday({ initial, prompts, studied, readOnly = false, ai }
         </label>
       </section>
 
-      {prompts.length > 0 && (
+      {ai?.on && <JournalCoach day={e.day} answers={e.answers} onAnswers={(answers) => set({ answers })} quota={quota} readOnly={readOnly} />}
+
+      {/* Sin IA, las preguntas fijas; con IA solo se muestran las que ya tenían respuesta (entradas antiguas). */}
+      {(ai?.on ? prompts.filter((p) => e.answers[p.id]?.trim()) : prompts).length > 0 && (
         <section className="module flex flex-col gap-3 p-5" aria-labelledby="preguntas">
           <h2 id="preguntas" className="text-lg font-black">
             Preguntas de hoy <span className="text-sm font-bold text-muted">(opcionales)</span>
           </h2>
-          {prompts.map((p) => (
+          {(ai?.on ? prompts.filter((p) => e.answers[p.id]?.trim()) : prompts).map((p) => (
             <label key={p.id} className="flex flex-col gap-1.5">
               <span className="text-sm font-bold">
                 {p.es}
@@ -214,7 +218,7 @@ export function JournalToday({ initial, prompts, studied, readOnly = false, ai }
         <p className="text-xs text-muted">Hasta 3. Se comprimen en tu teléfono antes de subir y solo tú puedes verlas.</p>
         <div className="grid grid-cols-3 gap-2">
           {e.photos.map((p) => (
-            <figure key={p.id} className="relative overflow-hidden rounded-[var(--r-md)] bg-surface-2" style={{ aspectRatio: `${p.w} / ${p.h}` }}>
+            <figure key={p.id} className="diary-photo relative overflow-hidden rounded-[var(--r-md)] bg-surface-2" style={{ aspectRatio: `${p.w} / ${p.h}` }}>
               {/* eslint-disable-next-line @next/next/no-img-element -- foto privada servida por la API */}
               <img src={`/api/journal/photo/${p.id}`} alt="Foto del diario" className="h-full w-full object-cover" loading="lazy" />
               {!readOnly && (

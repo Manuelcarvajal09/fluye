@@ -245,8 +245,19 @@ a:has([data-pending="true"]) .ico, a:has([data-pending="true"]) > svg { animatio
 
 /* Avisos: campana en la cabecera con contador, y hoja con la lista. */
 .notice-dot { position: absolute; top: 0; right: 0; min-width: 1.05rem; height: 1.05rem; padding: 0 0.25rem; border-radius: 999px; background: var(--bad); color: #fff; font-size: 0.65rem; font-weight: 900; line-height: 1.05rem; text-align: center; box-shadow: 0 0 0 2px var(--bg); }
-.notice-ring { animation: notice-ring 1.2s ease-in-out 2; transform-origin: 50% 10%; }
-@keyframes notice-ring { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-14deg); } 40% { transform: rotate(11deg); } 60% { transform: rotate(-6deg); } 80% { transform: rotate(3deg); } }
+/* Campana con avisos nuevos: repica (balanceo que se amortigua) y descansa; repite cada 5 s mientras haya algo sin ver. */
+.notice-ring { animation: notice-ring 5s cubic-bezier(0.36, 0, 0.3, 1) 0.4s infinite; transform-origin: 50% 8%; }
+@keyframes notice-ring { 0%, 22%, 100% { transform: rotate(0); } 3% { transform: rotate(-18deg) scale(1.08); } 6% { transform: rotate(15deg) scale(1.08); } 9% { transform: rotate(-11deg) scale(1.04); } 12% { transform: rotate(7deg); } 15% { transform: rotate(-4deg); } 18% { transform: rotate(2deg); } }
+/* El punto rojo entra con rebote y late suave. */
+.notice-dot { animation: notice-dot 0.5s 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) both, notice-beat 5s 0.4s ease-out infinite; }
+@keyframes notice-dot { from { transform: scale(0.3); opacity: 0; } }
+@keyframes notice-beat { 0%, 14%, 100% { transform: none; } 5% { transform: scale(1.22); } }
+/* La lista de avisos entra escalonada al abrir la hoja. */
+.notice-sheet:popover-open li { animation: notice-li 0.35s cubic-bezier(0.23, 1, 0.32, 1) both; }
+.notice-sheet:popover-open li:nth-child(2) { animation-delay: 0.04s; } .notice-sheet:popover-open li:nth-child(3) { animation-delay: 0.08s; } .notice-sheet:popover-open li:nth-child(n + 4) { animation-delay: 0.12s; }
+@keyframes notice-li { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .notice-dot, .notice-sheet:popover-open li { animation: none; } }
+:root[data-motion="reduced"] :is(.notice-ring, .notice-dot, .notice-sheet:popover-open li) { animation: none; }
 @media (min-width: 640px) { .notice-sheet { inset: 4.5rem 1.5rem auto auto; margin: 0; width: 24rem; } }
 @media (prefers-reduced-motion: reduce) { .notice-ring { animation: none; } }
 

@@ -16,7 +16,7 @@ type Section = { href: string; label: string; icon: Ico; match: string[]; group?
  *  - Practicar: «¿qué más puedo hacer?» → todo lo demás, ordenado por habilidad.
  *  - Repasar (botón): «¿qué me toca recordar?» → lo pendiente de hoy, sin nada nuevo.
  */
-const PRACTICE = ["/explorar", "/rutas", "/practicar", "/musica", "/series", "/sonidos", "/ritmo", "/lecturas", "/noticias", "/diario", "/palabras"];
+const PRACTICE = ["/explorar", "/rutas", "/practicar", "/musica", "/series", "/sonidos", "/ritmo", "/lecturas", "/noticias", "/diario", "/palabras", "/charla"];
 /** Escritorio: cada sección con su icono ilustrado. */
 const SIDE: Section[] = [
   { href: "/hoy", label: "Inicio", icon: IcoHome, match: ["/hoy", "/mapa"], group: "Aprender" },

@@ -100,8 +100,9 @@ test("corrector del diario con IA: corrige, explica, cuenta el uso y no vuelve a
   await login(page);
   await page.goto("/diario");
   const before = await sql().query("select count(*)::int as n from ai_usage where user_id = $1 and feature = 'diario' and not cached", [userId]);
-  await page.getByPlaceholder("Today I…").fill("Yesterday I go to the store and I buyed milk and eggs. The cashier was very kind with me.");
-  await expect(page.getByText(/Usa IA · (te quedan \d+ de \d+ usos hoy|sin límite para ti)/)).toBeVisible();
+  // Texto único en cada corrida: si se repite, la IA responde desde la caché y no cuenta un uso nuevo.
+  await page.getByPlaceholder("Today I…").fill(`Yesterday I go to the store and I buyed ${(Date.now() % 90) + 10} eggs. The cashier was very kind with me.`);
+  await expect(page.getByText(/Usa IA · (te quedan \d+ de \d+ usos hoy|sin límite para ti)/).first()).toBeVisible();
   await page.getByRole("button", { name: "Revisar mi inglés" }).click();
   await expect(page.getByRole("heading", { name: "Corrección" })).toBeVisible({ timeout: 60_000 });
   await expect(page.getByText("Tu texto corregido")).toBeVisible();
@@ -120,4 +121,47 @@ test("corrector del diario con IA: corrige, explica, cuenta el uso y no vuelve a
   await page.getByPlaceholder("Today I…").fill("Yesterday I went to the store and bought milk.");
   await expect(page.getByText("Cambiaste el texto después de revisarlo.", { exact: false })).toBeVisible();
   await expect(page.getByRole("button", { name: "Revisar mi inglés" })).toBeEnabled();
+});
+
+test("charla con la mascota: saluda, responde a un mensaje con error, lo corrige y cambia de cara (solo con clave)", async ({ page }) => {
+  test.skip(!process.env.OPENROUTER_API_KEY || process.env.AI_ENABLED === "0", "sin clave de OpenRouter");
+  test.setTimeout(150_000);
+  await login(page);
+  await page.goto("/explorar");
+  await page.getByRole("link", { name: /Charla con tu mascota/ }).click();
+  await expect(page).toHaveURL(/\/charla$/);
+  await expect(page.getByRole("link", { name: "Practicar" }).first()).toBeVisible();
+  await page.getByRole("button", { name: "Mi día", exact: true }).click();
+  const conv = page.getByRole("list", { name: "Conversación" });
+  await expect(conv.locator("li [lang=en]").first()).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByText(/Usa IA · (te quedan \d+ de \d+ mensajes hoy|sin límite para ti)/)).toBeVisible();
+  await page.getByLabel("Tu mensaje en inglés").fill("Yesterday I go to the park with my dog and we was very happy.");
+  await page.getByRole("button", { name: "Enviar" }).click();
+  await expect(page.getByText("Corrección")).toBeVisible({ timeout: 60_000 });
+  await expect(conv.locator("li").filter({ has: page.locator("details") })).toHaveCount(2);
+  // La conversación sobrevive a una recarga en la misma pestaña.
+  await page.reload();
+  await expect(conv.locator("details")).toHaveCount(2);
+  await page.getByRole("button", { name: "Cambiar de tema" }).click();
+  await expect(page.getByRole("heading", { name: "¿De qué quieres platicar?" })).toBeVisible();
+});
+
+test("acompañante del diario: hace sus preguntas una sola vez al día y ayuda a decirlo en inglés (solo con clave)", async ({ page }) => {
+  test.skip(!process.env.OPENROUTER_API_KEY || process.env.AI_ENABLED === "0", "sin clave de OpenRouter");
+  test.setTimeout(150_000);
+  await sql().query("update journal_entries set answers = answers - 'c1en' - 'c1es' - 'c2en' - 'c2es' - 'c1' - 'c2' where user_id = $1", [userId]);
+  await login(page);
+  await page.goto("/diario");
+  await page.getByRole("button", { name: "Hazme mis preguntas de hoy" }).click();
+  const answer = page.getByPlaceholder("Responde en inglés… o en español si te atoras").first();
+  await expect(answer).toBeVisible({ timeout: 60_000 });
+  await answer.fill("Me sentí cansado porque trabajé mucho, pero feliz porque hablé con mi mamá");
+  await page.getByRole("button", { name: "Ayúdame a decirlo en inglés" }).first().click();
+  await page.getByRole("button", { name: "Usar esta respuesta" }).click({ timeout: 60_000 });
+  await expect(answer).toHaveValue(/\b(I|my|mom|tired)\b/i);
+  // Al volver, las preguntas siguen ahí y ya no aparece el botón para pedir otras.
+  await page.waitForTimeout(1500);
+  await page.reload();
+  await expect(page.getByPlaceholder("Responde en inglés… o en español si te atoras").first()).toBeVisible();
+  await expect(page.getByRole("button", { name: "Hazme mis preguntas de hoy" })).toHaveCount(0);
 });

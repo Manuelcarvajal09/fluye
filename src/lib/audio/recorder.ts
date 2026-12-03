@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { micSession } from "./sfx";
 
 /**
  * Graba el micrófono SOLO en memoria del navegador. Nada se sube al servidor.
@@ -10,7 +11,7 @@ export function useRecorder(onBuffer?: (b: AudioBuffer) => void) {
   useEffect(() => {
     cb.current = onBuffer;
   });
-  const [state, setState] = useState<"idle" | "recording" | "ready" | "denied" | "unsupported">("idle");
+  const [state, setState] = useState<"idle" | "recording" | "ready" | "denied" | "error" | "unsupported">("idle");
   const [url, setUrl] = useState<string | null>(null);
   const [buffer, setBuffer] = useState<AudioBuffer | null>(null);
   const rec = useRef<MediaRecorder | null>(null);
@@ -28,6 +29,7 @@ export function useRecorder(onBuffer?: (b: AudioBuffer) => void) {
 
   const start = useCallback(async (maxMs = 12_000) => {
     if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") return setState("unsupported");
+    micSession(true);
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
       const type = ["audio/webm;codecs=opus", "audio/mp4", "audio/webm"].find((t) => MediaRecorder.isTypeSupported?.(t));
@@ -36,6 +38,7 @@ export function useRecorder(onBuffer?: (b: AudioBuffer) => void) {
       r.ondataavailable = (e) => e.data.size && chunks.current.push(e.data);
       r.onstop = async () => {
         stream.getTracks().forEach((t) => t.stop());
+        micSession(false);
         const blob = new Blob(chunks.current, { type: r.mimeType });
         setUrl(URL.createObjectURL(blob));
         try {
@@ -53,8 +56,11 @@ export function useRecorder(onBuffer?: (b: AudioBuffer) => void) {
       r.start();
       setState("recording");
       stopTimer.current = setTimeout(() => r.state === "recording" && r.stop(), maxMs);
-    } catch {
-      setState("denied");
+    } catch (e) {
+      micSession(false);
+      // Solo un rechazo real es «sin permiso»; otro fallo (micrófono ocupado por otra app, etc.) se puede reintentar.
+      const name = (e as { name?: string })?.name;
+      setState(name === "NotAllowedError" || name === "SecurityError" ? "denied" : "error");
     }
   }, []);
 

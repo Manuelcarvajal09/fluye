@@ -10,7 +10,7 @@ import { requireProfile, settingsOf } from "@/lib/user";
 import { dueCount, lastDays, forecast, achievementTotals, itemStatus } from "@/lib/stats";
 import { goalXp, levelFromXp, localDay, missionsFor, visibleStreak, addDays } from "@/lib/game";
 import { greetingSay } from "@/lib/motivation";
-import { CoachTip, HeroCoach } from "@/components/HeroCoach";
+import { HeroCoach } from "@/components/HeroCoach";
 import { ROUTES } from "@/lib/content";
 import { Bar } from "@/components/ui";
 import { Gem } from "@/components/Nav";
@@ -21,7 +21,6 @@ import { settleAchievements, settleWeekly } from "@/lib/rewards";
 import { GEMS } from "@/lib/challenges";
 import { Tour } from "@/components/Tour";
 import { ACHIEVEMENTS } from "@/lib/achievements";
-import { tutorTips } from "@/lib/tutor";
 import { RouteIcon } from "@/components/RouteIcon";
 import { petOf, pieceOf } from "@/lib/wardrobe";
 import { ensureLeague } from "@/lib/league";
@@ -160,7 +159,7 @@ export default async function Today({ searchParams }: PageProps<"/hoy">) {
 
         {/* Tu día: meta, retos, semana, consejo y logro (llega por partes) */}
         <Suspense fallback={<AsideSkeleton />}>
-          <HoyAside extra={extra} profile={profile} mods={mods} week={week} goal={goal} today={today} streak={streak} seed={seed} say={say} due={due} />
+          <HoyAside extra={extra} profile={profile} mods={mods} week={week} goal={goal} today={today} streak={streak} due={due} />
         </Suspense>
       </div>
     </div>
@@ -172,8 +171,7 @@ type Mods = Partial<Record<"week" | "load" | "goal" | "achievement" | "theme" | 
 
 /** Datos de los módulos secundarios de Inicio (se piden en paralelo con lo principal). */
 async function loadExtra(profile: Profile, today: string) {
-  const [tips, load, totals, status, weekly, frozenRows] = await Promise.all([
-    tutorTips(profile).catch(() => []),
+  const [load, totals, status, weekly, frozenRows] = await Promise.all([
     forecast(profile, 7),
     achievementTotals(profile.userId),
     itemStatus(profile.userId),
@@ -187,7 +185,7 @@ async function loadExtra(profile: Profile, today: string) {
   const lg = await ensureLeague(profile);
   const [lastLeague] = await db().select().from(schema.leagueMembers).where(and(eq(schema.leagueMembers.userId, profile.userId), eq(schema.leagueMembers.week, addWeeks(lg.week, -1))));
   const leagueNews = lastLeague?.result && !lastLeague.seen ? { from: lastLeague.tier, result: lastLeague.result as "up" | "stay" | "down", now: lg.tier } : null;
-  return { tips: tips.map(({ text, href, cta }) => ({ text, href, cta })), load, totals, status, weekly, frozenRows, leagueNews };
+  return { load, totals, status, weekly, frozenRows, leagueNews };
 }
 type Extra = ReturnType<typeof loadExtra>;
 
@@ -201,8 +199,8 @@ function AsideSkeleton() {
   );
 }
 
-async function HoyAside({ extra, profile, mods, week, goal, today, streak, seed, say, due }: { extra: Extra; profile: Profile; mods: Mods; week: Awaited<ReturnType<typeof lastDays>>; goal: number; today: string; streak: number; seed: number; say: ReturnType<typeof greetingSay>; due: number }) {
-  const { tips, totals, status, frozenRows, leagueNews, weekly, load } = await extra;
+async function HoyAside({ extra, profile, mods, week, goal, today, streak, due }: { extra: Extra; profile: Profile; mods: Mods; week: Awaited<ReturnType<typeof lastDays>>; goal: number; today: string; streak: number; due: number }) {
+  const { totals, status, frozenRows, leagueNews, weekly, load } = await extra;
   const s = settingsOf(profile);
   const frozen = new Set(frozenRows.map((r) => r.day));
   const todayRow = week[week.length - 1];
@@ -343,8 +341,6 @@ async function HoyAside({ extra, profile, mods, week, goal, today, streak, seed,
           <p className="mt-4 text-sm text-muted">{hasWeek ? `La constancia vale más que la perfección. Mejor racha: ${profile.bestStreak} ${profile.bestStreak === 1 ? "día" : "días"}.` : "Aún no hay actividad esta semana: tu primera sesión la estrena."}</p>
         </section>
       )}
-
-      <CoachTip seed={seed} say={say} tips={tips} />
 
       {mods.achievement && nextAch && (
         <Link href="/progreso#logros" className="module block p-5">

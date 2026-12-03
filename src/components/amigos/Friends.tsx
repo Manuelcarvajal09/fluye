@@ -277,7 +277,7 @@ export function Friends({ code, friends, ranking, inbox: initialInbox, sent, me,
           <ul className="flex flex-col gap-2">
             {inbox.map((m) => (
               <li key={m.id}>
-                <button type="button" onClick={() => open(m)} className={`flex w-full items-center gap-3 rounded-[var(--r-md)] border p-2 text-left transition-colors hover:bg-surface-2 ${m.openedAt ? "border-line" : "border-brand/50 bg-brand-soft/40"}`}>
+                <button type="button" onClick={() => open(m)} className={`mail-row flex w-full items-center gap-3 rounded-[var(--r-md)] border p-2 text-left hover:bg-surface-2 ${m.openedAt ? "border-line" : "border-brand/50 bg-brand-soft/40"}`}>
                   <span className={m.openedAt ? "" : "mail-new inline-flex"}>{KIND_ICON[m.kind]}</span>
                   <span className="min-w-0 flex-1">
                     <b className="block truncate">

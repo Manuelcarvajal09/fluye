@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { eq } from "drizzle-orm";
 import { Search, ChevronRight, MapIcon } from "lucide-react";
-import { IcoBook, IcoBriefcase, IcoCards, IcoChart, IcoChat, IcoClock, IcoJournal, IcoMail, IcoMap, IcoMic, IcoMusic, IcoPencil, IcoPepper, IcoPuzzle, IcoStar, IcoTarget, IcoTv } from "@/components/Icons";
+import { IcoBook, IcoBriefcase, IcoCards, IcoChart, IcoChat, IcoJournal, IcoMail, IcoMap, IcoMic, IcoMusic, IcoPencil, IcoPepper, IcoPuzzle, IcoStar, IcoTarget, IcoTv } from "@/components/Icons";
 import { db, schema } from "@/db";
 import { requireProfile, settingsOf } from "@/lib/user";
 import { CATALOG, ERRORS, ITEMS, ROUTES, MUSIC, ROLEPLAYS, SOUNDS, SERIES, TENSES, getScene } from "@/lib/content";
@@ -9,11 +9,13 @@ import { READINGS } from "@/lib/readings";
 import { dueCount, itemStatus } from "@/lib/stats";
 import { recommendMission, trackFor } from "@/lib/recommend";
 import { seasonFor } from "@/lib/seasons";
-import { tutorTips } from "@/lib/tutor";
+import { isInterview } from "@/lib/route-groups";
 import { localDay } from "@/lib/game";
 import { RouteIcon } from "@/components/RouteIcon";
 import { SectionHeader } from "@/components/ux/SectionHeader";
 import { UiIcon } from "@/components/ux/UiIcon";
+import { MyMascot } from "@/components/Coach";
+import { aiEnabled } from "@/lib/ai";
 
 export const metadata = { title: "Practicar" };
 
@@ -27,20 +29,17 @@ type Group = { id: string; title: string; tone: string; tiles: Tile[] };
 export default async function Practice() {
   const profile = await requireProfile();
   const s = settingsOf(profile);
-  const [due, done, status, tips] = await Promise.all([
+  const [due, done, status] = await Promise.all([
     dueCount(profile.userId),
     db().select({ id: schema.lessonProgress.lessonId }).from(schema.lessonProgress).where(eq(schema.lessonProgress.userId, profile.userId)),
     itemStatus(profile.userId),
-    tutorTips(profile).catch(() => []),
   ]);
-  // La sugerencia que lleva a algún sitio (las que solo animan se quedan en Inicio).
-  const tip = tips.find((t) => t.href);
   const doneIds = new Set(done.map((d) => d.id));
   const season = seasonFor(localDay(profile.tz), s.season);
   const rec = recommendMission({ level: profile.level, topics: profile.topics, done: doneIds, season, seasonContent: s.season?.content !== false, due: 0 });
   const mine = new Set(profile.topics);
-  // Primero la sugerida; después, las de tus áreas; los puestos de entrevista tienen su propio acceso en «Hablar».
-  const routes = [...ROUTES].filter((r) => !r.id.startsWith("entrevista-")).sort((a, b) => Number(b.id === rec?.route.id) - Number(a.id === rec?.route.id) || Number(b.areas.some((x) => mine.has(x))) - Number(a.areas.some((x) => mine.has(x))));
+  // Primero la sugerida; después, las de tus áreas. Las entrevistas (por puesto y la general) solo viven en «Hablar».
+  const routes = [...ROUTES].filter((r) => !isInterview(r)).sort((a, b) => Number(b.id === rec?.route.id) - Number(a.id === rec?.route.id) || Number(b.areas.some((x) => mine.has(x))) - Number(a.areas.some((x) => mine.has(x))));
   const real = ITEMS.filter((i) => i.register || i.tags?.includes("slang")).length;
   const shows = ITEMS.filter((i) => i.shows?.length).length;
   const tv = ITEMS.filter((i) => i.tags?.includes("tv")).length;
@@ -58,8 +57,9 @@ export default async function Practice() {
       title: "Hablar",
       tone: "tone-sky",
       tiles: [
+        ...(aiEnabled() ? [{ href: "/charla", art: "hub-charla", title: "Charla con tu mascota", text: "Platica en inglés, con IA", icon: <MyMascot size={48} animate="none" /> }] : []),
         { href: "/practicar", art: "hub-conversaciones", title: "Conversaciones", text: `${ROLEPLAYS.length} situaciones guiadas`, icon: <IcoChat size={30} /> },
-        { href: "/practicar/entrevistas", art: "hub-entrevistas", title: "Entrevistas de trabajo", text: `${interviews} puestos, 3 dificultades`, icon: <IcoBriefcase size={30} /> },
+        { href: "/practicar/entrevistas", art: "hub-entrevistas", title: "Entrevistas de trabajo", text: `${interviews} puestos y una general`, icon: <IcoBriefcase size={30} /> },
         { href: "/sonidos", art: "hub-pronunciacion", title: "Pronunciación", text: `${SOUNDS.length} sonidos y ritmo`, icon: <IcoMic size={30} /> },
       ],
     },
@@ -129,41 +129,6 @@ export default async function Practice() {
           <input id="q" name="q" placeholder="Busca: give up, I'm down…" className="h-13 w-full rounded-2xl border-2 border-line bg-surface pl-12 pr-4 font-bold outline-none focus:border-accent" />
         </form>
       </SectionHeader>
-
-      {tip?.href && (
-        <Link href={tip.href === "/sesion" ? "/sesion?repaso=1" : tip.href} className="tip-card items-center">
-          <span className="shrink-0" aria-hidden>
-            <IcoStar size={30} />
-          </span>
-          <span className="min-w-0 flex-1">
-            <b className="eyebrow block text-accent">Sugerencia para ti</b>
-            <span className="mt-0.5 block text-sm font-semibold leading-snug">{tip.text}</span>
-          </span>
-          <ChevronRight size={20} className="shrink-0 text-accent" aria-hidden />
-        </Link>
-      )}
-
-      {/* Sin pensar: una sesión mezclada del tiempo que tengas. */}
-      <section aria-labelledby="libre" className="module flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
-        <div className="flex min-w-0 flex-1 items-center gap-3">
-          <span className="hub-tile-ico tone-green shrink-0" aria-hidden>
-            <UiIcon id="hub-sesion-libre" fallback={<IcoClock size={30} />} />
-          </span>
-          <div className="min-w-0">
-            <h2 id="libre" className="font-black leading-tight">
-              Sesión libre
-            </h2>
-            <p className="text-sm text-muted">Repasos y expresiones nuevas, mezclados. ¿Cuánto tiempo tienes?</p>
-          </div>
-        </div>
-        <div className="quick-row grid grid-cols-4 sm:flex" role="group" aria-label="Duración de la sesión libre">
-          {[5, 10, 15, 20].map((m) => (
-            <Link key={m} href={`/sesion?min=${m}`} className={`chip-btn justify-center !px-2 ${m === profile.goalMinutes ? "is-on" : ""}`}>
-              {m} min
-            </Link>
-          ))}
-        </div>
-      </section>
 
       {/* Misiones por tema: una fila deslizable, la sugerida primero. */}
       <section aria-labelledby="misiones" className="hub-group">

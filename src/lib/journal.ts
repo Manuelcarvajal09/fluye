@@ -41,3 +41,17 @@ export async function storageUsage() {
   ]);
   return { dbBytes: Number(dbSize?.bytes ?? 0), photoBytes: Number(pics?.bytes ?? 0), photos: Number(pics?.n ?? 0) };
 }
+
+/** Álbum del mes: cada foto con su día, el ánimo y la frase en inglés de ese día (para el pie de la polaroid). */
+export async function albumOf(userId: string, month: string) {
+  const [y, m] = month.split("-").map(Number);
+  const from = `${month}-01`;
+  const to = `${month}-${String(new Date(Date.UTC(y, m, 0)).getUTCDate()).padStart(2, "0")}`;
+  const [photos, entries] = await Promise.all([
+    db().select({ id: Ph.id, day: Ph.day, w: Ph.w, h: Ph.h }).from(Ph).where(and(eq(Ph.userId, userId), gte(Ph.day, from), lte(Ph.day, to))).orderBy(asc(Ph.day), asc(Ph.createdAt)),
+    db().select({ day: J.day, mood: J.mood, englishLine: J.englishLine }).from(J).where(and(eq(J.userId, userId), gte(J.day, from), lte(J.day, to))),
+  ]);
+  const byDay = new Map(entries.map((e) => [e.day, e]));
+  return photos.map((p) => ({ ...p, mood: byDay.get(p.day)?.mood ?? null, caption: byDay.get(p.day)?.englishLine ?? "" }));
+}
+export type AlbumPhoto = Awaited<ReturnType<typeof albumOf>>[number];

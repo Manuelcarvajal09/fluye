@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { eq } from "drizzle-orm";
-import { Star, Flame, BookOpen, Trophy, Mic, MessagesSquare, Target, Crown, Info, Lightbulb, Users } from "lucide-react";
+import { Star, Flame, BookOpen, Trophy, Mic, MessagesSquare, Target, Crown, Info, Users } from "lucide-react";
 import { db, schema } from "@/db";
 import { requireProfile, settingsOf } from "@/lib/user";
 import { achievementTotals, forecast, itemStatus, modeBreakdown } from "@/lib/stats";
@@ -65,15 +65,8 @@ export default async function Progress({ searchParams }: PageProps<"/progreso">)
   const perc = sounds.filter((x) => x.perceptionTotal > 0).map((x) => ({ id: x.soundId, acc: x.perceptionCorrect / x.perceptionTotal, n: x.perceptionTotal }));
   const recordings = sounds.reduce((a, x) => a + x.recordings, 0);
   const pl = s.placement;
-  const next7 = load.slice(0, 7).reduce((a, d) => a + d.n, 0);
   const comp = comprehensionOf(status, s.known ?? []);
 
-  // Resúmenes accionables (solo con datos que existen).
-  const tips: string[] = [];
-  if (ret.rate !== null && ret.n >= SMALL_SAMPLE && ret.rate < (s.retention ?? 0.9) - 0.05) tips.push(`Tu retención observada (${Math.round(ret.rate * 100)} %) está por debajo de tu objetivo. Baja un poco las expresiones nuevas por día en Ajustes.`);
-  if (errs[0] && errs[0].n >= 3) tips.push(`Lo que más se te complica: ${ERROR_LABEL[errs[0].category as ErrorCategory]?.toLowerCase() ?? errs[0].category}. Una micro-práctica en «Corrige la frase» ayuda.`);
-  if (next7 > 150) tips.push(`Vienen ${next7} repasos en 7 días: prioriza repasar antes de aprender más.`);
-  if (!oral && sess.started > 2) tips.push("Aún no practicas en voz alta en este periodo: una misión incluye un fragmento oral.");
 
   return (
     <div className="flex flex-col gap-6">
@@ -113,16 +106,6 @@ export default async function Progress({ searchParams }: PageProps<"/progreso">)
           </p>
         </details>
       </section>
-
-      {tips.length > 0 && (
-        <section className="hero-card flex flex-col gap-2 p-5" aria-label="Sugerencias">
-          {tips.map((t) => (
-            <p key={t} className="flex items-start gap-2 font-bold">
-              <Lightbulb size={18} className="mt-0.5 shrink-0 text-fire" aria-hidden /> {t}
-            </p>
-          ))}
-        </section>
-      )}
 
       <CanDo islands={await islandsP} level={profile.level} />
 

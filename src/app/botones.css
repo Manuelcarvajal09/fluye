@@ -49,10 +49,19 @@
 .loader-dots span:nth-child(2) { animation-delay: 0.15s; }
 .loader-dots span:nth-child(3) { animation-delay: 0.3s; }
 @keyframes dot-wave { 0%, 100% { transform: none; opacity: 0.4; } 40% { transform: translateY(-5px); opacity: 1; } }
-.skel { border-radius: 1.2rem; background: linear-gradient(100deg, var(--surface-2) 30%, color-mix(in oklab, var(--surface-2) 60%, var(--surface)) 50%, var(--surface-2) 70%); background-size: 300% 100%; animation: skel 1.4s linear infinite; }
-@keyframes skel { from { background-position: 100% 0; } to { background-position: -100% 0; } }
-@media (prefers-reduced-motion: reduce) { .loader-pet, .loader-shadow, .loader-dots span, .skel { animation: none; } }
-:root[data-motion="reduced"] :is(.loader-pet, .loader-shadow, .loader-dots span, .skel) { animation: none; }
+/* Esqueletos: bloque quieto + brillo que lo cruza (solo transform, va por la GPU).
+   Aparecen tras 150 ms con un leve ascenso escalonado: si la página carga rápido no parpadean. */
+.skel { position: relative; overflow: hidden; border-radius: 1.2rem; background: var(--surface-2); isolation: isolate; }
+.skel::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(100deg, transparent 20%, color-mix(in oklab, var(--surface) 75%, transparent) 50%, transparent 80%); animation: skel 1.5s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+@keyframes skel { 60%, 100% { transform: translateX(100%); } }
+.skel-wrap { animation: skel-in 0.35s 0.15s cubic-bezier(0.23, 1, 0.32, 1) backwards; }
+.skel-wrap > * { animation: skel-in 0.4s cubic-bezier(0.23, 1, 0.32, 1) backwards; }
+.skel-wrap > :nth-child(2) { animation-delay: 0.2s; } .skel-wrap > :nth-child(3) { animation-delay: 0.25s; } .skel-wrap > :nth-child(n + 4) { animation-delay: 0.3s; }
+@keyframes skel-in { from { opacity: 0; transform: translateY(6px); } }
+/* La carga con mascota aparece con un pequeño retraso (sin destello en cargas rápidas). */
+.loader-wrap { animation: skel-in 0.3s 0.12s cubic-bezier(0.23, 1, 0.32, 1) backwards; }
+@media (prefers-reduced-motion: reduce) { .loader-pet, .loader-shadow, .loader-dots span, .skel::after, .skel-wrap, .skel-wrap > *, .loader-wrap { animation: none; } }
+:root[data-motion="reduced"] :is(.loader-pet, .loader-shadow, .loader-dots span, .skel::after, .skel-wrap, .skel-wrap > *, .loader-wrap) { animation: none; }
 
 /* Estudio: reacción al acertar o fallar */
 .react-stars { position: absolute; inset: -20%; pointer-events: none; }

@@ -1,0 +1,161 @@
+/* ---------- Escena de cartas y regalos (GiftScene) ----------
+   El sobre va en capas: fondo (.gs-back) · papel (.gs-paper) · bolsillo (.gs-front) · solapa 3D (.gs-flap) · lacre (.gs-seal).
+   Fases: enviar = write → fold → seal → fly → done · recibir = arrive → open → reveal → done.
+   Solo se animan transform y opacity (van por la GPU y no se traban en iPhone). */
+.gs { --gs-ease: cubic-bezier(0.23, 1, 0.32, 1); --gs-spring: cubic-bezier(0.34, 1.56, 0.64, 1); isolation: isolate; }
+.gs-title { animation: gs-title 0.35s var(--gs-ease) both; }
+@keyframes gs-title { from { transform: translateY(0.5rem); opacity: 0; filter: blur(3px); } }
+.gs-floor { position: relative; height: 16.5rem; }
+/* Los botones del final ocupan su sitio desde el principio: el cuadro no salta al terminar. */
+.gs-actions { transition: opacity 0.35s var(--gs-ease), transform 0.35s var(--gs-ease); }
+.gs-actions:not(.is-on) { opacity: 0; transform: translateY(0.5rem); pointer-events: none; }
+.gs-cloud { position: absolute; z-index: -1; width: 7rem; height: 2.2rem; border-radius: 999px; background: color-mix(in srgb, #fff 70%, transparent); filter: blur(1px); animation: gs-cloud 9s ease-in-out infinite alternate; }
+.gs-cloud::before { content: ""; position: absolute; left: 1.6rem; top: -1.1rem; width: 2.8rem; height: 2.8rem; border-radius: 50%; background: inherit; }
+.gs-cloud.is-a { left: -1.5rem; top: 4.5rem; }
+.gs-cloud.is-b { right: -2rem; top: 7.5rem; transform: scale(0.75); animation-duration: 12s; animation-direction: alternate-reverse; }
+:root[data-theme="dark"] .gs-cloud { background: color-mix(in srgb, #fff 9%, transparent); }
+@keyframes gs-cloud { to { translate: 2.5rem 0; } }
+
+.gs-pet { position: absolute; left: 2%; bottom: 0.1rem; z-index: 3; transform-origin: 50% 100%; }
+.gs-mailbox { position: absolute; z-index: 0; right: 3%; bottom: 0; width: 5.2rem; height: 6.8rem; border-radius: 2.6rem 2.6rem 0.4rem 0.4rem; background: linear-gradient(180deg, #5f8f72, #3f6c53); box-shadow: inset 0 -10px 0 rgb(0 0 0 / 0.12); transition: opacity 0.4s, transform 0.4s var(--gs-ease); }
+.gs-mailbox::before { content: ""; position: absolute; left: 0.8rem; right: 0.8rem; top: 1.4rem; height: 0.7rem; border-radius: 999px; background: #2a4637; }
+.gs-mailbox::after { content: ""; position: absolute; right: -0.5rem; top: 1.6rem; width: 0.45rem; height: 2.4rem; border-radius: 0.2rem; background: #ff5a79; transform-origin: 50% 100%; transform: rotate(0deg); transition: transform 0.5s var(--gs-spring); }
+.mode-receive.phase-arrive .gs-mailbox::after { transform: rotate(-80deg); transition-delay: 1s; }
+.mode-receive:is(.phase-reveal, .phase-done) .gs-mailbox { opacity: 0; transform: translateY(1rem) scale(0.9); }
+
+/* Sobre */
+.gs-env { position: absolute; z-index: 4; left: 50%; bottom: 1.5rem; width: 9.6rem; height: 6.72rem; margin-left: -3rem; }
+.gs-body { position: absolute; inset: 0; will-change: transform; }
+.gs-layer { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.gs-back { z-index: 1; }
+.gs-front { z-index: 3; filter: drop-shadow(0 -1px 0 rgb(255 255 255 / 0.5)); }
+.gs-shadow { position: absolute; left: 12%; right: 12%; bottom: -0.7rem; height: 0.8rem; border-radius: 50%; background: rgb(25 35 55 / 0.2); filter: blur(2px); }
+
+.gs-flap { position: absolute; z-index: 4; left: 0; right: 0; top: 16.6%; height: 59.5%; transform-origin: 50% 0; transform: perspective(500px) rotateX(0deg); transition: transform 0.5s var(--gs-spring); }
+.mode-send:is(.phase-write, .phase-fold) .gs-flap,
+.mode-receive:is(.phase-open, .phase-reveal, .phase-done) .gs-flap { transform: perspective(500px) rotateX(178deg); z-index: 0; }
+.mode-receive.phase-open .gs-flap { transition-delay: 0.32s; transition-duration: 0.6s; }
+
+/* Papel */
+.gs-paper { position: absolute; z-index: 2; left: 9%; right: 9%; top: 20%; height: 64%; display: grid; place-items: center; border-radius: 0.35rem; background: #fffdf6; box-shadow: 0 6px 14px -6px rgb(0 0 0 / 0.3); transform-origin: 50% 100%; transform: translateY(8%) scaleY(0.55); }
+.gs-paper-letter { display: block; width: 80%; }
+.gs-line { display: block; height: 3px; margin: 0.34rem 0; border-radius: 2px; background: #cbbf9c; transform-origin: left; }
+.gs-line:nth-child(2) { width: 78%; } .gs-line:nth-child(3) { width: 88%; } .gs-line:nth-child(4) { width: 52%; }
+.gs-ink { display: block; font-size: 0.52rem; line-height: 1.3; font-weight: 800; color: #3a352a; overflow-wrap: anywhere; }
+.gs-sign { display: block; width: 32%; height: 2px; margin: 0.35rem 0 0 auto; border-radius: 2px; background: var(--brand); transform-origin: left; }
+.gs-paper-gift { display: grid; place-items: center; }
+
+.mode-send.phase-write .gs-paper { animation: gs-paper-rise 0.55s var(--gs-spring) both; transform: translateY(-86%) rotate(-2deg); }
+@keyframes gs-paper-rise { from { transform: translateY(8%) scaleY(0.55); } }
+.mode-send.phase-write .gs-line { transform: scaleX(0); animation: gs-draw 0.3s var(--gs-ease) forwards; animation-delay: calc(0.5s + var(--n) * 0.17s); }
+.mode-send.phase-write .gs-ink { clip-path: inset(0 100% 0 0); animation: gs-ink 0.75s 0.45s linear forwards; }
+.mode-send.phase-write .gs-sign { transform: scaleX(0); animation: gs-draw 0.25s 1.1s var(--gs-ease) forwards; }
+@keyframes gs-draw { to { transform: scaleX(1); } }
+@keyframes gs-ink { to { clip-path: inset(0 0 0 0); } }
+.mode-send.phase-write .gs-pet { animation: gs-pet-write 0.42s ease-in-out infinite alternate; }
+@keyframes gs-pet-write { from { transform: rotate(-3deg); } to { transform: rotate(3deg) translateY(-2px); } }
+
+/* Doblar y meter al sobre: se pliega arriba, baja y entra al bolsillo. */
+.mode-send.phase-fold .gs-paper { animation: gs-fold 0.8s var(--gs-ease) forwards; }
+@keyframes gs-fold {
+  0% { transform: translateY(-86%) rotate(-2deg); }
+  35% { transform: translateY(-90%) rotate(0deg) scaleY(0.55); }
+  100% { transform: translateY(8%) scaleY(0.55); }
+}
+.mode-send.phase-fold .gs-body { animation: gs-catch 0.35s 0.5s var(--gs-spring); }
+@keyframes gs-catch { 50% { transform: translateY(0.3rem) scale(1.04, 0.95); } }
+
+/* Lacre */
+.gs-seal { position: absolute; z-index: 5; left: 50%; top: 53%; width: 1.9rem; height: 1.9rem; margin: -0.95rem; opacity: 0; }
+.gs-seal i { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ff9ab0, #e8395e 55%, #b31f3d); box-shadow: inset 0 -2px 0 rgb(0 0 0 / 0.18), 0 2px 4px rgb(0 0 0 / 0.25); }
+.gs-seal i::after { content: "♥"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 0.85rem; line-height: 1; color: #fff; }
+.gs-seal .is-l { clip-path: polygon(0 0, 56% 0, 44% 38%, 56% 62%, 46% 100%, 0 100%); }
+.gs-seal .is-r { clip-path: polygon(56% 0, 100% 0, 100% 100%, 46% 100%, 56% 62%, 44% 38%); }
+.gs-ring { position: absolute; inset: -0.35rem; border: 2px solid #ff5a79; border-radius: 50%; opacity: 0; }
+.mode-send:is(.phase-seal, .phase-fly, .phase-done) .gs-seal, .mode-receive:is(.phase-arrive, .phase-open) .gs-seal { opacity: 1; }
+.mode-send.phase-seal .gs-seal { animation: gs-stamp 0.45s 0.3s var(--gs-spring) both; }
+@keyframes gs-stamp { 0% { transform: scale(2.6) rotate(-20deg); opacity: 0; } 60% { transform: scale(0.86); opacity: 1; } 100% { transform: none; opacity: 1; } }
+.mode-send.phase-seal .gs-ring { animation: gs-ring 0.6s 0.55s var(--gs-ease) both; }
+@keyframes gs-ring { from { transform: scale(0.8); opacity: 0.9; } to { transform: scale(2.3); opacity: 0; } }
+.mode-send.phase-seal .gs-body { animation: gs-press 0.3s 0.52s var(--gs-ease); }
+@keyframes gs-press { 50% { transform: translateY(0.25rem) scale(1.03, 0.94); } }
+.mode-receive.phase-open .gs-seal .is-l { animation: gs-crack-l 0.55s var(--gs-ease) forwards; }
+.mode-receive.phase-open .gs-seal .is-r { animation: gs-crack-r 0.55s var(--gs-ease) forwards; }
+@keyframes gs-crack-l { 20% { transform: translateX(-2px) rotate(-6deg); } 100% { transform: translate(-1.2rem, 2.2rem) rotate(-70deg); opacity: 0; } }
+@keyframes gs-crack-r { 20% { transform: translateX(2px) rotate(6deg); } 100% { transform: translate(1.2rem, 2.4rem) rotate(80deg); opacity: 0; } }
+
+/* Alas */
+.gs-wing { --sx: 1; position: absolute; z-index: 0; top: -14%; width: 3.8rem; height: 2.5rem; opacity: 0; transform: scale(calc(var(--sx) * 0.2), 0.2); filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.15)); }
+.gs-wing.is-l { right: 74%; transform-origin: 100% 85%; }
+.gs-wing.is-r { --sx: -1; left: 74%; transform-origin: 0% 85%; }
+.mode-send:is(.phase-fly, .phase-done) .gs-wing { animation: gs-wing-in 0.25s 0.14s var(--gs-spring) both, gs-flap 0.17s 0.39s ease-in-out infinite alternate; }
+.mode-receive.phase-arrive .gs-wing { animation: gs-wing-in 0.2s both, gs-flap 0.17s 0.2s ease-in-out infinite alternate, gs-wing-out 0.25s 1.02s var(--gs-ease) forwards; }
+@keyframes gs-wing-in { to { opacity: 1; transform: scale(var(--sx), 1); } }
+@keyframes gs-flap { from { opacity: 1; transform: scale(var(--sx), 1) rotate(calc(var(--sx) * -24deg)); } to { opacity: 1; transform: scale(var(--sx), 0.9) rotate(calc(var(--sx) * 16deg)); } }
+@keyframes gs-wing-out { to { opacity: 0; transform: scale(calc(var(--sx) * 0.2), 0.2); } }
+
+/* Vuelo de salida: anticipación (se agacha), despega y se va en curva haciéndose pequeño. */
+.mode-send:is(.phase-fly, .phase-done) .gs-body { animation: gs-fly 1.3s cubic-bezier(0.45, 0, 0.55, 1) forwards; }
+@keyframes gs-fly {
+  0% { transform: none; }
+  11% { transform: translateY(0.55rem) scale(1.1, 0.84); }
+  24% { transform: translate(0.2rem, -2.4rem) rotate(-9deg) scale(0.95, 1.07); }
+  46% { transform: translate(4.6rem, -6.4rem) rotate(7deg) scale(0.84); }
+  72% { transform: translate(9.5rem, -9.2rem) rotate(-5deg) scale(0.62); opacity: 1; }
+  100% { transform: translate(15.5rem, -13rem) rotate(12deg) scale(0.28); opacity: 0; }
+}
+.mode-send:is(.phase-fly, .phase-done) .gs-shadow { animation: gs-shadow-out 0.7s 0.15s var(--gs-ease) forwards; }
+@keyframes gs-shadow-out { to { transform: scale(0.2); opacity: 0; } }
+.mode-send.phase-fly .gs-pet { animation: gs-pet-cheer 0.6s 0.15s var(--gs-spring); }
+@keyframes gs-pet-cheer { 40% { transform: translateY(-14%) rotate(-4deg); } }
+
+/* Estela de corazones */
+.gs-trail { position: absolute; z-index: 3; left: 50%; bottom: 4.6rem; margin-left: 0.6rem; pointer-events: none; }
+.gs-trail i { --x: calc(var(--n) * 2.4rem); --y: calc(var(--n) * -1.95rem); position: absolute; width: 0.9rem; height: 0.9rem; opacity: 0; transform: translate(var(--x), var(--y)); }
+.gs-trail i::before { content: "♥"; display: grid; place-items: center; font-size: 0.9rem; line-height: 1; color: #ff7a95; }
+.gs-trail i:nth-child(even)::before { content: "✦"; color: #ffc25e; font-size: 0.75rem; }
+.mode-send.phase-fly .gs-trail i { animation: gs-trail 0.85s var(--gs-ease) both; animation-delay: calc(0.3s + var(--n) * 0.11s); }
+.mode-receive.phase-arrive .gs-trail i { animation: gs-trail 0.85s var(--gs-ease) both; animation-delay: calc((5 - var(--n)) * 0.1s); }
+@keyframes gs-trail { 0% { opacity: 0; transform: translate(var(--x), var(--y)) scale(0.3); } 30% { opacity: 1; transform: translate(var(--x), var(--y)) scale(1.1); } 100% { opacity: 0; transform: translate(var(--x), calc(var(--y) - 1.2rem)) scale(0.6); } }
+
+/* Enviada */
+.gs-sent { position: absolute; z-index: 6; left: 50%; top: 38%; display: grid; width: 4.2rem; height: 4.2rem; margin: -2.1rem; place-items: center; border-radius: 50%; color: #fff; background: var(--good, #1f9d6b); box-shadow: 0 10px 24px -8px color-mix(in srgb, var(--good, #1f9d6b) 70%, transparent); animation: gs-sent 0.5s var(--gs-spring) both; }
+.gs-sent::after { content: ""; position: absolute; inset: -0.4rem; border: 3px solid var(--good, #1f9d6b); border-radius: 50%; animation: gs-ring 0.7s 0.15s var(--gs-ease) both; }
+@keyframes gs-sent { from { transform: scale(0.4) rotate(-25deg); opacity: 0; } }
+
+/* Llegada: entra volando, aterriza con rebote y se acomoda. */
+.mode-receive.phase-arrive .gs-body { animation: gs-land 1.3s cubic-bezier(0.3, 0.7, 0.4, 1) both; }
+@keyframes gs-land {
+  0% { transform: translate(15.5rem, -13rem) rotate(-14deg) scale(0.28); opacity: 0; }
+  14% { opacity: 1; }
+  52% { transform: translate(4.2rem, -5.2rem) rotate(-9deg) scale(0.8); }
+  77% { transform: translate(0, -0.7rem) rotate(3deg) scale(1); }
+  86% { transform: translateY(0.28rem) scale(1.11, 0.86); }
+  94% { transform: translateY(-0.18rem) scale(0.97, 1.04); }
+  100% { transform: none; opacity: 1; }
+}
+.mode-receive.phase-arrive .gs-shadow { animation: gs-shadow-in 1.3s var(--gs-ease) both; }
+@keyframes gs-shadow-in { 0%, 40% { transform: scale(0.2); opacity: 0; } 100% { transform: none; opacity: 1; } }
+.mode-receive.phase-open .gs-body { animation: gs-wiggle 0.5s ease-in-out; }
+@keyframes gs-wiggle { 25% { transform: rotate(-4deg); } 60% { transform: rotate(3deg); } }
+.mode-receive.phase-open .gs-pet { animation: gs-pet-hop 0.7s var(--gs-spring); }
+@keyframes gs-pet-hop { 40% { transform: translate(1.2rem, -12%); } }
+
+/* Revelar: la carta sale del bolsillo y se despliega en 3D hasta quedar legible. */
+.mode-receive:is(.phase-reveal, .phase-done) .gs-paper { animation: gs-paper-out 0.55s var(--gs-ease) forwards; }
+@keyframes gs-paper-out { 60% { transform: translateY(-95%) scaleY(1); opacity: 1; } 100% { transform: translateY(-110%) scaleY(1); opacity: 0; } }
+.mode-receive:is(.phase-reveal, .phase-done) .gs-env { transition: opacity 0.5s 0.3s, transform 0.6s 0.3s var(--gs-ease); opacity: 0.35; transform: translateY(0.8rem) scale(0.9); }
+.gs-reveal { position: absolute; left: 0; right: 0; top: 0.2rem; z-index: 6; display: grid; place-items: center; perspective: 800px; }
+.gs-unfold { display: grid; place-items: center; width: 100%; transform-origin: 50% 100%; animation: gs-unfold 0.75s 0.3s var(--gs-spring) both; }
+@keyframes gs-unfold { 0% { transform: translateY(4.5rem) rotateX(78deg) scale(0.45); opacity: 0; } 35% { opacity: 1; } 100% { transform: none; opacity: 1; } }
+.gs-reveal .gift-letter.is-big { box-shadow: 0 18px 40px -14px rgb(0 0 0 / 0.4); }
+.gs-gems { position: absolute; left: 50%; top: 55%; }
+.gs-gems i { --dx: calc((var(--n) - 2) * 3.1rem); position: absolute; opacity: 0; animation: gs-gem 0.9s var(--gs-ease) both; animation-delay: calc(0.25s + var(--n) * 0.06s); }
+@keyframes gs-gem { 0% { transform: translate(-50%, 3rem) scale(0.3); opacity: 0; } 30% { opacity: 1; } 70% { transform: translate(calc(-50% + var(--dx)), -2.6rem) rotate(calc((var(--n) - 2) * 14deg)) scale(1.15); opacity: 1; } 100% { transform: translate(calc(-50% + var(--dx)), -1.6rem) scale(0.8); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .gs, .gs * { animation: none !important; transition: none !important; }
+  .gs-gems, .gs-trail { display: none; }
+}
+:root[data-motion="reduced"] :is(.gs, .gs *) { animation: none !important; transition: none !important; }
+:root[data-motion="reduced"] :is(.gs-gems, .gs-trail) { display: none; }

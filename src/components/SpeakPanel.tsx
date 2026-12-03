@@ -59,10 +59,20 @@ export function SpeakPanel({ target, onResult, showPitch = false, compact = fals
   };
 
   if (rec.state === "unsupported") return <p className="rounded-2xl bg-surface-2 p-4 text-sm text-muted">Este navegador no permite grabar audio. Repite en voz alta y continúa.</p>;
-  if (rec.state === "denied") return <p className="rounded-2xl bg-bad-soft p-4 text-sm">No hay permiso para el micrófono. Actívalo en los ajustes del navegador para esta página.</p>;
+  if (rec.state === "denied")
+    return (
+      <p className="rounded-2xl bg-bad-soft p-4 text-sm">
+        No hay permiso para el micrófono. En iPhone: Ajustes › Apps › Safari › Micrófono › «Preguntar» o «Permitir», y vuelve a abrir Fluye. En computadora: el candado junto a la dirección › Micrófono › Permitir.
+      </p>
+    );
 
   return (
     <div className={`flex flex-col ${compact ? "gap-3" : "gap-4"}`}>
+      {rec.state === "error" && (
+        <p role="alert" className="rounded-xl bg-bad-soft px-3 py-2 text-sm">
+          No se pudo usar el micrófono (quizá otra app lo está usando). Inténtalo de nuevo.
+        </p>
+      )}
       {part && (
         <p className="flex flex-wrap items-center gap-2 rounded-xl bg-accent-soft px-3 py-2 text-sm font-bold" role="status">
           Practicando solo: <span lang="en">«{part}»</span>

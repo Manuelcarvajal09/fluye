@@ -94,6 +94,27 @@ export function stepFor(item: Item, mode: Mode, isNew: boolean, state = 0, lv = 
   return { kind: "prod", item, ex, options: null, answer, isNew, format: "typed" };
 }
 
+/**
+ * Qué tarjetas vencidas entran en la sesión (en orden de vencimiento):
+ * - Una sola modalidad por expresión: así reconocerla no "regala" la respuesta al producirla o escucharla.
+ * - Variedad: como mucho una cuarta parte es de voz. Si se juntaron muchas de «dilo en voz alta», las demás esperan a
+ *   otra sesión y su lugar lo ocupan otras modalidades (de la misma u otras expresiones).
+ */
+export function pickDue<C extends { itemId: string; mode: string }>(due: C[], limit: number, only?: Set<string> | null): C[] {
+  const out: C[] = [];
+  const seen = new Set<string>();
+  const speakCap = Math.max(1, Math.round(limit * 0.25));
+  let speakN = 0;
+  for (const c of due) {
+    if (out.length >= limit) break;
+    if (!getItem(c.itemId) || seen.has(c.itemId) || (only && !only.has(c.itemId))) continue;
+    if (c.mode === "speak" && speakN++ >= speakCap) continue;
+    seen.add(c.itemId);
+    out.push(c);
+  }
+  return out;
+}
+
 export type SessionKind = "daily" | "mission" | "return";
 /** Días sin estudiar a partir de los cuales la sesión se vuelve "de regreso": más repaso, menos nuevo. */
 export const RETURN_AFTER_DAYS = 4;
@@ -133,16 +154,8 @@ export async function buildSession(profile: Profile, minutes: number, opts: { tr
 
   const knownIds = new Set(known.map((k) => k.itemId));
   const doneIds = new Set(doneLessons.map((l) => l.id));
-  const dueSteps: Step[] = [];
-  const seenModes = new Set<string>();
-  for (const c of due) {
-    if (dueSteps.length >= Math.round(budget * (kind === "mission" ? 0.4 : kind === "return" ? 0.85 : 0.75))) break;
-    const item = getItem(c.itemId);
-    // Una sola modalidad por expresión y sesión: así reconocerla no "regala" la respuesta al producirla o escucharla.
-    if (!item || seenModes.has(c.itemId) || (only && !only.has(c.itemId))) continue;
-    seenModes.add(c.itemId);
-    dueSteps.push(stepFor(item, c.mode as Mode, false, c.state, userLevel, qaRnd));
-  }
+  const dueLimit = Math.round(budget * (kind === "mission" ? 0.4 : kind === "return" ? 0.85 : 0.75));
+  const dueSteps = pickDue(due, dueLimit, only).map((c) => stepFor(getItem(c.itemId)!, c.mode as Mode, false, c.state, userLevel, qaRnd));
 
   // Cuántas nuevas: lo que quede del límite diario, sin pasarse del tiempo de la sesión.
   const newLeft = Math.max(0, profile.dailyNew - (todayRow[0]?.newItems ?? 0));

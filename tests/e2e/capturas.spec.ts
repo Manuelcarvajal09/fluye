@@ -27,9 +27,22 @@ test("capturas", async ({ page }) => {
     if (process.env.TEMA) await page.evaluate((t) => (document.documentElement.dataset.theme = t), process.env.TEMA);
     await page.waitForTimeout(1200);
     // CLICK="Vidas" toca el botón con ese nombre antes de la captura (para ver ventanitas abiertas).
+    // ABRIR="Probar los recorridos" toca un texto antes (p. ej. un <summary>).
+    if (process.env.ABRIR) await page.getByText(new RegExp(process.env.ABRIR)).first().click();
     if (process.env.CLICK) {
       await page.getByRole("button", { name: new RegExp(process.env.CLICK) }).first().click();
-      await page.waitForTimeout(500);
+      // FOTOS="300,900,1600" toma capturas a esos milisegundos tras el toque (para revisar animaciones).
+      if (process.env.FOTOS) {
+        let t0 = 0;
+        for (const ms of process.env.FOTOS.split(",").map(Number)) {
+          await page.waitForTimeout(ms - t0);
+          t0 = ms;
+          await page.screenshot({ path: `.capturas/${DIR}/${path.replace(/[/?=&]/g, "_")}-${ms}.png` });
+        }
+        continue;
+      }
+      // ESPERA=15000 para dar tiempo a lo que tarda (p. ej. una respuesta de la IA).
+      await page.waitForTimeout(Number(process.env.ESPERA ?? 500));
     }
     // FOCO=".map-bubble" centra ese elemento en pantalla antes de la captura (úsalo con FULL=0).
     if (process.env.FOCO) {

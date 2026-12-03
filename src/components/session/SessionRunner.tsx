@@ -38,7 +38,22 @@ function whyFor(item: Item, ex?: { en: string; es: string }, picked?: Alt): Why 
   const x = item as Item & { errors_es?: string; confuse?: string[] };
   return { term: item.term, meaning: item.es, def: item.def, note: item.note, errors: x.errors_es, confuse: x.confuse, picked, ex: ex ? { en: plain(ex.en), es: ex.es } : undefined };
 }
-type Toast = { id: number; text: string; kind: "goal" | "mission" };
+type Toast = { id: number; text: string; kind: "goal" | "mission" | "info" };
+
+/**
+ * «Ahora no puedo hablar»: durante una hora no hay ejercicios de voz. Los que queden se cambian por escribir la misma
+ * frase (otra habilidad de la misma expresión), así la sesión no se salta pasos ni termina vacía.
+ */
+const NO_SPEAK_KEY = "fluye:sin-voz";
+const NO_SPEAK_MS = 60 * 60 * 1000;
+const noSpeakNow = () => {
+  try {
+    return Number(localStorage.getItem(NO_SPEAK_KEY) ?? 0) > Date.now();
+  } catch {
+    return false;
+  }
+};
+export const asWriting = (s: Step): Step => (s.kind === "speak" ? { kind: "prod", item: s.item, ex: s.ex, options: null, answer: bracketed(s.ex.en), isNew: s.isNew, format: "typed" } : s);
 
 const HEARTS = 5;
 type LifeNote = { id: number; kind: "lost" | "shielded" | "out" | "gained"; text: string };
@@ -127,6 +142,12 @@ export function SessionRunner({ initial, lessonId, streak: initialStreak, goal, 
     setXp(saved.xp);
     /* eslint-enable react-hooks/set-state-in-effect */
   }, [resume]);
+
+  // Si hace poco dijiste «Ahora no puedo hablar», los ejercicios de voz llegan como de escritura.
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage solo existe en el navegador
+    if (noSpeakNow()) setQueue((q) => (q.some((s) => s.kind === "speak") ? q.map(asWriting) : q));
+  }, []);
 
   // Registro de la sesión (idempotente por id) para contar sesiones y constancia.
   useEffect(() => {
@@ -251,6 +272,14 @@ export function SessionRunner({ initial, lessonId, streak: initialStreak, goal, 
     });
   }, [queue.length]);
 
+  const skipSpeaking = useCallback(() => {
+    try {
+      localStorage.setItem(NO_SPEAK_KEY, String(Date.now() + NO_SPEAK_MS));
+    } catch {}
+    setQueue((q) => q.map((s, k) => (k >= i ? asWriting(s) : s)));
+    toast("Sin ejercicios de voz por 1 hora: este lo haces escribiendo.", "info");
+  }, [i, toast]);
+
   /** Al terminar la sesión, guarda la lección (una sola vez). */
   useEffect(() => {
     if (!done || finished.current) return;
@@ -293,11 +322,28 @@ export function SessionRunner({ initial, lessonId, streak: initialStreak, goal, 
     if (step.kind === "question") setLessonScore((s2) => ({ right: s2.right + (ok ? 1 : 0), total: s2.total + 1 }));
   };
 
+  // Sin ningún ejercicio respondido no hay nada que celebrar (ni 100 % de precisión).
+  if (done && answered === 0)
+    return (
+      <main className="mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center gap-4 px-4 py-10 text-center">
+        <MyMascot mood="encourage" size={150} />
+        <h1 className="text-3xl font-black">Esta vez no hubo ejercicios</h1>
+        <p className="text-muted">No respondiste ninguno, así que no cuenta para tu meta ni tu racha. Cuando puedas, haz una sesión corta.</p>
+        <div className="flex flex-wrap justify-center gap-3">
+          <Link href="/sesion?min=5" className="btn btn-primary">
+            Sesión de 5 min
+          </Link>
+          <Link href="/hoy" className="btn btn-ghost">
+            Volver a Inicio
+          </Link>
+        </div>
+      </main>
+    );
   if (done) return <Finish xp={xp} stats={stats} streak={streak} dayXp={dayXp} goal={goal} totalXp={totalXp} name={first} bestCombo={bestCombo} errs={errs} gems={gems} meta={shownMeta} hearts={hearts} lost={lost} unlimited={unlimited} grace={grace} />;
 
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col px-4 pt-[max(env(safe-area-inset-top),1rem)] 2xl:max-w-3xl">
-      <header className="flex items-center gap-3 py-2">
+      <header className="ses-head flex items-center gap-3 py-2">
         <Link
           href="/hoy"
           aria-label="Salir de la sesión"
@@ -361,26 +407,26 @@ export function SessionRunner({ initial, lessonId, streak: initialStreak, goal, 
 
       <div aria-live="polite" className="pointer-events-none fixed inset-x-0 top-16 z-50 flex flex-col items-center gap-2 px-4">
         {toasts.map((t) => (
-          <div key={t.id} className={`animate-pop relative flex items-center gap-3 rounded-2xl px-4 py-2 font-extrabold shadow-card ${t.kind === "goal" ? "bg-fire text-white" : "bg-accent text-white"}`}>
-            <Burst kind={t.kind === "goal" ? "stars" : "mix"} count={12} spread={80} />
+          <div key={t.id} className={`animate-pop relative flex items-center gap-3 rounded-2xl px-4 py-2 font-extrabold shadow-card ${t.kind === "goal" ? "bg-fire text-white" : t.kind === "info" ? "border-2 border-line bg-surface text-sm" : "bg-accent text-white"}`}>
+            {t.kind !== "info" && <Burst kind={t.kind === "goal" ? "stars" : "mix"} count={12} spread={80} />}
             {t.kind === "goal" && <MyMascot mood="cheer" size={44} animate="hop" />}
             {t.text}
           </div>
         ))}
       </div>
 
-      <main className="flex flex-1 flex-col pb-4">
+      <main className="ses-main flex flex-1 flex-col pb-4">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={i}
             initial={reduce ? false : { opacity: 0, x: 40 }}
             animate={{ opacity: 1, x: 0 }}
             exit={reduce ? undefined : { opacity: 0, x: -40 }}
-            transition={{ duration: 0.22, ease: "easeOut" }}
+            transition={{ duration: 0.24, ease: [0.23, 1, 0.32, 1] }}
             className="flex flex-1 flex-col"
           >
             <StepCtx.Provider value={{ fb: feedback, pos: Math.min(i + 1, queue.length), total: queue.length, combo, again }}>
-              <StepView step={step} feedback={feedback} onAnswer={handleAnswer} onNext={next} />
+              <StepView step={step} feedback={feedback} onAnswer={handleAnswer} onNext={next} onSkipSpeak={skipSpeaking} />
             </StepCtx.Provider>
           </motion.div>
         </AnimatePresence>
@@ -400,7 +446,7 @@ export function SessionRunner({ initial, lessonId, streak: initialStreak, goal, 
   );
 }
 
-function StepView({ step, feedback, onAnswer, onNext }: { step: Step; feedback: Feedback; onAnswer: (ok: boolean, grade: Grade, extra?: Partial<NonNullable<Feedback>>) => void; onNext: () => void }) {
+function StepView({ step, feedback, onAnswer, onNext, onSkipSpeak }: { step: Step; feedback: Feedback; onAnswer: (ok: boolean, grade: Grade, extra?: Partial<NonNullable<Feedback>>) => void; onNext: () => void; onSkipSpeak: () => void }) {
   switch (step.kind) {
     case "story":
       return <ListenStory lesson={step.lesson} onNext={onNext} label={`Escucha · ${step.lesson.level}`} />;
@@ -500,7 +546,7 @@ function StepView({ step, feedback, onAnswer, onNext }: { step: Step; feedback: 
     case "prod":
       return <Produce step={step} feedback={feedback} onAnswer={onAnswer} />;
     case "speak":
-      return <Speak step={step} feedback={feedback} onAnswer={onAnswer} onSkip={onNext} />;
+      return <Speak step={step} feedback={feedback} onAnswer={onAnswer} onSkip={onSkipSpeak} />;
   }
 }
 

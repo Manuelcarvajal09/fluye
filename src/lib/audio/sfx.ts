@@ -89,10 +89,25 @@ export type Sfx =
  * iPhone: el interruptor de silencio y las voces del lector mutean el audio «ambiente» de la web. Con la sesión de audio
  * en «playback» (iOS 17+) los efectos suenan igual que la música y no se pierden al hablar el audio de una frase.
  */
+let micActive = false;
 function playbackSession() {
+  // Mientras se graba, la sesión se queda en «play-and-record»: en «playback» iOS bloquea el micrófono.
+  if (micActive) return;
   try {
     const nav = navigator as Navigator & { audioSession?: { type: string } };
     if (nav.audioSession && nav.audioSession.type !== "playback") nav.audioSession.type = "playback";
+  } catch {}
+}
+
+/**
+ * Antes de pedir el micrófono: en iPhone la sesión «playback» hace que iOS lo rechace como si no hubiera permiso.
+ * Se pasa a «play-and-record» y, al terminar de grabar, se vuelve a «playback» para que los efectos sigan sonando.
+ */
+export function micSession(on: boolean) {
+  micActive = on;
+  try {
+    const nav = navigator as Navigator & { audioSession?: { type: string } };
+    if (nav.audioSession) nav.audioSession.type = on ? "play-and-record" : "playback";
   } catch {}
 }
 
