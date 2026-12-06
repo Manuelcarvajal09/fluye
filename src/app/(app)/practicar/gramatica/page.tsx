@@ -13,6 +13,8 @@ export const metadata = { title: "Gramática" };
 export default async function GrammarList() {
   const profile = await requireProfile();
   const done = new Map((await db().select().from(schema.lessonProgress).where(eq(schema.lessonProgress.userId, profile.userId))).map((r) => [r.lessonId, r.score]));
+  // La siguiente unidad de tu nivel que aún no practicas (en A1–A2, primero las preguntas con Wh-).
+  const next = TENSES.find((t) => t.level === profile.level && !done.has(t.id));
   return (
     <div className="flex flex-col gap-6">
       <Link href="/practicar" className="flex items-center gap-1 font-bold text-muted hover:text-text">
@@ -21,7 +23,16 @@ export default async function GrammarList() {
       <SectionHeader art="gramatica" title="Gramática">
         <p className="max-w-prose text-muted">Explicada paso a paso, con errores típicos de hispanohablantes y práctica con la razón de cada respuesta. Los bloques de escritura y conversación preparan para el IELTS.</p>
       </SectionHeader>
-      <Link href="/practicar/ielts" className="hero-card flex items-center gap-4 p-5">
+      {next && (
+        <Link href={`/practicar/gramatica/${next.id}`} className="hero-card flex flex-col gap-1 p-5">
+          <span className="eyebrow">Para tu nivel · {next.level}</span>
+          <b className="text-xl leading-tight" lang="en">
+            {next.name_en}
+          </b>
+          <span className="text-muted">{next.title_es}</span>
+        </Link>
+      )}
+      <Link href="/practicar/ielts" className="module flex items-center gap-4 p-5">
         <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-surface text-brand-ink">
           <GraduationCap size={26} aria-hidden />
         </span>

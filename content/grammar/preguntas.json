@@ -1,0 +1,170 @@
+[
+  {
+    "id": "gr-wh-questions",
+    "order": 19,
+    "name_en": "Wh- questions: what, where, when, who, why, how",
+    "title_es": "Preguntas con Wh-: qué, dónde, cuándo, quién, por qué, cómo",
+    "group": "estructuras",
+    "level": "A1",
+    "use_es": "Las preguntas con Wh- piden información, no un sí o un no: Where do you live?, What's your name? Son las preguntas que más vas a oír y hacer en tus primeras semanas en Canadá: en el banco, en la escuela de tus hijos, en una entrevista o con un vecino. La regla de oro: palabra Wh- + verbo auxiliar (am/is/are, do/does, can) + persona + resto. En español basta con cambiar la entonación; en inglés hay que cambiar el orden.",
+    "steps": [
+      {
+        "title_es": "Las palabras Wh- y qué piden",
+        "body_es": "Cada palabra pide un tipo de dato. What = qué/cuál (una cosa, un dato). Where = dónde (un lugar). When = cuándo (un momento). Who = quién (una persona). Why = por qué (una razón; se contesta con because). How = cómo (la manera o el estado). Which = cuál, cuando eliges entre pocas opciones. Whose = de quién. Ojo: «por qué» pregunta es why, pero «porque» al contestar es because. Y «¿cuál es tu nombre / tu dirección / tu número?» se dice con what, no con which: What's your address?",
+        "examples": [
+          { "en": "What's your phone number?", "es": "¿Cuál es tu número de teléfono?" },
+          { "en": "Where is the bus stop?", "es": "¿Dónde está la parada del camión?" },
+          { "en": "Who is your teacher?", "es": "¿Quién es tu maestra?" }
+        ],
+        "table": [
+          ["what", "qué / cuál (dato, cosa)"],
+          ["where", "dónde (lugar)"],
+          ["when", "cuándo (momento)"],
+          ["who", "quién (persona)"],
+          ["why", "por qué (razón → because…)"],
+          ["how", "cómo (manera, estado)"],
+          ["which", "cuál (entre pocas opciones)"],
+          ["whose", "de quién"]
+        ]
+      },
+      {
+        "title_es": "Con el verbo be: Wh- + am/is/are + persona",
+        "body_es": "Cuando el verbo es be (ser/estar), se pone justo después de la palabra Wh- y antes de la persona: Where are you from? (no *Where you are from?*). Con he, she, it y una sola cosa va is; con you, we, they y plurales va are; con I va am. En la conversación casi siempre se contrae: What's, Where's, Who's, How's. Fíjate en que la preposición se queda al final: Where are you from? = ¿De dónde eres?",
+        "examples": [
+          { "en": "Where are you from?", "es": "¿De dónde eres?" },
+          { "en": "How's your new job?", "es": "¿Qué tal tu trabajo nuevo?" },
+          { "en": "When is your appointment?", "es": "¿Cuándo es tu cita?" }
+        ],
+        "table": [
+          ["Wh- + am + I", "Where am I on the list?"],
+          ["Wh- + is + he/she/it", "What's his name? Where's the clinic?"],
+          ["Wh- + are + you/we/they", "Who are they? How are you?"]
+        ]
+      },
+      {
+        "title_es": "Con otros verbos: Wh- + do/does + persona + verbo",
+        "body_es": "Con cualquier otro verbo en presente (live, work, need, start…) hace falta el ayudante do o does, que en español no existe. Orden: Wh- + do/does + persona + verbo en su forma base. Con he, she e it se usa does y el verbo pierde la -s: Where does she work? (no *Where does she works?*, ni *Where she works?*). Con I, you, we y they se usa do. El do no se traduce: solo marca que es pregunta.",
+        "examples": [
+          { "en": "What do you do?", "es": "¿A qué te dedicas?" },
+          { "en": "Where does your husband work?", "es": "¿Dónde trabaja tu esposo?" },
+          { "en": "What time does the store open?", "es": "¿A qué hora abre la tienda?" }
+        ],
+        "table": [
+          ["Wh- + do + I/you/we/they + verbo", "Where do you live?"],
+          ["Wh- + does + he/she/it + verbo (sin -s)", "When does the class start?"],
+          ["con can / will / should", "sin do: Where can I park?"]
+        ]
+      },
+      {
+        "title_es": "Contestar y sonar natural",
+        "body_es": "A una pregunta Wh- se contesta con el dato, no con yes o no. Basta una respuesta corta: Where do you live? → In Edmonton. / Near the university. Why? → Because… What time? → At nine. La entonación de las preguntas Wh- normalmente BAJA al final (al revés que en ¿Vienes?), así que no subas la voz. Si no entendiste, la pregunta salvavidas es: Sorry, what did you say? o Sorry, where?",
+        "examples": [
+          { "en": "Why are you tired? — Because I worked late.", "es": "¿Por qué estás cansado? — Porque trabajé hasta tarde." },
+          { "en": "How do you get to work? — By bus.", "es": "¿Cómo te vas al trabajo? — En camión." },
+          { "en": "Sorry, what's your last name again?", "es": "Perdón, ¿cuál es tu apellido otra vez?" }
+        ]
+      }
+    ],
+    "examples": [
+      { "en": "Hi! What's your name, and where are you from?", "es": "¡Hola! ¿Cómo te llamas y de dónde eres?" },
+      { "en": "What do you need for the application?", "es": "¿Qué necesitas para la solicitud?" },
+      { "en": "When does the bus come on Sundays?", "es": "¿Cuándo pasa el camión los domingos?" },
+      { "en": "Which one is cheaper, the red one or the blue one?", "es": "¿Cuál es más barato, el rojo o el azul?" },
+      { "en": "Whose jacket is this?", "es": "¿De quién es esta chamarra?" }
+    ],
+    "mistakes_es": "1) *Where you live?* → *Where do you live?* (falta do). 2) *Where does she works?* → *Where does she work?* (con does el verbo va sin -s). 3) *Where you are from?* → *Where are you from?* (be va antes de la persona). 4) *Which is your name?* → *What's your name?* (dato personal = what). 5) *Why? — Why I was sick.* → *Because I was sick.* (se contesta con because). 6) *How is called this?* → *What is this called?* («¿cómo se llama?» de una cosa = What's it called?).",
+    "practice": [
+      { "q": "___ are you from? — From Mexico.", "options": ["Where", "What", "Who", "When"], "answer": 0, "why_es": "Pregunta por un lugar, y la respuesta es un país: where." },
+      { "q": "Where ___ you live?", "options": ["do", "are", "does", "—"], "answer": 0, "why_es": "Live no es el verbo be: hace falta do, y con you es do." },
+      { "q": "What time ___ the class start?", "options": ["does", "do", "is", "—"], "answer": 0, "why_es": "La clase = it: con he/she/it el ayudante es does." },
+      { "q": "Where does she ___?", "options": ["work", "works", "working", "worked"], "answer": 0, "why_es": "Después de does el verbo va en su forma base, sin -s." },
+      { "q": "___ is your teacher? — Ms. Brown.", "options": ["Who", "What", "Whose", "Where"], "answer": 0, "why_es": "La respuesta es una persona: who." },
+      { "q": "___ are you late? — Because the bus didn't come.", "options": ["Why", "How", "When", "What"], "answer": 0, "why_es": "La respuesta da una razón (because): why." },
+      { "q": "___ your address?", "options": ["What's", "Which's", "Where's", "How's"], "answer": 0, "why_es": "Para datos personales (nombre, dirección, número) se usa what." },
+      { "q": "Which sentence is correct?", "options": ["Where are you from?", "Where you are from?", "From where you are?", "Where do you are from?"], "answer": 0, "why_es": "Con be: Wh- + are + you, y la preposición from va al final." }
+    ]
+  },
+  {
+    "id": "gr-wh-questions-plus",
+    "order": 20,
+    "name_en": "More Wh- questions: did, how much, who + verb",
+    "title_es": "Más preguntas Wh-: en pasado, how much/many/long y quién hizo qué",
+    "group": "estructuras",
+    "level": "A2",
+    "use_es": "Con lo básico ya preguntas en presente; aquí das el siguiente paso: preguntar por lo que pasó (What did you do?), por cantidades, tiempo y frecuencia (How much, How long, How often), por el tipo o la hora (What kind, What time) y por quién hizo algo sin usar do (Who called?). Son las preguntas de la renta, el doctor, la escuela y las entrevistas de trabajo.",
+    "steps": [
+      {
+        "title_es": "En pasado: Wh- + did + persona + verbo base",
+        "body_es": "Para preguntar en pasado con cualquier verbo que no sea be se usa did, igual para todas las personas, y el verbo vuelve a su forma base: What did you do yesterday? (no *What did you did?*). Con be se usa was/were sin did: Where were you? How was your weekend? Con otros tiempos el ayudante ya está en la frase y solo se mueve antes de la persona: What are you doing? Where have you been? What will you do? Where can I buy it?",
+        "examples": [
+          { "en": "What did you do on the weekend?", "es": "¿Qué hiciste el fin de semana?" },
+          { "en": "Where did you buy your winter boots?", "es": "¿Dónde compraste tus botas de invierno?" },
+          { "en": "How was the interview?", "es": "¿Cómo te fue en la entrevista?" }
+        ],
+        "table": [
+          ["Wh- + did + persona + verbo base", "When did you arrive?"],
+          ["Wh- + was/were + persona", "Where were you?"],
+          ["Wh- + is/are + persona + -ing", "What are you cooking?"],
+          ["Wh- + can/will/should + persona + verbo", "How can I help you?"]
+        ]
+      },
+      {
+        "title_es": "How + palabra: cuánto, cuántos, cuánto tiempo, qué tan seguido",
+        "body_es": "How se junta con otra palabra para preguntar medidas. How much = cuánto (dinero o cosas incontables: How much is the rent?). How many = cuántos (cosas contables en plural: How many kids do you have?). How long = cuánto tiempo (How long does it take?). How often = cada cuánto (How often do you go to the gym?). How old = qué edad. How far = qué tan lejos. Ojo con el plural: después de how many el sustantivo va en plural (how many hours), después de how much va en singular (how much time).",
+        "examples": [
+          { "en": "How much is a monthly bus pass?", "es": "¿Cuánto cuesta el pase mensual del camión?" },
+          { "en": "How long have you lived in Canada?", "es": "¿Cuánto tiempo llevas viviendo en Canadá?" },
+          { "en": "How often do you call your family?", "es": "¿Cada cuánto llamas a tu familia?" }
+        ],
+        "table": [
+          ["how much", "cuánto (dinero, incontables)"],
+          ["how many + plural", "cuántos/as"],
+          ["how long", "cuánto tiempo"],
+          ["how often", "cada cuánto"],
+          ["how old / how far", "qué edad / qué tan lejos"]
+        ]
+      },
+      {
+        "title_es": "What + sustantivo y Which + sustantivo",
+        "body_es": "What y which pueden ir pegados a un sustantivo: What time is it? (¿Qué hora es?), What kind of work do you do? (¿Qué tipo de trabajo haces?), What size are you? (¿Qué talla eres?), What day is the appointment? Usa which + sustantivo cuando eliges entre opciones que ya están a la vista o son pocas: Which bus goes downtown? Which one do you want? Y en preguntas con preposición, en inglés hablado la preposición se queda al final: Who are you talking to? What are you looking for? Where is she from?",
+        "examples": [
+          { "en": "What kind of job are you looking for?", "es": "¿Qué tipo de trabajo estás buscando?" },
+          { "en": "Which bus goes to the hospital?", "es": "¿Qué camión va al hospital?" },
+          { "en": "Who are you waiting for?", "es": "¿A quién estás esperando?" }
+        ]
+      },
+      {
+        "title_es": "Who y what como sujeto: sin do",
+        "body_es": "Cuando who o what son quien HACE la acción (el sujeto), no se usa do, does ni did: el verbo va directo, como en una frase normal. Who called you? = ¿Quién te llamó? (alguien llamó). Compara con Who did you call? = ¿A quién llamaste? (tú llamaste a alguien). Lo mismo con what: What happened? (no *What did happen?*), What makes you happy? Con he/she/it en presente el verbo lleva -s: Who lives here? What smells so good?",
+        "examples": [
+          { "en": "What happened at work today?", "es": "¿Qué pasó hoy en el trabajo?" },
+          { "en": "Who called you this morning?", "es": "¿Quién te llamó esta mañana?" },
+          { "en": "Who did you call this morning?", "es": "¿A quién llamaste esta mañana?" }
+        ],
+        "table": [
+          ["Who + verbo (sujeto)", "Who knows the answer? → alguien sabe"],
+          ["Who + did + persona + verbo (objeto)", "Who did you see? → tú viste a alguien"],
+          ["What + verbo (sujeto)", "What happened? / What's going on?"]
+        ]
+      }
+    ],
+    "examples": [
+      { "en": "When did you start your new job?", "es": "¿Cuándo empezaste tu trabajo nuevo?" },
+      { "en": "How many bedrooms does the apartment have?", "es": "¿Cuántas recámaras tiene el departamento?" },
+      { "en": "How long does it take to get downtown?", "es": "¿Cuánto se tarda en llegar al centro?" },
+      { "en": "What time did the party finish?", "es": "¿A qué hora terminó la fiesta?" },
+      { "en": "Who told you about this place?", "es": "¿Quién te habló de este lugar?" }
+    ],
+    "mistakes_es": "1) *What did you did?* → *What did you do?* (con did, verbo base). 2) *Where you went?* → *Where did you go?* (falta did). 3) *Who did call you?* → *Who called you?* (who es el sujeto: sin did). 4) *What did happen?* → *What happened?* 5) *How much people?* → *How many people?* (contables = many). 6) *How long time?* → *How long?* (long ya significa «tiempo»). 7) *For who are you waiting?* → *Who are you waiting for?* (la preposición al final suena natural).",
+    "practice": [
+      { "q": "What ___ you do last night?", "options": ["did", "do", "were", "was"], "answer": 0, "why_es": "Pasado con un verbo que no es be: did." },
+      { "q": "Where did you ___ your phone?", "options": ["buy", "bought", "buys", "buying"], "answer": 0, "why_es": "Después de did el verbo va en forma base." },
+      { "q": "How ___ is the rent? — $1,400 a month.", "options": ["much", "many", "long", "often"], "answer": 0, "why_es": "Dinero = how much." },
+      { "q": "How ___ kids do you have?", "options": ["many", "much", "old", "long"], "answer": 0, "why_es": "Kids es contable y plural: how many." },
+      { "q": "How ___ do you go to the gym? — Three times a week.", "options": ["often", "long", "much", "far"], "answer": 0, "why_es": "La respuesta es una frecuencia: how often." },
+      { "q": "___ called you? — My boss.", "options": ["Who", "Who did", "Whose", "Who does"], "answer": 0, "why_es": "Who es quien llamó (el sujeto): sin did." },
+      { "q": "What ___ at the meeting?", "options": ["happened", "did happen", "did happened", "happens did"], "answer": 0, "why_es": "What es el sujeto: el verbo va directo, en pasado." },
+      { "q": "Which question is natural in spoken English?", "options": ["Who are you talking to?", "To who you are talking?", "Who you are talking to?", "Who do you are talking to?"], "answer": 0, "why_es": "Wh- + are + you + verbo-ing, y la preposición to va al final." }
+    ]
+  }
+]
