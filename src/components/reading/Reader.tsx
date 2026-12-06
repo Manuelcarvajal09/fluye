@@ -24,7 +24,7 @@ export function Reader({ paragraphs, glossary = [], audio = false }: { paragraph
     if (playing !== null) {
       stopSpeaking();
       setPlaying(null);
-      if (playing === from && !all) return;
+      if (all || playing === from) return;
     }
     const lines = (all ? paragraphs.slice(from) : [paragraphs[from]]).flatMap((p, k) => sentences(p).map((text) => ({ text, p: from + k })));
     setPlaying(from);
@@ -65,7 +65,7 @@ export function Reader({ paragraphs, glossary = [], audio = false }: { paragraph
       <div lang="en" className="flex flex-col gap-4 text-[1.05rem] leading-relaxed" onClick={onText}>
         {paragraphs.map((p, pi) => {
           const play = audio && (
-            <button type="button" onClick={(e) => (e.stopPropagation(), listen(pi, false))} className="mr-1.5 inline-grid h-8 w-8 translate-y-[-1px] place-items-center rounded-full bg-brand-soft align-middle text-brand-ink" aria-label={playing === pi ? "Detener" : `Escuchar el párrafo ${pi + 1}`}>
+            <button type="button" onClick={(e) => (e.stopPropagation(), listen(pi, false))} lang="es" className="relative mr-1.5 inline-grid h-8 w-8 translate-y-[-1px] place-items-center rounded-full bg-brand-soft align-middle text-brand-ink after:absolute after:-inset-1.5 after:content-['']" aria-label={playing === pi ? "Detener" : `Escuchar el párrafo ${pi + 1}`}>
               {playing === pi ? <Pause size={14} aria-hidden /> : <Play size={14} aria-hidden />}
             </button>
           );

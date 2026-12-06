@@ -153,7 +153,13 @@ export function GiftScene({ mode, kind, amount, message, pet, otherName, onDone,
         </p>
         <div className="gs-floor">
           <span className="gs-pet">
-            <Mascot species={pet.species} wear={pet.wear} mood={mood} size={124} animate="none" decorative />
+            {/* Las tres poses de la escena se montan desde el inicio y solo se ve la actual: al cambiar de pose la ropa
+                ya está descargada y aparece completa, no capa por capa. */}
+            {(mode === "send" ? (["think", "happy", "cheer"] as const) : (["wow", "happy", "cheer"] as const)).map((m) => (
+              <span key={m} className={m === mood ? "block" : "invisible absolute inset-0"}>
+                <Mascot species={pet.species} wear={pet.wear} mood={m} size={124} animate="none" decorative />
+              </span>
+            ))}
           </span>
           {mode === "receive" && <span className="gs-mailbox" aria-hidden />}
 

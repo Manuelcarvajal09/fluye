@@ -10,8 +10,6 @@ export const isMine = (id: string) => id.startsWith(MY);
 
 type Row = typeof schema.userCards.$inferSelect;
 
-const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-
 /**
  * Convierte una tarjeta propia en un ítem para el Repaso. Si el ejemplo contiene el frente, lo marca con [corchetes]
  * (como el contenido curado, para resaltarlo); si no hay ejemplo, la propia expresión hace de ejemplo.
@@ -21,8 +19,9 @@ export function toItem(r: Row): Item {
   let en = `[${front}]`;
   if (r.example.trim()) {
     const clean = r.example.replace(/[[\]]/g, "");
-    const m = clean.match(new RegExp(`\\b${esc(front)}\\b`, "i"));
-    en = m ? clean.replace(m[0], `[${m[0]}]`) : `${clean} ([${front}])`;
+    // Sin regex: el frente puede empezar o terminar en signo («What's up?»).
+    const i = clean.toLowerCase().indexOf(front.toLowerCase());
+    en = i >= 0 ? `${clean.slice(0, i)}[${clean.slice(i, i + front.length)}]${clean.slice(i + front.length)}` : `${clean} ([${front}])`;
   }
   return { id: r.id, type: "custom", term: front, level: "B1", topic: "daily", freq: 3, es: r.back, def: r.back, note: r.note || undefined, ex: [{ en, es: r.exampleEs || r.back }], areas: [] };
 }

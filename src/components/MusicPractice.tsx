@@ -1,7 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
 import { GenreCover } from "./ux/GenreCover";
-import { SectionHeader } from "./ux/SectionHeader";
 import { Check, ChevronDown, Info, Plus, Trash2 } from "lucide-react";
 import type { MusicExercise } from "@/lib/types";
 import { WordBank } from "./session/Exercises";
@@ -44,7 +43,10 @@ export function MusicPractice({
   hiddenExplicit,
   initialFragments,
   initialDone,
+  header,
 }: {
+  /** Cabecera ilustrada: la pinta el servidor para no mandar sus dibujos (≈400 KB) en el JavaScript. */
+  header?: React.ReactNode;
   exercises: MusicExercise[];
   hiddenExplicit: number;
   initialFragments: Fragment[];
@@ -108,13 +110,7 @@ export function MusicPractice({
 
   return (
     <div className="flex flex-col gap-6">
-      <SectionHeader art="musica" title="Música">
-        <p className="max-w-prose text-muted">
-          Reducciones como gonna o lemme, frases que se enlazan rápido,
-          metáforas, juegos de palabras y sarcasmo. Todas las líneas son
-          originales para practicar; no son letras de ningún artista.
-        </p>
-      </SectionHeader>
+      {header}
       <div
         className="seg self-start overflow-x-auto"
         role="tablist"

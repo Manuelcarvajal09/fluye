@@ -77,8 +77,13 @@ export async function askJson<T>(r: Req<T>): Promise<AiResult<T>> {
   const model = AI_MODELS[r.model ?? "main"];
   const key = createHash("sha256").update(`${r.feature}|${model}|${r.system}|${r.user}`).digest("hex");
   const d = db();
+  // Fila reservada antes de llamar al modelo (ver la cuota más abajo): el resultado se escribe sobre ella.
+  let reserved: number | undefined;
   const log = (v: Partial<typeof schema.aiUsage.$inferInsert>) =>
-    d.insert(schema.aiUsage).values({ userId: r.userId, feature: r.feature, model, ...v }).catch(() => {});
+    (reserved !== undefined
+      ? d.update(schema.aiUsage).set({ model, ...v }).where(eq(schema.aiUsage.id, reserved))
+      : d.insert(schema.aiUsage).values({ userId: r.userId, feature: r.feature, model, ...v })
+    ).catch(() => {});
 
   if (r.cache !== false) {
     const [hit] = await d.select().from(schema.aiCache).where(eq(schema.aiCache.key, key)).catch(() => []);
@@ -88,7 +93,15 @@ export async function askJson<T>(r: Req<T>): Promise<AiResult<T>> {
       return { ok: true, data: parsed.data, cached: true };
     }
   }
-  if (r.userId && !isOwner(r.userId) && (await aiUsedToday(r.userId).catch(() => 0)) >= DAILY_LIMIT) return { ok: false, reason: "quota" };
+  if (r.userId && !isOwner(r.userId)) {
+    // Cuota atómica: primero se reserva el uso y luego se cuenta. Así N peticiones simultáneas no pasan todas el tope.
+    const [row] = await d.insert(schema.aiUsage).values({ userId: r.userId, feature: r.feature, model }).returning({ id: schema.aiUsage.id }).catch(() => []);
+    reserved = row?.id;
+    if ((await aiUsedToday(r.userId).catch(() => 0)) > DAILY_LIMIT) {
+      if (reserved !== undefined) await d.delete(schema.aiUsage).where(eq(schema.aiUsage.id, reserved)).catch(() => {});
+      return { ok: false, reason: "quota" };
+    }
+  }
 
   try {
     const res = await fetch(ENDPOINT, {

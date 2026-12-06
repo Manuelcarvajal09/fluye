@@ -161,7 +161,7 @@ export default async function Review({ searchParams }: PageProps<"/repaso">) {
 
   return (
     <div className="flex flex-col gap-5">
-      <SectionHeader art="repaso" title={`Repaso${col ? ` · ${col.name}` : ""}`}>
+      <SectionHeader compact art="repaso" title={`Repaso${col ? ` · ${col.name}` : ""}`}>
         <p className="text-muted">
           Intenta recordar, voltea y califica con honestidad. Cada botón muestra en cuánto volverá la tarjeta. {cards.length} {cards.length === 1 ? "tarjeta" : "tarjetas"}
           {view === "nuevas" ? " de lo aprendido estos 7 días" : view === "todo" ? " (lo más débil primero; mostramos hasta 60)" : " pendientes"}.

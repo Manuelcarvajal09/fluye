@@ -1,5 +1,6 @@
 "use client";
 import { newAttemptId } from "@/lib/grading";
+import { postReview } from "@/lib/review-queue";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -35,6 +36,7 @@ export function FlashReview({ cards }: { cards: Flash[] }) {
   const [shown, setShown] = useState(false);
   const [done, setDone] = useState(0);
   const [cheer, setCheer] = useState(0);
+  const [queued, setQueued] = useState(0);
   const t0 = useRef(0);
   const c = cards[i];
 
@@ -46,14 +48,10 @@ export function FlashReview({ cards }: { cards: Flash[] }) {
   const rate = useCallback(
     (g: 1 | 2 | 3 | 4) => {
       if (!c) return;
-      void fetch("/api/review", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        // Repaso de tarjetas: la persona se autoevalúa tras ver la respuesta (Again = olvidé, Hard = recordé con dificultad).
-        // ctx "practice": los aciertos de repaso devuelven vidas (una por cada 8, hasta 3 al día).
-        body: JSON.stringify({ itemId: c.item.id, mode: c.mode, grade: g, correct: g > 1, isNew: false, ms: Date.now() - t0.current, attemptId: newAttemptId(), firstTry: true, kind: "self", ctx: "practice" }),
-      })
-        .then((r) => (r.ok ? r.json() : null))
+      // Repaso de tarjetas: la persona se autoevalúa tras ver la respuesta (Again = olvidé, Hard = recordé con dificultad).
+      // ctx "practice": los aciertos de repaso devuelven vidas (una por cada 8, hasta 3 al día).
+      // Con red mala no se pierde: queda en el dispositivo y se reenvía solo.
+      void postReview<{ gems?: number; life?: { change?: string; lives: number } }>({ itemId: c.item.id, mode: c.mode, grade: g, correct: g > 1, isNew: false, ms: Date.now() - t0.current, attemptId: newAttemptId(), firstTry: true, kind: "self", ctx: "practice" }, () => setQueued((n) => n + 1))
         .then((j) => {
           if (!j) return;
           addWallet({ gems: j.gems ?? 0 }, { reason: "Gemas por repasar" });
@@ -91,6 +89,7 @@ export function FlashReview({ cards }: { cards: Flash[] }) {
         </p>
         <h2 className="text-2xl font-black">¡Repasaste {done} tarjetas!</h2>
         <p className="text-muted">Quedaron reprogramadas según tu memoria.</p>
+        {queued > 0 && <p role="status" className="text-sm font-bold text-muted">Sin conexión: {queued === 1 ? "1 repaso se enviará" : `${queued} repasos se enviarán`} al volver la red.</p>}
         <div className="flex gap-3">
           <button type="button" className="btn btn-primary" onClick={() => router.refresh()}>
             Buscar más

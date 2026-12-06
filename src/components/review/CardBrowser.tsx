@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Pause, Pencil, Play, Plus, Trash2 } from "lucide-react";
 import { playSfx } from "@/lib/audio/sfx";
@@ -8,7 +8,8 @@ type Card = { front: string; back: string; example: string; exampleEs: string; n
 const EMPTY: Card = { front: "", back: "", example: "", exampleEs: "", note: "" };
 
 async function post(body: object) {
-  const r = await fetch("/api/cards", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+  const r = await fetch("/api/cards", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }).catch(() => null);
+  if (!r) return "Sin conexión. Inténtalo de nuevo.";
   const j = (await r.json().catch(() => ({}))) as { error?: string };
   return r.ok ? null : j.error ?? "No se pudo guardar";
 }
@@ -117,12 +118,19 @@ export function CardActions({ id, paused, card }: { id: string; paused: boolean;
   const [busy, setBusy] = useState(false);
   const [editing, setEditing] = useState(false);
   const [confirm, setConfirm] = useState(false);
+  const [err, setErr] = useState("");
   async function act(body: object) {
     setBusy(true);
-    await post(body);
+    setErr((await post(body)) ?? "");
     setBusy(false);
     router.refresh();
   }
+  // La confirmación de borrar se retira sola. (Con onBlur, Safari quitaba el botón antes de recibir el toque.)
+  useEffect(() => {
+    if (!confirm) return;
+    const t = setTimeout(() => setConfirm(false), 4000);
+    return () => clearTimeout(t);
+  }, [confirm]);
   if (editing && card)
     return (
       <div className="w-full basis-full pt-2">
@@ -150,7 +158,7 @@ export function CardActions({ id, paused, card }: { id: string; paused: boolean;
       </button>
       {card &&
         (confirm ? (
-          <button type="button" disabled={busy} className="btn btn-ghost h-10 min-h-10 !px-3 text-bad" onClick={() => act({ action: "delete", id })} onBlur={() => setConfirm(false)} autoFocus>
+          <button type="button" disabled={busy} className="btn btn-ghost h-10 min-h-10 !px-3 text-bad" onClick={() => act({ action: "delete", id })} autoFocus>
             ¿Borrar?
           </button>
         ) : (
@@ -158,6 +166,11 @@ export function CardActions({ id, paused, card }: { id: string; paused: boolean;
             <Trash2 size={18} aria-hidden />
           </button>
         ))}
+      {err && (
+        <span role="alert" className="text-xs font-bold text-bad">
+          {err}
+        </span>
+      )}
     </span>
   );
 }

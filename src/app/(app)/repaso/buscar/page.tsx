@@ -68,7 +68,7 @@ export default async function BrowseCards({ searchParams }: PageProps<"/repaso/b
       <Link href="/repaso" className="flex items-center gap-1 self-start font-bold text-muted hover:text-text">
         <ArrowLeft size={18} aria-hidden /> Repaso
       </Link>
-      <SectionHeader art="repaso" title="Buscar tarjetas">
+      <SectionHeader compact art="repaso" title="Buscar tarjetas">
         <p className="text-muted">Encuentra cualquier tarjeta por inglés o español, mira cuándo vuelve y crea las tuyas.</p>
       </SectionHeader>
 
@@ -77,7 +77,7 @@ export default async function BrowseCards({ searchParams }: PageProps<"/repaso/b
         <label className="relative flex-1">
           <span className="sr-only">Buscar en tus tarjetas</span>
           <Search size={18} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted" aria-hidden />
-          <input name="q" type="search" defaultValue={q} placeholder="in fact, de hecho, rent…" className="input w-full !pl-10" autoComplete="off" enterKeyHint="search" />
+          <input name="q" type="search" defaultValue={q} placeholder="in fact, de hecho, rent…" className="input min-h-12 w-full !pl-10" autoComplete="off" enterKeyHint="search" />
         </label>
         <button type="submit" className="btn btn-primary">
           Buscar

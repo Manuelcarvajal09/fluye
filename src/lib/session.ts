@@ -3,6 +3,7 @@ import { allowsNewItem, lessonMin } from "./levels";
 import { and, asc, eq, lte, max } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { ITEMS, LESSONS, getItem, getTrack, levelIndex } from "./content";
+import { isMine, myCards, toItem } from "./user-cards";
 import { CONNECTOR_ORDER, allowsNewConnector, connectorSlots, connectorsForLevel } from "./connectors";
 import { localDay } from "./game";
 import { settingsOf, type Profile } from "./user";
@@ -101,14 +102,14 @@ export function stepFor(item: Item, mode: Mode, isNew: boolean, state = 0, lv = 
  * - Variedad: como mucho una cuarta parte es de voz. Si se juntaron muchas de «dilo en voz alta», las demás esperan a
  *   otra sesión y su lugar lo ocupan otras modalidades (de la misma u otras expresiones).
  */
-export function pickDue<C extends { itemId: string; mode: string }>(due: C[], limit: number, only?: Set<string> | null): C[] {
+export function pickDue<C extends { itemId: string; mode: string }>(due: C[], limit: number, only?: Set<string> | null, exists: (id: string) => boolean = (id) => !!getItem(id)): C[] {
   const out: C[] = [];
   const seen = new Set<string>();
   const speakCap = Math.max(1, Math.round(limit * 0.25));
   let speakN = 0;
   for (const c of due) {
     if (out.length >= limit) break;
-    if (!getItem(c.itemId) || seen.has(c.itemId) || (only && !only.has(c.itemId))) continue;
+    if (!exists(c.itemId) || seen.has(c.itemId) || (only && !only.has(c.itemId))) continue;
     if (c.mode === "speak" && speakN++ >= speakCap) continue;
     seen.add(c.itemId);
     out.push(c);
@@ -156,7 +157,10 @@ export async function buildSession(profile: Profile, minutes: number, opts: { tr
   const knownIds = new Set(known.map((k) => k.itemId));
   const doneIds = new Set(doneLessons.map((l) => l.id));
   const dueLimit = Math.round(budget * (kind === "mission" ? 0.4 : kind === "return" ? 0.85 : 0.75));
-  const dueSteps = pickDue(due, dueLimit, only).map((c) => stepFor(getItem(c.itemId)!, c.mode as Mode, false, c.state, userLevel, qaRnd));
+  // Tus tarjetas propias vencidas también entran al repaso de la sesión (como en Anki), no solo al Repaso manual.
+  const mine = new Map((await myCards(profile.userId, [...new Set(due.map((c) => c.itemId).filter(isMine))])).map((r) => [r.id, toItem(r)]));
+  const itemOf = (id: string) => getItem(id) ?? mine.get(id);
+  const dueSteps = pickDue(due, dueLimit, only, (id) => !!itemOf(id)).map((c) => stepFor(itemOf(c.itemId)!, c.mode as Mode, false, c.state, userLevel, qaRnd));
 
   // Cuántas nuevas: lo que quede del límite diario, sin pasarse del tiempo de la sesión.
   const newLeft = Math.max(0, profile.dailyNew - (todayRow[0]?.newItems ?? 0));

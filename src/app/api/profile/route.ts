@@ -7,7 +7,7 @@ import { ACCENT_IDS, SPECIES_IDS, lookOf } from "@/lib/look";
 import { missingFor } from "@/lib/wardrobe";
 import { ownedSet } from "@/lib/economy";
 
-const MD = z.string().regex(/^d{2}-d{2}$/);
+const MD = z.string().regex(/^\d{2}-\d{2}$/);
 const SEASON = z.enum(["navidad", "invierno", "primavera", "verano", "otono", "neutral"]);
 
 const Body = z.object({

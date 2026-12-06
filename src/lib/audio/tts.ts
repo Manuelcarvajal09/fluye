@@ -151,10 +151,12 @@ function speakDevice(text: string, rate: number): Promise<void> {
 /** Habla el texto. Resuelve al terminar (o al cancelarse). `rate` es un multiplicador (0.7 = lento). */
 export async function speak(text: string, opts: SpeakOpts = {}): Promise<void> {
   stopCurrent();
+  const g = gen;
   const rate = (prefs.rate ?? 1) * (opts.rate ?? 1);
   if (prefs.engine !== "device") {
     const voice = resolveVoice({ main: mainVoice(), speaker: opts.speaker, partner: opts.partner, gender: opts.gender });
     const b = await clipBlob(voice, text);
+    if (g !== gen) return; // mientras bajaba el audio (red lenta) pidieron parar u otra frase: no sonar tarde
     if (typeof window !== "undefined") window.dispatchEvent(new CustomEvent("fluye:voice", { detail: { fallback: !b, voice, text } }));
     if (b) return playBlob(b, Math.max(0.5, Math.min(1.5, rate)));
   }
@@ -175,7 +177,9 @@ export async function speakSequence(lines: { text: string; speaker?: string; par
   if (token === seqToken) opts.onLine?.(null);
 }
 
+let gen = 0;
 function stopCurrent() {
+  gen++;
   current?.stop();
   if (ttsAvailable()) speechSynthesis.cancel();
 }
@@ -226,7 +230,9 @@ function petClip(text: string, voice: string) {
 /** Habla con la voz de tu mascota; si no se puede (sin conexión, tope), usa la voz normal. */
 export async function speakPet(text: string, opts: { rate?: number; voice?: string } = {}): Promise<void> {
   stopCurrent();
+  const g = gen;
   const b = await petClip(text, opts.voice ?? petVoicePref());
+  if (g !== gen) return;
   if (b) return playBlob(b, Math.max(0.5, Math.min(1.5, (prefs.rate ?? 1) * (opts.rate ?? 1))));
   return speak(text, { rate: opts.rate });
 }

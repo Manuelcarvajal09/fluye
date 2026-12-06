@@ -46,10 +46,11 @@ export async function POST(req: Request) {
     return r.length ? Response.json({ ok: true }) : Response.json({ error: "no existe" }, { status: 404 });
   }
   if (b.action === "delete") {
+    if (!isMine(b.id)) return Response.json({ error: "no existe" }, { status: 404 });
+    // Primero sus tarjetas FSRS (si algo falla a medias, no quedan repasos huérfanos); el historial se conserva.
+    await d.delete(schema.cards).where(and(eq(schema.cards.userId, uid), eq(schema.cards.itemId, b.id)));
     const r = await d.delete(schema.userCards).where(mine(b.id)).returning({ id: schema.userCards.id });
     if (!r.length) return Response.json({ error: "no existe" }, { status: 404 });
-    // Sus tarjetas FSRS se van con ella (el historial de repasos se conserva para las estadísticas).
-    await d.delete(schema.cards).where(and(eq(schema.cards.userId, uid), eq(schema.cards.itemId, b.id)));
     return Response.json({ ok: true });
   }
   // Pausar / reanudar desde el buscador: contenido curado o tarjetas propias de esta persona.

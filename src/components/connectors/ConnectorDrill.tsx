@@ -4,6 +4,7 @@ import { ArrowRight, Check, RotateCcw, X } from "lucide-react";
 import { AudioButton } from "../ui";
 import { buildRound, type Cx, type Drill } from "@/lib/connector-drills";
 import { newAttemptId } from "@/lib/grading";
+import { postReview } from "@/lib/review-queue";
 import { playSfx } from "@/lib/audio/sfx";
 
 const ASK: Record<Drill["kind"], string> = {
@@ -27,6 +28,7 @@ export function ConnectorDrill({ all, strength, groups }: { all: Cx[]; strength:
   const [missed, setMissed] = useState<Cx[]>([]);
   // Conectores que ya tienen tarjetas (el primer intento las crea).
   const carded = useRef(new Set(Object.keys(strength)));
+  const lock = useRef(false);
 
   // Lo que toca: lo que aún no has visto o se te olvida más (menor estabilidad), en orden de frecuencia.
   const focus = useMemo(() => {
@@ -45,20 +47,17 @@ export function ConnectorDrill({ all, strength, groups }: { all: Cx[]; strength:
   }
 
   function answer(n: number) {
-    if (!round || picked !== null) return;
+    if (!round || picked !== null || lock.current) return;
+    lock.current = true; // dos toques en el mismo instante no envían dos repasos
     const d = round[i];
     const ok = n === d.answer;
     setPicked(n);
     playSfx(ok ? "ok" : "bad");
     if (ok) setScore((s) => s + 1);
     else setMissed((m) => (m.some((x) => x.id === d.cx.id) ? m : [...m, d.cx]));
-    const isNew = !carded.current.has(d.cx.id);
-    carded.current.add(d.cx.id);
-    void fetch("/api/review", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ itemId: d.cx.id, mode: d.kind === "listen" ? "listen" : "recog", grade: ok ? 3 : 1, correct: ok, isNew, attemptId: newAttemptId(), firstTry: true, ctx: "practice" }),
-    }).catch(() => {});
+    // isNew crea las tarjetas (idempotente). Solo se da por creado cuando el servidor lo confirma o lo dejamos en cola.
+    const id = d.cx.id;
+    void postReview({ itemId: id, mode: d.kind === "listen" ? "listen" : "recog", grade: ok ? 3 : 1, correct: ok, isNew: !carded.current.has(id), attemptId: newAttemptId(), firstTry: true, ctx: "practice" }, () => carded.current.add(id)).then((r) => r && carded.current.add(id));
   }
 
   if (!round) {
@@ -70,9 +69,9 @@ export function ConnectorDrill({ all, strength, groups }: { all: Cx[]; strength:
           </h2>
           <p className="text-sm text-muted">Completar, traducir, escuchar y saber para qué sirve cada uno. Lo que fallas vuelve en tus repasos.</p>
         </div>
-        <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label="Qué conectores practicar">
+        <div className="flex flex-wrap gap-1.5" role="group" aria-label="Qué conectores practicar">
           {[{ id: "mix", short: "Mezcla", color: "" }, ...groups].map((g) => (
-            <button key={g.id} type="button" role="radio" aria-checked={group === g.id} className={`chip-btn ${group === g.id ? "is-on" : ""}`} onClick={() => setGroup(g.id)}>
+            <button key={g.id} type="button" aria-pressed={group === g.id} className={`chip-btn ${group === g.id ? "is-on" : ""}`} onClick={() => setGroup(g.id)}>
               {g.color && <span className="h-2.5 w-2.5 rounded-full" style={{ background: g.color }} aria-hidden />}
               {g.short}
             </button>
@@ -183,7 +182,7 @@ export function ConnectorDrill({ all, strength, groups }: { all: Cx[]; strength:
         </div>
       )}
       {done && (
-        <button type="button" className="btn btn-primary self-end" onClick={() => (setI(i + 1), setPicked(null))} autoFocus>
+        <button type="button" className="btn btn-primary self-end" onClick={() => ((lock.current = false), setI(i + 1), setPicked(null))} autoFocus>
           {i + 1 < round.length ? "Siguiente" : "Ver resultado"} <ArrowRight size={18} aria-hidden />
         </button>
       )}

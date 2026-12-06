@@ -95,14 +95,16 @@ export async function friendsOf(profile: Profile) {
     .groupBy(schema.dailyStats.userId);
   const card = (p: Profile, status: FriendCard["status"], me = false): FriendCard => {
     const look = lookOf(settingsOf(p).look);
+    // Mientras la amistad no esté aceptada solo se comparte nombre y mascota: nada de racha, XP ni actividad.
+    const open = status === "accepted";
     return {
       id: p.userId,
       name: (p.name || look.name).split(" ")[0],
       species: look.species,
       wear: wearOf(look),
-      streak: visibleStreak(p.streak, p.lastGoalDay, localDay(p.tz)),
-      weekXp: weekOnly.find((w) => w.id === p.userId)?.xp ?? 0,
-      lastDay: week.find((w) => w.id === p.userId)?.last ?? null,
+      streak: open ? visibleStreak(p.streak, p.lastGoalDay, localDay(p.tz)) : 0,
+      weekXp: open ? (weekOnly.find((w) => w.id === p.userId)?.xp ?? 0) : 0,
+      lastDay: open ? (week.find((w) => w.id === p.userId)?.last ?? null) : null,
       status,
       me,
     };

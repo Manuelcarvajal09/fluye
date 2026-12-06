@@ -22,11 +22,16 @@ export async function POST(req: Request) {
   const { text, voice } = parsed.data;
   const d = db();
   const U = schema.aiUsage;
+  // Cuota atómica: se reserva el uso y luego se cuenta (peticiones simultáneas no pasan todas el tope).
+  const [row] = await d.insert(U).values({ userId: profile.userId, feature: "voz", model: MODEL }).returning({ id: U.id });
   if (!isOwner(profile.userId)) {
     const since = new Date();
     since.setUTCHours(0, 0, 0, 0);
     const [r] = await d.select({ n: sql<number>`count(*)::int` }).from(U).where(and(eq(U.userId, profile.userId), eq(U.feature, "voz"), gte(U.createdAt, since)));
-    if ((r?.n ?? 0) >= PET_VOICE_DAILY) return Response.json({ error: "tope de voz de hoy" }, { status: 429 });
+    if ((r?.n ?? 0) > PET_VOICE_DAILY) {
+      await d.delete(U).where(eq(U.id, row.id));
+      return Response.json({ error: "tope de voz de hoy" }, { status: 429 });
+    }
   }
   const res = await fetch("https://openrouter.ai/api/v1/audio/speech", {
     method: "POST",
@@ -40,7 +45,7 @@ export async function POST(req: Request) {
     body: JSON.stringify({ model: MODEL, input: text.replace(/[[\]]/g, ""), voice, response_format: "mp3" }),
   }).catch(() => null);
   const ok = !!res?.ok && (res.headers.get("content-type") ?? "").includes("audio");
-  await d.insert(U).values({ userId: profile.userId, feature: "voz", model: MODEL, costUsd: ok ? text.length * 0.99e-6 : 0, ok }).catch(() => {});
+  await d.update(U).set({ costUsd: ok ? text.length * 0.99e-6 : 0, ok }).where(eq(U.id, row.id)).catch(() => {});
   if (!ok || !res) return Response.json({ error: "no se pudo generar la voz" }, { status: 502 });
   return new Response(res.body, { headers: { "content-type": "audio/mpeg", "cache-control": "private, no-store" } });
 }

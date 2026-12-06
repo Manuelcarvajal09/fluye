@@ -21,6 +21,7 @@ import { correctSay, doneSay, wrongSay, type Say } from "@/lib/motivation";
 import { levelFromXp, levelTitle } from "@/lib/game";
 import { SpeakPanel, type SpeakResult } from "../SpeakPanel";
 import { classifyError, ERROR_LABEL, newAttemptId, type ErrorCategory } from "@/lib/grading";
+import { postReview } from "@/lib/review-queue";
 import { Gem } from "../Nav";
 import { useCelebrations } from "../Coach";
 import { RepairStep, TaskStep } from "./MissionSteps";
@@ -220,12 +221,9 @@ export function SessionRunner({ initial, lessonId, streak: initialStreak, goal, 
       if (!ok && fb?.kind !== "self") category = s.kind === "listen" ? "comprehension" : s.kind === "prod" && fb?.given ? classifyError(fb.correctText ?? "", fb.given) : "vocab";
       if (category) setErrs((e) => ({ ...e, [category!]: (e[category!] ?? 0) + 1 }));
       const errors = category ? [{ category, expected: fb?.correctText?.slice(0, 200), given: fb?.given?.slice(0, 200) }] : undefined;
-      const body = JSON.stringify({ itemId: s.item.id, mode: modeOf(s), grade, correct: ok, isNew, ms, attemptId, firstTry: true, revealed: !!fb?.revealed, kind: fb?.kind ?? "graded", errors, ctx: practice ? "practice" : "lesson" });
-      const send = () => fetch("/api/review", { method: "POST", headers: { "content-type": "application/json" }, body });
-      // Reintenta una vez con el MISMO attemptId: el servidor no duplica si el primero sí llegó.
-      const p = send()
-        .catch(() => new Promise<Response>((r) => setTimeout(() => r(send()), 1500)))
-        .then((r) => (r.ok ? r.json() : null))
+      // Con red mala el repaso no se pierde: queda en el dispositivo y se reenvía solo (mismo attemptId, sin duplicar).
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- respuesta de /api/review
+      const p = postReview<any>({ itemId: s.item.id, mode: modeOf(s), grade, correct: ok, isNew, ms, attemptId, firstTry: true, revealed: !!fb?.revealed, kind: fb?.kind ?? "graded", errors, ctx: practice ? "practice" : "lesson" }, () => toast("Sin conexión: guardamos este repaso y lo enviamos al volver la red.", "info"))
         .then((r) => {
           if (!r) return;
           setDayXp(r.dayXp);
