@@ -7,6 +7,7 @@ import { MAP_LEVELS, nextStop, pct, type Island, type MapLevel } from "@/lib/map
 import { Bar } from "@/components/ui";
 import { MapTrophy } from "@/components/map/MapGifts";
 import { KIND, SectionHead, SectionStops, StopArt } from "@/components/map/Path";
+import { SectionHeader } from "@/components/ux/SectionHeader";
 
 export const metadata = { title: "Tu viaje" };
 
@@ -36,12 +37,11 @@ export default async function MapPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <header>
-        <h1 className="font-display text-4xl font-extrabold">Tu viaje</h1>
-        <p className="mt-1 max-w-prose text-muted">
+      <SectionHeader art="viaje" title="Tu viaje">
+        <p className="max-w-prose text-muted">
           Todo lo que hay en Fluye, de A1 a C2, en una isla por nivel. Cada sección mezcla lecciones, misiones, conversaciones y lecturas; al terminarla abres un cofre gratis. Puedes entrar a cualquier parada, de cualquier nivel.
         </p>
-      </header>
+      </SectionHeader>
 
       <nav aria-label="Niveles" className="grid grid-cols-3 gap-2 sm:grid-cols-6">
         {islands.map((isl) => (

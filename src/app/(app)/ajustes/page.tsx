@@ -11,6 +11,7 @@ import { seasonFor } from "@/lib/seasons";
 import { localDay } from "@/lib/game";
 import { SettingsTabs } from "@/components/SettingsTabs";
 import { SETTINGS_TABS, type SettingsTab } from "@/lib/settings-tabs";
+import { SectionHeader } from "@/components/ux/SectionHeader";
 
 export const metadata = { title: "Ajustes" };
 
@@ -25,10 +26,9 @@ export default async function SettingsPage({ searchParams }: PageProps<"/ajustes
   const owned = await ownedSet(profile.userId);
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-5">
-      <header>
-        <h1 className="font-display text-4xl font-extrabold">Ajustes</h1>
-        <p className="mt-1 text-muted">Se guardan solos al cambiar algo.</p>
-      </header>
+      <SectionHeader art="ajustes" title="Ajustes">
+        <p className="text-muted">Se guardan solos al cambiar algo.</p>
+      </SectionHeader>
       <Link href="/armario?tab=temas" className="module flex items-center gap-4 p-4">
         <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-accent-soft text-accent">
           <Palette size={22} aria-hidden />

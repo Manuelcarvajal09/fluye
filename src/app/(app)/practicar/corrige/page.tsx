@@ -4,6 +4,7 @@ import { requireProfile } from "@/lib/user";
 import { ERRORS, levelIndex } from "@/lib/content";
 import { localDay } from "@/lib/game";
 import { FixDrill } from "@/components/FixDrill";
+import { SectionHeader } from "@/components/ux/SectionHeader";
 
 export const metadata = { title: "Corrige la frase" };
 
@@ -22,7 +23,9 @@ export default async function FixPage() {
       <Link href="/practicar" className="flex items-center gap-1 font-bold text-muted hover:text-text">
         <ArrowLeft size={18} aria-hidden /> Practicar
       </Link>
-      <h1 className="mx-auto w-full max-w-2xl text-3xl font-black">Corrige la frase</h1>
+      <div className="mx-auto w-full max-w-2xl">
+        <SectionHeader art="corrige" title="Corrige la frase" compact />
+      </div>
       <FixDrill items={items} dayId={`fix-${localDay(profile.tz)}`} />
     </div>
   );

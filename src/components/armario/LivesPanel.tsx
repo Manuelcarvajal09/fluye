@@ -47,7 +47,7 @@ export function LivesPanel({ wallet: w, freezes: initialFreezes, practice }: { w
             <b>Pierdes una vida</b> con cada error en una lección. Nunca te bloquea: sin vidas puedes seguir estudiando igual.
           </li>
           <li className="rounded-[var(--r-sm)] bg-surface-2 p-3">
-            <b>Ganas una vida extra cada día</b> al entrar (puede pasar de {LIVES.max}, hasta {LIVES.bonusCap}).
+            <b>Cada día se recargan:</b> a medianoche vuelves a tener {LIVES.max}; si ya tenías {LIVES.max} o más, ganas una extra (hasta {LIVES.bonusCap}).
           </li>
           <li className="rounded-[var(--r-sm)] bg-surface-2 p-3">
             <b>Practicando recuperas vidas:</b> una por cada {LIVES.practiceGoal} aciertos en Repaso, hasta {LIVES.practicePerDay} al día. Hoy: {practice.today}/{LIVES.practiceGoal} · {practice.earned}/{LIVES.practicePerDay} recuperadas.

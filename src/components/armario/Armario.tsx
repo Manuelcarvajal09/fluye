@@ -121,7 +121,7 @@ function Wardrobe({ look, setLook, owned, addOwned, gems, progress, background }
   const router = useRouter();
   const saved = look.sets[look.species] ?? [];
   const [trial, setTrial] = useState<string[]>(saved);
-  const [slot, setSlot] = useState<Slot | "all">("all");
+  const [slot, setSlot] = useState<Slot | "all" | "on">("all");
   const [msg, setMsg] = useState<{ text: string; ok: boolean } | null>(null);
   const [busy, setBusy] = useState(false);
   const [party, setParty] = useState(0);
@@ -129,7 +129,11 @@ function Wardrobe({ look, setLook, owned, addOwned, gems, progress, background }
   const stage = useRef<HTMLDivElement>(null);
   const dirty = trial.join() !== saved.join();
   const locked = trial.filter((k) => !ownsPiece(k, owned));
-  const list = useMemo(() => PIECES.filter((p) => slot === "all" || p.slot === slot).sort((a, b) => Number(ownsPiece(b.id, owned)) - Number(ownsPiece(a.id, owned)) || a.tier - b.tier), [slot, owned]);
+  const list = useMemo(() => PIECES.filter((p) => slot === "all" || (slot === "on" ? trial.includes(p.id) : p.slot === slot)).sort((a, b) => Number(ownsPiece(b.id, owned)) - Number(ownsPiece(a.id, owned)) || a.tier - b.tier),
+    // En «Puesto» la lista se calcula con lo que llevas; en las demás no se reordena al tocar (nada se mueve bajo el dedo).
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [slot, owned, slot === "on" ? trial : null],
+  );
 
   const toggle = (p: Piece) => setTrial((t) => (t.includes(p.id) ? t.filter((k) => k !== p.id) : combine(t, p.id)));
   const celebrate = () => {
@@ -164,50 +168,49 @@ function Wardrobe({ look, setLook, owned, addOwned, gems, progress, background }
 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,21rem)_1fr]">
-      <section className="hero-card flex flex-col items-center gap-3 p-5 lg:sticky lg:top-6 lg:self-start">
-        <div ref={stage} className={`relative ${background ? "overflow-hidden rounded-[var(--r-lg)] bg-cover bg-center px-6 pt-4" : ""}`} style={background ? { backgroundImage: `url(${bgImage(background, "square")})` } : undefined}>
+      {/* Tu mascota con lo que estás probando. En móvil se queda fija arriba (compacta) para ver cada cambio al recorrer la ropa;
+          lo que lleva puesto se ve en ella y se marca en la cuadrícula, así que no hace falta una lista aparte. */}
+      <section className="wardrobe-stage hero-card" aria-label={`${look.name} con el conjunto que estás probando`}>
+        <div ref={stage} className={`wardrobe-pet relative ${background ? "overflow-hidden rounded-[var(--r-lg)] bg-cover bg-center" : ""}`} style={background ? { backgroundImage: `url(${bgImage(background, "square")})` } : undefined}>
           {party > 0 && <Burst key={party} kind="stars" count={18} spread={120} size={18} />}
-          <span key={`e${party}`} className={party ? "equip-pop inline-block" : "inline-block"}>
-            <Mascot species={look.species} wear={trial} mood={mood} size={190} label={`${look.name} con el conjunto que estás probando`} />
+          <span className="wardrobe-scale">
+            <span key={`e${party}`} className={party ? "equip-pop inline-block" : "inline-block"}>
+              <Mascot species={look.species} wear={trial} mood={mood} size={190} label={`${look.name} con el conjunto que estás probando`} />
+            </span>
           </span>
         </div>
-        <p className="font-display text-2xl font-extrabold">{look.name}</p>
-        {BARE_PETS.has(look.species) && <p className="rounded-[var(--r-md)] bg-surface-2 px-3 py-2 text-center text-sm font-bold text-muted">La ropa para esta mascota se está dibujando. Por ahora solo lleva pines; lo que le pongas se guarda y aparecerá cuando llegue.</p>}
-        <ul className="grid w-full grid-cols-2 gap-1.5" aria-label="Piezas puestas por zona">
-          {SLOTS.map((s) => {
-            const k = trial.find((id) => PIECES.find((p) => p.id === id)?.slot === s);
-            const p = k ? PIECES.find((x) => x.id === k) : null;
-            return (
-              <li key={s} className="flex min-w-0 items-center gap-1 rounded-[var(--r-sm)] bg-surface/80 px-2 py-1 text-xs">
-                <span className="shrink-0 font-bold text-muted">{SLOT_LABEL[s]}</span>
-                <span className="min-w-0 flex-1 truncate font-extrabold">{p ? p.name : "—"}</span>
-                {p && !ownsPiece(p.id, owned) && <Lock size={14} className="text-muted" aria-label="Aún no es tuya" />}
-                {p && (
-                  <button type="button" className="grid h-7 w-7 place-items-center rounded-full hover:bg-surface-2" aria-label={`Quitar ${p.name} del conjunto`} onClick={() => setTrial((t) => t.filter((x) => x !== p.id))}>
-                    <X size={15} />
-                  </button>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-        <div className="flex w-full flex-wrap gap-2">
-          <button type="button" className="btn btn-primary flex-1" disabled={busy || !dirty || locked.length > 0} onClick={save}>
-            <Save size={18} aria-hidden /> Guardar conjunto
-          </button>
-          <button type="button" className="btn btn-ghost" disabled={!dirty} onClick={() => setTrial(saved)} aria-label="Volver al conjunto guardado">
-            <RotateCcw size={18} aria-hidden />
-          </button>
+        <div className="wardrobe-side">
+          <p className="font-display text-2xl font-extrabold leading-tight">{look.name}</p>
+          <p className="wardrobe-state text-sm font-bold" aria-live="polite">
+            {locked.length > 0 ? (
+              <>
+                <Lock size={14} className="inline" aria-hidden /> Te falta{locked.length > 1 ? `n ${locked.length} piezas` : " 1 pieza"} para guardarlo
+              </>
+            ) : dirty ? (
+              "Cambios sin guardar"
+            ) : (
+              <>
+                <Check size={14} className="inline" aria-hidden /> {trial.length ? "Así te acompaña" : "Sin ropa"}
+              </>
+            )}
+          </p>
+          {BARE_PETS.has(look.species) && <p className="text-xs font-bold text-muted">Su ropa se está dibujando: por ahora solo lleva pines.</p>}
+          <div className="flex w-full gap-2">
+            <button type="button" className="btn btn-primary min-w-0 flex-1" disabled={busy || !dirty || locked.length > 0} onClick={save} aria-label="Guardar conjunto">
+              <Save size={18} aria-hidden /> Guardar
+            </button>
+            <button type="button" className="btn btn-ghost" disabled={!dirty} onClick={() => setTrial(saved)} aria-label="Deshacer los cambios" title="Deshacer los cambios">
+              <RotateCcw size={18} aria-hidden />
+            </button>
+          </div>
         </div>
-        {locked.length > 0 && <p className="text-center text-xs font-bold text-muted">Estás probando piezas que aún no tienes. Consíguelas para guardar el conjunto.</p>}
-        <p className="text-center text-xs text-muted">Cada mascota guarda su propio conjunto: una pieza por zona.</p>
       </section>
 
       <section className="flex min-w-0 flex-col gap-4">
         <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filtrar por zona">
-          {(["all", ...SLOTS] as const).map((s) => (
+          {(["all", "on", ...SLOTS] as const).map((s) => (
             <button key={s} type="button" aria-pressed={slot === s} className={`chip-btn ${slot === s ? "is-on" : ""}`} onClick={() => setSlot(s)}>
-              {s === "all" ? "Todo" : SLOT_LABEL[s]}
+              {s === "all" ? "Todo" : s === "on" ? `Puesto · ${trial.length}` : SLOT_LABEL[s]}
             </button>
           ))}
         </div>
@@ -227,8 +230,8 @@ function Wardrobe({ look, setLook, owned, addOwned, gems, progress, background }
                   {/* eslint-disable-next-line @next/next/no-img-element -- miniatura local */}
                   <img src={`/armario/items/${p.id}.webp`} alt="" className="h-20 w-20 object-contain" loading="lazy" />
                   {on && (
-                    <span className="item-check" aria-hidden>
-                      <Check size={14} strokeWidth={3.5} />
+                    <span className="item-worn" aria-hidden>
+                      <Check size={13} strokeWidth={3.5} /> Puesta
                     </span>
                   )}
                 </button>
@@ -237,9 +240,15 @@ function Wardrobe({ look, setLook, owned, addOwned, gems, progress, background }
                   <TierChip tier={p.tier} /> {SLOT_LABEL[p.slot]}
                 </div>
                 {have ? (
-                  <p className="text-center text-xs font-extrabold text-good">
-                    <Check size={13} className="inline" aria-hidden /> Tuya
-                  </p>
+                  on ? (
+                    <button type="button" className="item-off" onClick={() => toggle(p)} aria-label={`Quitar ${p.name}`}>
+                      <X size={13} strokeWidth={3} aria-hidden /> Quitar
+                    </button>
+                  ) : (
+                    <p className="text-center text-xs font-extrabold text-good">
+                      <Check size={13} className="inline" aria-hidden /> Tuya
+                    </p>
+                  )
                 ) : p.source === "award" && ap ? (
                   <div className="flex flex-col gap-1 text-center">
                     <p className="text-xs font-bold leading-tight text-muted">{p.how}</p>

@@ -263,3 +263,21 @@ test("vidas: protección con gemas, pérdida de vidas y recuperación practicand
   }
   await page.context().close();
 });
+
+test("vidas: cada día se recargan a 5 (y con 5 o más, una extra hasta el tope)", async ({ browser }) => {
+  test.setTimeout(120_000);
+  const page = await login(browser, FRIEND_EMAIL);
+  const ayer = "((now() at time zone tz)::date - 1)";
+  await sql().query(`update profiles set lives = 2, lives_day = ${ayer} where user_id = $1`, [B]);
+  await page.goto("/hoy");
+  expect((await profile(B)).lives).toBe(5);
+  // El mismo día no vuelve a recargar.
+  await sql().query("update profiles set lives = 3 where user_id = $1", [B]);
+  await page.goto("/hoy");
+  expect((await profile(B)).lives).toBe(3);
+  // Con 5 o más, suma una hasta 7; también si el día empieza directo en una sesión.
+  await sql().query(`update profiles set lives = 7, lives_day = ${ayer} where user_id = $1`, [B]);
+  await page.goto("/sesion?repaso=1");
+  expect((await profile(B)).lives).toBe(7);
+  await page.context().close();
+});

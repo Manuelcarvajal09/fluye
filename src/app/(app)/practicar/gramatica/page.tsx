@@ -5,6 +5,7 @@ import { db, schema } from "@/db";
 import { requireProfile } from "@/lib/user";
 import { TENSES } from "@/lib/content";
 import { GROUP_INFO, groupOf } from "@/lib/grammar";
+import { SectionHeader } from "@/components/ux/SectionHeader";
 
 export const metadata = { title: "Gramática" };
 
@@ -17,10 +18,9 @@ export default async function GrammarList() {
       <Link href="/practicar" className="flex items-center gap-1 font-bold text-muted hover:text-text">
         <ArrowLeft size={18} aria-hidden /> Practicar
       </Link>
-      <header>
-        <h1 className="text-3xl font-black">Gramática</h1>
+      <SectionHeader art="gramatica" title="Gramática">
         <p className="max-w-prose text-muted">Explicada paso a paso, con errores típicos de hispanohablantes y práctica con la razón de cada respuesta. Los bloques de escritura y conversación preparan para el IELTS.</p>
-      </header>
+      </SectionHeader>
       <Link href="/practicar/ielts" className="hero-card flex items-center gap-4 p-5">
         <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-surface text-brand-ink">
           <GraduationCap size={26} aria-hidden />

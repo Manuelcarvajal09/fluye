@@ -1,6 +1,7 @@
 import { batchIds } from "@/lib/words";
 import Link from "next/link";
 import { requireProfile, settingsOf } from "@/lib/user";
+import { dailyLife } from "@/lib/economy";
 import { buildSession } from "@/lib/session";
 import { goalXp, localDay, visibleStreak } from "@/lib/game";
 import { lastDays } from "@/lib/stats";
@@ -17,7 +18,8 @@ import { BOOST, LIVES } from "@/lib/wardrobe";
 export const metadata = { title: "Sesión" };
 
 export default async function SessionPage({ searchParams }: PageProps<"/sesion">) {
-  const profile = await requireProfile();
+  // La recarga diaria de vidas también aplica si el día empieza directo en una sesión.
+  const profile = await dailyLife(await requireProfile());
   const sp = await searchParams;
   const min = [5, 10, 15, 20].includes(Number(sp.min)) ? Number(sp.min) : profile.goalMinutes;
   const trackId = typeof sp.mision === "string" && getTrack(sp.mision) ? sp.mision : undefined;

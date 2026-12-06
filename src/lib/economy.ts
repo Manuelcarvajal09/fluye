@@ -183,17 +183,21 @@ export async function activateBoost(profile: Profile, clientKey: string) {
   return { ok: true as const, wallet: walletOf(await reload(profile.userId)) };
 }
 
-/** Vida extra diaria (una por día local, puede pasar del máximo normal hasta el tope de bonificación). */
+/**
+ * Recarga diaria (una vez por día local, al primer uso del día: equivale a las 00:00 de su zona horaria).
+ * Si tienes menos de 5 (LIVES.max) vuelves a 5; si ya tenías 5 o más, ganas una extra hasta el tope de bonificación.
+ */
 export async function dailyLife(profile: Profile): Promise<Profile> {
   const today = localDay(profile.tz);
   if (profile.livesDay === today) return profile;
   const [upd] = await db()
     .update(P)
-    .set({ livesDay: today, lives: sql`least(${P.lives} + 1, greatest(${P.lives}, ${LIVES.bonusCap}))` })
+    .set({ livesDay: today, lives: sql`greatest(${LIVES.max}, least(${P.lives} + 1, greatest(${P.lives}, ${LIVES.bonusCap})))` })
     .where(and(eq(P.userId, profile.userId), sql`${P.livesDay} is distinct from ${today}`))
     .returning();
   if (!upd) return profile;
-  await db().insert(W).values({ userId: profile.userId, key: `life-day:${today}`, currency: "lives", amount: 1, reason: "Vida extra del día" }).onConflictDoNothing();
+  const got = upd.lives - profile.lives;
+  if (got > 0) await db().insert(W).values({ userId: profile.userId, key: `life-day:${today}`, currency: "lives", amount: got, reason: got > 1 ? "Vidas recargadas del día" : "Vida extra del día" }).onConflictDoNothing();
   return upd;
 }
 

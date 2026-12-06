@@ -84,3 +84,37 @@
 @keyframes spark { 0% { opacity: 0; transform: scale(0.5) rotate(0deg); } 40% { opacity: 1; transform: scale(1) rotate(25deg); } 100% { opacity: 0; transform: scale(0.6) translateY(-10px) rotate(45deg); } }
 :root[data-motion="reduced"] .chest-haz, :root[data-motion="reduced"] .chest-spark { animation: none; }
 @media (prefers-reduced-motion: reduce) { .chest-haz, .chest-spark { animation: none; } }
+
+/* ── Probador: tu mascota + guardar. Escritorio: columna fija a la izquierda. Móvil: barra compacta fija arriba. ── */
+.wardrobe-stage { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; padding: 1.25rem; }
+.wardrobe-side { display: flex; width: 100%; flex-direction: column; align-items: center; gap: 0.5rem; text-align: center; }
+.wardrobe-state { color: var(--muted); }
+.wardrobe-pet { padding: 1rem 1.5rem 0; }
+@media (min-width: 64rem) { .wardrobe-stage { position: sticky; top: 1.5rem; align-self: start; } }
+@media (max-width: 63.98rem) {
+  .wardrobe-stage {
+    position: sticky; top: calc(max(env(safe-area-inset-top), 0.6rem) + 3.25rem); z-index: 20;
+    flex-direction: row; align-items: center; gap: 0.9rem; padding: 0.6rem 0.9rem;
+    box-shadow: 0 10px 24px -14px rgb(20 30 50 / 0.35);
+  }
+  .wardrobe-pet { flex-shrink: 0; width: 7.1rem; height: 7.1rem; padding: 0; border-radius: 1rem; }
+  .wardrobe-scale { display: block; width: 190px; height: 190px; transform: scale(0.6); transform-origin: top left; }
+  .wardrobe-side { align-items: stretch; text-align: left; gap: 0.35rem; min-width: 0; }
+}
+/* Prenda puesta: sello «Puesta» con palomita y botón para quitarla. */
+.item-worn {
+  position: absolute; left: 0.4rem; top: 0.4rem; display: inline-flex; align-items: center; gap: 0.2rem;
+  padding: 0.15rem 0.5rem 0.15rem 0.35rem; border-radius: 999px; background: var(--brand); color: var(--on-brand, #fff);
+  font-size: 0.7rem; font-weight: 900; box-shadow: 0 2px 6px rgb(0 0 0 / 0.15);
+  animation: worn-in 0.22s cubic-bezier(0.23, 1, 0.32, 1) backwards;
+}
+@keyframes worn-in { from { opacity: 0; transform: scale(0.85); } }
+.item-card.is-on .item-try { background: color-mix(in srgb, var(--brand) 14%, var(--surface-2)); }
+.item-off {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.25rem; min-height: 2.25rem; border-radius: 999px;
+  border: 1.5px solid var(--line); background: var(--surface); font-size: 0.8rem; font-weight: 800; color: var(--muted);
+  transition: transform 140ms ease-out;
+}
+.item-off:active { transform: scale(0.97); }
+@media (prefers-reduced-motion: reduce) { .item-worn { animation: none; } }
+:root[data-motion="reduced"] .item-worn { animation: none; }

@@ -7,6 +7,7 @@ import { ROUTES } from "@/lib/content";
 import { bandFor } from "@/lib/recommend";
 import { RouteIcon } from "@/components/RouteIcon";
 import { groupRoutes } from "@/lib/route-groups";
+import { SectionHeader } from "@/components/ux/SectionHeader";
 
 export const metadata = { title: "Misiones por tema" };
 
@@ -18,10 +19,9 @@ export default async function Routes() {
   const interviews = ROUTES.filter((r) => r.id.startsWith("entrevista-"));
   return (
     <div className="flex flex-col gap-6">
-      <header>
-        <h1 className="font-display text-4xl font-extrabold">Misiones por tema</h1>
-        <p className="mt-1 max-w-prose text-muted">Cada tema tiene una pista básica (A1–A2), una intermedia (B1–B2) y, en varios, una avanzada (C1). Todas usan tus mismas tarjetas: lo que ya sabes no se repite como nuevo.</p>
-      </header>
+      <SectionHeader art="misiones" title="Misiones por tema">
+        <p className="max-w-prose text-muted">Cada tema tiene una pista básica (A1–A2), una intermedia (B1–B2) y, en varios, una avanzada (C1). Todas usan tus mismas tarjetas: lo que ya sabes no se repite como nuevo.</p>
+      </SectionHeader>
       {groupRoutes(ROUTES).map((g) => (
         <section key={g.id} aria-labelledby={`rg-${g.id}`} className="flex flex-col gap-3">
           <h2 id={`rg-${g.id}`} className="text-xl font-black">

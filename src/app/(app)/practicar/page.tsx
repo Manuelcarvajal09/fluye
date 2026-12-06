@@ -5,6 +5,7 @@ import { db, schema } from "@/db";
 import { requireProfile, settingsOf } from "@/lib/user";
 import { ITEMS, ROLEPLAYS, ROUTES, TENSES, ERRORS, PLACEMENT } from "@/lib/content";
 import { AREA_LABEL } from "@/lib/areas";
+import { SectionHeader } from "@/components/ux/SectionHeader";
 
 export const metadata = { title: "Conversaciones" };
 
@@ -20,10 +21,9 @@ export default async function Practice() {
 
   return (
     <div className="flex flex-col gap-6">
-      <header>
-        <h1 className="text-3xl font-black">Conversaciones</h1>
+      <SectionHeader art="conversaciones" title="Conversaciones" compact>
         <p className="text-muted">El personaje te habla; respondes hablando o escribiendo. Recibes corrección, versión natural y un resumen. Evaluación por reglas (no es un chat con IA).</p>
-      </header>
+      </SectionHeader>
 
       <div className="order-last flex flex-col gap-3">
         <h2 className="eyebrow text-muted">También para hablar y escribir</h2>

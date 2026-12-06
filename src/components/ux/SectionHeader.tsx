@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { ART } from "@/generated/ux-art/cab";
 import { UxArt } from "./art";
 
-export type HeaderArt = "progreso" | "repaso" | "pronunciacion" | "biblioteca" | "musica" | "ajustes" | "vocabulario" | "ligas" | "diario" | "lecturas" | "explorar" | "amigos" | "entrevistas" | "noticias";
+export type HeaderArt = "progreso" | "repaso" | "pronunciacion" | "biblioteca" | "musica" | "ajustes" | "vocabulario" | "ligas" | "diario" | "lecturas" | "explorar" | "amigos" | "entrevistas" | "noticias" | "conversaciones" | "series" | "gramatica" | "misiones" | "viaje" | "corrige";
 
 /**
  * Cabecera ilustrada de sección. En escritorio el título va sobre la zona libre izquierda del dibujo;

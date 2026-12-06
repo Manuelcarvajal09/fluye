@@ -3,7 +3,7 @@ import { and, eq, like } from "drizzle-orm";
 import { requireProfile } from "@/lib/user";
 import { SERIES, levelIndex } from "@/lib/content";
 import { db, schema } from "@/db";
-import { IcoTv } from "@/components/Icons";
+import { SectionHeader } from "@/components/ux/SectionHeader";
 
 export const metadata = { title: "Inglés de series" };
 
@@ -27,13 +27,9 @@ export default async function SeriesPage() {
   const mine = Math.max(2, levelIndex(profile.level));
   return (
     <div className="flex flex-col gap-6">
-      <header>
-        <p className="eyebrow">Escuchar sin subtítulos</p>
-        <h1 className="flex items-center gap-3 font-display text-4xl font-extrabold">
-          <IcoTv size={40} /> Inglés de series
-        </h1>
-        <p className="mt-1 max-w-2xl text-muted">Escenas originales escritas para Fluye. Primero las escuchas sin texto, luego la ayuda se va abriendo: contexto, expresiones, subtítulos, intención, shadowing y tu respuesta.</p>
-      </header>
+      <SectionHeader art="series" title="Inglés de series">
+        <p className="max-w-2xl text-muted">Escenas originales escritas para Fluye. Primero las escuchas sin texto, luego la ayuda se va abriendo: contexto, expresiones, subtítulos, intención, shadowing y tu respuesta.</p>
+      </SectionHeader>
       {SERIES.length === 0 && <p className="module p-5 text-muted">Todavía no hay escenas publicadas.</p>}
       {levels.map((lv) => {
         const list = SERIES.filter((s) => s.level === lv);
