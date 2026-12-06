@@ -1,11 +1,11 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Check, Monitor, Moon, Sun } from "lucide-react";
+import { Check, ChevronDown, Monitor, Moon, Sun } from "lucide-react";
 import { applyTheme } from "../Prefs";
 import { ExtraSettings } from "../ExtraSettings";
 import { ACCENTS, type AccentId } from "@/lib/look";
-import type { SeasonId, SeasonPrefs } from "@/lib/seasons";
+import { SEASONS, type SeasonId, type SeasonPrefs } from "@/lib/seasons";
 
 type Mode = "system" | "light" | "dark";
 const MODES: { id: Mode; label: string; Icon: typeof Sun }[] = [
@@ -20,8 +20,8 @@ async function saveSettings(settings: Record<string, unknown>) {
 }
 
 /**
- * «Tu estilo» (Armario → Estilo): color principal, modo claro u oscuro y temporadas, con guardado al instante.
- * Las temáticas legendarias y los fondos van debajo (componente Appearance).
+ * «Tu estilo» (Armario → Estilo), lo que menos se cambia: color principal, modo claro u oscuro y temporadas (plegadas).
+ * Arriba van los fondos y las temáticas (componente Appearance), que se cambian más seguido.
  */
 export function AppStyle({ accent: initialAccent, mode: initialMode, season }: { accent: AccentId; mode: Mode; season: { prefs?: SeasonPrefs; current: SeasonId } }) {
   const router = useRouter();
@@ -47,48 +47,56 @@ export function AppStyle({ accent: initialAccent, mode: initialMode, season }: {
     setStatus((await saveSettings({ theme: m })) ? "saved" : "error");
   }
 
+  const seasonNow = SEASONS.find((x) => x.id === season.current)?.label;
+  const seasonMode = { auto: "Automático", manual: "Elegida por ti", off: "Apagadas" }[season.prefs?.mode ?? "auto"];
   return (
-    <section className="flex flex-col gap-4" aria-labelledby="estilo">
-      <div>
-        <h2 id="estilo" className="text-xl font-black">
-          Colores y modo
-        </h2>
-        <p className="text-sm text-muted">Se aplican al instante en toda la app.</p>
-      </div>
-      <div className="module flex flex-col gap-5 p-5">
-        <div className="flex flex-col gap-2">
-          <p className="text-sm font-bold text-muted">Color principal</p>
-          <div className="grid grid-cols-3 gap-2 sm:grid-cols-6" role="radiogroup" aria-label="Color principal">
-            {ACCENTS.map((a) => {
-              const on = accent === a.id;
-              return (
-                <button key={a.id} type="button" role="radio" aria-checked={on} onClick={() => void pickAccent(a.id)} className={`style-swatch ${on ? "is-on" : ""}`}>
-                  <span className="style-dot" style={{ background: a.swatch }} aria-hidden>
-                    {on && <Check size={16} strokeWidth={3.5} />}
-                  </span>
-                  <span className="text-sm font-extrabold">{a.label}</span>
-                </button>
-              );
-            })}
-          </div>
+    <div className="flex flex-col gap-3">
+      <section className="module flex flex-col gap-4 p-4" aria-labelledby="estilo">
+        <div className="flex items-baseline justify-between gap-2">
+          <h2 id="estilo" className="text-lg font-black">
+            Color y modo
+          </h2>
+          <p role="status" aria-live="polite" className={`text-xs font-bold ${status === "error" ? "text-bad" : "text-muted"}`}>
+            {status === "saved" && "Guardado."}
+            {status === "error" && "No se pudo guardar"}
+          </p>
         </div>
-        <div className="flex flex-col gap-2">
-          <p className="text-sm font-bold text-muted">Modo</p>
-          <div className="seg grid grid-cols-3 sm:inline-flex sm:self-start" role="radiogroup" aria-label="Modo claro u oscuro">
-            {MODES.map(({ id, label, Icon }) => (
-              <button key={id} type="button" role="radio" aria-checked={mode === id} onClick={() => void pickMode(id)} className="flex items-center justify-center gap-1.5 !px-2">
-                <Icon size={16} aria-hidden /> {label}
+        <div className="accent-row" role="radiogroup" aria-label="Color principal">
+          {ACCENTS.map((a) => {
+            const on = accent === a.id;
+            return (
+              <button key={a.id} type="button" role="radio" aria-checked={on} aria-label={a.label} onClick={() => void pickAccent(a.id)} className={`accent-pick ${on ? "is-on" : ""}`}>
+                <span className="style-dot" style={{ background: a.swatch }} aria-hidden>
+                  {on && <Check size={16} strokeWidth={3.5} />}
+                </span>
+                <span aria-hidden>{a.label}</span>
               </button>
-            ))}
-          </div>
+            );
+          })}
         </div>
-        <p role="status" aria-live="polite" className={`text-sm font-bold ${status === "error" ? "text-bad" : "text-muted"}`}>
-          {status === "saved" && "Guardado."}
-          {status === "error" && "No se pudo guardar. Revisa tu conexión."}
-        </p>
-      </div>
-      <ExtraSettings only="season" initial={{ season: season.prefs, currentSeason: season.current }} />
-    </section>
+        <div className="seg grid grid-cols-3 sm:inline-flex sm:self-start" role="radiogroup" aria-label="Modo claro u oscuro">
+          {MODES.map(({ id, label, Icon }) => (
+            <button key={id} type="button" role="radio" aria-checked={mode === id} onClick={() => void pickMode(id)} className="flex items-center justify-center gap-1.5 !px-2">
+              <Icon size={16} aria-hidden /> {label}
+            </button>
+          ))}
+        </div>
+      </section>
+      <details className="module style-more">
+        <summary>
+          <span className="min-w-0 flex-1">
+            <span className="block text-lg font-black">Temporadas</span>
+            <span className="block text-sm text-muted">
+              {seasonMode} · ahora {seasonNow}
+            </span>
+          </span>
+          <ChevronDown size={20} aria-hidden className="style-more-chev" />
+        </summary>
+        <div className="px-4 pb-4">
+          <ExtraSettings only="season" initial={{ season: season.prefs, currentSeason: season.current }} />
+        </div>
+      </details>
+    </div>
   );
 }
 

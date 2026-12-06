@@ -71,6 +71,13 @@
       "when": 1796257380287,
       "tag": "0009_diario_corrector",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796524539061,
+      "tag": "0010_tarjetas_propias",
+      "breakpoints": true
     }
   ]
 }

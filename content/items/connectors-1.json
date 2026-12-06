@@ -1,0 +1,142 @@
+[
+  { "id": "cnx-and", "type": "connector", "term": "and", "level": "A1", "topic": "daily", "freq": 5, "es": "y; e", "def": "joins two words or ideas that go together", "note": "En conversación también abre una frase para seguir contando: «And then…». Antes de palabras con i- en español se dice «e», en inglés siempre and.", "areas": ["conversacion"], "tags": ["tv"], "ex": [
+    { "en": "I made coffee [and] sat on the balcony.", "es": "Hice café y me senté en el balcón." },
+    { "en": "She's smart, funny, [and] really easy to talk to.", "es": "Es lista, divertida y muy fácil para platicar." },
+    { "en": "We missed the bus. [And] then it started to rain.", "es": "Perdimos el camión. Y luego empezó a llover." }
+  ] },
+  { "id": "cnx-also", "type": "connector", "term": "also", "level": "A1", "topic": "daily", "freq": 5, "es": "también; además", "def": "used to add another fact or idea", "note": "Va antes del verbo principal (I also work…) o después de be (She's also…). Al inicio de frase suena a «además»: Also, the rent is due.", "areas": ["conversacion"], "ex": [
+    { "en": "I [also] need a new winter jacket.", "es": "También necesito una chamarra nueva para el invierno." },
+    { "en": "The apartment is cheap. [Also], it's close to the subway.", "es": "El departamento es barato. Además, está cerca del metro." },
+    { "en": "She speaks French and she's [also] learning Mandarin.", "es": "Habla francés y también está aprendiendo mandarín." }
+  ] },
+  { "id": "cnx-too", "type": "connector", "term": "too", "level": "A1", "topic": "daily", "freq": 5, "es": "también (al final de la frase)", "def": "also; used at the end of a sentence", "note": "Siempre al final: I want one too. Para negativo no se usa too sino either: I don't like it either.", "areas": ["conversacion"], "tags": ["tv"], "ex": [
+    { "en": "\"I'm starving.\" \"Me [too].\"", "es": "—Me muero de hambre. —Yo también." },
+    { "en": "Bring your kids. They can swim [too].", "es": "Trae a tus hijos. Ellos también pueden nadar." },
+    { "en": "It's cold outside, and it's windy [too].", "es": "Hace frío afuera y además hace viento." }
+  ] },
+  { "id": "cnx-as-well", "type": "connector", "term": "as well", "level": "A2", "topic": "daily", "freq": 4, "es": "también; además", "def": "also; usually at the end of a sentence", "note": "Igual que too pero un poco más neutro. Muy común en Canadá: Can I get fries as well?", "areas": ["conversacion", "restaurantes"], "tags": ["ca"], "ex": [
+    { "en": "Can I get a small salad [as well]?", "es": "¿Me da también una ensalada chica?" },
+    { "en": "He's a nurse, and he teaches part-time [as well].", "es": "Es enfermero y además da clases medio tiempo." },
+    { "en": "Bring an umbrella, and boots [as well].", "es": "Trae paraguas, y también botas." }
+  ] },
+  { "id": "cnx-plus", "type": "connector", "term": "plus", "level": "A2", "topic": "daily", "freq": 4, "es": "además; encima; y aparte", "def": "used in speech to add one more reason or fact", "note": "Muy de conversación para sumar un argumento: Plus, it's free. En textos formales mejor in addition.", "areas": ["conversacion"], "tags": ["informal", "tv"], "ex": [
+    { "en": "Let's take the train. [Plus], we can sleep on the way.", "es": "Vámonos en tren. Además, podemos dormir en el camino." },
+    { "en": "The gym is close, and [plus] it's open all night.", "es": "El gimnasio está cerca y encima abre toda la noche." },
+    { "en": "I don't want to cook. [Plus], the fridge is empty.", "es": "No quiero cocinar. Y aparte, el refri está vacío." }
+  ] },
+  { "id": "cnx-on-top-of-that", "type": "connector", "term": "on top of that", "level": "B1", "topic": "daily", "freq": 4, "es": "encima; para colmo; además de eso", "def": "used to add one more thing, often something bad", "note": "Casi siempre suma algo negativo o sorprendente, como «para colmo». Muy común al quejarse.", "areas": ["conversacion"], "tags": ["tv"], "ex": [
+    { "en": "The flight was late. [On top of that], they lost my bag.", "es": "El vuelo se retrasó. Encima, perdieron mi maleta." },
+    { "en": "He forgot my birthday, and [on top of that] he was rude.", "es": "Se le olvidó mi cumpleaños y, para colmo, fue grosero." },
+    { "en": "She works two jobs, and [on top of that] she studies at night.", "es": "Trabaja en dos lados y, además de eso, estudia de noche." }
+  ] },
+  { "id": "cnx-in-addition", "type": "connector", "term": "in addition", "level": "B1", "topic": "work", "freq": 3, "es": "además; adicionalmente", "def": "a more formal way to add another point", "note": "Neutro o formal: correos, presentaciones, ensayos. Con sustantivo: in addition to the salary (además del sueldo).", "areas": ["reuniones"], "tags": ["formal"], "ex": [
+    { "en": "[In addition], the job includes dental insurance.", "es": "Además, el trabajo incluye seguro dental." },
+    { "en": "We fixed the bug. [In addition], we improved the speed.", "es": "Corregimos el error. Adicionalmente, mejoramos la velocidad." },
+    { "en": "[In addition] to English, she speaks Portuguese.", "es": "Además del inglés, habla portugués." }
+  ] },
+  { "id": "cnx-whats-more", "type": "connector", "term": "what's more", "level": "B2", "topic": "daily", "freq": 3, "es": "es más; lo que es más; encima", "def": "used to add a stronger or more surprising point", "note": "Introduce el argumento más fuerte, como «es más». Va al inicio y con coma.", "areas": ["conversacion"], "ex": [
+    { "en": "The course is free. [What's more], you get a certificate.", "es": "El curso es gratis. Es más, te dan un certificado." },
+    { "en": "He's a great cook. [What's more], he loves washing dishes.", "es": "Cocina increíble. Y lo que es más, le encanta lavar los trastes." },
+    { "en": "It's cheaper, and [what's more], it lasts longer.", "es": "Es más barato y, encima, dura más." }
+  ] },
+  { "id": "cnx-not-to-mention", "type": "connector", "term": "not to mention", "level": "B2", "topic": "daily", "freq": 3, "es": "sin mencionar; y eso sin contar; por no decir", "def": "used to add something that makes your point even stronger", "note": "Va seguido de un sustantivo o -ing: not to mention the traffic.", "areas": ["conversacion"], "ex": [
+    { "en": "Rent is crazy here, [not to mention] the price of food.", "es": "La renta aquí es una locura, y eso sin contar el precio de la comida." },
+    { "en": "It's a long drive, [not to mention] the snow.", "es": "Es un viaje largo en carro, sin mencionar la nieve." },
+    { "en": "She's talented, [not to mention] really hardworking.", "es": "Tiene talento, por no decir que es muy trabajadora." }
+  ] },
+  { "id": "cnx-as-well-as", "type": "connector", "term": "as well as", "level": "B1", "topic": "daily", "freq": 3, "es": "además de; así como; y también", "def": "and also; used to join two things", "note": "Une sustantivos o -ing: She plays guitar as well as piano. No se usa para unir dos oraciones completas.", "areas": ["conversacion"], "ex": [
+    { "en": "The store sells bikes [as well as] skis.", "es": "La tienda vende bicis además de esquís." },
+    { "en": "She helps with sales [as well as] customer support.", "es": "Ayuda con ventas así como con atención al cliente." },
+    { "en": "Bring water [as well as] some snacks.", "es": "Trae agua y también algo de botana." }
+  ] },
+  { "id": "cnx-moreover", "type": "connector", "term": "moreover", "level": "B2", "topic": "work", "freq": 2, "es": "además; asimismo; es más", "def": "a formal word to add another important point", "note": "Formal y escrito: informes, ensayos, IELTS. En conversación suena rígido; mejor plus o also.", "areas": ["reuniones"], "tags": ["formal"], "ex": [
+    { "en": "The plan is risky. [Moreover], it's very expensive.", "es": "El plan es arriesgado. Además, es muy caro." },
+    { "en": "[Moreover], the study shows a clear trend.", "es": "Asimismo, el estudio muestra una tendencia clara." },
+    { "en": "The tool saves time. [Moreover], it reduces errors.", "es": "La herramienta ahorra tiempo. Es más, reduce errores." }
+  ] },
+  { "id": "cnx-furthermore", "type": "connector", "term": "furthermore", "level": "B2", "topic": "work", "freq": 2, "es": "además; por otra parte; aunado a esto", "def": "a formal word to add more information", "note": "Muy parecido a moreover; casi solo por escrito. Útil en correos formales y exámenes.", "areas": ["reuniones"], "tags": ["formal"], "ex": [
+    { "en": "[Furthermore], all staff must complete the training.", "es": "Además, todo el personal debe completar la capacitación." },
+    { "en": "The data is old. [Furthermore], some files are missing.", "es": "Los datos son viejos. Aunado a esto, faltan algunos archivos." },
+    { "en": "The house needs repairs. [Furthermore], the roof leaks.", "es": "La casa necesita arreglos. Por otra parte, el techo gotea." }
+  ] },
+  { "id": "cnx-but", "type": "connector", "term": "but", "level": "A1", "topic": "daily", "freq": 5, "es": "pero; sino", "def": "joins two ideas that are different or surprising together", "note": "«No esto, sino aquello» también es but: not today but tomorrow.", "areas": ["conversacion"], "tags": ["tv"], "ex": [
+    { "en": "I like the city, [but] the winters are hard.", "es": "Me gusta la ciudad, pero los inviernos son duros." },
+    { "en": "It's not cheap, [but] it's worth it.", "es": "No es barato, pero vale la pena." },
+    { "en": "The meeting isn't today [but] tomorrow.", "es": "La junta no es hoy sino mañana." }
+  ] },
+  { "id": "cnx-even-though", "type": "connector", "term": "even though", "level": "B1", "topic": "daily", "freq": 4, "es": "aunque; a pesar de que; aun cuando", "def": "although; stresses that something is surprising", "note": "Más enfático que although. Siempre lleva una oración completa después; con sustantivo se usa despite.", "areas": ["conversacion"], "ex": [
+    { "en": "[Even though] I was tired, I went to the party.", "es": "Aunque estaba cansado, fui a la fiesta." },
+    { "en": "She smiled, [even though] she was nervous.", "es": "Sonrió, a pesar de que estaba nerviosa." },
+    { "en": "We went out [even though] it was minus twenty.", "es": "Salimos aun cuando hacía veinte bajo cero." }
+  ] },
+  { "id": "cnx-still", "type": "connector", "term": "still", "level": "B1", "topic": "daily", "freq": 4, "es": "aun así; de todas formas; con todo", "def": "even so; despite what was just said", "note": "Este sentido va al inicio y con coma: Still, … No confundir con still = todavía (He's still here).", "areas": ["conversacion"], "ex": [
+    { "en": "It's expensive. [Still], I think we should buy it.", "es": "Es caro. Aun así, creo que deberíamos comprarlo." },
+    { "en": "We lost the game. [Still], we played well.", "es": "Perdimos el partido. De todas formas, jugamos bien." },
+    { "en": "The job is hard. [Still], I'm learning a lot.", "es": "El trabajo es pesado. Con todo, estoy aprendiendo mucho." }
+  ] },
+  { "id": "cnx-yet", "type": "connector", "term": "yet", "level": "B1", "topic": "daily", "freq": 3, "es": "pero; sin embargo; y aun así", "def": "but; used to show a surprising contrast", "note": "Este yet une ideas como un but más fuerte: simple yet powerful. No confundir con yet = todavía (not yet).", "areas": ["conversacion"], "ex": [
+    { "en": "The design is simple [yet] beautiful.", "es": "El diseño es sencillo pero hermoso." },
+    { "en": "He studied all night, [yet] he failed the test.", "es": "Estudió toda la noche y aun así reprobó el examen." },
+    { "en": "It sounds easy, [yet] most people get it wrong.", "es": "Suena fácil; sin embargo, casi todos se equivocan." }
+  ] },
+  { "id": "cnx-while", "type": "connector", "term": "while", "level": "B2", "topic": "daily", "freq": 3, "es": "mientras que; si bien; aunque", "def": "used to compare two different things or to admit a point", "note": "Este while contrasta (mientras que), no habla de tiempo. While I agree, … = si bien estoy de acuerdo, …", "areas": ["conversacion", "reuniones"], "ex": [
+    { "en": "[While] I like the idea, I don't think it's ready.", "es": "Si bien me gusta la idea, no creo que esté lista." },
+    { "en": "My brother loves winter, [while] I hate it.", "es": "A mi hermano le encanta el invierno, mientras que yo lo odio." },
+    { "en": "[While] it's small, the apartment gets great light.", "es": "Aunque es chico, el departamento tiene muy buena luz." }
+  ] },
+  { "id": "cnx-whereas", "type": "connector", "term": "whereas", "level": "B2", "topic": "work", "freq": 2, "es": "mientras que; en cambio", "def": "used to compare two facts that are very different", "note": "Más formal que while; muy útil para comparar en reportes y en el IELTS.", "areas": ["reuniones", "analisis"], "tags": ["formal"], "ex": [
+    { "en": "Toronto is huge, [whereas] Halifax feels like a town.", "es": "Toronto es enorme, mientras que Halifax se siente como un pueblo." },
+    { "en": "Sales grew in May, [whereas] June was flat.", "es": "Las ventas crecieron en mayo; en cambio, junio se quedó igual." },
+    { "en": "I prefer email, [whereas] my boss likes calls.", "es": "Yo prefiero el correo, mientras que mi jefe prefiere las llamadas." }
+  ] },
+  { "id": "cnx-on-the-other-hand", "type": "connector", "term": "on the other hand", "level": "B1", "topic": "daily", "freq": 4, "es": "por otro lado; en cambio", "def": "used to give the opposite side of a situation", "note": "Para comparar dos lados. On the one hand… on the other hand… = por un lado… por otro…", "areas": ["conversacion", "reuniones"], "ex": [
+    { "en": "The city is exciting. [On the other hand], it's expensive.", "es": "La ciudad es emocionante. Por otro lado, es cara." },
+    { "en": "Buying is a big step. [On the other hand], renting is flexible.", "es": "Comprar es un paso grande. En cambio, rentar es flexible." },
+    { "en": "He's very smart. [On the other hand], he's a bit lazy.", "es": "Es muy listo. Por otro lado, es un poco flojo." }
+  ] },
+  { "id": "cnx-then-again", "type": "connector", "term": "then again", "level": "B2", "topic": "daily", "freq": 3, "es": "aunque, pensándolo bien; pero, por otro lado", "def": "used when you add a thought that makes your first idea less certain", "note": "Cambias de opinión a medias mientras hablas: «aunque, bueno…». Muy natural en conversación.", "areas": ["conversacion"], "tags": ["tv"], "ex": [
+    { "en": "I should buy a car. [Then again], parking downtown is awful.", "es": "Debería comprar carro. Aunque, pensándolo bien, estacionarse en el centro es horrible." },
+    { "en": "She seems shy. [Then again], I only met her once.", "es": "Parece tímida. Pero, bueno, solo la vi una vez." },
+    { "en": "It's a lot of money. [Then again], you only live once.", "es": "Es mucho dinero. Aunque, por otro lado, solo se vive una vez." }
+  ] },
+  { "id": "cnx-despite", "type": "connector", "term": "despite", "level": "B1", "topic": "daily", "freq": 4, "es": "a pesar de; pese a", "def": "without being stopped by something", "note": "Va con sustantivo o -ing, nunca con oración: despite the rain / despite being tired. Error típico: «despite of».", "areas": ["conversacion"], "ex": [
+    { "en": "We had fun [despite] the bad weather.", "es": "Nos divertimos a pesar del mal clima." },
+    { "en": "[Despite] being tired, she finished the report.", "es": "Pese a estar cansada, terminó el reporte." },
+    { "en": "He got the job [despite] his weak English.", "es": "Consiguió el trabajo a pesar de su inglés flojo." }
+  ] },
+  { "id": "cnx-in-spite-of", "type": "connector", "term": "in spite of", "level": "B2", "topic": "daily", "freq": 3, "es": "a pesar de; pese a", "def": "despite; without being stopped by something", "note": "Significa lo mismo que despite pero lleva of. Va con sustantivo o -ing.", "areas": ["conversacion"], "ex": [
+    { "en": "[In spite of] the traffic, we arrived on time.", "es": "A pesar del tráfico, llegamos a tiempo." },
+    { "en": "She kept running [in spite of] the pain.", "es": "Siguió corriendo pese al dolor." },
+    { "en": "[In spite of] living here for years, he still gets lost.", "es": "A pesar de vivir aquí desde hace años, todavía se pierde." }
+  ] },
+  { "id": "cnx-nevertheless", "type": "connector", "term": "nevertheless", "level": "C1", "topic": "work", "freq": 2, "es": "sin embargo; no obstante; aun así", "def": "a formal way to say however or even so", "note": "Formal y escrito. En conversación diaria se oye más still o even so.", "areas": ["reuniones"], "tags": ["formal"], "ex": [
+    { "en": "The test was hard. [Nevertheless], most students passed.", "es": "El examen fue difícil. No obstante, la mayoría aprobó." },
+    { "en": "It's a small company; [nevertheless], it has big clients.", "es": "Es una empresa chica; sin embargo, tiene clientes grandes." },
+    { "en": "The risk is low. [Nevertheless], we need a backup plan.", "es": "El riesgo es bajo. Aun así, necesitamos un plan B." }
+  ] },
+  { "id": "cnx-even-so", "type": "connector", "term": "even so", "level": "B2", "topic": "daily", "freq": 3, "es": "aun así; incluso así; de todos modos", "def": "despite what was just said", "note": "Igual que still al inicio de frase, un poco más enfático.", "areas": ["conversacion"], "ex": [
+    { "en": "The hotel was cheap. [Even so], it was very clean.", "es": "El hotel era barato. Aun así, estaba muy limpio." },
+    { "en": "I know it's late. [Even so], can we talk?", "es": "Sé que es tarde. Incluso así, ¿podemos hablar?" },
+    { "en": "He apologized. [Even so], I'm still upset.", "es": "Pidió perdón. De todos modos, sigo molesto." }
+  ] },
+  { "id": "cnx-that-said", "type": "connector", "term": "that said", "level": "B2", "topic": "daily", "freq": 3, "es": "dicho esto; aun así; ahora bien", "def": "used to add something that limits what you just said", "note": "Muy común en reseñas, juntas y podcasts. Suaviza: primero algo bueno y luego el «pero».", "areas": ["conversacion", "reuniones"], "ex": [
+    { "en": "The food was great. [That said], the service was slow.", "es": "La comida estuvo muy buena. Dicho esto, el servicio fue lento." },
+    { "en": "I love my job. [That said], I need a vacation.", "es": "Me encanta mi trabajo. Ahora bien, necesito vacaciones." },
+    { "en": "It's a good plan. [That said], let's check the budget.", "es": "Es un buen plan. Aun así, revisemos el presupuesto." }
+  ] },
+  { "id": "cnx-having-said-that", "type": "connector", "term": "having said that", "level": "C1", "topic": "work", "freq": 2, "es": "dicho lo anterior; habiendo dicho eso; aun así", "def": "a longer, more careful way to say that said", "note": "Igual que that said, un poco más formal y largo. Muy común en presentaciones.", "areas": ["reuniones"], "ex": [
+    { "en": "The numbers look good. [Having said that], we can't relax yet.", "es": "Los números se ven bien. Dicho lo anterior, todavía no podemos confiarnos." },
+    { "en": "He's young. [Having said that], he's very experienced.", "es": "Es joven. Aun así, tiene mucha experiencia." },
+    { "en": "I'm not a fan of jazz. [Having said that], this album is great.", "es": "No me encanta el jazz. Habiendo dicho eso, este disco está buenísimo." }
+  ] },
+  { "id": "cnx-instead-of", "type": "connector", "term": "instead of", "level": "A2", "topic": "daily", "freq": 4, "es": "en vez de; en lugar de", "def": "as a replacement for something or someone", "note": "Va con sustantivo o -ing: instead of driving. Error típico: «instead to drive».", "areas": ["conversacion"], "ex": [
+    { "en": "Let's walk [instead of] taking a taxi.", "es": "Vamos caminando en vez de tomar un taxi." },
+    { "en": "I'll have tea [instead of] coffee, thanks.", "es": "Mejor un té en lugar de café, gracias." },
+    { "en": "[Instead of] complaining, let's fix it.", "es": "En vez de quejarnos, hay que arreglarlo." }
+  ] },
+  { "id": "cnx-rather-than", "type": "connector", "term": "rather than", "level": "B2", "topic": "daily", "freq": 3, "es": "en lugar de; más que; antes que", "def": "instead of; used to show what you prefer", "note": "Parecido a instead of pero muestra preferencia. Va con verbo base o sustantivo: rather than wait / rather than a call.", "areas": ["conversacion"], "ex": [
+    { "en": "I'd send an email [rather than] call him.", "es": "Le mandaría un correo en lugar de llamarle." },
+    { "en": "It's a problem of time [rather than] money.", "es": "Es un problema de tiempo más que de dinero." },
+    { "en": "[Rather than] wait, we took the stairs.", "es": "Antes que esperar, nos fuimos por las escaleras." }
+  ] }
+]

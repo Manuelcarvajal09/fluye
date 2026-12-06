@@ -13,6 +13,9 @@ export const clipText = (s) => s.replace(/[\[\]]/g, "").replace(/\s+/g, " ").tri
 export const clipKey = (voice, text) => createHash("sha1").update(`${voice}|${clipText(text)}`).digest("hex").slice(0, 12);
 export const cachePath = (voice, text) => join(cacheDir, voice, `${clipKey(voice, text)}.mp3`);
 
+/** Frases de un párrafo. Igual que `sentences` en src/lib/audio/key.ts. */
+export const sentences = (p) => (p.match(/[^.!?]+(?:[.!?]+["'’”)]*|$)/g) ?? [p]).map((x) => x.trim()).filter(Boolean);
+
 const gen = (name) => JSON.parse(readFileSync(join(root, "src", "generated", name), "utf8"));
 const byGender = (g) => voices.voices.find((v) => v.gender === g)?.id ?? voices.default;
 const voiceOfSpeaker = (who) => (who ? byGender(voices.speakers[who] ?? "f") : voices.default);
@@ -84,6 +87,13 @@ export function collect(only = voices.voices.map((v) => v.id)) {
     add(v, e.spoken, "music");
     for (const x of e.transfer?.model ?? []) add(v, x, "music");
     for (const x of e.examples ?? []) add(v, x.en, "music");
+  }
+
+  // P1c: lecturas (frase por frase, en las voces principales) y su glosario.
+  for (const r of gen("readings.json")) for (const v of mains) {
+    add(v, r.title, "reading");
+    for (const p of r.paragraphs) for (const x of sentences(p)) add(v, x, "reading");
+    for (const g of r.glossary) add(v, g.term, "reading");
   }
 
   // P2: vocabulario. Primero lo más frecuente en series y los niveles bajos; término + ejemplos contiguos.

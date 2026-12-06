@@ -49,9 +49,9 @@ export function ExtraSettings({ initial, only }: { initial: Init; only?: "season
 
   return (
     <div className="flex flex-col gap-5" hidden={!only && tab !== "experiencia"}>
-      <section className="module flex flex-col gap-4 p-5" hidden={only !== "season"}>
-        <h2 className="text-xl font-black">Temporadas</h2>
-        <p className="text-sm text-muted">Cambian el color de la tarjeta principal, una pequeña decoración y la misión sugerida. Nunca cambian tu progreso. Ahora: {SEASONS.find((s) => s.id === initial.currentSeason)?.label}.</p>
+      {/* En el Armario va dentro de un desplegable «Temporadas» que ya pone el título y la temporada actual. */}
+      <section className="flex flex-col gap-4" hidden={only !== "season"}>
+        <p className="text-sm text-muted">Cambian el color de la tarjeta principal, una pequeña decoración y la misión sugerida. Nunca cambian tu progreso.</p>
         <div className="seg grid grid-cols-3 sm:inline-flex sm:self-start" role="radiogroup" aria-label="Modo de temporadas">
           {(
             [

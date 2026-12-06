@@ -282,6 +282,26 @@ export const listenEvents = pgTable(
  * Colecciones personales: agrupaciones de entradas canónicas (ítems curados o del catálogo).
  * No copian tarjetas: una entrada puede estar en varias colecciones y su progreso FSRS es uno solo.
  */
+/**
+ * Tarjetas propias (como en Anki): la persona escribe el frente en inglés y el reverso en español.
+ * Su id empieza con «my-» y se repasan con el mismo motor FSRS (tabla cards) solo en el Repaso.
+ */
+export const userCards = pgTable(
+  "user_cards",
+  {
+    id: text("id").primaryKey(),
+    userId: text("user_id").notNull(),
+    front: text("front").notNull(),
+    back: text("back").notNull(),
+    example: text("example").notNull().default(""),
+    exampleEs: text("example_es").notNull().default(""),
+    note: text("note").notNull().default(""),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("user_cards_user_idx").on(t.userId, t.createdAt)],
+);
+
 export const collections = pgTable(
   "collections",
   {

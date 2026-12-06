@@ -10,6 +10,8 @@ import { FlashReview, type Flash } from "@/components/FlashReview";
 import { EmptyArt } from "@/components/ux/EmptyArt";
 import type { Mode } from "@/lib/types";
 import { SectionHeader } from "@/components/ux/SectionHeader";
+import { Search } from "lucide-react";
+import { isMine, myCards, searchMine, toItem } from "@/lib/user-cards";
 
 export const metadata = { title: "Repaso" };
 
@@ -32,6 +34,9 @@ export default async function Review({ searchParams }: PageProps<"/repaso">) {
   const view = (["nuevas", "todo"].includes(str("ver")) ? str("ver") : str("adelantar") === "1" ? "todo" : "pendientes") as "pendientes" | "nuevas" | "todo";
   const [col, cols] = await Promise.all([str("coleccion") ? collectionOf(profile.userId, str("coleccion")) : null, collectionsOf(profile.userId)]);
   const onlyWords = str("solo") === "palabras";
+  // «q»: repasar solo lo que encontraste en el buscador.
+  const q = str("q").slice(0, 80);
+  const qIds = q ? (await searchMine(profile.userId, q)).hits.map((h) => h.item.id) : null;
   const now = new Date();
   const retention = settingsOf(profile).retention;
   const base = and(
@@ -41,6 +46,7 @@ export default async function Review({ searchParams }: PageProps<"/repaso">) {
     ...(col ? [inArray(schema.cards.itemId, col.items.length ? col.items : ["-"])] : []),
     // «Solo palabras»: el vocabulario esencial (catálogo de frecuencia), sin frases ni phrasal verbs.
     ...(onlyWords ? [or(like(schema.cards.itemId, "lex-%"), inArray(schema.cards.itemId, WORD_CURATED_IDS))!] : []),
+    ...(qIds ? [inArray(schema.cards.itemId, qIds.length ? qIds : ["-"])] : []),
   );
   const weekAgo = new Date(now.getTime() - 7 * 86_400_000);
   const where = view === "pendientes" ? and(base, lte(schema.cards.due, now)) : view === "nuevas" ? and(base, gte(schema.cards.createdAt, weekAgo)) : base;
@@ -54,16 +60,17 @@ export default async function Review({ searchParams }: PageProps<"/repaso">) {
   ]);
   const counts = { pendientes: cDue?.n ?? 0, nuevas: cNew?.n ?? 0, todo: cAll?.n ?? 0 };
 
+  const own = new Map((await myCards(profile.userId, [...new Set(due.map((c) => c.itemId).filter(isMine))])).map((r) => [r.id, toItem(r)]));
   const cards: Flash[] = [];
   for (const c of due) {
-    const item = getItem(c.itemId);
+    const item = getItem(c.itemId) ?? own.get(c.itemId);
     if (!item) continue;
     const ex = item.ex[(c.reps + c.itemId.length) % item.ex.length];
     cards.push({ item, mode: c.mode as Mode, ex, intervals: await previewLabels(c.fsrs, now, retention) });
   }
   const link = (patch: Record<string, string>) => {
     const u = new URLSearchParams();
-    for (const [k, v] of Object.entries({ coleccion: col?.id ?? "", modo: mode, ver: view === "pendientes" ? "" : view, solo: onlyWords ? "palabras" : "", ...patch })) if (v) u.set(k, v);
+    for (const [k, v] of Object.entries({ coleccion: col?.id ?? "", modo: mode, ver: view === "pendientes" ? "" : view, solo: onlyWords ? "palabras" : "", q, ...patch })) if (v) u.set(k, v);
     return `/repaso${u.size ? `?${u}` : ""}`;
   };
 
@@ -90,6 +97,14 @@ export default async function Review({ searchParams }: PageProps<"/repaso">) {
         ))}
       </nav>
       <div className="flex flex-wrap items-center gap-2 text-sm font-bold">
+        <Link href={`/repaso/buscar${q ? `?q=${encodeURIComponent(q)}` : ""}`} className="chip-btn">
+          <Search size={16} aria-hidden /> {q ? `«${q}»` : "Buscar y crear tarjetas"}
+        </Link>
+        {q && (
+          <Link href={link({ q: "" })} className="chip-btn is-on" aria-label={`Quitar la búsqueda «${q}»`}>
+            Quitar búsqueda ×
+          </Link>
+        )}
         <Link href={link({ coleccion: "", solo: "" })} className={`chip-btn ${!col && !onlyWords ? "is-on" : ""}`}>
           Todas mis tarjetas
         </Link>

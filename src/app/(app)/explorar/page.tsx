@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { eq } from "drizzle-orm";
-import { Search, ChevronRight, MapIcon } from "lucide-react";
+import { Search, ChevronRight, MapIcon, Link2 } from "lucide-react";
+import { CONNECTOR_IDS } from "@/lib/connectors";
 import { IcoBook, IcoBriefcase, IcoCards, IcoChart, IcoChat, IcoJournal, IcoMail, IcoMap, IcoMic, IcoMusic, IcoPencil, IcoPepper, IcoPuzzle, IcoStar, IcoTarget, IcoTv } from "@/components/Icons";
 import { db, schema } from "@/db";
 import { requireProfile, settingsOf } from "@/lib/user";
@@ -96,6 +97,7 @@ export default async function Practice() {
       tone: "tone-green",
       tiles: [
         { href: "/palabras", art: "hub-vocabulario", title: "Vocabulario esencial", text: "Las palabras más usadas", icon: <IcoStar size={30} /> },
+        { href: "/practicar/conectores", art: "hub-conectores", title: "Conectores", text: `${CONNECTOR_IDS.size}: in fact, then again…`, icon: <Link2 size={30} strokeWidth={2.4} aria-hidden /> },
         { href: "/repaso", art: "hub-repaso", title: "Tarjetas de repaso", text: due ? `${due} ${due === 1 ? "pendiente" : "pendientes"}` : "Al día", icon: <IcoCards size={30} />, count: due },
         { href: "/biblioteca", art: "hub-biblioteca", title: "Biblioteca", text: `${n(ITEMS.length)} expresiones`, icon: <IcoBook size={30} /> },
         { href: "/biblioteca/colecciones", art: "hub-colecciones", title: "Mis colecciones", text: "Tus listas para estudiar", icon: <IcoMap size={30} /> },

@@ -1,0 +1,218 @@
+{
+  "_nota": "Conectores por función. Cada entrada apunta a un ítem de content/items (una sola tarjeta FSRS por conector) y añade traducciones alternativas («alt») y dónde suele ir («spot»: start = al inicio con coma, mid = une dos ideas, end = al final). El orden de los grupos y de las entradas va de más a menos frecuente en el inglés hablado de EE. UU. y Canadá.",
+  "groups": [
+    {
+      "id": "sumar",
+      "label": "Sumar ideas",
+      "short": "Sumar",
+      "why": "Para agregar una razón, un dato o un detalle más.",
+      "color": "#2f9e6e",
+      "entries": [
+        { "id": "cnx-and", "alt": ["y", "e", "y además", "y luego"], "spot": "mid" },
+        { "id": "cnx-also", "alt": ["también", "además", "aparte"], "spot": "mid" },
+        { "id": "cnx-too", "alt": ["también", "igual", "yo también (me too)"], "spot": "end" },
+        { "id": "cnx-plus", "alt": ["además", "encima", "y aparte", "sin contar que"], "spot": "start" },
+        { "id": "cnx-as-well", "alt": ["también", "igualmente", "de paso"], "spot": "end" },
+        { "id": "voc-besides", "alt": ["además", "aparte", "por otro lado", "fuera de eso"], "spot": "start" },
+        { "id": "cnx-on-top-of-that", "alt": ["encima", "para colmo", "además de eso", "y por si fuera poco"], "spot": "start" },
+        { "id": "cnx-as-well-as", "alt": ["además de", "así como", "y también"], "spot": "mid" },
+        { "id": "cnx-in-addition", "alt": ["además", "adicionalmente", "aparte de esto"], "spot": "start" },
+        { "id": "cnx-whats-more", "alt": ["es más", "lo que es más", "encima", "y lo mejor"], "spot": "start" },
+        { "id": "cnx-not-to-mention", "alt": ["sin mencionar", "por no decir", "y eso sin contar"], "spot": "mid" },
+        { "id": "cnx-moreover", "alt": ["además", "asimismo", "es más"], "spot": "start" },
+        { "id": "cnx-furthermore", "alt": ["además", "por otra parte", "aunado a esto"], "spot": "start" }
+      ]
+    },
+    {
+      "id": "contraste",
+      "label": "Contrastar",
+      "short": "Contraste",
+      "why": "Para decir «pero»: algo distinto, inesperado o que va en contra.",
+      "color": "#e0663a",
+      "entries": [
+        { "id": "cnx-but", "alt": ["pero", "sino", "aunque"], "spot": "mid" },
+        { "id": "voc-though", "alt": ["eso sí", "pero", "aunque (al final)"], "spot": "end" },
+        { "id": "voc-however", "alt": ["sin embargo", "no obstante", "pero"], "spot": "start" },
+        { "id": "voc-although", "alt": ["aunque", "a pesar de que", "si bien"], "spot": "mid" },
+        { "id": "cnx-even-though", "alt": ["aunque", "a pesar de que", "aun cuando"], "spot": "mid" },
+        { "id": "cnx-still", "alt": ["aun así", "de todas formas", "con todo", "igual"], "spot": "start" },
+        { "id": "voc-anyway", "alt": ["de todos modos", "igual", "en fin", "como sea"], "spot": "end" },
+        { "id": "cnx-instead-of", "alt": ["en vez de", "en lugar de"], "spot": "mid" },
+        { "id": "voc-instead", "alt": ["mejor", "en lugar de eso", "en cambio"], "spot": "end" },
+        { "id": "cnx-on-the-other-hand", "alt": ["por otro lado", "en cambio", "pero por otra parte"], "spot": "start" },
+        { "id": "cnx-despite", "alt": ["a pesar de", "pese a", "aun con"], "spot": "mid" },
+        { "id": "cnx-yet", "alt": ["pero", "sin embargo", "y aun así"], "spot": "mid" },
+        { "id": "cnx-then-again", "alt": ["aunque, pensándolo bien", "pero, por otro lado", "aunque, bueno"], "spot": "start" },
+        { "id": "cnx-that-said", "alt": ["dicho esto", "ahora bien", "aun así"], "spot": "start" },
+        { "id": "cnx-even-so", "alt": ["aun así", "incluso así", "de todos modos"], "spot": "start" },
+        { "id": "cnx-while", "alt": ["mientras que", "si bien", "aunque"], "spot": "mid" },
+        { "id": "cnx-whereas", "alt": ["mientras que", "en cambio", "a diferencia de"], "spot": "mid" },
+        { "id": "cnx-rather-than", "alt": ["en lugar de", "más que", "antes que"], "spot": "mid" },
+        { "id": "cnx-in-spite-of", "alt": ["a pesar de", "pese a"], "spot": "mid" },
+        { "id": "cnx-nevertheless", "alt": ["sin embargo", "no obstante", "aun así"], "spot": "start" },
+        { "id": "cnx-having-said-that", "alt": ["dicho lo anterior", "habiendo dicho eso", "aun así"], "spot": "start" }
+      ]
+    },
+    {
+      "id": "causa",
+      "label": "Dar la causa",
+      "short": "Causa",
+      "why": "Para explicar por qué pasa algo.",
+      "color": "#3f7fe0",
+      "entries": [
+        { "id": "cnx-because", "alt": ["porque", "es que", "ya que"], "spot": "mid" },
+        { "id": "cnx-because-of", "alt": ["por", "a causa de", "debido a", "por culpa de"], "spot": "mid" },
+        { "id": "voc-since", "alt": ["como", "ya que", "puesto que"], "spot": "start" },
+        { "id": "cnx-thanks-to", "alt": ["gracias a", "por (algo bueno)"], "spot": "mid" },
+        { "id": "cnx-due-to", "alt": ["debido a", "por", "a causa de"], "spot": "mid" },
+        { "id": "cnx-as", "alt": ["como", "ya que", "dado que"], "spot": "start" }
+      ]
+    },
+    {
+      "id": "resultado",
+      "label": "Resultado y propósito",
+      "short": "Resultado",
+      "why": "Para decir qué pasa por eso, o para qué haces algo.",
+      "color": "#8a5cf0",
+      "entries": [
+        { "id": "cnx-so", "alt": ["así que", "entonces", "por eso", "y bueno (al empezar)"], "spot": "mid" },
+        { "id": "cnx-thats-why", "alt": ["por eso", "es por eso que", "por eso mismo"], "spot": "start" },
+        { "id": "cnx-which-means", "alt": ["lo que significa que", "o sea que", "lo cual quiere decir"], "spot": "mid" },
+        { "id": "cnx-so-that", "alt": ["para que", "con el fin de que", "de modo que"], "spot": "mid" },
+        { "id": "cnx-in-order-to", "alt": ["para", "con el fin de", "a fin de"], "spot": "mid" },
+        { "id": "phr-as-a-result", "alt": ["como resultado", "por eso", "a raíz de eso"], "spot": "start" },
+        { "id": "cnx-therefore", "alt": ["por lo tanto", "por consiguiente", "por ende"], "spot": "start" },
+        { "id": "cnx-consequently", "alt": ["en consecuencia", "por consiguiente"], "spot": "start" },
+        { "id": "cnx-thus", "alt": ["así", "por lo tanto", "de este modo"], "spot": "mid" }
+      ]
+    },
+    {
+      "id": "condicion",
+      "label": "Condiciones",
+      "short": "Condición",
+      "why": "Para decir qué tiene que pasar para que pase otra cosa.",
+      "color": "#c98a12",
+      "entries": [
+        { "id": "cnx-if", "alt": ["si", "en caso de que"], "spot": "mid" },
+        { "id": "voc-unless", "alt": ["a menos que", "salvo que", "si no"], "spot": "mid" },
+        { "id": "voc-as-long-as", "alt": ["siempre y cuando", "mientras", "con tal de que"], "spot": "mid" },
+        { "id": "cnx-in-case", "alt": ["por si", "en caso de que", "por si acaso"], "spot": "mid" },
+        { "id": "voc-otherwise", "alt": ["si no", "de lo contrario", "de otra forma"], "spot": "mid" },
+        { "id": "cnx-even-if", "alt": ["aunque", "incluso si", "aun si"], "spot": "mid" },
+        { "id": "voc-whether", "alt": ["si (entre dos opciones)", "ya sea que"], "spot": "mid" },
+        { "id": "cnx-provided-that", "alt": ["siempre que", "con tal de que", "a condición de que"], "spot": "mid" }
+      ]
+    },
+    {
+      "id": "tiempo",
+      "label": "Tiempo y orden",
+      "short": "Tiempo",
+      "why": "Para contar una historia o dar pasos en orden.",
+      "color": "#1f9bb5",
+      "entries": [
+        { "id": "cnx-then", "alt": ["luego", "después", "entonces"], "spot": "mid" },
+        { "id": "cnx-when", "alt": ["cuando", "en cuanto"], "spot": "mid" },
+        { "id": "cnx-before", "alt": ["antes de", "antes de que"], "spot": "mid" },
+        { "id": "voc-while", "alt": ["mientras", "al mismo tiempo que"], "spot": "mid" },
+        { "id": "voc-until", "alt": ["hasta", "hasta que"], "spot": "mid" },
+        { "id": "cnx-first-of-all", "alt": ["primero que nada", "antes que nada", "para empezar"], "spot": "start" },
+        { "id": "cnx-after-that", "alt": ["después de eso", "luego", "a continuación"], "spot": "start" },
+        { "id": "cnx-finally", "alt": ["por fin", "finalmente", "por último"], "spot": "start" },
+        { "id": "cnx-as-soon-as", "alt": ["en cuanto", "tan pronto como", "apenas"], "spot": "mid" },
+        { "id": "cnx-once", "alt": ["una vez que", "en cuanto", "cuando ya"], "spot": "start" },
+        { "id": "cnx-at-first", "alt": ["al principio", "en un principio"], "spot": "start" },
+        { "id": "cnx-in-the-end", "alt": ["al final", "finalmente", "a fin de cuentas"], "spot": "start" },
+        { "id": "voc-eventually", "alt": ["tarde o temprano", "al final", "con el tiempo"], "spot": "mid" },
+        { "id": "voc-meanwhile", "alt": ["mientras tanto", "entretanto", "en lo que"], "spot": "start" },
+        { "id": "cnx-so-far", "alt": ["hasta ahora", "por ahora", "hasta el momento"], "spot": "end" },
+        { "id": "cnx-later-on", "alt": ["más tarde", "más adelante", "luego"], "spot": "end" },
+        { "id": "cnx-by-the-time", "alt": ["para cuando", "cuando ya"], "spot": "start" }
+      ]
+    },
+    {
+      "id": "ejemplos",
+      "label": "Ejemplos y aclaraciones",
+      "short": "Aclarar",
+      "why": "Para dar un ejemplo o decir lo mismo más claro.",
+      "color": "#d14b8f",
+      "entries": [
+        { "id": "cnx-like", "alt": ["como", "tipo", "por ejemplo"], "spot": "mid" },
+        { "id": "phr-i-mean", "alt": ["o sea", "digo", "bueno, quiero decir"], "spot": "start" },
+        { "id": "cnx-for-example", "alt": ["por ejemplo", "como"], "spot": "start" },
+        { "id": "voc-basically", "alt": ["básicamente", "en pocas palabras", "o sea"], "spot": "start" },
+        { "id": "cnx-especially", "alt": ["sobre todo", "especialmente", "en especial"], "spot": "mid" },
+        { "id": "cnx-such-as", "alt": ["como", "tales como", "por ejemplo"], "spot": "mid" },
+        { "id": "cnx-in-other-words", "alt": ["en otras palabras", "o sea", "es decir"], "spot": "start" },
+        { "id": "cnx-for-instance", "alt": ["por ejemplo", "pongamos por caso"], "spot": "start" }
+      ]
+    },
+    {
+      "id": "enfasis",
+      "label": "Reforzar y opinar",
+      "short": "Énfasis",
+      "why": "Para decir lo que de verdad piensas o subrayar algo.",
+      "color": "#d9483b",
+      "entries": [
+        { "id": "voc-actually", "alt": ["en realidad", "de hecho", "la verdad es que"], "spot": "mid" },
+        { "id": "cnx-at-least", "alt": ["por lo menos", "al menos", "cuando menos"], "spot": "mid" },
+        { "id": "voc-even", "alt": ["incluso", "hasta", "ni siquiera"], "spot": "mid" },
+        { "id": "phr-of-course", "alt": ["claro", "por supuesto", "obvio"], "spot": "start" },
+        { "id": "cnx-honestly", "alt": ["la verdad", "honestamente", "sinceramente"], "spot": "start" },
+        { "id": "cnx-in-fact", "alt": ["de hecho", "en realidad", "es más"], "spot": "start" },
+        { "id": "phr-to-be-honest", "alt": ["la verdad", "para serte sincero", "si te soy honesto"], "spot": "start" },
+        { "id": "cnx-the-thing-is", "alt": ["lo que pasa es que", "el asunto es que", "el detalle es que"], "spot": "start" },
+        { "id": "cnx-after-all", "alt": ["después de todo", "al fin y al cabo", "al final sí"], "spot": "start" },
+        { "id": "idi-at-the-end-of-the-day", "alt": ["a fin de cuentas", "al final del día", "total"], "spot": "start" },
+        { "id": "cnx-obviously", "alt": ["obviamente", "claro", "evidentemente"], "spot": "start" },
+        { "id": "phr-be-fair", "alt": ["para ser justos", "hay que decir que", "siendo justos"], "spot": "start" },
+        { "id": "voc-apparently", "alt": ["al parecer", "según esto", "por lo visto"], "spot": "start" }
+      ]
+    },
+    {
+      "id": "resumir",
+      "label": "Resumir y cerrar",
+      "short": "Resumir",
+      "why": "Para dar la conclusión o la versión corta.",
+      "color": "#5a6b7d",
+      "entries": [
+        { "id": "cnx-overall", "alt": ["en general", "en conjunto", "a grandes rasgos"], "spot": "start" },
+        { "id": "idi-long-story-short", "alt": ["en resumen", "para no hacerte el cuento largo", "total que"], "spot": "start" },
+        { "id": "cnx-in-short", "alt": ["en resumen", "en pocas palabras", "en síntesis"], "spot": "start" },
+        { "id": "phr-to-sum-up", "alt": ["para resumir", "en resumen", "para terminar"], "spot": "start" },
+        { "id": "cnx-all-in-all", "alt": ["en general", "con todo", "a fin de cuentas"], "spot": "start" }
+      ]
+    },
+    {
+      "id": "charla",
+      "label": "Para platicar",
+      "short": "Charla",
+      "why": "Las palabras que llenan, ordenan y cambian de tema en una conversación real.",
+      "color": "#2b8a8a",
+      "entries": [
+        { "id": "cnx-well", "alt": ["bueno", "pues", "este…"], "spot": "start" },
+        { "id": "phr-you-know", "alt": ["¿sabes?", "o sea", "este…"], "spot": "end" },
+        { "id": "phr-like-filler", "alt": ["tipo", "como que", "este…"], "spot": "mid" },
+        { "id": "cnx-right", "alt": ["¿verdad?", "¿no?", "bueno"], "spot": "end" },
+        { "id": "phr-by-the-way", "alt": ["por cierto", "a propósito", "oye"], "spot": "start" },
+        { "id": "phr-i-guess", "alt": ["supongo", "creo que sí", "pues sí"], "spot": "start" },
+        { "id": "cnx-unfortunately", "alt": ["desafortunadamente", "por desgracia", "lamentablemente"], "spot": "start" },
+        { "id": "cnx-hopefully", "alt": ["ojalá", "con suerte", "espero que"], "spot": "start" },
+        { "id": "cnx-speaking-of", "alt": ["hablando de", "ya que hablamos de", "y hablando de eso"], "spot": "start" },
+        { "id": "cnx-luckily", "alt": ["por suerte", "afortunadamente", "menos mal"], "spot": "start" },
+        { "id": "cnx-as-i-was-saying", "alt": ["como te decía", "como iba diciendo", "volviendo a lo que decía"], "spot": "start" }
+      ]
+    },
+    {
+      "id": "comparar",
+      "label": "Comparar",
+      "short": "Comparar",
+      "why": "Para decir que algo se parece o es distinto a otra cosa.",
+      "color": "#7a8a2a",
+      "entries": [
+        { "id": "cnx-just-like", "alt": ["igual que", "tal como", "idéntico a"], "spot": "mid" },
+        { "id": "cnx-compared-to", "alt": ["comparado con", "en comparación con", "a comparación de"], "spot": "start" },
+        { "id": "cnx-similarly", "alt": ["de igual forma", "del mismo modo", "igualmente"], "spot": "start" }
+      ]
+    }
+  ]
+}

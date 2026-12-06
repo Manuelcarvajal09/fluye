@@ -251,6 +251,10 @@ async function HoyAside({ extra, profile, mods, week, goal, today, streak, due }
   const showGift = !!s.welcomeGift && Date.now() - new Date(profile.createdAt).getTime() < 14 * 86_400_000;
   return (
     <aside className="flex min-w-0 flex-col gap-5 lg:col-span-5" aria-label="Tu día">
+      {/* En móvil esto va debajo del camino: un separador marca que empieza lo secundario (datos del día). */}
+      <p className="eyebrow mt-3 flex items-center gap-3 text-muted lg:hidden" aria-hidden>
+        Tu día en números <span className="h-px flex-1 bg-line" />
+      </p>
       {showGift && s.welcomeGift && (
         <Link href="/armario" className="module flex items-center gap-4 p-4 ring-2 ring-accent/40">
           <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-accent-soft text-accent">

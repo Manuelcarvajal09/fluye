@@ -26,6 +26,8 @@ test("capturas", async ({ page }) => {
     await page.waitForLoadState("load");
     if (process.env.TEMA) await page.evaluate((t) => (document.documentElement.dataset.theme = t), process.env.TEMA);
     await page.waitForTimeout(1200);
+    // MEDIR="expresión JS" imprime su valor (para medir anchos, posiciones, etc.).
+    if (process.env.MEDIR) console.log(path, JSON.stringify(await page.evaluate(process.env.MEDIR)));
     // CLICK="Vidas" toca el botón con ese nombre antes de la captura (para ver ventanitas abiertas).
     // ABRIR="Probar los recorridos" toca un texto antes (p. ej. un <summary>).
     if (process.env.ABRIR) await page.getByText(new RegExp(process.env.ABRIR)).first().click();

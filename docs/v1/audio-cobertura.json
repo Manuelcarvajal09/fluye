@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-02",
+  "date": "2026-12-06",
   "voices": [
     {
       "id": "af_heart",
@@ -13,15 +13,15 @@
     }
   ],
   "total": {
-    "required": 53558,
-    "ok": 53558
+    "required": 54442,
+    "ok": 54442
   },
   "groups": [
     {
       "voice": "af_heart",
       "group": "catalog",
-      "required": 33058,
-      "ok": 33058,
+      "required": 32900,
+      "ok": 32900,
       "missing": 0,
       "invalid": 0
     },
@@ -44,8 +44,8 @@
     {
       "voice": "af_heart",
       "group": "item",
-      "required": 14454,
-      "ok": 14454,
+      "required": 14743,
+      "ok": 14743,
       "missing": 0,
       "invalid": 0
     },
@@ -78,6 +78,14 @@
       "group": "prosody",
       "required": 133,
       "ok": 133,
+      "missing": 0,
+      "invalid": 0
+    },
+    {
+      "voice": "af_heart",
+      "group": "reading",
+      "required": 753,
+      "ok": 753,
       "missing": 0,
       "invalid": 0
     },

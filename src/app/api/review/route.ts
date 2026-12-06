@@ -7,6 +7,7 @@ import { attemptXp, ERROR_CATEGORIES, finalGrade } from "@/lib/grading";
 import { db, schema } from "@/db";
 import { goalOf } from "@/lib/realtalk";
 import { loseLife, practiceCorrect, type LifeChange } from "@/lib/economy";
+import { myItem } from "@/lib/user-cards";
 
 const Body = z.object({
   itemId: z.string().max(100),
@@ -34,7 +35,8 @@ export async function POST(req: Request) {
   const parsed = Body.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return Response.json({ error: "datos inválidos" }, { status: 400 });
   const b = parsed.data;
-  const item = getItem(b.itemId);
+  // Contenido curado o una tarjeta propia de esta persona.
+  const item = getItem(b.itemId) ?? (await myItem(profile.userId, b.itemId));
   if (!item) return Response.json({ error: "ítem inexistente" }, { status: 404 });
 
   const now = new Date();

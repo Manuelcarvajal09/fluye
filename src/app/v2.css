@@ -302,3 +302,37 @@ a.module:active, button.module:active, a.card:active, button.card:active { trans
 .plan-week li.is-today { background: var(--brand-soft); color: var(--brand-ink); }
 @media (prefers-reduced-motion: reduce) { .plan-step.is-next .plan-dot { animation: none; } }
 :root[data-motion="reduced"] .plan-step.is-next .plan-dot { animation: none; }
+
+/* ── Listas largas (biblioteca, conversaciones, logros): filas dentro de una sola tarjeta con separadores, en vez de
+   decenas de tarjetas iguales. Así se distingue lo importante (las tarjetas de verdad) de un listado. ── */
+.row-list { display: flex; flex-direction: column; overflow: hidden; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+.row-list > li + li { border-top: 1px solid var(--line); }
+.row-list .row { display: flex; align-items: center; gap: 0.75rem; width: 100%; height: 100%; padding: 0.7rem 1rem; text-align: left; transition: background-color var(--dur-1) var(--ease-out); }
+.row-list .row:hover { background: color-mix(in oklab, var(--brand) 5%, var(--surface)); }
+.row-list .row:active { background: var(--surface-2); }
+.row-list .row:focus-visible { outline: 3px solid var(--brand); outline-offset: -3px; }
+.row-list .row.is-on { background: var(--brand-soft); }
+@media (min-width: 40rem) {
+  .row-list.row-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .row-list.row-cols > li { border-top: 1px solid var(--line); }
+  .row-list.row-cols > li:nth-child(-n + 2) { border-top: 0; }
+  .row-list.row-cols > li:nth-child(odd) { border-right: 1px solid var(--line); }
+}
+
+/* Conectores: fila desplegable (term + traducciones) con un punto de estado: gris por aprender, ámbar en repaso, verde dominado. */
+.cx-row > summary { list-style: none; cursor: pointer; }
+.cx-row > summary::-webkit-details-marker { display: none; }
+.cx-row[open] > summary { background: color-mix(in oklab, var(--brand) 5%, var(--surface)); }
+.cx-chev { transition: transform 200ms var(--ease-out); }
+.cx-row[open] .cx-chev { transform: rotate(180deg); }
+.cx-dot { width: 0.6rem; height: 0.6rem; flex-shrink: 0; border-radius: 999px; background: var(--line); }
+.cx-dot.is-learning { background: var(--gold, #f5b31b); }
+.cx-dot.is-strong { background: var(--good); }
+
+/* Botón de icono en filas (buscador del Repaso): 44px de toque, sin ruido visual hasta que lo tocas. */
+.icon-btn { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 0.9rem; color: var(--muted); transition: background-color var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out), transform 120ms var(--ease-out); }
+.icon-btn:hover { background: var(--surface-2); color: var(--text); }
+.icon-btn:active:not(:disabled) { transform: scale(0.94); }
+.icon-btn:focus-visible { outline: 3px solid var(--brand); outline-offset: 1px; }
+.icon-btn:disabled { opacity: 0.5; }
+.row-list li.row { flex-wrap: wrap; }

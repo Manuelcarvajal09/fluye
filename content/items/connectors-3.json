@@ -1,0 +1,127 @@
+[
+  { "id": "cnx-for-example", "type": "connector", "term": "for example", "level": "A2", "topic": "daily", "freq": 5, "es": "por ejemplo", "def": "used to give an example of what you mean", "note": "Por escrito se abrevia e.g. Al hablar es muy común like en su lugar.", "areas": ["conversacion"], "ex": [
+    { "en": "Some words are hard. [For example], 'thorough'.", "es": "Algunas palabras son difíciles. Por ejemplo, 'thorough'." },
+    { "en": "You can save money. Cook at home, [for example].", "es": "Puedes ahorrar. Cocinar en casa, por ejemplo." },
+    { "en": "[For example], my neighbor speaks four languages.", "es": "Por ejemplo, mi vecina habla cuatro idiomas." }
+  ] },
+  { "id": "cnx-for-instance", "type": "connector", "term": "for instance", "level": "B1", "topic": "work", "freq": 3, "es": "por ejemplo; pongamos por caso", "def": "for example; a little more formal", "note": "Igual que for example, se oye más en juntas, clases y textos.", "areas": ["reuniones"], "ex": [
+    { "en": "Some tasks can be automated, [for instance], invoices.", "es": "Algunas tareas se pueden automatizar, por ejemplo, las facturas." },
+    { "en": "[For instance], what would you do with an angry customer?", "es": "Pongamos por caso: ¿qué harías con un cliente enojado?" },
+    { "en": "Small changes help. [For instance], take the stairs.", "es": "Los cambios pequeños ayudan. Por ejemplo, sube por las escaleras." }
+  ] },
+  { "id": "cnx-like", "type": "connector", "term": "like", "level": "A2", "topic": "daily", "freq": 5, "es": "como (por ejemplo); tipo", "def": "such as; used in speech to give examples", "note": "Al hablar reemplaza a such as: fruit like apples. Ojo: también es muletilla (tipo, o sea), que es otro uso.", "areas": ["conversacion"], "tags": ["informal", "tv"], "ex": [
+    { "en": "I love winter sports, [like] skating and skiing.", "es": "Me encantan los deportes de invierno, como patinar y esquiar." },
+    { "en": "Bring something easy, [like] chips or juice.", "es": "Trae algo sencillo, tipo papitas o jugo." },
+    { "en": "Big cities, [like] Toronto, are really expensive.", "es": "Las ciudades grandes, como Toronto, son carísimas." }
+  ] },
+  { "id": "cnx-such-as", "type": "connector", "term": "such as", "level": "B1", "topic": "daily", "freq": 4, "es": "como; tales como; por ejemplo", "def": "used before examples of a group", "note": "Más formal que like. Va con sustantivos: such as eggs and milk.", "areas": ["conversacion", "reuniones"], "ex": [
+    { "en": "Bring ID, [such as] a passport or driver's license.", "es": "Trae una identificación, como pasaporte o licencia de manejo." },
+    { "en": "We use tools [such as] Slack and Jira.", "es": "Usamos herramientas tales como Slack y Jira." },
+    { "en": "Avoid foods [such as] chips and soda.", "es": "Evita alimentos como papitas y refresco." }
+  ] },
+  { "id": "cnx-in-other-words", "type": "connector", "term": "in other words", "level": "B1", "topic": "daily", "freq": 4, "es": "en otras palabras; o sea; es decir", "def": "used to say something again in a simpler way", "note": "Para aclarar o resumir lo que acabas de decir. Al hablar también se dice I mean o basically.", "areas": ["conversacion", "reuniones"], "ex": [
+    { "en": "The position is unpaid. [In other words], it's volunteer work.", "es": "El puesto no tiene sueldo. En otras palabras, es voluntariado." },
+    { "en": "He said 'maybe'. [In other words], no.", "es": "Dijo 'tal vez'. O sea, no." },
+    { "en": "We're over budget. [In other words], we need to cut costs.", "es": "Nos pasamos del presupuesto. Es decir, hay que recortar gastos." }
+  ] },
+  { "id": "cnx-especially", "type": "connector", "term": "especially", "level": "A2", "topic": "daily", "freq": 4, "es": "sobre todo; especialmente; en especial", "def": "more than usual; above all", "note": "Error típico: «specially» en lugar de especially. Va antes de lo que destacas: especially in winter.", "areas": ["conversacion"], "ex": [
+    { "en": "I love Canada, [especially] in the fall.", "es": "Me encanta Canadá, sobre todo en otoño." },
+    { "en": "Be careful, [especially] on icy roads.", "es": "Ten cuidado, especialmente en las calles con hielo." },
+    { "en": "Everyone liked it, [especially] the kids.", "es": "A todos les gustó, en especial a los niños." }
+  ] },
+  { "id": "cnx-in-fact", "type": "connector", "term": "in fact", "level": "B1", "topic": "daily", "freq": 4, "es": "de hecho; en realidad; es más", "def": "used to add something true and stronger, or to correct an idea", "note": "Refuerza (es más: …) o corrige (en realidad: …). Parecido a actually, un poco más enfático.", "areas": ["conversacion"], "ex": [
+    { "en": "I'm not tired. [In fact], I feel great.", "es": "No estoy cansado. De hecho, me siento increíble." },
+    { "en": "It's close. [In fact], it's a five-minute walk.", "es": "Está cerca. Es más, está a cinco minutos caminando." },
+    { "en": "People think it's hard, but [in fact] it's simple.", "es": "La gente cree que es difícil, pero en realidad es sencillo." }
+  ] },
+  { "id": "cnx-after-all", "type": "connector", "term": "after all", "level": "B1", "topic": "daily", "freq": 4, "es": "después de todo; al fin y al cabo; a fin de cuentas", "def": "used to give a reason that should be remembered", "note": "También al final: He came after all = al final sí vino (aunque no lo esperábamos).", "areas": ["conversacion"], "ex": [
+    { "en": "Let him sleep. [After all], he worked all night.", "es": "Déjalo dormir. Después de todo, trabajó toda la noche." },
+    { "en": "Be nice to her. She's new here, [after all].", "es": "Sé amable con ella. Al fin y al cabo, es nueva aquí." },
+    { "en": "It didn't rain [after all].", "es": "Al final no llovió." }
+  ] },
+  { "id": "cnx-at-least", "type": "connector", "term": "at least", "level": "A2", "topic": "daily", "freq": 5, "es": "por lo menos; al menos; cuando menos", "def": "used to show something good in a bad situation, or a minimum", "note": "Dos usos: lo positivo (At least nobody got hurt) y el mínimo (at least two hours).", "areas": ["conversacion"], "tags": ["tv"], "ex": [
+    { "en": "We lost, but [at least] we had fun.", "es": "Perdimos, pero por lo menos nos divertimos." },
+    { "en": "It takes [at least] an hour to get there.", "es": "Se hace al menos una hora para llegar." },
+    { "en": "[At least] call me if you're going to be late.", "es": "Cuando menos llámame si vas a llegar tarde." }
+  ] },
+  { "id": "cnx-honestly", "type": "connector", "term": "honestly", "level": "A2", "topic": "daily", "freq": 4, "es": "la verdad; honestamente; sinceramente", "def": "used to say what you really think", "note": "Suaviza una opinión sincera. También muestra fastidio: Honestly! (¡Ay, de verdad!).", "areas": ["conversacion"], "tags": ["tv"], "ex": [
+    { "en": "[Honestly], I don't like this restaurant.", "es": "La verdad, no me gusta este restaurante." },
+    { "en": "I [honestly] don't know what to do.", "es": "Sinceramente no sé qué hacer." },
+    { "en": "[Honestly], it's the best pizza in town.", "es": "Honestamente, es la mejor pizza de la ciudad." }
+  ] },
+  { "id": "cnx-obviously", "type": "connector", "term": "obviously", "level": "B1", "topic": "daily", "freq": 4, "es": "obviamente; claro; evidentemente", "def": "used when something is easy to see or understand", "note": "Cuidado con el tono: puede sonar a «es obvio, ¿no?». Úsalo con suavidad.", "areas": ["conversacion"], "tags": ["tv"], "ex": [
+    { "en": "[Obviously], we'll pay you back.", "es": "Obviamente te vamos a pagar." },
+    { "en": "He was [obviously] nervous.", "es": "Evidentemente estaba nervioso." },
+    { "en": "I can't go, [obviously], because I'm working.", "es": "No puedo ir, claro, porque estoy trabajando." }
+  ] },
+  { "id": "cnx-the-thing-is", "type": "connector", "term": "the thing is", "level": "B1", "topic": "daily", "freq": 4, "es": "el asunto es que; lo que pasa es que; el detalle es que", "def": "used to introduce the main problem or explanation", "note": "Muy natural para explicar un problema sin sonar brusco: I'd love to. The thing is, I'm broke.", "areas": ["conversacion"], "tags": ["tv"], "ex": [
+    { "en": "I'd love to come. [The thing is], I have to work.", "es": "Me encantaría ir. Lo que pasa es que tengo que trabajar." },
+    { "en": "[The thing is], nobody told me about the change.", "es": "El asunto es que nadie me avisó del cambio." },
+    { "en": "It's a nice car. [The thing is], it uses a lot of gas.", "es": "Es buen carro. El detalle es que gasta mucha gasolina." }
+  ] },
+  { "id": "cnx-in-short", "type": "connector", "term": "in short", "level": "B2", "topic": "daily", "freq": 3, "es": "en resumen; en pocas palabras; en síntesis", "def": "used to give a short summary", "note": "Neutro, sirve al hablar y al escribir. Más casual: long story short.", "areas": ["conversacion", "reuniones"], "ex": [
+    { "en": "[In short], the trip was a disaster.", "es": "En resumen, el viaje fue un desastre." },
+    { "en": "[In short], we need more people and more time.", "es": "En pocas palabras, necesitamos más gente y más tiempo." },
+    { "en": "It's cheap, fast, and easy. [In short], it's perfect.", "es": "Es barato, rápido y fácil. En síntesis, es perfecto." }
+  ] },
+  { "id": "cnx-overall", "type": "connector", "term": "overall", "level": "B1", "topic": "daily", "freq": 4, "es": "en general; en conjunto; a grandes rasgos", "def": "considering everything", "note": "Para dar una opinión final después de los detalles: Overall, it was a good year.", "areas": ["conversacion", "reuniones"], "ex": [
+    { "en": "The hotel was old, but [overall] we liked it.", "es": "El hotel era viejo, pero en general nos gustó." },
+    { "en": "[Overall], the project went well.", "es": "En conjunto, el proyecto salió bien." },
+    { "en": "[Overall], I'm happy with my decision.", "es": "A grandes rasgos, estoy contento con mi decisión." }
+  ] },
+  { "id": "cnx-all-in-all", "type": "connector", "term": "all in all", "level": "B2", "topic": "daily", "freq": 3, "es": "en general; con todo; a fin de cuentas", "def": "considering everything; used to sum up", "note": "Resume con tono positivo o equilibrado, como overall pero más conversacional.", "areas": ["conversacion"], "ex": [
+    { "en": "[All in all], it was a great weekend.", "es": "En general, fue un gran fin de semana." },
+    { "en": "We had some problems, but [all in all] it went fine.", "es": "Tuvimos algunos problemas, pero con todo salió bien." },
+    { "en": "[All in all], moving here was the right choice.", "es": "A fin de cuentas, mudarnos aquí fue la decisión correcta." }
+  ] },
+  { "id": "cnx-speaking-of", "type": "connector", "term": "speaking of", "level": "B1", "topic": "daily", "freq": 4, "es": "hablando de; ya que hablamos de", "def": "used to connect a new topic to something just mentioned", "note": "Muy común para cambiar de tema con naturalidad: Speaking of food, are you hungry?", "areas": ["conversacion"], "tags": ["tv"], "ex": [
+    { "en": "[Speaking of] coffee, want to grab one?", "es": "Hablando de café, ¿vamos por uno?" },
+    { "en": "[Speaking of] Sarah, have you seen her new place?", "es": "Ya que hablamos de Sarah, ¿ya viste su nueva casa?" },
+    { "en": "[Speaking of] weekends, what are your plans?", "es": "Hablando de fines de semana, ¿qué planes tienes?" }
+  ] },
+  { "id": "cnx-well", "type": "connector", "term": "well", "level": "A1", "topic": "daily", "freq": 5, "es": "bueno; pues; este…", "def": "used to start an answer, pause, or change direction", "note": "Ganar tiempo o suavizar: Well, it's complicated. Muy natural al empezar una respuesta.", "areas": ["conversacion"], "tags": ["tv"], "ex": [
+    { "en": "\"Do you like it?\" \"[Well], it's not bad.\"", "es": "—¿Te gusta? —Bueno, no está mal." },
+    { "en": "[Well], I think we should go home.", "es": "Pues creo que deberíamos irnos a casa." },
+    { "en": "[Well], that's a good question.", "es": "Este… esa es buena pregunta." }
+  ] },
+  { "id": "cnx-right", "type": "connector", "term": "right", "level": "A2", "topic": "daily", "freq": 5, "es": "¿verdad?; ¿no?; bueno", "def": "used to check that someone agrees, or to start a new part", "note": "Al final pide confirmación (You're coming, right?). Al inicio organiza: Right, let's start.", "areas": ["conversacion"], "tags": ["tv"], "ex": [
+    { "en": "You're coming to the party, [right]?", "es": "Vienes a la fiesta, ¿verdad?" },
+    { "en": "[Right], let's get started.", "es": "Bueno, empecemos." },
+    { "en": "It closes at nine, [right]?", "es": "Cierra a las nueve, ¿no?" }
+  ] },
+  { "id": "cnx-hopefully", "type": "connector", "term": "hopefully", "level": "B1", "topic": "daily", "freq": 4, "es": "ojalá; con suerte; espero que", "def": "used to say what you hope will happen", "note": "No es «esperanzadamente»: Hopefully it won't rain = ojalá no llueva.", "areas": ["conversacion"], "ex": [
+    { "en": "[Hopefully], the snow stops by tomorrow.", "es": "Ojalá deje de nevar para mañana." },
+    { "en": "I'll [hopefully] get my results next week.", "es": "Con suerte me dan mis resultados la próxima semana." },
+    { "en": "[Hopefully] we'll see you soon.", "es": "Espero que nos veamos pronto." }
+  ] },
+  { "id": "cnx-luckily", "type": "connector", "term": "luckily", "level": "A2", "topic": "daily", "freq": 3, "es": "por suerte; afortunadamente; menos mal", "def": "used to say that something good happened by chance", "note": "Va al inicio con coma. Más fuerte: fortunately.", "areas": ["conversacion"], "ex": [
+    { "en": "I lost my wallet, but [luckily] someone found it.", "es": "Perdí mi cartera, pero por suerte alguien la encontró." },
+    { "en": "[Luckily], the store was still open.", "es": "Afortunadamente, la tienda seguía abierta." },
+    { "en": "[Luckily], nobody got hurt.", "es": "Menos mal que nadie salió lastimado." }
+  ] },
+  { "id": "cnx-unfortunately", "type": "connector", "term": "unfortunately", "level": "A2", "topic": "daily", "freq": 4, "es": "desafortunadamente; por desgracia; lamentablemente", "def": "used to say that something is bad or disappointing", "note": "Muy usado para dar malas noticias con cortesía, sobre todo en correos.", "areas": ["conversacion", "reuniones"], "ex": [
+    { "en": "[Unfortunately], the position has been filled.", "es": "Lamentablemente, el puesto ya fue ocupado." },
+    { "en": "I'd love to help, but [unfortunately] I'm busy.", "es": "Me encantaría ayudar, pero por desgracia estoy ocupado." },
+    { "en": "[Unfortunately], it rained the whole trip.", "es": "Desafortunadamente, llovió todo el viaje." }
+  ] },
+  { "id": "cnx-as-i-was-saying", "type": "connector", "term": "as I was saying", "level": "B1", "topic": "daily", "freq": 3, "es": "como te decía; como iba diciendo", "def": "used to go back to what you were talking about", "note": "Para retomar después de una interrupción. En juntas: Sorry, as I was saying…", "areas": ["conversacion", "reuniones"], "ex": [
+    { "en": "[As I was saying], the rent includes heat.", "es": "Como te decía, la renta incluye la calefacción." },
+    { "en": "Sorry about that. [As I was saying], we need a decision.", "es": "Perdón por eso. Como iba diciendo, necesitamos una decisión." },
+    { "en": "Anyway, [as I was saying], the trip was amazing.", "es": "En fin, como te decía, el viaje estuvo increíble." }
+  ] },
+  { "id": "cnx-similarly", "type": "connector", "term": "similarly", "level": "B2", "topic": "work", "freq": 2, "es": "de igual forma; del mismo modo; igualmente", "def": "in a similar way; used to compare", "note": "Neutro o formal; en conversación se dice in the same way o just like.", "areas": ["reuniones", "analisis"], "tags": ["formal"], "ex": [
+    { "en": "Prices rose in Toronto. [Similarly], Vancouver saw an increase.", "es": "Los precios subieron en Toronto. De igual forma, Vancouver tuvo un aumento." },
+    { "en": "Kids need sleep. [Similarly], adults need rest.", "es": "Los niños necesitan dormir. Del mismo modo, los adultos necesitan descansar." },
+    { "en": "[Similarly], the second team finished early.", "es": "Igualmente, el segundo equipo terminó temprano." }
+  ] },
+  { "id": "cnx-just-like", "type": "connector", "term": "just like", "level": "A2", "topic": "daily", "freq": 4, "es": "igual que; tal como; idéntico a", "def": "exactly the same as", "note": "Para comparar: You look just like your mom. Al inicio: Just like last year, …", "areas": ["conversacion"], "ex": [
+    { "en": "You sound [just like] your brother.", "es": "Hablas igual que tu hermano." },
+    { "en": "[Just like] last year, the lake froze in December.", "es": "Tal como el año pasado, el lago se congeló en diciembre." },
+    { "en": "It tastes [just like] my grandma's soup.", "es": "Sabe idéntico a la sopa de mi abuela." }
+  ] },
+  { "id": "cnx-compared-to", "type": "connector", "term": "compared to", "level": "B1", "topic": "daily", "freq": 4, "es": "comparado con; en comparación con; a comparación de", "def": "used when you look at how two things are different", "note": "También compared with. Va con sustantivo: compared to Mexico.", "areas": ["conversacion"], "ex": [
+    { "en": "[Compared to] Toronto, Ottawa feels quiet.", "es": "Comparado con Toronto, Ottawa se siente tranquila." },
+    { "en": "Rent is cheaper here [compared to] Vancouver.", "es": "La renta aquí es más barata en comparación con Vancouver." },
+    { "en": "[Compared to] last winter, this one is mild.", "es": "A comparación del invierno pasado, este está templado." }
+  ] }
+]

@@ -69,9 +69,10 @@ export function Armario(props: { mode: "armario" | "tienda"; tab: Tab; owned: st
       </div>
       {tab === "armario" && <Wardrobe look={look} setLook={setLook} owned={owned} addOwned={addOwned} gems={w.gems} progress={props.progress} background={props.appearance.background} />}
       {tab === "temas" && (
+        // Ordenado por cuánto se usa: fondos y temáticas arriba; color, modo y temporadas (casi nunca) al final.
         <div className="flex flex-col gap-8">
-          <AppStyle accent={look.accent} mode={props.style.mode} season={{ prefs: props.style.season, current: props.style.currentSeason }} />
           <Appearance owned={owned} addOwned={addOwned} gems={w.gems} {...props.appearance} />
+          <AppStyle accent={look.accent} mode={props.style.mode} season={{ prefs: props.style.season, current: props.style.currentSeason }} />
         </div>
       )}
       {tab === "mascotas" && (
@@ -167,9 +168,10 @@ function Wardrobe({ look, setLook, owned, addOwned, gems, progress, background }
   }
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,21rem)_1fr]">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,21rem)_1fr]">
       {/* Tu mascota con lo que estás probando. En móvil se queda fija arriba (compacta) para ver cada cambio al recorrer la ropa;
           lo que lleva puesto se ve en ella y se marca en la cuadrícula, así que no hace falta una lista aparte. */}
+      <div className="wardrobe-dock">
       <section className="wardrobe-stage hero-card" aria-label={`${look.name} con el conjunto que estás probando`}>
         <div ref={stage} className={`wardrobe-pet relative ${background ? "overflow-hidden rounded-[var(--r-lg)] bg-cover bg-center" : ""}`} style={background ? { backgroundImage: `url(${bgImage(background, "square")})` } : undefined}>
           {party > 0 && <Burst key={party} kind="stars" count={18} spread={120} size={18} />}
@@ -205,6 +207,7 @@ function Wardrobe({ look, setLook, owned, addOwned, gems, progress, background }
           </div>
         </div>
       </section>
+      </div>
 
       <section className="flex min-w-0 flex-col gap-4">
         <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filtrar por zona">
@@ -219,7 +222,7 @@ function Wardrobe({ look, setLook, owned, addOwned, gems, progress, background }
             {msg.text}
           </p>
         )}
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 2xl:grid-cols-4">
+        <ul className="item-grid">
           {list.map((p) => {
             const have = ownsPiece(p.id, owned);
             const on = trial.includes(p.id);
@@ -228,16 +231,16 @@ function Wardrobe({ look, setLook, owned, addOwned, gems, progress, background }
               <li key={p.id} className={`item-card ${TIER_CLS[p.tier]} ${on ? "is-on" : ""}`}>
                 <button type="button" className="item-try" onClick={() => toggle(p)} aria-pressed={on} aria-label={`${on ? "Quitar" : "Probar"} ${p.name}`}>
                   {/* eslint-disable-next-line @next/next/no-img-element -- miniatura local */}
-                  <img src={`/armario/items/${p.id}.webp`} alt="" className="h-20 w-20 object-contain" loading="lazy" />
+                  <img src={`/armario/items/${p.id}.webp`} alt="" className="item-img object-contain" loading="lazy" />
                   {on && (
                     <span className="item-worn" aria-hidden>
                       <Check size={13} strokeWidth={3.5} /> Puesta
                     </span>
                   )}
                 </button>
-                <p className="line-clamp-2 min-h-[2.5rem] text-center text-sm font-black leading-tight">{p.name}</p>
-                <div className="flex items-center justify-center gap-1.5 text-xs font-bold text-muted">
-                  <TierChip tier={p.tier} /> {SLOT_LABEL[p.slot]}
+                <p className="item-name">{p.name}</p>
+                <div className="flex justify-center">
+                  <TierChip tier={p.tier} />
                 </div>
                 {have ? (
                   on ? (

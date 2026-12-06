@@ -68,39 +68,43 @@ export function LibraryGrid({ items, collections, inCollection }: { items: GridI
         )}
       </div>
 
-      <ul className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4">
+      {/* Filas compactas en una sola tarjeta: la palabra manda, la traducción la acompaña y el tipo y nivel van en gris. */}
+      <ul className="row-list row-cols">
         {items.map((i) => {
           const on = sel.has(i.id);
           const st = STATUS[i.status];
           const body = (
             <>
-              <span className="flex items-center gap-1.5">
-                {picking && (
-                  <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-lg border-2 ${on ? "border-brand bg-brand text-white" : "border-line bg-surface"}`} aria-hidden>
-                    {on && <Check size={15} strokeWidth={3.5} />}
-                  </span>
-                )}
-                {i.chips.map((c) => (
-                  <span key={c} className={`chip ${i.tone === "bad" && c === i.chips[i.chips.length - 1] ? "bg-bad-soft text-bad" : ""}`}>
-                    {c}
-                  </span>
-                ))}
-                {i.status !== "new" && <span className={`chip ml-auto ${st.cls}`}>{st.label}</span>}
+              {picking && (
+                <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-lg border-2 ${on ? "border-brand bg-brand text-white" : "border-line bg-surface"}`} aria-hidden>
+                  {on && <Check size={15} strokeWidth={3.5} />}
+                </span>
+              )}
+              <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                <span className="text-base font-black leading-snug" lang="en">
+                  {i.term}
+                </span>
+                <span className="line-clamp-2 text-sm text-muted">{i.es}</span>
+                <span className="flex flex-wrap gap-x-1.5 text-xs font-bold text-muted">
+                  {i.chips.map((c, k) => (
+                    <span key={c} className={i.tone === "bad" && k === i.chips.length - 1 ? "text-bad" : ""}>
+                      {k > 0 && "· "}
+                      {c}
+                    </span>
+                  ))}
+                </span>
               </span>
-              <span className="text-lg font-black leading-snug" lang="en">
-                {i.term}
-              </span>
-              <span className="text-sm text-muted">{i.es}</span>
+              {i.status !== "new" && <span className={`chip shrink-0 self-start ${st.cls}`}>{st.label}</span>}
             </>
           );
           return (
             <li key={i.id}>
               {picking ? (
-                <button type="button" role="checkbox" aria-checked={on} onClick={() => toggle(i.id)} className={`module flex h-full w-full flex-col gap-1.5 p-3.5 text-left ${on ? "!border-brand bg-brand-soft/40" : ""}`}>
+                <button type="button" role="checkbox" aria-checked={on} onClick={() => toggle(i.id)} className={`row ${on ? "is-on" : ""}`}>
                   {body}
                 </button>
               ) : (
-                <Link href={`/biblioteca/${i.id}`} className="module flex h-full flex-col gap-1.5 p-3.5">
+                <Link href={`/biblioteca/${i.id}`} className="row">
                   {body}
                 </Link>
               )}

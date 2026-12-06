@@ -87,6 +87,8 @@ export function TypeChip({ type }: { type: string }) {
     vocab: ["Vocabulario", "bg-surface-2 text-muted"],
     phrase: ["Frase", "bg-surface-2 text-text"],
     contraction: ["Habla real", "bg-accent-soft text-accent"],
+    connector: ["Conector", "bg-brand-soft text-brand-ink"],
+    custom: ["Mi tarjeta", "bg-fire-soft text-fire"],
   };
   const [label, cls] = map[type] ?? [type, ""];
   return <span className={`chip ${cls}`}>{label}</span>;

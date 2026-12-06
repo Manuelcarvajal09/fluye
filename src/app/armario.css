@@ -90,17 +90,24 @@
 .wardrobe-side { display: flex; width: 100%; flex-direction: column; align-items: center; gap: 0.5rem; text-align: center; }
 .wardrobe-state { color: var(--muted); }
 .wardrobe-pet { padding: 1rem 1.5rem 0; }
-@media (min-width: 64rem) { .wardrobe-stage { position: sticky; top: 1.5rem; align-self: start; } }
+@media (min-width: 64rem) { .wardrobe-dock { position: sticky; top: 1.5rem; align-self: start; } }
+/* Móvil: la tarjeta se queda fija debajo de la barra de arriba, con aire: una franja del color del fondo la separa
+   del techo y un degradado abajo deja que la ropa se esconda suave al pasar por debajo. */
 @media (max-width: 63.98rem) {
+  .wardrobe-dock {
+    position: sticky; top: calc(max(env(safe-area-inset-top), 0.6rem) + 3.55rem); z-index: 20;
+    margin: -1rem -1rem -0.25rem; padding: 1rem 1rem 1rem;
+    background: linear-gradient(to bottom, var(--bg) calc(100% - 1rem), color-mix(in srgb, var(--bg) 0%, transparent));
+  }
   .wardrobe-stage {
-    position: sticky; top: calc(max(env(safe-area-inset-top), 0.6rem) + 3.25rem); z-index: 20;
-    flex-direction: row; align-items: center; gap: 0.9rem; padding: 0.6rem 0.9rem;
-    box-shadow: 0 10px 24px -14px rgb(20 30 50 / 0.35);
+    flex-direction: row; align-items: center; gap: 0.9rem; padding: 0.7rem 0.9rem;
+    box-shadow: 0 12px 26px -16px rgb(20 30 50 / 0.4);
   }
   .wardrobe-pet { flex-shrink: 0; width: 7.1rem; height: 7.1rem; padding: 0; border-radius: 1rem; }
   .wardrobe-scale { display: block; width: 190px; height: 190px; transform: scale(0.6); transform-origin: top left; }
   .wardrobe-side { align-items: stretch; text-align: left; gap: 0.35rem; min-width: 0; }
 }
+@media (min-width: 40rem) and (max-width: 63.98rem) { .wardrobe-dock { margin-inline: -1.5rem; padding-inline: 1.5rem; } }
 /* Prenda puesta: sello «Puesta» con palomita y botón para quitarla. */
 .item-worn {
   position: absolute; left: 0.4rem; top: 0.4rem; display: inline-flex; align-items: center; gap: 0.2rem;
@@ -155,3 +162,46 @@
 }
 :root[data-motion="reduced"] .item-card .item-try::before, :root[data-motion="reduced"] .item-card .item-stage::before,
 :root[data-motion="reduced"] .item-card .item-try::after, :root[data-motion="reduced"] .item-card .item-stage::after { animation: none; }
+
+/* ── Pestaña Estilo: filas que se deslizan de lado en móvil (se ve que hay más porque la última tarjeta asoma) y cuadrícula en pantallas anchas. ── */
+.style-rail {
+  display: grid; grid-auto-flow: column; grid-auto-columns: var(--rail-w, 9rem); gap: 0.75rem;
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 1rem;
+  margin-inline: -1rem; padding: 0.3rem 1rem 0.6rem; scrollbar-width: none;
+}
+.style-rail::-webkit-scrollbar { display: none; }
+.style-rail > li { scroll-snap-align: start; }
+@media (min-width: 40rem) {
+  .style-rail { grid-auto-flow: row; grid-template-columns: repeat(auto-fill, minmax(var(--rail-min, 10rem), 1fr)); overflow: visible; margin-inline: 0; padding: 0.3rem 0 0; }
+}
+/* Color principal: una sola fila de círculos con su nombre debajo. */
+.accent-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.35rem; }
+@media (min-width: 40rem) { .accent-row { display: flex; gap: 1rem; } }
+.accent-pick { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; min-width: 0; padding: 0.2rem 0; font-size: 0.72rem; font-weight: 800; color: var(--muted); transition: transform 140ms var(--ease-out); }
+.accent-pick:active { transform: scale(0.95); }
+.accent-pick .style-dot { width: 2.6rem; height: 2.6rem; outline: 3px solid transparent; outline-offset: 2px; transition: outline-color 160ms var(--ease-out); }
+.accent-pick.is-on { color: var(--ink); }
+.accent-pick.is-on .style-dot { outline-color: var(--accent); }
+.accent-pick:focus-visible { outline: none; }
+.accent-pick:focus-visible .style-dot { outline-color: var(--brand); }
+/* Desplegable de lo que casi nunca se toca (temporadas). */
+.style-more > summary { display: flex; align-items: center; gap: 0.75rem; padding: 0.9rem 1rem; cursor: pointer; list-style: none; border-radius: inherit; }
+.style-more > summary::-webkit-details-marker { display: none; }
+.style-more > summary:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+.style-more-chev { flex-shrink: 0; color: var(--muted); transition: transform 200ms var(--ease-out); }
+.style-more[open] .style-more-chev { transform: rotate(180deg); }
+
+/* ── Cuadrícula de ropa: 3 por fila en móvil, tarjetas más chicas (la prenda es lo que importa; la parte del cuerpo ya la dicen los filtros). ── */
+.item-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
+@media (min-width: 40rem) { .item-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; } }
+@media (min-width: 64rem) { .item-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 96rem) { .item-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.item-grid .item-card { gap: 0.35rem; padding: 0.45rem 0.45rem 0.55rem; border-radius: 1.1rem; }
+.item-grid .item-try { height: 4.6rem; border-radius: 0.8rem; }
+.item-img { width: 3.6rem; height: 3.6rem; }
+.item-name { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.1rem; text-align: center; font-size: 0.8rem; font-weight: 900; line-height: 1.05rem; }
+.item-grid .item-worn { left: 0.25rem; top: 0.25rem; padding: 0.1rem 0.4rem 0.1rem 0.25rem; font-size: 0.62rem; }
+.item-grid .item-off { min-height: 2rem; font-size: 0.72rem; }
+.item-grid .btn { height: 2.1rem; min-height: 2.1rem; font-size: 0.8rem; padding-inline: 0.4rem; }
+.item-grid .tier-chip { font-size: 0.6rem; }
+@media (min-width: 40rem) { .item-grid .item-try { height: 5.5rem; } .item-img { width: 4.5rem; height: 4.5rem; } }

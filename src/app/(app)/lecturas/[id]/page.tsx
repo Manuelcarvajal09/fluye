@@ -9,6 +9,7 @@ import { clubReading, getReading } from "@/lib/readings";
 import { getReadingCover } from "@/lib/reading-covers";
 import { leagueWeek } from "@/lib/league-rules";
 import { Reader } from "@/components/reading/Reader";
+import { AudioButton } from "@/components/ui";
 import { ReadingQuiz } from "@/components/reading/ReadingClient";
 
 export async function generateMetadata({ params }: PageProps<"/lecturas/[id]">) {
@@ -38,13 +39,14 @@ export default async function ReadingPage({ params }: PageProps<"/lecturas/[id]"
         <p className="text-muted">{r.intro_es}</p>
       </header>
       {cover && <Image src={cover.src} alt={cover.alt} width={1200} height={750} loading="eager" unoptimized className="h-auto w-full rounded-[var(--r-lg)]" />}
-      <Reader paragraphs={r.paragraphs} glossary={r.glossary} />
+      <Reader paragraphs={r.paragraphs} glossary={r.glossary} audio />
       <details className="module p-4">
         <summary className="cursor-pointer font-black">Glosario ({r.glossary.length})</summary>
         <dl className="mt-3 grid gap-2 sm:grid-cols-2">
           {r.glossary.map((g) => (
             <div key={g.term} className="rounded-[var(--r-md)] bg-surface-2 p-2">
-              <dt className="font-black" lang="en">
+              <dt className="flex items-center gap-1.5 font-black" lang="en">
+                <AudioButton text={g.term} size="sm" label={`Escuchar «${g.term}»`} />
                 {g.term}
               </dt>
               <dd className="text-sm">{g.es}</dd>

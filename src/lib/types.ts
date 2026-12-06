@@ -1,6 +1,6 @@
 // Tipos compartidos entre servidor y cliente (sin datos).
 
-export type ItemType = "phrasal" | "collocation" | "idiom" | "vocab" | "phrase" | "contraction";
+export type ItemType = "phrasal" | "collocation" | "idiom" | "vocab" | "phrase" | "contraction" | "connector" | "custom";
 export type Level = "A1" | "A2" | "B1" | "B2" | "C1" | "C2";
 export const LEVELS: Level[] = ["A1", "A2", "B1", "B2", "C1", "C2"];
 export type Mode = "recog" | "prod" | "listen" | "speak";
@@ -92,6 +92,8 @@ export const TYPE_LABEL: Record<ItemType, string> = {
   vocab: "Vocabulario",
   phrase: "Frase útil",
   contraction: "Contracción / habla real",
+  connector: "Conector",
+  custom: "Mi tarjeta",
 };
 
 export interface Roleplay {

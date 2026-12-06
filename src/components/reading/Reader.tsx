@@ -1,7 +1,10 @@
 "use client";
-import { Fragment, useMemo, useState, type MouseEvent } from "react";
+import { Fragment, useEffect, useMemo, useState, type MouseEvent } from "react";
 import { createPortal } from "react-dom";
-import { X } from "lucide-react";
+import { Pause, Play, Volume2, X } from "lucide-react";
+import { AudioButton } from "../ui";
+import { sentences } from "@/lib/audio/key";
+import { speakSequence, stopSpeaking } from "@/lib/audio/tts";
 
 export type Gloss = { term: string; es: string; def?: string; note?: string };
 type Pop = { term: string; es: string | null; def?: string; note?: string; loading?: boolean };
@@ -12,8 +15,21 @@ const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
  * Lector con ayuda: las palabras del glosario van resaltadas (botones accesibles) y cualquier otra palabra se puede
  * tocar para ver su traducción con el diccionario de la app (sin servicios externos).
  */
-export function Reader({ paragraphs, glossary = [] }: { paragraphs: string[]; glossary?: Gloss[] }) {
+export function Reader({ paragraphs, glossary = [], audio = false }: { paragraphs: string[]; glossary?: Gloss[]; audio?: boolean }) {
   const [pop, setPop] = useState<Pop | null>(null);
+  // Narración HD (solo lecturas curadas, con clips pre-generados): párrafo que suena, o null.
+  const [playing, setPlaying] = useState<number | null>(null);
+  useEffect(() => () => stopSpeaking(), []);
+  function listen(from: number, all: boolean) {
+    if (playing !== null) {
+      stopSpeaking();
+      setPlaying(null);
+      if (playing === from && !all) return;
+    }
+    const lines = (all ? paragraphs.slice(from) : [paragraphs[from]]).flatMap((p, k) => sentences(p).map((text) => ({ text, p: from + k })));
+    setPlaying(from);
+    void speakSequence(lines, { gap: 250, onLine: (i) => setPlaying(i === null ? null : lines[i].p) });
+  }
   const re = useMemo(() => (glossary.length ? new RegExp(`\\b(${[...glossary].sort((a, b) => b.term.length - a.term.length).map((g) => esc(g.term)).join("|")})\\b`, "gi") : null), [glossary]);
   const byTerm = useMemo(() => new Map(glossary.map((g) => [g.term.toLowerCase(), g])), [glossary]);
 
@@ -41,12 +57,30 @@ export function Reader({ paragraphs, glossary = [] }: { paragraphs: string[]; gl
 
   return (
     <div className="relative">
+      {audio && (
+        <button type="button" className="btn btn-ghost mb-4 h-11 min-h-11" onClick={() => listen(0, true)} aria-pressed={playing !== null}>
+          {playing !== null ? <Pause size={18} aria-hidden /> : <Volume2 size={18} aria-hidden />} {playing !== null ? "Detener" : "Escuchar la lectura"}
+        </button>
+      )}
       <div lang="en" className="flex flex-col gap-4 text-[1.05rem] leading-relaxed" onClick={onText}>
         {paragraphs.map((p, pi) => {
-          if (!re) return <p key={pi}>{words(p, `p${pi}`)}</p>;
+          const play = audio && (
+            <button type="button" onClick={(e) => (e.stopPropagation(), listen(pi, false))} className="mr-1.5 inline-grid h-8 w-8 translate-y-[-1px] place-items-center rounded-full bg-brand-soft align-middle text-brand-ink" aria-label={playing === pi ? "Detener" : `Escuchar el párrafo ${pi + 1}`}>
+              {playing === pi ? <Pause size={14} aria-hidden /> : <Play size={14} aria-hidden />}
+            </button>
+          );
+          const on = playing === pi ? "rounded-[var(--r-md)] bg-accent-soft/60 transition-colors" : "transition-colors";
+          if (!re)
+            return (
+              <p key={pi} className={on}>
+                {play}
+                {words(p, `p${pi}`)}
+              </p>
+            );
           const parts = p.split(re);
           return (
-            <p key={pi}>
+            <p key={pi} className={on}>
+              {play}
               {parts.map((part, i) => {
                 const g = byTerm.get(part.toLowerCase());
                 return g ? (
@@ -68,7 +102,8 @@ export function Reader({ paragraphs, glossary = [] }: { paragraphs: string[]; gl
           <button type="button" onClick={() => setPop(null)} className="absolute right-2 top-2 grid h-9 w-9 place-items-center rounded-full bg-surface-2" aria-label="Cerrar">
             <X size={16} aria-hidden />
           </button>
-          <p className="pr-10 text-lg font-black" lang="en">
+          <p className="flex items-center gap-2 pr-10 text-lg font-black" lang="en">
+            {audio && glossary.some((g) => g.term === pop.term) && <AudioButton text={pop.term} size="sm" label={`Escuchar «${pop.term}»`} />}
             {pop.term}
           </p>
           {pop.loading ? <p className="text-sm text-muted">Buscando…</p> : pop.es ? <p className="font-bold">{pop.es}</p> : <p className="text-sm text-muted">No está en el diccionario de la app.</p>}

@@ -3,6 +3,7 @@ import { allowsNewItem, lessonMin } from "./levels";
 import { and, asc, eq, lte, max } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { ITEMS, LESSONS, getItem, getTrack, levelIndex } from "./content";
+import { CONNECTOR_ORDER, allowsNewConnector, connectorSlots, connectorsForLevel } from "./connectors";
 import { localDay } from "./game";
 import { settingsOf, type Profile } from "./user";
 import { goalOf } from "./realtalk";
@@ -235,9 +236,21 @@ export async function buildSession(profile: Profile, minutes: number, opts: { tr
     const pool = ITEMS.filter((i) => !knownIds.has(i.id) && !declared.has(i.id) && !fresh.includes(i) && inLevel(i) && (st.explicit === true || (!i.explicit && i.register !== "vulgar" && i.register !== "offensive"))).sort(
       (a, b) => near(a) - near(b) || score(b) - score(a) || a.id.localeCompare(b.id),
     );
+    const target = fresh.length + newCount; // lo de la lección ya cuenta; solo se añaden las que faltan
+    // De A2 a C1 cada sesión trae 1–2 conectores nuevos (however, on top of that, in fact…), en orden de frecuencia
+    // y alternando funciones: son las palabras que hacen que se te entienda y que entiendas a los demás.
+    if (connectorsForLevel(userLevel)) {
+      let slots = Math.min(connectorSlots(newCount), target - fresh.length);
+      for (const id of CONNECTOR_ORDER) {
+        if (slots <= 0) break;
+        const it = getItem(id);
+        if (!it || knownIds.has(id) || declared.has(id) || fresh.includes(it) || !allowsNewConnector(userLevel, levelIndex(it.level))) continue;
+        fresh.push(it);
+        slots--;
+      }
+    }
     // Mezcla tipos para que una sesión no sea solo phrasal verbs.
     const seenTypes = new Map<string, number>();
-    const target = fresh.length + newCount; // lo de la lección ya cuenta; solo se añaden las que faltan
     for (const it of pool) {
       if (fresh.length >= target) break;
       const n = seenTypes.get(it.type) ?? 0;

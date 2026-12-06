@@ -9,7 +9,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const itemsDir = join(root, "content", "items");
 const lessonsDir = join(root, "content", "lessons");
 
-const TYPES = { phrasal: "pv-", collocation: "col-", idiom: "idi-", vocab: "voc-", phrase: "phr-", contraction: "con-" };
+const TYPES = { phrasal: "pv-", collocation: "col-", idiom: "idi-", vocab: "voc-", phrase: "phr-", contraction: "con-", connector: "cnx-" };
 const AREAS = ["conversacion","hogar","relaciones","restaurantes","compras","salud","noticias","vivienda","bancos","transporte","viajes","emergencias","canada","series","entrevistas","reuniones","analisis","automatizacion","software","devops","crm","datos","soporte","proyectos","ciencia","biologia"];
 const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
 const TOPICS = ["daily", "work", "tech", "travel", "canada", "interview", "social", "informal", "money", "health", "feelings", "study", "home", "food"];

@@ -362,16 +362,16 @@ export default async function Progress({ searchParams }: PageProps<"/progreso">)
             {unlockedCount(ach)} de {ACHIEVEMENTS.length}
           </p>
         </div>
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 3xl:grid-cols-4">
+        <ul className="row-list row-cols !rounded-[var(--r-md)] !shadow-none">
           {ACHIEVEMENTS.map((a) => {
             const v = a.value(ach);
             const ok = v >= a.goal;
             const Icon = ICONS[a.icon];
             return (
-              <li key={a.id} className={`relative flex items-center gap-3 overflow-hidden rounded-[var(--r-md)] border p-3 ${ok ? "border-fire/40 bg-fire-soft" : "border-line bg-surface"}`}>
+              <li key={a.id} className={`relative flex items-center gap-3 overflow-hidden px-3 py-2.5 ${ok ? "bg-fire-soft" : ""}`}>
                 {ok && <span aria-hidden className="shimmer pointer-events-none absolute inset-0" />}
-                <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-2xl ${ok ? "bg-fire text-white" : "bg-surface-2 text-muted"}`}>
-                  <Icon size={22} aria-hidden />
+                <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl ${ok ? "bg-fire text-white" : "bg-surface-2 text-muted"}`}>
+                  <Icon size={19} aria-hidden />
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="font-black">{a.title}</p>

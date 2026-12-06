@@ -79,3 +79,18 @@ write("tenses.json", readdirSync(c("grammar")).filter((f) => f.endsWith(".json")
 const missingTv = tvList.filter((id) => !items.some((i) => i.id === id));
 if (missingTv.length) console.warn(`aviso: ${missingTv.length} ids de tv-phrasal.json no existen: ${missingTv.slice(0, 5).join(", ")}`);
 console.log(`contenido: ${items.length} ítems (${items.filter((i) => i.tags.includes("tv")).length} de series) empaquetados`);
+
+// Conectores: grupos por función que apuntan a ítems (una tarjeta por conector). Cada `cnx-` debe estar en un grupo, y una sola vez.
+const cnx = json(c("connectors", "connectors.json"), { groups: [] });
+const itemIds = new Set(items.map((i) => i.id));
+const seenCnx = new Map();
+for (const g of cnx.groups) for (const e of g.entries) {
+  if (!itemIds.has(e.id)) throw new Error(`conectores: ${e.id} no existe en content/items`);
+  if (seenCnx.has(e.id)) throw new Error(`conectores: ${e.id} está en ${seenCnx.get(e.id)} y en ${g.id}`);
+  if (!["start", "mid", "end"].includes(e.spot) || !Array.isArray(e.alt) || !e.alt.length) throw new Error(`conectores: ${e.id} necesita alt y spot`);
+  seenCnx.set(e.id, g.id);
+}
+const loose = items.filter((i) => i.type === "connector" && !seenCnx.has(i.id)).map((i) => i.id);
+if (loose.length) throw new Error(`conectores sin grupo: ${loose.join(", ")}`);
+write("connectors.json", cnx.groups);
+console.log(`conectores: ${seenCnx.size} en ${cnx.groups.length} grupos`);

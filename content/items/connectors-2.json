@@ -1,0 +1,152 @@
+[
+  { "id": "cnx-because", "type": "connector", "term": "because", "level": "A1", "topic": "daily", "freq": 5, "es": "porque", "def": "used to give the reason for something", "note": "Al hablar se reduce a 'cause /kəz/. Ojo: «¿por qué?» es why; «porque» es because.", "areas": ["conversacion"], "tags": ["tv"], "ex": [
+    { "en": "I stayed home [because] I had a cold.", "es": "Me quedé en casa porque tenía gripa." },
+    { "en": "We moved out [because] the rent was too high.", "es": "Nos salimos del departamento porque la renta estaba muy alta." },
+    { "en": "\"Why are you smiling?\" \"[Because] it's Friday!\"", "es": "—¿Por qué sonríes? —¡Porque es viernes!" }
+  ] },
+  { "id": "cnx-because-of", "type": "connector", "term": "because of", "level": "A2", "topic": "daily", "freq": 5, "es": "por; a causa de; debido a", "def": "as a result of something (followed by a noun)", "note": "Va con sustantivo: because of the snow. Con oración completa se usa because: because it snowed.", "areas": ["conversacion"], "ex": [
+    { "en": "School is closed [because of] the storm.", "es": "La escuela está cerrada por la tormenta." },
+    { "en": "We were late [because of] the traffic.", "es": "Llegamos tarde a causa del tráfico." },
+    { "en": "I moved here [because of] my wife's job.", "es": "Me mudé aquí debido al trabajo de mi esposa." }
+  ] },
+  { "id": "cnx-as", "type": "connector", "term": "as", "level": "B2", "topic": "daily", "freq": 3, "es": "como; ya que; dado que", "def": "because; used when the reason is already clear", "note": "Este as da la razón, casi siempre al inicio: As it was late, … Es un poco más formal que because.", "areas": ["conversacion"], "ex": [
+    { "en": "[As] it was raining, we stayed inside.", "es": "Como estaba lloviendo, nos quedamos adentro." },
+    { "en": "[As] you already know, the office moves next week.", "es": "Como ya saben, la oficina se cambia la próxima semana." },
+    { "en": "I took a taxi, [as] I was running late.", "es": "Tomé un taxi, ya que iba tarde." }
+  ] },
+  { "id": "cnx-due-to", "type": "connector", "term": "due to", "level": "B1", "topic": "work", "freq": 4, "es": "debido a; por; a causa de", "def": "because of; common in official notices", "note": "Típico de avisos: Due to construction… Va con sustantivo, igual que because of.", "areas": ["transporte", "reuniones"], "tags": ["formal"], "ex": [
+    { "en": "The flight was canceled [due to] fog.", "es": "El vuelo se canceló debido a la neblina." },
+    { "en": "[Due to] high demand, delivery takes two weeks.", "es": "Por la alta demanda, la entrega tarda dos semanas." },
+    { "en": "The road is closed [due to] an accident.", "es": "La carretera está cerrada a causa de un accidente." }
+  ] },
+  { "id": "cnx-thanks-to", "type": "connector", "term": "thanks to", "level": "A2", "topic": "daily", "freq": 3, "es": "gracias a", "def": "because of someone or something good", "note": "Normalmente para algo bueno. En tono irónico también: thanks to you, we're late.", "areas": ["conversacion"], "ex": [
+    { "en": "[Thanks to] my neighbor, I found a job.", "es": "Gracias a mi vecino, encontré trabajo." },
+    { "en": "We finished early [thanks to] the new tool.", "es": "Terminamos temprano gracias a la herramienta nueva." },
+    { "en": "[Thanks to] you, I didn't miss the bus.", "es": "Gracias a ti, no perdí el camión." }
+  ] },
+  { "id": "cnx-so", "type": "connector", "term": "so", "level": "A1", "topic": "daily", "freq": 5, "es": "así que; entonces; por eso", "def": "used to show the result of something", "note": "También abre una conversación o un tema: So, how was your weekend? (Y bueno, ¿qué tal…?).", "areas": ["conversacion"], "tags": ["tv"], "ex": [
+    { "en": "It was late, [so] we took a cab.", "es": "Era tarde, así que tomamos un taxi." },
+    { "en": "I'm hungry, [so] let's order pizza.", "es": "Tengo hambre, entonces pidamos pizza." },
+    { "en": "[So], how was your first week at work?", "es": "Y bueno, ¿cómo te fue en tu primera semana de trabajo?" }
+  ] },
+  { "id": "cnx-thats-why", "type": "connector", "term": "that's why", "level": "A2", "topic": "daily", "freq": 4, "es": "por eso; es por eso que", "def": "used to give the result of a reason you just said", "note": "Muy natural al hablar: I was sick. That's why I didn't come.", "areas": ["conversacion"], "tags": ["tv"], "ex": [
+    { "en": "I missed the bus. [That's why] I'm late.", "es": "Perdí el camión. Por eso llego tarde." },
+    { "en": "She loves kids. [That's why] she became a teacher.", "es": "Le encantan los niños. Es por eso que se hizo maestra." },
+    { "en": "It's cheaper online. [That's why] I never go to the mall.", "es": "En línea es más barato. Por eso nunca voy al centro comercial." }
+  ] },
+  { "id": "cnx-therefore", "type": "connector", "term": "therefore", "level": "B2", "topic": "work", "freq": 3, "es": "por lo tanto; por consiguiente; por ende", "def": "a formal way to say so or for that reason", "note": "Formal y escrito. Puede ir en medio: We are, therefore, closed on Monday.", "areas": ["reuniones", "analisis"], "tags": ["formal"], "ex": [
+    { "en": "The test failed; [therefore], we can't release today.", "es": "La prueba falló; por lo tanto, no podemos lanzar hoy." },
+    { "en": "He's under eighteen and [therefore] can't sign the lease.", "es": "Es menor de dieciocho y, por consiguiente, no puede firmar el contrato." },
+    { "en": "Costs went up. [Therefore], prices will change.", "es": "Los costos subieron. Por ende, los precios van a cambiar." }
+  ] },
+  { "id": "cnx-which-means", "type": "connector", "term": "which means", "level": "B1", "topic": "daily", "freq": 4, "es": "lo que significa que; o sea que", "def": "used to explain the result of what you just said", "note": "Muy común en conversación y en el trabajo para sacar la consecuencia: …, which means we need more time.", "areas": ["conversacion", "reuniones"], "ex": [
+    { "en": "The store closes at six, [which means] we need to hurry.", "es": "La tienda cierra a las seis, lo que significa que hay que apurarnos." },
+    { "en": "It's a holiday Monday, [which means] no mail.", "es": "El lunes es festivo, o sea que no hay correo." },
+    { "en": "The server is down, [which means] nobody can log in.", "es": "El servidor está caído, lo que significa que nadie puede entrar." }
+  ] },
+  { "id": "cnx-so-that", "type": "connector", "term": "so that", "level": "B1", "topic": "daily", "freq": 4, "es": "para que; con el fin de que", "def": "used to give the purpose of an action", "note": "Lleva sujeto y verbo después: so that you can rest. Al hablar a veces se dice solo so.", "areas": ["conversacion"], "ex": [
+    { "en": "I'll text you the address [so that] you don't get lost.", "es": "Te mando la dirección por mensaje para que no te pierdas." },
+    { "en": "Speak slowly [so that] everyone understands.", "es": "Habla despacio para que todos entiendan." },
+    { "en": "We left early [so that] we could find parking.", "es": "Salimos temprano para poder encontrar estacionamiento." }
+  ] },
+  { "id": "cnx-in-order-to", "type": "connector", "term": "in order to", "level": "B1", "topic": "work", "freq": 3, "es": "para; con el fin de; a fin de", "def": "used to give the purpose of an action (followed by a verb)", "note": "Va con verbo base: in order to apply. Más formal que solo to.", "areas": ["reuniones"], "ex": [
+    { "en": "You need a SIN [in order to] work in Canada.", "es": "Necesitas un SIN para trabajar en Canadá." },
+    { "en": "[In order to] save money, we cook at home.", "es": "Con el fin de ahorrar, cocinamos en casa." },
+    { "en": "She studied every night [in order to] pass the exam.", "es": "Estudió todas las noches a fin de pasar el examen." }
+  ] },
+  { "id": "cnx-thus", "type": "connector", "term": "thus", "level": "C1", "topic": "work", "freq": 2, "es": "así; por lo tanto; de este modo", "def": "a formal word for therefore or in this way", "note": "Muy formal: artículos, informes, ensayos. Casi no se usa al hablar.", "areas": ["analisis", "ciencia"], "tags": ["formal"], "ex": [
+    { "en": "The tool is faster and [thus] cheaper to run.", "es": "La herramienta es más rápida y, por lo tanto, más barata de operar." },
+    { "en": "Prices fell, [thus] increasing demand.", "es": "Los precios bajaron, aumentando así la demanda." },
+    { "en": "The sample was small; [thus], the results are limited.", "es": "La muestra era pequeña; de este modo, los resultados son limitados." }
+  ] },
+  { "id": "cnx-consequently", "type": "connector", "term": "consequently", "level": "C1", "topic": "work", "freq": 2, "es": "en consecuencia; por consiguiente", "def": "as a result; formal", "note": "Formal. En conversación se dice so o that's why.", "areas": ["reuniones", "analisis"], "tags": ["formal"], "ex": [
+    { "en": "He missed the deadline and, [consequently], lost the contract.", "es": "No cumplió el plazo y, en consecuencia, perdió el contrato." },
+    { "en": "[Consequently], the event will move online.", "es": "Por consiguiente, el evento será en línea." },
+    { "en": "The roads froze; [consequently], schools closed.", "es": "Las carreteras se congelaron; en consecuencia, cerraron las escuelas." }
+  ] },
+  { "id": "cnx-if", "type": "connector", "term": "if", "level": "A1", "topic": "daily", "freq": 5, "es": "si (condición)", "def": "used to talk about a possible situation and its result", "note": "Después de if no va will para el futuro: If it rains, we'll stay (no «if it will rain»).", "areas": ["conversacion"], "tags": ["tv"], "ex": [
+    { "en": "[If] you're free tonight, call me.", "es": "Si estás libre esta noche, llámame." },
+    { "en": "We'll go hiking [if] the weather is nice.", "es": "Vamos de excursión si hace buen clima." },
+    { "en": "[If] I were you, I'd take the job.", "es": "Si yo fuera tú, aceptaría el trabajo." }
+  ] },
+  { "id": "cnx-in-case", "type": "connector", "term": "in case", "level": "B1", "topic": "daily", "freq": 4, "es": "por si; en caso de que", "def": "as a way to be ready if something happens", "note": "In case ≠ if: Take an umbrella in case it rains = llévalo por si llueve (antes de saberlo).", "areas": ["conversacion"], "ex": [
+    { "en": "Take a jacket [in case] it gets cold.", "es": "Llévate una chamarra por si hace frío." },
+    { "en": "Here's my number, [in case] you need anything.", "es": "Aquí está mi número, por si necesitas algo." },
+    { "en": "Save the file [in case] the computer crashes.", "es": "Guarda el archivo en caso de que la computadora falle." }
+  ] },
+  { "id": "cnx-even-if", "type": "connector", "term": "even if", "level": "B1", "topic": "daily", "freq": 4, "es": "aunque; incluso si; aun si", "def": "whether or not something happens", "note": "Even if = situación posible (aunque llueva). Even though = hecho real (aunque está lloviendo).", "areas": ["conversacion"], "ex": [
+    { "en": "I'm going [even if] it snows.", "es": "Voy a ir aunque nieve." },
+    { "en": "[Even if] you're right, be nice about it.", "es": "Incluso si tienes razón, dilo con amabilidad." },
+    { "en": "She won't come, [even if] you ask her.", "es": "No va a venir, aun si se lo pides." }
+  ] },
+  { "id": "cnx-provided-that", "type": "connector", "term": "provided that", "level": "C1", "topic": "work", "freq": 2, "es": "siempre que; con tal de que; a condición de que", "def": "only if; used for conditions in rules and contracts", "note": "Formal: contratos, reglamentos. En conversación se dice as long as.", "areas": ["vivienda", "reuniones"], "tags": ["formal"], "ex": [
+    { "en": "Pets are allowed, [provided that] they're quiet.", "es": "Se permiten mascotas, siempre que sean tranquilas." },
+    { "en": "You can work from home [provided that] you join the calls.", "es": "Puedes trabajar desde casa con tal de que te conectes a las llamadas." },
+    { "en": "[Provided that] the funds arrive, we start in May.", "es": "A condición de que llegue el dinero, empezamos en mayo." }
+  ] },
+  { "id": "cnx-then", "type": "connector", "term": "then", "level": "A1", "topic": "daily", "freq": 5, "es": "luego; después; entonces", "def": "next, after that; or in that case", "note": "Para contar pasos (first… then…) y para sacar conclusión: OK, then let's go (entonces, vámonos).", "areas": ["conversacion"], "tags": ["tv"], "ex": [
+    { "en": "We had dinner and [then] watched a movie.", "es": "Cenamos y luego vimos una película." },
+    { "en": "Turn left, [then] go straight for two blocks.", "es": "Da vuelta a la izquierda y después sigue derecho dos cuadras." },
+    { "en": "\"I'm not hungry.\" \"OK, [then] let's just get coffee.\"", "es": "—No tengo hambre. —Bueno, entonces solo vamos por un café." }
+  ] },
+  { "id": "cnx-first-of-all", "type": "connector", "term": "first of all", "level": "A2", "topic": "daily", "freq": 4, "es": "primero que nada; antes que nada; para empezar", "def": "used to introduce the first point", "note": "Ordena ideas al explicar o discutir. También para reclamar: First of all, that's my seat.", "areas": ["conversacion", "reuniones"], "ex": [
+    { "en": "[First of all], thank you for coming.", "es": "Primero que nada, gracias por venir." },
+    { "en": "[First of all], you need a health card.", "es": "Antes que nada, necesitas una tarjeta de salud." },
+    { "en": "[First of all], I never said that.", "es": "Para empezar, yo nunca dije eso." }
+  ] },
+  { "id": "cnx-after-that", "type": "connector", "term": "after that", "level": "A2", "topic": "daily", "freq": 4, "es": "después de eso; luego; a continuación", "def": "next; following the thing just mentioned", "note": "Para contar una historia o dar instrucciones en orden.", "areas": ["conversacion"], "ex": [
+    { "en": "We went to the bank. [After that], we got lunch.", "es": "Fuimos al banco. Después de eso, comimos." },
+    { "en": "Fill out the form. [After that], wait for your number.", "es": "Llena el formulario. Luego, espera tu número." },
+    { "en": "He worked in Mexico for years. [After that], he moved here.", "es": "Trabajó en México muchos años. Después de eso, se vino para acá." }
+  ] },
+  { "id": "cnx-when", "type": "connector", "term": "when", "level": "A1", "topic": "daily", "freq": 5, "es": "cuando", "def": "at the time that something happens", "note": "Para el futuro no lleva will: Call me when you arrive (no «when you will arrive»).", "areas": ["conversacion"], "tags": ["tv"], "ex": [
+    { "en": "Call me [when] you get home.", "es": "Llámame cuando llegues a casa." },
+    { "en": "[When] I was a kid, we lived near the beach.", "es": "Cuando era niño, vivíamos cerca de la playa." },
+    { "en": "I get nervous [when] I speak on the phone.", "es": "Me pongo nervioso cuando hablo por teléfono." }
+  ] },
+  { "id": "cnx-before", "type": "connector", "term": "before", "level": "A1", "topic": "daily", "freq": 5, "es": "antes de; antes de que", "def": "earlier than something else happens", "note": "Con verbo va en -ing: before leaving. Con oración: before you leave (sin will).", "areas": ["conversacion"], "ex": [
+    { "en": "Wash your hands [before] you eat.", "es": "Lávate las manos antes de comer." },
+    { "en": "Let's talk [before] the meeting starts.", "es": "Hablemos antes de que empiece la junta." },
+    { "en": "I always check the weather [before] leaving home.", "es": "Siempre reviso el clima antes de salir de casa." }
+  ] },
+  { "id": "cnx-finally", "type": "connector", "term": "finally", "level": "A2", "topic": "daily", "freq": 4, "es": "por fin; finalmente; por último", "def": "after a long time, or as the last point", "note": "Dos usos: por fin (We finally arrived!) y por último en una lista (Finally, sign here).", "areas": ["conversacion"], "ex": [
+    { "en": "After two hours, the bus [finally] came.", "es": "Después de dos horas, por fin llegó el camión." },
+    { "en": "[Finally], click save and you're done.", "es": "Por último, da clic en guardar y listo." },
+    { "en": "We [finally] found an apartment we like.", "es": "Finalmente encontramos un departamento que nos gusta." }
+  ] },
+  { "id": "cnx-as-soon-as", "type": "connector", "term": "as soon as", "level": "B1", "topic": "daily", "freq": 4, "es": "en cuanto; tan pronto como; apenas", "def": "immediately when something happens", "note": "Sin will después: as soon as I know (no «as soon as I will know»). ASAP = as soon as possible.", "areas": ["conversacion", "reuniones"], "ex": [
+    { "en": "I'll call you [as soon as] I land.", "es": "Te llamo en cuanto aterrice." },
+    { "en": "[As soon as] she saw the dog, she started smiling.", "es": "Apenas vio al perro, empezó a sonreír." },
+    { "en": "Please reply [as soon as] you can.", "es": "Por favor responde tan pronto como puedas." }
+  ] },
+  { "id": "cnx-by-the-time", "type": "connector", "term": "by the time", "level": "B2", "topic": "daily", "freq": 3, "es": "para cuando; cuando ya", "def": "not later than the moment something happens", "note": "Suele ir con pasado perfecto: By the time we arrived, the movie had started.", "areas": ["conversacion"], "ex": [
+    { "en": "[By the time] we got there, the store was closed.", "es": "Para cuando llegamos, la tienda ya estaba cerrada." },
+    { "en": "I'll be done [by the time] you wake up.", "es": "Voy a terminar para cuando te despiertes." },
+    { "en": "[By the time] he called, I had already left.", "es": "Cuando me llamó, yo ya me había ido." }
+  ] },
+  { "id": "cnx-at-first", "type": "connector", "term": "at first", "level": "B1", "topic": "daily", "freq": 4, "es": "al principio; en un principio", "def": "at the beginning, before things changed", "note": "Implica que luego cambió algo. No confundir con first (primero, en una lista).", "areas": ["conversacion"], "ex": [
+    { "en": "[At first], I hated the cold. Now I like it.", "es": "Al principio odiaba el frío. Ahora me gusta." },
+    { "en": "[At first] the job was easy, but it got harder.", "es": "En un principio el trabajo era fácil, pero se complicó." },
+    { "en": "I didn't recognize her [at first].", "es": "Al principio no la reconocí." }
+  ] },
+  { "id": "cnx-in-the-end", "type": "connector", "term": "in the end", "level": "B1", "topic": "daily", "freq": 4, "es": "al final; finalmente; a fin de cuentas", "def": "after a long time or many changes", "note": "Cuenta el resultado final. No confundir con at the end (of the movie) = al final de algo concreto.", "areas": ["conversacion"], "ex": [
+    { "en": "We argued for an hour, but [in the end] we agreed.", "es": "Discutimos una hora, pero al final nos pusimos de acuerdo." },
+    { "en": "[In the end], they decided to stay in Winnipeg.", "es": "Finalmente decidieron quedarse en Winnipeg." },
+    { "en": "It was stressful, but [in the end] it worked out.", "es": "Fue estresante, pero a fin de cuentas salió bien." }
+  ] },
+  { "id": "cnx-later-on", "type": "connector", "term": "later on", "level": "A2", "topic": "daily", "freq": 3, "es": "más tarde; más adelante; luego", "def": "at a time after now or after the time mentioned", "note": "Más natural que solo later al hablar de algo que pasa después: I'll explain later on.", "areas": ["conversacion"], "ex": [
+    { "en": "Let's talk about it [later on].", "es": "Hablemos de eso más tarde." },
+    { "en": "[Later on], she opened her own bakery.", "es": "Más adelante, abrió su propia panadería." },
+    { "en": "You'll need this form [later on].", "es": "Vas a necesitar este formulario luego." }
+  ] },
+  { "id": "cnx-once", "type": "connector", "term": "once", "level": "B1", "topic": "daily", "freq": 4, "es": "una vez que; en cuanto; cuando ya", "def": "as soon as; after something happens", "note": "Como conector une dos oraciones: Once you finish, call me. No confundir con once = una vez.", "areas": ["conversacion"], "ex": [
+    { "en": "[Once] you get your permit, you can start working.", "es": "Una vez que tengas tu permiso, puedes empezar a trabajar." },
+    { "en": "It's easy [once] you understand the rules.", "es": "Es fácil cuando ya entiendes las reglas." },
+    { "en": "[Once] the kids are asleep, I'll call you.", "es": "En cuanto los niños se duerman, te llamo." }
+  ] },
+  { "id": "cnx-so-far", "type": "connector", "term": "so far", "level": "B1", "topic": "daily", "freq": 4, "es": "hasta ahora; por ahora; hasta el momento", "def": "until now", "note": "Va con presente perfecto: So far I've met two neighbors.", "areas": ["conversacion"], "ex": [
+    { "en": "[So far], everything is going well.", "es": "Hasta ahora, todo va bien." },
+    { "en": "How do you like Montreal [so far]?", "es": "¿Qué te ha parecido Montreal hasta el momento?" },
+    { "en": "We've saved two thousand dollars [so far].", "es": "Por ahora hemos ahorrado dos mil dólares." }
+  ] }
+]
