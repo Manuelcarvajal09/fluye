@@ -118,3 +118,40 @@
 .item-off:active { transform: scale(0.97); }
 @media (prefers-reduced-motion: reduce) { .item-worn { animation: none; } }
 :root[data-motion="reduced"] .item-worn { animation: none; }
+
+/* ── Brillo por rareza (mismos colores que las etiquetas): normal gris verdoso, raro azul, épico violeta, legendario dorado.
+   Detrás de cada prenda y mascota: halo suave; épico late despacio; legendario con rayos que giran. Solo opacity/transform. ── */
+.item-card { --tier: #8fa89d; }
+.item-card.tier-1 { --tier: #3f9be8; }
+.item-card.tier-2 { --tier: #9b6cf0; }
+.item-card.tier-3 { --tier: #f5b31b; }
+.item-try, .item-stage { isolation: isolate; overflow: hidden; border-radius: 1rem; }
+.item-stage { padding: 0.4rem 0; background: var(--surface-2); }
+.item-try::before, .item-stage::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--tier) 38%, transparent), transparent 100%);
+  opacity: 0.55;
+}
+.item-card.tier-0 .item-try::before, .item-card.tier-0 .item-stage::before { opacity: 0.45; }
+.item-stage::before { inset: 4% 10%; }
+.item-card.tier-1 .item-try::before, .item-card.tier-1 .item-stage::before { opacity: 0.85; background: radial-gradient(closest-side, color-mix(in srgb, var(--tier) 48%, transparent), transparent 100%); }
+.item-card.tier-2 .item-try::before, .item-card.tier-2 .item-stage::before { opacity: 0.9; animation: tier-pulse 2.8s ease-in-out infinite; }
+.item-card.tier-3 .item-try::before, .item-card.tier-3 .item-stage::before { opacity: 1; background: radial-gradient(closest-side, color-mix(in srgb, var(--tier) 60%, transparent), transparent 100%); }
+/* Legendario: abanico de rayos dorados girando muy despacio detrás. */
+.item-card.tier-3 .item-try::after, .item-card.tier-3 .item-stage::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 220%; aspect-ratio: 1; z-index: -2; pointer-events: none;
+  margin: -110% 0 0 -110%;
+  background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--tier) 22%, transparent) 0deg 8deg, transparent 8deg 30deg);
+  -webkit-mask: radial-gradient(closest-side, #000 8%, transparent 48%); mask: radial-gradient(closest-side, #000 8%, transparent 48%);
+  animation: tier-spin 18s linear infinite;
+}
+.item-card.tier-3 { box-shadow: 0 0 0 1px color-mix(in srgb, var(--tier) 25%, transparent), 0 8px 24px -10px color-mix(in srgb, var(--tier) 55%, transparent); }
+.item-card.tier-2 { box-shadow: 0 8px 22px -12px color-mix(in srgb, var(--tier) 50%, transparent); }
+@keyframes tier-pulse { 0%, 100% { opacity: 0.6; transform: scale(0.94); } 50% { opacity: 1; transform: scale(1.06); } }
+@keyframes tier-spin { to { transform: rotate(360deg); } }
+[data-theme="dark"] .item-try::before, [data-theme="dark"] .item-stage::before { background: radial-gradient(closest-side, color-mix(in srgb, var(--tier) 50%, transparent), transparent 100%); }
+@media (prefers-reduced-motion: reduce) {
+  .item-card .item-try::before, .item-card .item-stage::before, .item-card .item-try::after, .item-card .item-stage::after { animation: none; }
+}
+:root[data-motion="reduced"] .item-card .item-try::before, :root[data-motion="reduced"] .item-card .item-stage::before,
+:root[data-motion="reduced"] .item-card .item-try::after, :root[data-motion="reduced"] .item-card .item-stage::after { animation: none; }

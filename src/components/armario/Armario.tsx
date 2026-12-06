@@ -315,7 +315,7 @@ function Pets({ look, setLook, owned, addOwned, gems }: { look: Look; setLook: (
           const on = look.species === p.id;
           return (
             <li key={p.id} className={`item-card ${TIER_CLS[p.tier]} ${on ? "is-on" : ""}`}>
-              <div className="relative grid place-items-center">
+              <div className="item-stage relative grid place-items-center">
                 {party === p.id && <Burst kind="stars" count={14} spread={90} />}
                 <Mascot species={p.id} wear={look.sets[p.id] ?? []} mood={party === p.id ? "cheer" : "happy"} size={120} animate={on ? "bob" : "none"} decorative />
               </div>
