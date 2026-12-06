@@ -44,7 +44,8 @@ export async function aiUsedToday(userId: string) {
   const [r] = await db()
     .select({ n: sql<number>`count(*)::int` })
     .from(schema.aiUsage)
-    .where(and(eq(schema.aiUsage.userId, userId), eq(schema.aiUsage.cached, false), ne(schema.aiUsage.feature, "voz"), gte(schema.aiUsage.createdAt, since)));
+    // Solo cuentan los usos que salieron bien: si la IA falla (tiempo agotado, respuesta rota), no se pierde el turno.
+    .where(and(eq(schema.aiUsage.userId, userId), eq(schema.aiUsage.cached, false), eq(schema.aiUsage.ok, true), ne(schema.aiUsage.feature, "voz"), gte(schema.aiUsage.createdAt, since)));
   return r?.n ?? 0;
 }
 

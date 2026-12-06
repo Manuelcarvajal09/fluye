@@ -6,7 +6,7 @@ import { IcoBoost, IcoBolt, IcoFlame, IcoHeart, IcoShield, IcoTarget } from "../
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { GradedStep, Step, Mode } from "@/lib/types";
 import { TYPE_LABEL, bracketed, plain } from "@/lib/types";
-import { gradeAnswer } from "@/lib/answer";
+import { gradeBest } from "@/lib/answer";
 import { speak, stopSpeaking } from "@/lib/audio/tts";
 import { AudioButton, Bar, Highlight, TypeChip } from "../ui";
 import { MyMascot, useLook } from "../Coach";
@@ -40,6 +40,8 @@ function whyFor(item: Item, ex?: { en: string; es: string }, picked?: Alt): Why 
   return { term: item.term, meaning: item.es, def: item.def, note: item.note, errors: x.errors_es, confuse: x.confuse, picked, ex: ex ? { en: plain(ex.en), es: ex.es } : undefined };
 }
 type Toast = { id: number; text: string; kind: "goal" | "mission" | "info" };
+/** Al fallar: sin regaños. Se nombra la respuesta como algo que se aprende, no como un error que se castiga. */
+const GENTLE = ["Casi. Así se dice:", "Buen intento. La respuesta es:", "Esta se aprende así:", "Aquí está la respuesta:"];
 
 /**
  * «Ahora no puedo hablar»: durante una hora no hay ejercicios de voz. Los que queden se cambian por escribir la misma
@@ -233,7 +235,7 @@ export function SessionRunner({ initial, lessonId, streak: initialStreak, goal, 
           }
           for (const m of r.missions ?? []) toast(`Misión completada: ${m} (+20 XP)`, "mission");
           if (r.gained) setXp((x) => x + r.gained);
-          if (r.gems) setGems((g) => g + r.gems);
+          if (r.gems) (setGems((g) => g + r.gems), playSfx("gem"));
           // El servidor manda: corrige la predicción local de vidas y protección.
           if (r.life) {
             setHearts(r.life.lives);
@@ -392,6 +394,11 @@ export function SessionRunner({ initial, lessonId, streak: initialStreak, goal, 
         <span key={xp} className={`flex items-center gap-0.5 font-black text-gold ${xp ? "bump" : ""}`} aria-label={`${xp} XP ganados`}>
           <IcoBolt size={24} /> {xp}
         </span>
+        {gems > 0 && (
+          <span key={`g${gems}`} className="gem-got flex items-center gap-0.5 font-black text-accent" aria-label={`${gems} gemas ganadas`}>
+            <Gem size={20} /> {gems}
+          </span>
+        )}
       </header>
 
       {milestone && (
@@ -741,7 +748,8 @@ function Produce({ step, feedback, onAnswer }: { step: Extract<Step, { kind: "pr
         onSubmit={(e) => {
           e.preventDefault();
           if (feedback) return;
-          const { result: r, ops, note } = gradeAnswer(value, step.answer);
+          // Vale la expresión de la frase, la entrada del diccionario y sus sinónimos («have a good one» = «have a good day»).
+          const { result: r, ops, note } = gradeBest(value, [step.answer, step.item.term, ...(step.item.syn ?? [])]);
           onAnswer(r !== "wrong", r === "exact" ? 3 : r === "close" ? 2 : 1, { correctText: step.answer, close: r === "close", given: value, ops: r === "exact" ? undefined : ops, note, why: whyFor(step.item, step.ex) });
           void speak(plain(step.ex.en));
         }}
@@ -819,7 +827,7 @@ function FeedbackBar({ fb, gradable, onContinue }: { fb: NonNullable<Feedback>; 
           </span>
           <div className="relative min-w-0 flex-1">
             {fb.ok && <FloatUp className="text-lg text-gold">+10 XP</FloatUp>}
-            <p className={`text-lg font-black leading-tight ${fb.ok ? "text-good" : "text-bad"}`}>{fb.ok ? (fb.close ? "¡Casi perfecto!" : "¡Correcto!") : "No exactamente. La respuesta es:"}</p>
+            <p className={`text-lg font-black leading-tight ${fb.ok ? "text-good" : "text-bad"}`}>{fb.ok ? (fb.close ? "¡Casi perfecto!" : "¡Correcto!") : GENTLE[(fb.correctText?.length ?? 0) % GENTLE.length]}</p>
             {fb.correctText && (!fb.ok || fb.close || fb.note) && (
               <p className="mt-0.5 font-extrabold" lang="en">
                 {fb.ok && <span className="mr-1 text-sm font-bold text-muted" lang="es">Lo correcto:</span>}
@@ -857,6 +865,8 @@ function Finish({ xp, stats, streak, dayXp, goal, totalXp, name, bestCombo, errs
   const celebrate = useCelebrations();
   const look = useLook();
   const acc = stats.total ? stats.right / stats.total : 1;
+  // Lección perfecta: todas bien al primer intento (con al menos 4 ejercicios, para que signifique algo).
+  const perfect = stats.total >= 4 && stats.right === stats.total;
   const before = levelFromXp(totalXp);
   const after = levelFromXp(totalXp + xp);
   const leveled = after.level > before.level;
@@ -867,12 +877,18 @@ function Finish({ xp, stats, streak, dayXp, goal, totalXp, name, bestCombo, errs
   // Frase motivacional del día (la misma que en Hoy y en el diario).
   const quote = useMemo(() => quoteOfDay(new Date().toISOString().slice(0, 10)), []);
   const [shown, setShown] = useState(0);
+  const [gemShown, setGemShown] = useState(0);
   useEffect(() => {
-    playSfx(leveled ? "level" : "done");
-    // Cuenta animada de XP.
+    playSfx(leveled || perfect ? "level" : "done");
+    // Cuenta animada de XP; las gemas cuentan después, con su sonido, para que cada premio se note.
     const id = setInterval(() => setShown((n) => (n >= xp ? (clearInterval(id), xp) : Math.min(xp, n + Math.max(1, Math.ceil(xp / 25))))), 40);
-    return () => clearInterval(id);
-  }, [xp, leveled]);
+    let gi: ReturnType<typeof setInterval> | undefined;
+    const gt = gems > 0 ? setTimeout(() => {
+      playSfx("gem");
+      gi = setInterval(() => setGemShown((n) => (n >= gems ? (clearInterval(gi), gems) : n + 1)), Math.max(30, Math.min(90, 900 / gems)));
+    }, 1100) : undefined;
+    return () => (clearInterval(id), clearInterval(gi), clearTimeout(gt));
+  }, [xp, leveled, perfect, gems]);
   const cards = [
     { label: "XP ganados", value: `+${shown}`, tone: "t-violet", icon: <IcoBolt size={28} /> },
     { label: "Precisión", value: `${Math.round(acc * 100)}%`, tone: "t-green", icon: <IcoTarget size={28} /> },
@@ -881,7 +897,7 @@ function Finish({ xp, stats, streak, dayXp, goal, totalXp, name, bestCombo, errs
   ];
   return (
     <main className="mx-auto flex min-h-dvh max-w-xl flex-col items-center justify-center gap-5 px-4 py-10 text-center">
-      {celebrate && <Confetti count={leveled ? 110 : 70} />}
+      {celebrate && <Confetti count={leveled || perfect ? 110 : 70} />}
       <div className="relative grid place-items-center">
         {scene ? (
           <div className="finish-scene relative w-full max-w-sm">
@@ -897,6 +913,12 @@ function Finish({ xp, stats, streak, dayXp, goal, totalXp, name, bestCombo, errs
         <Burst kind="mix" count={18} spread={120} size={18} />
       </div>
       <h1 className="text-4xl font-black">¡Sesión terminada!</h1>
+      {perfect && (
+        <p className="perfect-badge relative">
+          <Burst kind="stars" count={14} spread={100} size={16} />
+          <span aria-hidden>⭐</span> ¡Lección perfecta! {stats.total} de {stats.total} sin un solo error
+        </p>
+      )}
       <p className="rounded-2xl border-2 border-line bg-surface px-4 py-3 text-lg font-extrabold shadow-card">
         <span className="sr-only">{look.name} dice: </span>
         {say.text}
@@ -950,8 +972,11 @@ function Finish({ xp, stats, streak, dayXp, goal, totalXp, name, bestCombo, errs
         </p>
       )}
       {gems > 0 && (
-        <p className="animate-pop flex items-center gap-2 rounded-full bg-accent-soft px-4 py-2 font-black text-accent">
-          <Gem size={18} /> +{gems} gemas
+        <p className="gem-pill flex items-center gap-2 rounded-full bg-accent-soft px-4 py-2 font-black text-accent" aria-label={`+${gems} gemas`}>
+          <span key={gemShown} className={gemShown ? "gem-got inline-flex" : "inline-flex"}>
+            <Gem size={20} />
+          </span>
+          +{gemShown} gemas
         </p>
       )}
       {topErr && (

@@ -6,6 +6,7 @@ import { buildRound, type Cx, type Drill } from "@/lib/connector-drills";
 import { newAttemptId } from "@/lib/grading";
 import { postReview } from "@/lib/review-queue";
 import { playSfx } from "@/lib/audio/sfx";
+import { RightBurst, RoundResult } from "../ux/RoundResult";
 
 const ASK: Record<Drill["kind"], string> = {
   gap: "Completa la frase",
@@ -88,9 +89,7 @@ export function ConnectorDrill({ all, strength, groups }: { all: Cx[]; strength:
     return (
       <section aria-live="polite" className="hero-card flex flex-col items-start gap-3 p-5">
         <p className="eyebrow text-muted">Ronda terminada</p>
-        <p className="font-display text-4xl font-black">
-          {score}/{round.length}
-        </p>
+        <RoundResult right={score} total={round.length} />
         {missed.length > 0 ? (
           <div className="flex flex-col gap-1.5">
             <p className="text-sm font-bold text-muted">Para repasar:</p>
@@ -153,13 +152,14 @@ export function ConnectorDrill({ all, strength, groups }: { all: Cx[]; strength:
           <button
             key={o}
             type="button"
-            className="option text-left"
+            className="option relative text-left"
             disabled={done}
             onClick={() => answer(n)}
             data-state={done && n === d.answer ? "right" : done && n === picked ? "wrong" : undefined}
             lang={d.kind === "meaning" || d.kind === "role" ? "es" : "en"}
           >
             {o}
+            {done && n === d.answer && n === picked && <RightBurst />}
           </button>
         ))}
       </div>

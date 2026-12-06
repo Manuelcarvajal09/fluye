@@ -5,6 +5,7 @@ import { Check, X, ArrowRight } from "lucide-react";
 import type { CommonError } from "@/lib/types";
 import { evaluateFix } from "@/lib/evaluate";
 import { AudioButton, Bar } from "./ui";
+import { answerFx, RoundResult } from "./ux/RoundResult";
 
 /** "Corrige la frase": reescribe una frase con un error típico de hispanohablante. */
 export function FixDrill({ items, dayId }: { items: CommonError[]; dayId: string }) {
@@ -19,9 +20,7 @@ export function FixDrill({ items, dayId }: { items: CommonError[]; dayId: string
   if (!e)
     return (
       <div className="card mx-auto flex max-w-xl flex-col items-center gap-3 p-6 text-center">
-        <p className="text-5xl font-black text-accent">
-          {Math.round(score)}/{items.length}
-        </p>
+        <RoundResult right={Math.round(score)} total={items.length} />
         <p className="text-muted">Los errores que corriges en voz alta y por escrito dejan de salirte en conversación.</p>
         <div className="flex gap-3">
           <a href="/practicar/corrige" className="btn btn-primary">
@@ -37,6 +36,7 @@ export function FixDrill({ items, dayId }: { items: CommonError[]; dayId: string
   function check() {
     const r = evaluateFix(value, e);
     setRes(r);
+    answerFx(r !== "wrong");
     const s = r === "right" ? 1 : r === "close" ? 0.7 : 0;
     setScore((x) => x + s);
     if (i + 1 === items.length) {

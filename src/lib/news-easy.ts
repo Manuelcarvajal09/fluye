@@ -29,7 +29,7 @@ Rewrite the official news below for learners. Rules:
 - "b1": 5-8 sentences in 3-5 paragraphs, natural but clear.
 - Titles are short and plain. Explain why it matters to a newcomer in one sentence when it is true.
 - "glossary": 5-7 useful words or short phrases that appear EXACTLY in the a2 or b1 text, with a short Mexican-Spanish translation.
-- "questions": 3 comprehension questions in simple English, 3 options each, "answer" is the index (0-2) of the right option, "why_es" explains in Spanish.
+- "questions": 3 comprehension questions in simple English, 3 options each, "answer" is the index (0-2) of the right option, "why_es" explains in Spanish. Exactly ONE option is correct and it must be stated in the a2 text; the other two must be clearly false according to the text (never "partly true"). Vary the position of the right answer.
 - "summary_es": one sentence in Spanish with the main idea.
 - "weather": if a forecast is given, 1-2 easy sentences in English about today's weather and "tip_es", a practical tip in Spanish (ropa, hielo, frío). If no forecast, null.
 Be brief. Answer with compact JSON only (no markdown): {"summary_es","a2":{"title","paragraphs"},"b1":{"title","paragraphs"},"glossary":[{"term","es"}],"questions":[{"q","options","answer","why_es"}],"weather":{"en","tip_es"}|null}`;
@@ -63,6 +63,9 @@ export async function ensureEasy(news: { day: string; title: string; body: strin
   const user = `TITLE: ${news.title}\n\nTEXT:\n${news.body.join("\n\n").slice(0, 6000)}\n\nEDMONTON FORECAST:\n${forecast ?? "(none)"}`;
   const r = await askJson({ feature: "noticia", userId: null, system: SYSTEM, user, schema: EasyNewsSchema, maxTokens: 2000 });
   if (!r.ok) return null;
+  // El glosario solo con palabras que de verdad aparecen en el texto (si no, al tocarlas no se encuentran).
+  const text = [...r.data.a2.paragraphs, ...r.data.b1.paragraphs].join(" ").toLowerCase();
+  r.data.glossary = r.data.glossary.filter((g) => text.includes(g.term.toLowerCase()));
   await db().update(schema.dailyNews).set({ easy: r.data }).where(eq(schema.dailyNews.day, news.day)).catch(() => {});
   return r.data;
 }

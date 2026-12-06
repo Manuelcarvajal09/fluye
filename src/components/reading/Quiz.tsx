@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Check, X } from "lucide-react";
+import { answerFx, RightBurst, RoundResult } from "../ux/RoundResult";
 
 export type QuizQ = { q: string; options: string[]; answer: number; why_es?: string };
 
@@ -27,21 +28,20 @@ export function Quiz({ questions, onDone, reflection = false, doneScore }: { que
             const show = picked[i] !== null;
             const right = k === q.answer;
             return (
-              <button key={k} type="button" disabled={show} onClick={() => setPicked((p) => p.map((x, j) => (j === i ? k : x)))} className="option flex items-center justify-between gap-2 text-left" data-state={show && right ? "right" : show && chosen ? "wrong" : undefined} lang="en">
+              <button key={k} type="button" disabled={show} onClick={() => (setPicked((p) => p.map((x, j) => (j === i ? k : x))), answerFx(k === q.answer))} className="option relative flex items-center justify-between gap-2 text-left" data-state={show && right ? "right" : show && chosen ? "wrong" : undefined} lang="en">
                 <span>{o}</span>
                 {show && right && <Check size={18} className="text-good" aria-label="correcta" />}
+                {show && right && chosen && <RightBurst />}
                 {show && chosen && !right && <X size={18} className="text-bad" aria-label="incorrecta" />}
               </button>
             );
           })}
-          {picked[i] !== null && q.why_es && <p className="text-sm text-muted">{q.why_es}</p>}
+          {picked[i] !== null && q.why_es && <p className="fade-up text-sm text-muted">{q.why_es}</p>}
         </fieldset>
       ))}
       {all && (
-        <div className="module flex flex-col gap-3 p-4">
-          <p className="text-lg font-black">
-            {score} de {questions.length} correctas
-          </p>
+        <div className="flex flex-col gap-3">
+          <RoundResult right={score} total={questions.length} />
           {reflection && (
             <label className="flex flex-col gap-1.5">
               <span className="text-sm font-bold">Tu reflexión para el club (opcional, la ven tus amistades)</span>

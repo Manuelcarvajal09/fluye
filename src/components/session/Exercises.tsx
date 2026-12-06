@@ -18,6 +18,7 @@ const gradeOf = (r: "exact" | "close" | "wrong"): Grade => (r === "exact" ? 3 : 
  */
 export function WordBank({ tiles, target, locked, onDone }: { tiles: string[]; target: string; locked: boolean; onDone: (r: SentenceResult) => void }) {
   const [placed, setPlaced] = useState<number[]>([]);
+  const [verdict, setVerdict] = useState<"ok" | "bad" | null>(null);
   const free = tiles.map((_, i) => i).filter((i) => !placed.includes(i));
   const text = placed.map((i) => tiles[i]).join(" ");
   useEffect(() => {
@@ -30,14 +31,15 @@ export function WordBank({ tiles, target, locked, onDone }: { tiles: string[]; t
   }, [locked]);
   const check = () => {
     const { result, ops, note } = gradeSentence(text, target);
+    setVerdict(result === "wrong" ? "bad" : "ok");
     onDone({ ok: result !== "wrong", grade: gradeOf(result), given: text, ops, close: result === "close", note });
   };
   return (
     <div className="flex flex-col gap-4">
-      <div className="wb-line" aria-label="Tu frase" aria-live="polite">
-        {placed.length === 0 && <span className="text-muted">Toca las palabras en orden…</span>}
+      <div className={`wb-line ${locked && verdict ? `is-${verdict}` : ""}`} aria-label="Tu frase" aria-live="polite">
+        {placed.length === 0 && <span className="self-center text-muted">Toca las palabras en orden…</span>}
         {placed.map((i, k) => (
-          <button key={`${i}-${k}`} type="button" className="wb-tile is-placed" disabled={locked} onClick={() => setPlaced((p) => p.filter((x) => x !== i))} aria-label={`Quitar «${tiles[i]}»`}>
+          <button key={`${i}-${k}`} type="button" className="wb-tile is-placed" style={{ "--i": k } as React.CSSProperties} disabled={locked} onClick={() => setPlaced((p) => p.filter((x) => x !== i))} aria-label={`Quitar «${tiles[i]}»`}>
             {tiles[i]}
           </button>
         ))}
@@ -240,12 +242,17 @@ export function WhyPanel({ why, defaultOpen = false }: { why: Why; defaultOpen?:
 export function MatchPairs({ pairs, onDone }: { pairs: { id: string; en: string; es: string }[]; onDone: (errors: number) => void }) {
   const [[left, right]] = useState(() => [[...pairs].sort(() => Math.random() - 0.5), [...pairs].sort(() => Math.random() - 0.5)]);
   const [sel, setSel] = useState<string | null>(null);
+  // Izquierda y derecha llevan su propia cuenta: dos expresiones con el mismo significado se pueden unir con cualquiera
+  // de las dos traducciones iguales (antes, tocar «la otra» contaba como error aunque dijera exactamente lo mismo).
+  const [doneL, setDoneL] = useState<string[]>([]);
   const [done, setDone] = useState<string[]>([]);
   const [bad, setBad] = useState<string | null>(null);
   const [errors, setErrors] = useState(0);
+  const esOf = (id: string) => pairs.find((p) => p.id === id)?.es.trim().toLowerCase();
   const pick = (id: string) => {
     if (!sel) return;
-    if (id === sel) {
+    if (id === sel || esOf(id) === esOf(sel)) {
+      setDoneL((d) => [...d, sel]);
       setDone((d) => [...d, id]);
       setSel(null);
       playSfx("ok");
@@ -261,7 +268,7 @@ export function MatchPairs({ pairs, onDone }: { pairs: { id: string; en: string;
     <div className="grid grid-cols-2 gap-3">
       <div className="flex flex-col gap-2" role="group" aria-label="Expresiones">
         {left.map((p) => (
-          <button key={p.id} type="button" lang="en" disabled={done.includes(p.id)} aria-pressed={sel === p.id} className={`match-tile ${sel === p.id ? "is-sel" : ""} ${done.includes(p.id) ? "is-done" : ""}`} onClick={() => setSel(p.id)}>
+          <button key={p.id} type="button" lang="en" disabled={doneL.includes(p.id)} aria-pressed={sel === p.id} className={`match-tile ${sel === p.id ? "is-sel" : ""} ${doneL.includes(p.id) ? "is-done" : ""}`} onClick={() => setSel(p.id)}>
             {p.en}
           </button>
         ))}

@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import type { Tense } from "@/lib/types";
+import { answerFx, RightBurst, RoundResult } from "./ux/RoundResult";
 
 export function GrammarPractice({ id, practice }: { id: string; practice: Tense["practice"] }) {
   const [picked, setPicked] = useState<Record<number, number>>({});
@@ -21,12 +22,13 @@ export function GrammarPractice({ id, practice }: { id: string; practice: Tense[
                 <button
                   key={n}
                   type="button"
-                  className="option !w-auto !min-h-11 !py-2"
+                  className="option relative !w-auto !min-h-11 !py-2"
                   data-state={state}
                   disabled={picked[i] !== undefined}
                   onClick={() => {
                     const next = { ...picked, [i]: n };
                     setPicked(next);
+                    answerFx(n === p.answer);
                     if (Object.keys(next).length === practice.length) {
                       const score = practice.filter((q, k) => next[k] === q.answer).length / practice.length;
                       void fetch("/api/practice", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ kind: "grammar", id, score }) });
@@ -35,23 +37,20 @@ export function GrammarPractice({ id, practice }: { id: string; practice: Tense[
                   lang="en"
                 >
                   {o}
+                  {picked[i] === n && n === p.answer && <RightBurst />}
                 </button>
               );
             })}
           </div>
           {picked[i] !== undefined && p.why_es && (
-            <p className={`rounded-xl p-2.5 text-sm ${picked[i] === p.answer ? "bg-good-soft" : "bg-bad-soft"}`}>
-              <b>{picked[i] === p.answer ? "Correcto. " : `La respuesta es «${p.options[p.answer]}». `}</b>
+            <p className={`fade-up rounded-xl p-2.5 text-sm ${picked[i] === p.answer ? "bg-good-soft" : "bg-bad-soft"}`}>
+              <b>{picked[i] === p.answer ? "¡Correcto! " : `Casi: es «${p.options[p.answer]}». `}</b>
               {p.why_es}
             </p>
           )}
         </div>
       ))}
-      {doneCount === practice.length && (
-        <p className="rounded-2xl bg-accent-soft p-3 font-black text-accent" role="status">
-          {right} de {practice.length} correctas
-        </p>
-      )}
+      {doneCount === practice.length && <RoundResult right={right} total={practice.length} />}
     </section>
   );
 }

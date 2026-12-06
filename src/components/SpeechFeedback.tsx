@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import { alignWords, words, type WordOp } from "@/lib/answer";
+import { contains } from "@/lib/evaluate";
 import { AudioButton } from "./ui";
 
 /** Pausas largas dentro de la frase (entre la primera y la última voz), medidas en la propia grabación. */
@@ -85,7 +86,7 @@ export function SpeechFeedback({ target, heard, buffer, trend, onPracticePart, r
   const extra = ops.filter((o) => o.op === "extra").map((o) => o.got);
   if (missing.length) msgs.push(`No se oyó: ${missing.map((w) => `«${w}»`).join(", ")}.`);
   if (extra.length) msgs.push(`Se oyó de más: ${extra.map((w) => `«${w}»`).join(", ")}.`);
-  const termMissed = requireTerm && !words(heard).join(" ").includes(words(requireTerm).join(" "));
+  const termMissed = requireTerm && !contains(heard, requireTerm);
 
   return (
     <div className="flex flex-col gap-3">

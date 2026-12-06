@@ -1,6 +1,6 @@
 // Evaluación por reglas de respuestas libres (roleplays y "Corrige la frase").
 // No usa IA: comprueba elementos obligatorios, detecta errores típicos y compara con versiones naturales.
-import { isTypo, levenshtein, normalize, words } from "./answer";
+import { gradeBest, matchWord, normalize, words } from "./answer";
 import type { CommonError, Roleplay } from "./types";
 
 /** Forma canónica: minúsculas, sin acentos ni puntuación y con contracciones expandidas. */
@@ -12,7 +12,7 @@ export function contains(answer: string, alt: string) {
   const b = canonical(alt).split(" ");
   if (!b.length || !b[0]) return false;
   for (let i = 0; i + b.length <= a.length; i++) {
-    if (b.every((w, k) => isTypo(w, a[i + k] ?? ""))) return true;
+    if (b.every((w, k) => matchWord(w, a[i + k] ?? ""))) return true;
   }
   return false;
 }
@@ -47,14 +47,13 @@ export function evaluateTurn(answer: string, turn: Roleplay["turns"][number], ba
   return { status, missing, tips, ratio };
 }
 
-/** "Corrige la frase": correcta si coincide con alguna versión aceptada y el error ya no aparece. */
+/**
+ * "Corrige la frase": correcta si el error ya no aparece y coincide con alguna versión aceptada, con el mismo margen que
+ * el resto de ejercicios (contracciones, números, ortografía británica, errores de dedo, un artículo o una palabra de apoyo).
+ */
 export function evaluateFix(answer: string, e: CommonError): "right" | "close" | "wrong" {
-  const a = canonical(answer);
-  if (!a) return "wrong";
+  if (!canonical(answer)) return "wrong";
   if (e.pattern && matches(e.pattern, answer)) return "wrong";
-  let best = Infinity;
-  for (const r of e.right) best = Math.min(best, levenshtein(a, canonical(r)));
-  if (best === 0) return "right";
-  const len = Math.max(...e.right.map((r) => canonical(r).length));
-  return best <= Math.max(2, Math.round(len * 0.12)) ? "close" : "wrong";
+  const r = gradeBest(answer, e.right).result;
+  return r === "exact" ? "right" : r;
 }

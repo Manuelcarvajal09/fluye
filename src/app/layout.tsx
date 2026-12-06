@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 import { ACCENT_IDS, type AccentId } from "@/lib/look";
 import { THEME_IDS } from "@/lib/themes";
 import { ClerkProvider } from "@clerk/nextjs";
+import { Splash } from "@/components/Splash";
 import { esMX } from "@clerk/localizations";
 import "./globals.css";
 import "./armario.css";
@@ -51,6 +52,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="min-h-full">
+        {/* Apertura de la app: se reproduce completa una vez por carga y se desvanece sola (solo CSS, no espera a nada). */}
+        <Splash intro />
         <ClerkProvider
           localization={esMX}
           signInUrl="/sign-in"

@@ -22,11 +22,28 @@ const shuffle = <T,>(a: T[]) => {
 const byType = new Map<string, Item[]>();
 for (const it of ITEMS) byType.set(it.type, [...(byType.get(it.type) ?? []), it]);
 
-/** Tres distractores del mismo tipo, cercanos en nivel, que no sean sinónimos ni significados iguales. */
+/** Cada sentido en español por separado («encima; para colmo» → «encima», «para colmo»), sin acentos ni mayúsculas. */
+const senses = (es: string) =>
+  es
+    .split(/[;,/]|\(|\)/)
+    .map((s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[¿?¡!.]/g, "").trim())
+    .filter((s) => s.length > 1);
+
+/**
+ * Tres distractores del mismo tipo, cercanos en nivel, que no puedan ser también correctos: ni sinónimos, ni con algún
+ * sentido en español en común («have a good day» y «have a good one» significan lo mismo: nunca salen juntas).
+ */
 export function distractors(item: Item, n = 3): Item[] {
   const syn = new Set((item.syn ?? []).map((s) => s.toLowerCase()));
+  const term = item.term.toLowerCase();
+  const mine = new Set(senses(item.es));
   const pool = (byType.get(item.type) ?? ITEMS).filter(
-    (o) => o.id !== item.id && o.term !== item.term && o.es !== item.es && !syn.has(o.term.toLowerCase()) && !(o.syn ?? []).includes(item.term),
+    (o) =>
+      o.id !== item.id &&
+      o.term.toLowerCase() !== term &&
+      !syn.has(o.term.toLowerCase()) &&
+      !(o.syn ?? []).some((s) => s.toLowerCase() === term) &&
+      !senses(o.es).some((s) => mine.has(s)),
   );
   const near = pool.filter((o) => Math.abs(levelIndex(o.level) - levelIndex(item.level)) <= 1);
   return shuffle(near.length >= n ? near : pool).slice(0, n);

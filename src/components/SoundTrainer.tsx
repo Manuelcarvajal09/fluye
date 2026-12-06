@@ -5,6 +5,7 @@ import type { Sound } from "@/lib/types";
 import { speakSequence } from "@/lib/audio/tts";
 import { AudioButton, Bar } from "./ui";
 import { SpeakPanel, type SpeakResult } from "./SpeakPanel";
+import { answerFx, RightBurst, RoundResult } from "./ux/RoundResult";
 
 type Trial = { pair: Sound["pairs"][number]; target: "a" | "b" };
 
@@ -51,6 +52,7 @@ function Perception({ sound }: { sound: Sound }) {
   function pick(side: "a" | "b") {
     if (picked) return;
     setPicked(side);
+    answerFx(side === t.target);
     if (side === t.target) setRight((r) => r + 1);
   }
   function next() {
@@ -63,9 +65,7 @@ function Perception({ sound }: { sound: Sound }) {
   if (finished)
     return (
       <div className="flex flex-col items-center gap-3 py-6 text-center">
-        <p className="text-5xl font-black text-accent">
-          {right}/{trials.length}
-        </p>
+        <RoundResult right={right} total={trials.length} />
         <p className="text-muted">{right >= 9 ? "Tu oído ya distingue este contraste. ¡Excelente!" : right >= 7 ? "Vas muy bien. Otra ronda para afinarlo." : "Este contraste todavía cuesta: es normal. Repite y escucha despacio."}</p>
         <button
           type="button"
@@ -100,7 +100,8 @@ function Perception({ sound }: { sound: Sound }) {
           const w = t.pair[side];
           const state = !picked ? undefined : side === t.target ? "right" : side === picked ? "wrong" : undefined;
           return (
-            <button key={side} type="button" className="option flex flex-col items-center gap-1 !text-center" data-state={state} onClick={() => pick(side)}>
+            <button key={side} type="button" className="option relative flex flex-col items-center gap-1 !text-center" data-state={state} onClick={() => pick(side)}>
+              {picked === side && side === t.target && <RightBurst />}
               <span className="text-2xl font-black" lang="en">
                 {w.word}
               </span>
