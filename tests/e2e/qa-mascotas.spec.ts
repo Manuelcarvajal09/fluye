@@ -34,6 +34,8 @@ test("hojas de contacto de mascotas", async ({ page }) => {
       for (const bg of sheet === "pieces" || sheet === "poses" ? ["light", "dark"] : ["light"]) {
         await page.goto(`/qa/mascotas?pet=${pet}&sheet=${sheet}&bg=${bg}&size=${size}`);
         await page.waitForLoadState("networkidle");
+        // La animación de inicio (Splash intro) se desvanece sola a los 1,15 s; en las hojas no debe salir.
+        await page.addStyleTag({ content: ".splash-intro{display:none!important}" });
         await page.evaluate(async () => {
           await Promise.all([...document.images].map((i) => (i.complete ? null : new Promise((r) => (i.onload = i.onerror = r)))));
         });

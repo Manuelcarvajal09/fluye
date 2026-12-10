@@ -36,10 +36,10 @@ const ALL_PETS = [
  * - Las cuatro especies de la Fase 3 ya se venden. Las que aún no tienen su tanda redibujada (BARE_PETS) se muestran
  *   sin ropa: solo llevan pines (capa compartida). Al integrar su tanda con import-regen.mjs, se quitan de aquí.
  * - La colección navideña ya está redibujada en las 12 originales (tanda 6, integrada con import-merge.mjs) y en el
- *   dragón (tanda 2), el unicornio (tanda 3) y el mapache (tanda 4): se vende y sale en cofres.
+ *   dragón (tanda 2), el unicornio (tanda 3), el mapache (tanda 4) y el tlacuache (tanda 5): se vende y sale en cofres.
  */
 export const XMAS_ART_READY = true;
-export const BARE_PETS = new Set<string>(["tlacuache"]);
+export const BARE_PETS = new Set<string>([]);
 export const PETS = ALL_PETS;
 export type PetId = (typeof PETS)[number]["id"];
 export const PET_IDS = PETS.map((p) => p.id) as PetId[];
