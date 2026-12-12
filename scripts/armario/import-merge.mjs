@@ -72,7 +72,8 @@ async function wholeRaw(file, d) {
 }
 /** Vuelve a cortar una capa: recorte de Codex ∪ zona que cubría la versión anterior. Devuelve la caja nueva. */
 async function recut(kind, piece, srcDir, srcBox, oldEdge, whole, to) {
-  const codex = await placeAlpha(join(srcDir, `${kind}-${piece}.png`), srcBox);
+  // Sin capa de Codex (entrega solo con whole-): el corte es solo la zona que cubría la versión anterior.
+  const codex = srcDir ? await placeAlpha(join(srcDir, `${kind}-${piece}.png`), srcBox) : new Uint8Array(W * W);
   const rgba = Buffer.alloc(W * W * 4);
   let x0 = W, y0 = W, x1 = -1, y1 = -1;
   for (let y = 0; y < W; y++)
@@ -98,7 +99,8 @@ for (const pet of Object.keys(M.poses)) {
     const src = M.poses[pet][mood];
     const dir = join(DIR, "mascotas", pet, mood);
     const t = mood === "happy" ? D.pets[pet] : P[pet]?.[mood];
-    if (!src || !existsSync(dir)) throw new Error(`Falta ${pet}/${mood} en la entrega`);
+    if (!src) continue; // tanda parcial: esta pose no se toca
+    if (!existsSync(dir)) throw new Error(`Falta ${pet}/${mood} en la entrega`);
     if (!t) throw new Error(`La app no tiene ${pet}/${mood}: esta tanda solo actualiza poses existentes`);
     const X = new Set(src.whole);
     const feet = mood === "happy" ? D.feet[pet] : (t.feet ??= { base: 964 });
@@ -117,7 +119,7 @@ for (const pet of Object.keys(M.poses)) {
     for (const kind of Object.keys(RECUT))
       for (const k of X) {
         const f = join(out, `${kind}-${k}.webp`);
-        if (t[kind]?.[k] && src[kind]?.[k] && existsSync(f)) oldEdges[`${kind}-${k}`] = edge(await placeAlpha(f, t[kind][k]), RECUT[kind]);
+        if (t[kind]?.[k] && existsSync(f)) oldEdges[`${kind}-${k}`] = edge(await placeAlpha(f, t[kind][k]), RECUT[kind]);
       }
     // Archivos: fuera las capas antiguas de estas piezas, dentro las nuevas.
     for (const f of readdirSync(out)) {
@@ -134,6 +136,15 @@ for (const pet of Object.keys(M.poses)) {
         n++;
       } else await webp(join(dir, f), join(out, f.replace(/\.png$/, ".webp")), d);
     }
+    // Capas que la app tenía pero la entrega no trae (solo whole-): se cortan de la nueva imagen con la línea anterior.
+    for (const key of Object.keys(oldEdges)) {
+      const [kind, ...r] = key.split("-");
+      const piece = r.join("-");
+      if (recutBoxes[kind]?.[piece]) continue;
+      const whole = await wholeRaw(join(dir, `whole-${piece}.png`), d);
+      (recutBoxes[kind] ??= {})[piece] = await recut(kind, piece, null, null, oldEdges[key], whole, join(out, `${key}.webp`));
+      n++;
+    }
 
     // Datos (todas las cajas de la tanda pasan al marco de la base).
     t.whole = [...t.whole, ...src.whole.filter((k) => !t.whole.includes(k))];
@@ -143,6 +154,7 @@ for (const pet of Object.keys(M.poses)) {
       for (const k of Object.keys(t[key])) if (X.has(k)) delete t[key][k];
       for (const [k, b] of Object.entries(src[key] ?? {})) if (X.has(k) || !(k in t[key])) t[key][k] = recutBoxes[key]?.[k] ?? box(b); // pines ya medidos en la app: se conservan
     }
+    for (const [key, boxes] of Object.entries(recutBoxes)) for (const [k, b] of Object.entries(boxes)) (t[key] ??= {})[k] = b;
     t.badges ??= {};
     for (const k of Object.keys(t.badges)) if (X.has(k.split(":")[0])) delete t.badges[k];
     for (const [k, [cx, cy, size]] of Object.entries(src.badges ?? {})) t.badges[k] = [cx, cy - d, size];

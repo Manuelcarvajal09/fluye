@@ -176,3 +176,26 @@ Mismo formato exacto que content/ux-art/cab-*.svg del repositorio (tanda L): SVG
 
 No hagas iconos de menú ni más ilustraciones de vocabulario: eso ya se dibuja con código en el repositorio (scripts/arte/palabras-svg y scripts/arte/iconos-svg).
 ```
+
+## Mensaje · Después de la tanda 5 (chat de las mascotas, 9 dic 2026)
+
+```text
+Tanda 5 revisada e integrada: el tlacuache quedó muy bien (61 piezas + marinera sin pañuelo en las 8 poses, mangas siguiendo el brazo, cola por fuera, gorros centrados) y ya se puede vestir en la app. Con eso las 16 mascotas ya tienen su ropa redibujada. Gracias.
+
+Lo que falta, en este orden. Detente y avísame al terminar cada tanda. No toques el código ni el repositorio de Fluye: solo entrega los ZIP en Descargas.
+
+Tanda 7 · Mangas en las 12 originales (fluye-regeneracion-tanda7.zip)
+Mascotas: zorro, gato, perro, castor, oso, panda, búho, conejo, nutria, ciervo, panda rojo y ajolote.
+Revisa las 13 prendas de cuerpo (hoodie, sweater, labcoat, suit, chaleco, poncho, marinera, delantal, capa, chaqueta, vestido, manto, pijama-navidad) en las 8 poses y regenera SOLO las que muestren manga doble, brazo y manga a la vez o la prenda «flotando» sobre el cuerpo. Ya sé que el sweater del panda y del panda rojo enseñan la manga dos veces. El labcoat (suéter de biólogo) y la ropa navideña se quedan en el catálogo: si los regeneras, conserva el mismo diseño.
+Entrega solo whole-<prenda>.png de lo que cambies (sin lower-, top- ni front-: los recortes los saco yo) y un manifest.json con poses[<id>][<estado>].whole y feet[<prenda>]. En el LEEME.md, una lista mascota · pose · prenda · motivo.
+
+Tanda 8 · Lentes y cabello en las 12 originales (fluye-regeneracion-tanda8.zip)
+Las 9 piezas de cara anteriores (glasses, jardin-21…jardin-28) y las 9 de cabello anteriores (flower, jardin-41…jardin-48) × 8 poses. Por cada una: whole-<pieza>.png con la mascota redibujada llevándola y ink-<pieza>.png (solo la pieza, recortada del whole con el mismo color exacto) con su caja inkPet en el manifiesto; inkWithHat solo en los adornos de cabello que deban subirse cuando hay gorro. Los lentes deben quedar a la altura real de los ojos en cada pose (en think y sleep la cabeza se inclina).
+
+Reglas que siguen valiendo en las dos tandas:
+1. Redibuja la mascota con la pieza puesta; nunca pegues la pieza encima.
+2. PNG RGBA 1024 × 1024. En las 7 poses que no son happy, pies en y = 964. En happy, dibuja exactamente encima de mascotas/<id>/happy/base.png (misma escala y mismos pies, entre 853 y 936 según la mascota) y pon feet[pieza] = feet.base.
+3. Antes de entregar, hoja de contacto en claro y oscuro con: suéter + gorro navideño + lentes; sudadera + gorra + flor; traje + corona + moño; pijama + bufanda de luces + diadema de reno + lentes de estrella + pin de galleta, en las 8 poses.
+
+Si te sobra cuota después, avísame antes de empezar otra cosa: el arte de interfaz (iconos y vocabulario) ya se dibuja con código en el repositorio.
+```
